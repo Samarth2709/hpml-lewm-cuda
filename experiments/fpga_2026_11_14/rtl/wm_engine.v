@@ -40,6 +40,7 @@ module wm_scalar #(parameter R = 3, parameter [17:0] MREC = 0, parameter [39:0] 
     input wire [R*48-1:0] accr, input wire [R*R*32-1:0] score, input wire [17:0] eps,
     output reg [R*16-1:0] mean, output reg [R*18-1:0] rm, output reg [R*6-1:0] shv,
     output reg [R*R*18-1:0] p, output reg done);
+    localparam MEANA=18, MEANB=19;
     localparam IDLE=0, MEAN=1, INV0=2, INV1=3, INV2=4, SQRT=5, DIV0=6, DIV=7, INV3=8,
                SM0=9, SM1=10, SM2=11, SM3=12, SM4=13, SM5=14, SM6=15, SM7=16, FIN=17;
     reg [4:0] st, ret; reg [1:0] r, j; reg [5:0] it;
@@ -50,7 +51,8 @@ module wm_scalar #(parameter R = 3, parameter [17:0] MREC = 0, parameter [39:0] 
     wm_act #(.TABLE(TABLE)) u_exp (.clk(clk), .en(en), .fn(2'd3), .v(act_in), .y(act_out));
 
     wire signed [47:0] acc_r = accr[r*48 +: 48];
-    wire signed [43:0] mprod = $signed(acc_r[24:0]) * $signed({1'b0, MREC}) + 44'sd8388608;
+    reg signed [24:0] msel; reg signed [43:0] mprod_r;
+    wire signed [43:0] mprod = mprod_r + 44'sd8388608;
     reg [4:0] e2c; integer k;
     always @* begin e2c = 5'd0; for (k = 0; k < 24; k = k + 1) if (s[2*k +: 2] != 2'b00) e2c = 5'd23 - k[4:0]; end
     wire [25:0] rem_in = {rem[23:0], sn[47:46]};
@@ -69,10 +71,12 @@ module wm_scalar #(parameter R = 3, parameter [17:0] MREC = 0, parameter [39:0] 
         else if (en) begin
             done <= 1'b0;
             case (st)
-            IDLE: if (start) begin r <= 0; st <= (cmd == 2'd0) ? MEAN : (cmd == 2'd1) ? INV0 : SM0; end
+            IDLE: if (start) begin r <= 0; st <= (cmd == 2'd0) ? MEANA : (cmd == 2'd1) ? INV0 : SM0; end
+            MEANA: begin msel <= acc_r[24:0]; st <= MEANB; end
+            MEANB: begin mprod_r <= msel * $signed({1'b0, MREC}); st <= MEAN; end
             MEAN: begin
                 mean[r*16 +: 16] <= mprod[39:24];
-                r <= r + 2'd1; if (r == R-1) st <= FIN;
+                r <= r + 2'd1; st <= (r == R-1) ? FIN : MEANA;
             end
             INV0: begin s <= acc_r + {30'd0, eps}; st <= INV1; end
             INV1: begin e2 <= e2c; st <= INV2; end

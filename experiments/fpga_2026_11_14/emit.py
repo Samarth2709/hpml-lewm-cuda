@@ -115,7 +115,7 @@ def op_cycles(o, L):
     elif k in ('SUM', 'SUMSQ'): c = nw(o['n']) + DR_RED + 1
     elif k == 'DOT': c = 2 * nw(o['n']) + DR_RED + 1
     elif k == 'EW': c = nw(o['n']) * (1 + (o['b'][0] == 'vm') + (o['c'] is not None)) + DR_EW + 1
-    elif k == 'LNMEAN': c = R + 3
+    elif k == 'LNMEAN': c = 3 * R + 3
     elif k == 'LNINV': c = R * 69 + 3
     elif k == 'SOFTMAX': c = sum(3 + 4 * (r + 1) + 42 * r for r in range(R)) + 3
     return c + 2

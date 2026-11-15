@@ -12,7 +12,7 @@ MUTANTS = [
     ('bias_sign_extension', "$signed({{8{h6[39]}}, h6[39:0]})", "$signed({8'd0, h6[39:0]})"),
     ('header_shift_field', "hsh_cur <= h6[45:40]", "hsh_cur <= {1'b0, h6[44:40]}"),
     ('drop_presubtract', "a_l - (i_presub ? mean_r : 16'sd0)", "a_l"),
-    ('mean_rounding', "+ 44'sd8388608", "+ 44'sd0"),
+    ('mean_rounding', "mprod_r + 44'sd8388608", "mprod_r + 44'sd0"),
     ('sqrt_one_iteration_short', "it <= 6'd24; st <= SQRT", "it <= 6'd23; st <= SQRT"),
     ('divide_one_iteration_short', "it <= 6'd40; ret <= INV3", "it <= 6'd39; ret <= INV3"),
     ('layernorm_shift_off_by_one', "wire [6:0] shc = KSH - {2'b00, e2};", "wire [6:0] shc = KSH - {2'b00, e2} + 7'd1;"),
