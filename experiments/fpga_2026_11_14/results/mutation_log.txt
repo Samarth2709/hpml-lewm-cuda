@@ -14,3 +14,18 @@ softmax_remainder CAUGHT by real_scenes_dev
 softmax_clamp CAUGHT by real_scenes_dev
 activation_interp_rounding CAUGHT by real_scenes_dev
 activation_high_region CAUGHT by real_scenes_dev
+activation_low_region CAUGHT by random_full_range_weights
+accumulator_first_word CAUGHT by real_scenes_dev
+drain_too_short_matvec CAUGHT by real_scenes_dev
+drain_too_short_elementwise CAUGHT by real_scenes_dev
+broadcast_row_ignored CAUGHT by real_scenes_dev
+dot_uses_own_row CAUGHT by real_scenes_dev
+c_operand_delay SURVIVED
+stall_ignores_weight_valid CAUGHT by real_scenes_dev+stall
+stall_ignores_output_ready CAUGHT by real_scenes_dev+stall
+weight_lane_sign CAUGHT by real_scenes_dev
+tree_drops_last_group CAUGHT by real_scenes_dev
+exp_table_offset CAUGHT by real_scenes_dev
+probability_of_later_rows_not_cleared SURVIVED
+mac_counter CAUGHT by real_scenes_dev
+27 of 30 caught

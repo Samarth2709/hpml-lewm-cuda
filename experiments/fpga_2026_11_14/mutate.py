@@ -6,7 +6,8 @@ import kernel as K, fixed as F, run_sim as S, tests as T
 MUTANTS = [
     ('ew_no_rounding', "(sh1 >>> 1) + $signed({36'd0, sh1[0]})", "(sh1 >>> 1)"),
     ('matvec_no_rounding', "(rs1 >>> 1) + $signed({48'd0, rs1[0]})", "(rs1 >>> 1)"),
-    ('ew_saturation_bound', "(ysum > 37'sd32767) ? 16'sd32767", "(ysum > 37'sd32766) ? 16'sd32767"),
+    ('ew_no_positive_saturation', "(ysum > 37'sd32767) ? 16'sd32767 : (ysum", "(ysum"),
+    ('matvec_no_positive_saturation', "(yfull > 49'sd32767) ? 16'sd32767 : (yfull", "(yfull"),
     ('matvec_no_negative_saturation', "(yfull < -49'sd32768) ? -16'sd32768 : yfull[15:0]", "yfull[15:0]"),
     ('bias_sign_extension', "$signed({{8{h6[39]}}, h6[39:0]})", "$signed({8'd0, h6[39:0]})"),
     ('header_shift_field', "hsh_cur <= h6[45:40]", "hsh_cur <= {1'b0, h6[44:40]}"),
@@ -26,18 +27,21 @@ MUTANTS = [
     ('drain_too_short_elementwise', "parameter integer DR_EW = 6", "parameter integer DR_EW = 2"),
     ('broadcast_row_ignored', "if (t1A) ra <= i_abc ? rq_a : rq[gr];", "if (t1A) ra <= rq[gr];"),
     ('dot_uses_own_row', "if (t1B) rb <= is_dot ? rq_j : rq[gr];", "if (t1B) rb <= rq[gr];"),
-    ('c_operand_delay', "rca <= rc; rcb <= rca;", "rca <= rc; rcb <= rc;"),
+    ('c_operand_not_delayed', "wire signed [15:0] c_l = rcb[gl*A +: A];", "wire signed [15:0] c_l = rc[gl*A +: A];"),
+    ('load_ignores_input_valid', "(iss_needd && !d_valid) ||", "(1'b0) ||"),
+    ('packer_word_index', "if (pk_we) pk_widx <= pk_widx + 10'd1;", "if (pk_we) pk_widx <= pk_widx + 10'd2;"),
     ('stall_ignores_weight_valid', "assign en = !((iss_needw && !w_valid) ||", "assign en = !((1'b0) ||"),
     ('stall_ignores_output_ready', "|| (o_valid && !o_ready));", "|| 1'b0);"),
     ('weight_lane_sign', "wire signed [W-1:0] w_l = wq1[gl*W +: W];", "wire [W-1:0] w_l = wq1[gl*W +: W];"),
     ('tree_drops_last_group', "for (ti = 0; ti < L/4; ti = ti + 1) tot_c", "for (ti = 0; ti < L/4 - 1; ti = ti + 1) tot_c"),
     ('exp_table_offset', "fn == 2'd3 ? 12'sd512 : 12'sd256", "fn == 2'd3 ? 12'sd511 : 12'sd256"),
-    ('probability_of_later_rows_not_cleared', "if (r < 2'd1) p[(r*R+1)*18 +: 18] <= 18'd0;", ""),
+    ('softmax_exp_sum', "esum <= esum + {1'b0, act_out};", "esum <= {1'b0, act_out};"),
+    ('score_written_to_wrong_slot', "score_r[i_jrow*32 +: 32] <= yfull[31:0];", "score_r[0 +: 32] <= yfull[31:0];"),
     ('mac_counter', "mac_count <= mac_count + L * R;", "mac_count <= mac_count + L;"),
 ]
 
 if __name__ == '__main__':
-    W, L = 8, 16
+    W, L = 10, 16
     P, pr, z, a = S.setup(W)
     cs, _ = T.cases(P, pr, z, a, W)
     src = (K.HERE / 'rtl/wm_engine.v').read_text()

@@ -108,8 +108,6 @@ module wm_scalar #(parameter R = 3, parameter [17:0] MREC = 0, parameter [39:0] 
             SM6: begin p[(r*R+j)*18 +: 18] <= q[17:0]; psum <= psum + q[17:0]; j <= j + 2'd1; st <= SM5; end
             SM7: begin
                 p[(r*R+r)*18 +: 18] <= 18'd32768 - psum;
-                if (r < 2'd1) p[(r*R+1)*18 +: 18] <= 18'd0;
-                if (r < 2'd2) p[(r*R+2)*18 +: 18] <= 18'd0;
                 r <= r + 2'd1; st <= (r == R-1) ? FIN : SM0;
             end
             FIN: begin done <= 1'b1; st <= IDLE; end
@@ -258,7 +256,7 @@ module wm_engine #(
 
     genvar gr, gl, gg;
     generate for (gr = 0; gr < R; gr = gr + 1) begin : g_row
-        reg [L*A-1:0] ra, rb, rc, rca, rcb, ew_wd, pk_word, pk_wd;
+        reg [L*A-1:0] ra, rb, rc, rcb, ew_wd, pk_word, pk_wd;
         reg signed [16:0] opa [0:L-1];
         reg signed [17:0] opb [0:L-1];
         reg signed [34:0] prod [0:L-1];
@@ -303,7 +301,7 @@ module wm_engine #(
             if (t1A) ra <= i_abc ? rq_a : rq[gr];
             if (t1B) rb <= is_dot ? rq_j : rq[gr];
             if (t1C) rc <= rq[gr];
-            rca <= rc; rcb <= rca;
+            rcb <= rc;
             ew_wd <= ew_y;
             total <= tot_c;
             if (thdr[6] || tv[6]) acc <= acc_next;
