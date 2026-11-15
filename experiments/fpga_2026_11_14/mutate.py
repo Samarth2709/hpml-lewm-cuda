@@ -1,0 +1,65 @@
+"""Step 5b: test the tests. Each mutant is one deliberate bug; the suite must fail on every one."""
+import json, sys
+import numpy as np
+import kernel as K, fixed as F, run_sim as S, tests as T
+
+MUTANTS = [
+    ('ew_no_rounding', "(sh1 >>> 1) + $signed({36'd0, sh1[0]})", "(sh1 >>> 1)"),
+    ('matvec_no_rounding', "(rs1 >>> 1) + $signed({48'd0, rs1[0]})", "(rs1 >>> 1)"),
+    ('ew_saturation_bound', "(ysum > 37'sd32767) ? 16'sd32767", "(ysum > 37'sd32766) ? 16'sd32767"),
+    ('matvec_no_negative_saturation', "(yfull < -49'sd32768) ? -16'sd32768 : yfull[15:0]", "yfull[15:0]"),
+    ('bias_sign_extension', "$signed({{8{h6[39]}}, h6[39:0]})", "$signed({8'd0, h6[39:0]})"),
+    ('header_shift_field', "hsh_cur <= h6[45:40]", "hsh_cur <= {1'b0, h6[44:40]}"),
+    ('drop_presubtract', "a_l - (i_presub ? mean_r : 16'sd0)", "a_l"),
+    ('mean_rounding', "+ 44'sd8388608", "+ 44'sd0"),
+    ('sqrt_one_iteration_short', "it <= 6'd24; st <= SQRT", "it <= 6'd23; st <= SQRT"),
+    ('divide_one_iteration_short', "it <= 6'd40; ret <= INV3", "it <= 6'd39; ret <= INV3"),
+    ('layernorm_shift_off_by_one', "wire [6:0] shc = KSH - {2'b00, e2};", "wire [6:0] shc = KSH - {2'b00, e2} + 7'd1;"),
+    ('softmax_max_ignores_third', "(r >= 2'd2 && s2 > m01) ? s2 : m01", "m01"),
+    ('softmax_remainder', "18'd32768 - psum", "18'd32767 - psum"),
+    ('softmax_clamp', "(dj < -33'sd32768) ? -16'sd32768 : dj[15:0]", "dj[15:0]"),
+    ('activation_interp_rounding', "+ 23'sd32;", "+ 23'sd0;"),
+    ('activation_high_region', "hi <= idx >= 12'sd512", "hi <= idx >= 12'sd511"),
+    ('activation_low_region', "lo <= idx < 0", "lo <= 1'b0"),
+    ('accumulator_first_word', "(tfirst[6] ? 48'sd0 : acc) + total", "acc + total"),
+    ('drain_too_short_matvec', "parameter integer DR_MV = 13", "parameter integer DR_MV = 8"),
+    ('drain_too_short_elementwise', "parameter integer DR_EW = 6", "parameter integer DR_EW = 2"),
+    ('broadcast_row_ignored', "if (t1A) ra <= i_abc ? rq_a : rq[gr];", "if (t1A) ra <= rq[gr];"),
+    ('dot_uses_own_row', "if (t1B) rb <= is_dot ? rq_j : rq[gr];", "if (t1B) rb <= rq[gr];"),
+    ('c_operand_delay', "rca <= rc; rcb <= rca;", "rca <= rc; rcb <= rc;"),
+    ('stall_ignores_weight_valid', "assign en = !((iss_needw && !w_valid) ||", "assign en = !((1'b0) ||"),
+    ('stall_ignores_output_ready', "|| (o_valid && !o_ready));", "|| 1'b0);"),
+    ('weight_lane_sign', "wire signed [W-1:0] w_l = wq1[gl*W +: W];", "wire [W-1:0] w_l = wq1[gl*W +: W];"),
+    ('tree_drops_last_group', "for (ti = 0; ti < L/4; ti = ti + 1) tot_c", "for (ti = 0; ti < L/4 - 1; ti = ti + 1) tot_c"),
+    ('exp_table_offset', "fn == 2'd3 ? 12'sd512 : 12'sd256", "fn == 2'd3 ? 12'sd511 : 12'sd256"),
+    ('probability_of_later_rows_not_cleared', "if (r < 2'd1) p[(r*R+1)*18 +: 18] <= 18'd0;", ""),
+    ('mac_counter', "mac_count <= mac_count + L * R;", "mac_count <= mac_count + L;"),
+]
+
+if __name__ == '__main__':
+    W, L = 8, 16
+    P, pr, z, a = S.setup(W)
+    cs, _ = T.cases(P, pr, z, a, W)
+    src = (K.HERE / 'rtl/wm_engine.v').read_text()
+    subset = ['real_scenes_dev', 'rollouts_real_and_random_actions', 'random_full_range_weights', 'corner_zero_and_saturated']
+    rows = []
+    for name, old, new in MUTANTS:
+        assert src.count(old) == 1, (name, src.count(old))
+        mdir = K.HERE / 'build/mut'; mdir.mkdir(parents=True, exist_ok=True)
+        (mdir / 'mutant.v').write_text(src.replace(old, new))
+        killed_by = None
+        for cname in subset:
+            prog, calls = cs[cname]
+            for stall in (0, 1):
+                try:
+                    res, _ = S.run_case(P, prog, L, calls[:2] if cname != 'rollouts_real_and_random_actions' else calls[:5], stall=stall, rtl=mdir / 'mutant.v', tag='mut')
+                    ok = res['passed']
+                except Exception as ex:                      # hang or crash also counts as detected
+                    ok = False
+                if not ok: killed_by = f"{cname}{'+stall' if stall else ''}"; break
+            if killed_by: break
+        rows.append({'mutant': name, 'caught': killed_by is not None, 'caught_by': killed_by})
+        print(name, 'CAUGHT by ' + killed_by if killed_by else 'SURVIVED', flush=True)
+    json.dump({'mutants': len(rows), 'caught': sum(r['caught'] for r in rows), 'rows': rows},
+              open(K.HERE / 'results/step5_mutation.json', 'w'), indent=1)
+    print(sum(r['caught'] for r in rows), 'of', len(rows), 'caught')

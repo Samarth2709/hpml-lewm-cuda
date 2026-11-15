@@ -1,0 +1,13 @@
+{
+ "rollout_5_step_max_abs_err": 4.123272916523035e-05,
+ "single_call_all_rows_max_abs_err": 1.2271514518324977e-05,
+ "reference_abs_max": 3.966242790222168,
+ "mac": {
+  "linear_per_token_block": 1794048,
+  "cond_per_token": 155136,
+  "attention_per_block_3tok": 12288,
+  "pred_proj": 786432,
+  "one_call_3_tokens": 33618432,
+  "native_solve_300x30x5_calls": 1512829440000
+ }
+}
