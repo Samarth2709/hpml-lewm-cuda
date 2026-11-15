@@ -1,6 +1,6 @@
 {
- "mutants": 30,
- "caught": 27,
+ "mutants": 34,
+ "caught": 34,
  "rows": [
   {
    "mutant": "ew_no_rounding",
@@ -13,9 +13,14 @@
    "caught_by": "real_scenes_dev"
   },
   {
-   "mutant": "ew_saturation_bound",
-   "caught": false,
-   "caught_by": null
+   "mutant": "ew_no_positive_saturation",
+   "caught": true,
+   "caught_by": "random_full_range_weights"
+  },
+  {
+   "mutant": "matvec_no_positive_saturation",
+   "caught": true,
+   "caught_by": "random_full_range_weights"
   },
   {
    "mutant": "matvec_no_negative_saturation",
@@ -113,9 +118,19 @@
    "caught_by": "real_scenes_dev"
   },
   {
-   "mutant": "c_operand_delay",
-   "caught": false,
-   "caught_by": null
+   "mutant": "c_operand_not_delayed",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "load_ignores_input_valid",
+   "caught": true,
+   "caught_by": "real_scenes_dev+stall"
+  },
+  {
+   "mutant": "packer_word_index",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
   },
   {
    "mutant": "stall_ignores_weight_valid",
@@ -143,9 +158,14 @@
    "caught_by": "real_scenes_dev"
   },
   {
-   "mutant": "probability_of_later_rows_not_cleared",
-   "caught": false,
-   "caught_by": null
+   "mutant": "softmax_exp_sum",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "score_written_to_wrong_slot",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
   },
   {
    "mutant": "mac_counter",
