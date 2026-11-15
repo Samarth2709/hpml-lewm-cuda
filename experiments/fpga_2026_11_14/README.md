@@ -98,7 +98,7 @@ Part: Lattice ECP5 LFE5UM5G-85F, CABGA756. Yosys 0.33 and nextpnr-ecp5, 16 lanes
 
 Final utilization at 16 lanes: 38% of logic cells, 54 of 156 multipliers, 66 of 208 block memories. The full regression and mutation set above were run after iteration 4.
 
-A 32-lane build was also attempted on the same part. It synthesizes to 43,351 LUT4 and 102 of 156 multipliers and places at 71% of logic cells, but routing did not finish: the job was stopped at its 2 hour limit with 55,234 of 242,099 connections still unrouted. nextpnr's estimate after placement was 48.5 MHz, which is not a routed clock. There is no routed result at 32 lanes.
+A 32-lane build was also attempted on the same part. It synthesizes to 43,351 LUT4 and 102 of 156 multipliers and places at 71% of logic cells, but routing did not finish: the job was stopped at its 2 hour limit with 55,234 of 242,099 connections still unrouted. nextpnr's estimate after placement was 48.5 MHz, which is not a routed clock. A retry with nextpnr's other router (`router2`) also hit the 2 hour limit, and there congestion was growing: overused wires rose from 21,237 to 58,255 over its last eleven iterations. There is no routed result at 32 lanes, and the evidence is that this design at 32 lanes is too congested for the ECP5-85 as written.
 
 ### 8. Energy
 
