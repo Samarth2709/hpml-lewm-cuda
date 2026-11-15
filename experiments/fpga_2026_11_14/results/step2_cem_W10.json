@@ -21,6 +21,16 @@
    "plan_max_abs_diff": 1.2732478462308567,
    "round0_elite_overlap": 1.0,
    "seconds": 602
+  },
+  {
+   "scene": 22,
+   "start_cost": 134.0944489853507,
+   "float_plan_cost": 1.2190302550133445,
+   "integer_plan_cost": 1.2705420070976983,
+   "integer_minus_float_as_fraction_of_start": 0.0003841452981396808,
+   "plan_max_abs_diff": 1.0776340542191114,
+   "round0_elite_overlap": 1.0,
+   "seconds": 597
   }
  ]
 }
