@@ -36,7 +36,7 @@ MUTANTS = [
     ('tree_drops_last_group', "for (ti = 0; ti < L/4; ti = ti + 1) tot_c", "for (ti = 0; ti < L/4 - 1; ti = ti + 1) tot_c"),
     ('exp_table_offset', "fn == 2'd3 ? 12'sd512 : 12'sd256", "fn == 2'd3 ? 12'sd511 : 12'sd256"),
     ('softmax_exp_sum', "esum <= esum + {1'b0, act_out};", "esum <= {1'b0, act_out};"),
-    ('score_written_to_wrong_slot', "score_r[i_jrow*32 +: 32] <= yfull[31:0];", "score_r[0 +: 32] <= yfull[31:0];"),
+    ('score_written_to_wrong_slot', "score_r[i_jrow] <= yfull[31:0];", "score_r[0] <= yfull[31:0];"),
     ('mac_counter', "mac_count <= mac_count + L * R;", "mac_count <= mac_count + L;"),
 ]
 

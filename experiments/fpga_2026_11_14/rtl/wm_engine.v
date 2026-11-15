@@ -38,19 +38,30 @@ module wm_scalar #(parameter R = 3, parameter [17:0] MREC = 0, parameter [39:0] 
                    parameter integer KSH = 25, parameter TABLE = "act_table.hex") (
     input wire clk, input wire rst, input wire en, input wire start, input wire [1:0] cmd,
     input wire [R*48-1:0] accr, input wire [R*R*32-1:0] score, input wire [17:0] eps,
-    output reg [R*16-1:0] mean, output reg [R*18-1:0] rm, output reg [R*6-1:0] shv,
-    output reg [R*R*18-1:0] p, output reg done);
+    output wire [R*16-1:0] mean, output wire [R*18-1:0] rm, output wire [R*6-1:0] shv,
+    output wire [R*R*18-1:0] p, output reg done);
+    // registers are small arrays indexed by row; never computed bit offsets into a wide vector
+    reg [15:0] mean_a [0:R-1]; reg [17:0] rm_a [0:R-1]; reg [5:0] sh_a [0:R-1]; reg [17:0] p_a [0:15]; reg [15:0] e_a [0:R-1];
+    wire [47:0] accr_a [0:R-1]; wire signed [31:0] score_a [0:15];
+    genvar ga, gb; integer ri;
+    generate for (ga = 0; ga < R; ga = ga + 1) begin : g_flat
+        assign mean[ga*16 +: 16] = mean_a[ga]; assign rm[ga*18 +: 18] = rm_a[ga]; assign shv[ga*6 +: 6] = sh_a[ga];
+        assign accr_a[ga] = accr[ga*48 +: 48];
+        for (gb = 0; gb < R; gb = gb + 1) begin : g_j
+            assign p[(ga*R+gb)*18 +: 18] = p_a[ga*4+gb]; assign score_a[ga*4+gb] = score[(ga*R+gb)*32 +: 32];
+        end
+    end endgenerate
     localparam MEANA=18, MEANB=19;
     localparam IDLE=0, MEAN=1, INV0=2, INV1=3, INV2=4, SQRT=5, DIV0=6, DIV=7, INV3=8,
                SM0=9, SM1=10, SM2=11, SM3=12, SM4=13, SM5=14, SM6=15, SM7=16, FIN=17;
     reg [4:0] st, ret; reg [1:0] r, j; reg [5:0] it;
     reg [47:0] s, sn; reg [4:0] e2; reg [23:0] root; reg [25:0] rem;
     reg [39:0] dnum, q; reg [24:0] drem; reg [23:0] dden;
-    reg signed [31:0] mreg; reg [16:0] esum; reg [17:0] psum; reg [R*16-1:0] e;
+    reg signed [31:0] mreg; reg [16:0] esum; reg [17:0] psum;
     reg signed [15:0] act_in; wire signed [15:0] act_out;
     wm_act #(.TABLE(TABLE)) u_exp (.clk(clk), .en(en), .fn(2'd3), .v(act_in), .y(act_out));
 
-    wire signed [47:0] acc_r = accr[r*48 +: 48];
+    wire signed [47:0] acc_r = accr_a[r];
     reg signed [24:0] msel; reg signed [43:0] mprod_r;
     wire signed [43:0] mprod = mprod_r + 44'sd8388608;
     reg [4:0] e2c; integer k;
@@ -58,16 +69,20 @@ module wm_scalar #(parameter R = 3, parameter [17:0] MREC = 0, parameter [39:0] 
     wire [25:0] rem_in = {rem[23:0], sn[47:46]};
     wire [25:0] trial = {root, 2'b01};
     wire [24:0] drem_in = {drem[23:0], dnum[39]};
-    wire signed [31:0] s0 = score[(r*R+0)*32 +: 32], s1 = score[(r*R+1)*32 +: 32], s2 = score[(r*R+2)*32 +: 32];
+    wire signed [31:0] s0 = score_a[{r, 2'd0}], s1 = score_a[{r, 2'd1}], s2 = score_a[{r, 2'd2}];
     wire signed [31:0] m01 = (r >= 2'd1 && s1 > s0) ? s1 : s0;
     wire signed [31:0] mx = (r >= 2'd2 && s2 > m01) ? s2 : m01;
     wire signed [31:0] sj = (j == 2'd0) ? s0 : (j == 2'd1) ? s1 : s2;
     wire signed [32:0] dj = sj - mreg;
-    wire [15:0] ej = e[j*16 +: 16];
+    wire [15:0] ej = e_a[j];
     wire [6:0] shc = KSH - {2'b00, e2};
 
     always @(posedge clk) begin
-        if (rst) begin st <= IDLE; done <= 1'b0; mean <= 0; rm <= 0; shv <= 0; p <= 0; end
+        if (rst) begin
+            st <= IDLE; done <= 1'b0;
+            for (ri = 0; ri < R; ri = ri + 1) begin mean_a[ri] <= 0; rm_a[ri] <= 0; sh_a[ri] <= 0; end
+            for (ri = 0; ri < 16; ri = ri + 1) p_a[ri] <= 0;
+        end
         else if (en) begin
             done <= 1'b0;
             case (st)
@@ -75,7 +90,7 @@ module wm_scalar #(parameter R = 3, parameter [17:0] MREC = 0, parameter [39:0] 
             MEANA: begin msel <= acc_r[24:0]; st <= MEANB; end
             MEANB: begin mprod_r <= msel * $signed({1'b0, MREC}); st <= MEAN; end
             MEAN: begin
-                mean[r*16 +: 16] <= mprod[39:24];
+                mean_a[r] <= mprod[39:24];
                 r <= r + 2'd1; st <= (r == R-1) ? FIN : MEANA;
             end
             INV0: begin s <= acc_r + {30'd0, eps}; st <= INV1; end
@@ -95,8 +110,8 @@ module wm_scalar #(parameter R = 3, parameter [17:0] MREC = 0, parameter [39:0] 
                 if (it == 6'd1) st <= ret;
             end
             INV3: begin
-                rm[r*18 +: 18] <= q[17:0];
-                shv[r*6 +: 6] <= shc[6] ? 6'd0 : shc[5:0];
+                rm_a[r] <= q[17:0];
+                sh_a[r] <= shc[6] ? 6'd0 : shc[5:0];
                 r <= r + 2'd1; st <= (r == R-1) ? FIN : INV0;
             end
             SM0: begin mreg <= mx; j <= 0; esum <= 0; psum <= 0; st <= SM1; end
@@ -104,14 +119,14 @@ module wm_scalar #(parameter R = 3, parameter [17:0] MREC = 0, parameter [39:0] 
             SM2: st <= SM3;
             SM3: st <= SM4;
             SM4: begin
-                e[j*16 +: 16] <= act_out; esum <= esum + {1'b0, act_out};
+                e_a[j] <= act_out; esum <= esum + {1'b0, act_out};
                 if (j == r) begin j <= 0; st <= SM5; end else begin j <= j + 2'd1; st <= SM1; end
             end
             SM5: if (j == r) st <= SM7;
                  else begin dnum <= {9'd0, ej, 15'd0}; dden <= {7'd0, esum}; q <= 0; drem <= 0; it <= 6'd40; ret <= SM6; st <= DIV; end
-            SM6: begin p[(r*R+j)*18 +: 18] <= q[17:0]; psum <= psum + q[17:0]; j <= j + 2'd1; st <= SM5; end
+            SM6: begin p_a[{r, j}] <= q[17:0]; psum <= psum + q[17:0]; j <= j + 2'd1; st <= SM5; end
             SM7: begin
-                p[(r*R+r)*18 +: 18] <= 18'd32768 - psum;
+                p_a[{r, r}] <= 18'd32768 - psum;
                 r <= r + 2'd1; st <= (r == R-1) ? FIN : SM0;
             end
             FIN: begin done <= 1'b1; st <= IDLE; end
@@ -268,12 +283,13 @@ module wm_engine #(
         reg signed [43:0] total;
         reg signed [47:0] acc, res;
         reg signed [15:0] y7;
-        reg [47:0] accr_r; reg [R*32-1:0] score_r;
+        reg [47:0] accr_r; reg [31:0] score_r [0:3];
         assign accr[gr*48 +: 48] = accr_r;
-        assign score[gr*R*32 +: R*32] = score_r;
+        assign score[gr*R*32 +: R*32] = {score_r[2], score_r[1], score_r[0]};
         wire signed [15:0] y9;
         wire signed [15:0] mean_r = sc_mean[gr*16 +: 16];
-        wire signed [17:0] bscal = (i_bidx == 2'd0) ? sc_rm[gr*18 +: 18] : sc_p[(gr*R + (i_bidx - 2'd1))*18 +: 18];
+        wire signed [17:0] bscal = (i_bidx == 2'd0) ? sc_rm[gr*18 +: 18] : (i_bidx == 2'd1) ? sc_p[(gr*R+0)*18 +: 18]
+                                 : (i_bidx == 2'd2) ? sc_p[(gr*R+1)*18 +: 18] : sc_p[(gr*R+2)*18 +: 18];
         wire [5:0] ew_sh = i_dynsh ? sc_sh[gr*6 +: 6] : i_sh;
         wire [L*A-1:0] ew_y;
         for (gl = 0; gl < L; gl = gl + 1) begin : g_lane
@@ -312,7 +328,7 @@ module wm_engine #(
             if (tv[6] && tlast[6]) res <= acc_next;
             y7 <= (yfull > 49'sd32767) ? 16'sd32767 : (yfull < -49'sd32768) ? -16'sd32768 : yfull[15:0];
             if (tlast[7] && is_sum) accr_r <= res;
-            if (tlast[7] && is_dot) score_r[i_jrow*32 +: 32] <= yfull[31:0];
+            if (tlast[7] && is_dot) score_r[i_jrow] <= yfull[31:0];
             if (tlast[10] && is_mv) begin pk_word <= pk_next; pk_wd <= pk_next; end
         end
         wm_act #(.TABLE(TABLE)) u_act (.clk(clk), .en(en), .fn(i_act), .v(y7), .y(y9));
