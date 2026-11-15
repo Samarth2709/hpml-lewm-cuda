@@ -1,3 +1,16 @@
 ew_no_rounding CAUGHT by real_scenes_dev
 matvec_no_rounding CAUGHT by real_scenes_dev
 ew_saturation_bound SURVIVED
+matvec_no_negative_saturation CAUGHT by random_full_range_weights
+bias_sign_extension CAUGHT by real_scenes_dev
+header_shift_field CAUGHT by random_full_range_weights
+drop_presubtract CAUGHT by real_scenes_dev
+mean_rounding CAUGHT by real_scenes_dev
+sqrt_one_iteration_short CAUGHT by real_scenes_dev
+divide_one_iteration_short CAUGHT by real_scenes_dev
+layernorm_shift_off_by_one CAUGHT by real_scenes_dev
+softmax_max_ignores_third CAUGHT by real_scenes_dev
+softmax_remainder CAUGHT by real_scenes_dev
+softmax_clamp CAUGHT by real_scenes_dev
+activation_interp_rounding CAUGHT by real_scenes_dev
+activation_high_region CAUGHT by real_scenes_dev

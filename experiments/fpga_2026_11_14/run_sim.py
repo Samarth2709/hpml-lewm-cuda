@@ -57,7 +57,7 @@ def run_case(P, pr, L, calls, stall=0, rtl=None, tag='sim', keep_build=False):
     outw = [int(l, 16) for l in (bdir / 'out.hex').read_text().split()] if (bdir / 'out.hex').exists() else []
     exp_words = [w for o in exp_out for row in o for w in E.pack_words(row, L)]
     res.update(checksum_mismatches=bad_sum, cycle_mismatches=bad_cyc, mac_mismatches=bad_mac, first_mismatch=first,
-               output_words_match=outw == exp_words, cycles_per_call=flat[len(exp_trace[0]) - 1][1] + 1 if flat else None,
+               output_words_match=outw == exp_words, cycles_per_call=flat[len(exp_trace[0]) - 1][1] if flat else None,
                macs_per_call=exp_trace[0][-1][2], weight_words_per_call=len(ws),
                passed=bool(end) and len(got) == len(flat) and not (bad_sum or bad_cyc or bad_mac) and outw == exp_words)
     if end: res['weight_words_consumed_last_call'] = int(end[0][1])

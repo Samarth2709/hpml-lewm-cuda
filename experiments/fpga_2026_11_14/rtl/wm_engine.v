@@ -178,7 +178,7 @@ module wm_engine #(
 
     reg sc_start; wire sc_done;
     wire [R*16-1:0] sc_mean; wire [R*18-1:0] sc_rm; wire [R*6-1:0] sc_sh; wire [R*R*18-1:0] sc_p;
-    reg [R*48-1:0] accr; reg [R*R*32-1:0] score;
+    wire [R*48-1:0] accr; wire [R*R*32-1:0] score;
     wm_scalar #(.R(R), .MREC(MREC), .NUM(NUM), .KSH(KSH), .TABLE(TABLE)) u_sc (
         .clk(clk), .rst(rst), .en(en), .start(sc_start), .cmd(i_op[1:0]),
         .accr(accr), .score(score), .eps(i_imm), .mean(sc_mean), .rm(sc_rm), .shv(sc_sh), .p(sc_p), .done(sc_done));
@@ -266,6 +266,9 @@ module wm_engine #(
         reg signed [43:0] total;
         reg signed [47:0] acc, res;
         reg signed [15:0] y7;
+        reg [47:0] accr_r; reg [R*32-1:0] score_r;
+        assign accr[gr*48 +: 48] = accr_r;
+        assign score[gr*R*32 +: R*32] = score_r;
         wire signed [15:0] y9;
         wire signed [15:0] mean_r = sc_mean[gr*16 +: 16];
         wire signed [17:0] bscal = (i_bidx == 2'd0) ? sc_rm[gr*18 +: 18] : sc_p[(gr*R + (i_bidx - 2'd1))*18 +: 18];
@@ -306,8 +309,8 @@ module wm_engine #(
             if (thdr[6] || tv[6]) acc <= acc_next;
             if (tv[6] && tlast[6]) res <= acc_next;
             y7 <= (yfull > 49'sd32767) ? 16'sd32767 : (yfull < -49'sd32768) ? -16'sd32768 : yfull[15:0];
-            if (tlast[7] && is_sum) accr[gr*48 +: 48] <= res;
-            if (tlast[7] && is_dot) score[(gr*R + i_jrow)*32 +: 32] <= yfull[31:0];
+            if (tlast[7] && is_sum) accr_r <= res;
+            if (tlast[7] && is_dot) score_r[i_jrow*32 +: 32] <= yfull[31:0];
             if (tlast[10] && is_mv) begin pk_word <= pk_next; pk_wd <= pk_next; end
         end
         wm_act #(.TABLE(TABLE)) u_act (.clk(clk), .en(en), .fn(i_act), .v(y7), .y(y9));
