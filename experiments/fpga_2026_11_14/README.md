@@ -105,7 +105,15 @@ Utilization at 16 lanes: 38% of logic cells after iteration 4 and 32% after iter
 
 Why iteration 5: synthesizing one lane's pieces in isolation showed the output shifter cost 410 LUTs with wide-LUT mapping and 174 without.
 
-A 32-lane build was also attempted on the same part. It synthesizes to 43,351 LUT4 and 102 of 156 multipliers and places at 71% of logic cells, but routing did not finish: the job was stopped at its 2 hour limit with 55,234 of 242,099 connections still unrouted. nextpnr's estimate after placement was 48.5 MHz, which is not a routed clock. A retry with nextpnr's other router (`router2`) also hit the 2 hour limit, and there congestion was growing: overused wires rose from 21,237 to 58,255 over its last eleven iterations. There is no routed result at 32 lanes, and the evidence is that this design at 32 lanes is too congested for the ECP5-85 as written.
+**32 lanes: no routed result.** Three attempts on the same part, each stopped at a 2 hour job limit:
+
+| Attempt | Logic cells used | Connections left unrouted | Trend when stopped |
+|---|---|---|---|
+| RTL of iteration 4, default router | 71% | 55,234 of 242,099 | converging slowly |
+| RTL of iteration 4, `router2` | 71% | – | congestion growing (overused wires 21,237 to 58,255) |
+| RTL of iteration 5, default router | 58% | 6,948 of 194,099 | converging |
+
+Iteration 5 took routing from 77% to 96% complete in the same time, but it still did not finish, so there is no routed clock at 32 lanes. nextpnr's estimate after placement was 46.8 MHz, which is not a routed clock. If that estimate held, 32 lanes would give about 9.4 ms per call against 12.7 ms at 16 lanes, a gain of about a quarter.
 
 ### 8. Energy
 
