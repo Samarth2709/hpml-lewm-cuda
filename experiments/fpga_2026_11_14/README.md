@@ -72,7 +72,7 @@ Row memory is 786 kbit allocated for the three rows at every lane count. The pro
 
 `fixed.py` compiles the float model into an operation list and integer weights and executes them exactly. `emit.py` predicts the cycle count, multiply count and a checksum of all state after every operation. The testbench logs the same three numbers after every operation and the comparison must be exact.
 
-Final regression on the frozen RTL at 10-bit weights: **40 runs, 216 predictor calls, all passed** at 8, 16, 32 and 64 lanes. Cases:
+Final regression on the current RTL at 10-bit weights: **44 runs, 224 predictor calls, all passed** at 8, 16, 32 and 64 lanes. Cases:
 
 - real scenes the formats were tuned on, and 12 they were not
 - two full 5-call planning rollouts, where history grows 1, 2, 3 tokens and stale data is left in unused rows
@@ -80,10 +80,14 @@ Final regression on the frozen RTL at 10-bit weights: **40 runs, 216 predictor c
 - random states over the full signed range
 - random weights, biases and shifts over their full range
 - zero, all-maximum, all-minimum and alternating inputs with every weight at an extreme
+- random elementwise shifts with full-range inputs, added after mutation testing showed the real program never overflows the output shifter
 
 The rollout case also checks that the hardware's final latent equals a stateless run of the integer model, which confirms that stale rows cannot leak into a causal prediction.
 
-Mutation testing: **34 of 34 injected bugs caught**. A first round caught 27 of 30. The three survivors were equivalent mutations; two of them exposed redundant logic that was then removed, and all three were replaced with real bugs.
+Mutation testing: **38 of 38 injected bugs caught**. Two earlier rounds found gaps:
+
+- The first round caught 27 of 30. The three survivors were equivalent mutations; two of them exposed redundant logic that was then removed, and all three were replaced with real bugs.
+- After the output shifter was rewritten (iteration 5 below), two real bugs in its overflow logic survived. The suite was too weak: no case pushed an elementwise product past the shifter's window. The random-shift case above was added and catches both.
 
 ### 6–7. Place and route
 
@@ -95,8 +99,11 @@ Part: Lattice ECP5 LFE5UM5G-85F, CABGA756. Yosys 0.33 and nextpnr-ecp5, 16 lanes
 | 2 | 46.0 MHz | 27,242 | 64 | First routed result. Slowest path: row select into the LayerNorm mean multiply. |
 | 3 | 50.3 MHz | 26,831 | 62 | Mean multiply split into three registered steps. Slowest path: synthesis had built multipliers for bit-offset arithmetic. |
 | 4 | **66.7 MHz** | 22,816 | 54 | Computed bit offsets replaced by small array indexing. |
+| 5 | 63.9 MHz | 20,856 | 54 | Size fix for 32 lanes: output shifter builds only the 19 bits it uses, and synthesis no longer maps multiplexers to wide LUTs (`-nowidelut`). |
 
-Final utilization at 16 lanes: 38% of logic cells, 54 of 156 multipliers, 66 of 208 block memories. The full regression and mutation set above were run after iteration 4.
+Utilization at 16 lanes: 38% of logic cells after iteration 4 and 32% after iteration 5, with 54 of 156 multipliers and 66 of 208 block memories. Iteration 5 traded about 4% of clock for the smaller design; each result is one placement seed, so that difference may be noise. The full regression and mutation set above were run after iteration 5. The elementwise shift is now limited to 0–31, which `emit.py` checks.
+
+Why iteration 5: synthesizing one lane's pieces in isolation showed the output shifter cost 410 LUTs with wide-LUT mapping and 174 without.
 
 A 32-lane build was also attempted on the same part. It synthesizes to 43,351 LUT4 and 102 of 156 multipliers and places at 71% of logic cells, but routing did not finish: the job was stopped at its 2 hour limit with 55,234 of 242,099 connections still unrouted. nextpnr's estimate after placement was 48.5 MHz, which is not a routed clock. A retry with nextpnr's other router (`router2`) also hit the 2 hour limit, and there congestion was growing: overused wires rose from 21,237 to 58,255 over its last eleven iterations. There is no routed result at 32 lanes, and the evidence is that this design at 32 lanes is too congested for the ECP5-85 as written.
 
@@ -118,10 +125,10 @@ That is about 121 J for a native 45,000-call search. Memory traffic is over 99% 
 
 | Claim | Status |
 |---|---|
-| Matches the model | Yes, for the integer model: bit exact on 216 calls. The integer model differs from PyTorch by 0.41% latent error after 5 steps at 10-bit weights. |
-| Runs at 66.7 MHz | Post-route, ECP5-85, 16 lanes. |
+| Matches the model | Yes, for the integer model: bit exact on 224 calls. The integer model differs from PyTorch by 0.41% latent error after 5 steps at 10-bit weights. |
+| Runs at 63.9 MHz | Post-route, ECP5-85, 16 lanes, current RTL. The previous RTL routed at 66.7 MHz. |
 | Fits on an ECP5-85 | Logic, multipliers and block memory fit at 16 lanes. The weights do not: they need about 28 MB of external memory, which was modeled as a stream and not implemented. |
-| Faster than the GPU | **No.** At 66.7 MHz and 16 lanes one call takes 12.1 ms, so a native 45,000-call search would take about 9 minutes against about 0.8 s on the Apple GPU. That is roughly 680 times slower. |
+| Faster than the GPU | **No.** At 63.9 MHz and 16 lanes one call takes 12.7 ms, so a native 45,000-call search would take about 9.5 minutes against about 0.8 s on the Apple GPU. That is roughly 700 times slower. The part has 156 multipliers, so no design on it could come within 100 times of the GPU. |
 | Ran on an FPGA | **No.** No bitstream was loaded on a board. |
 | Works for other checkpoints | Untested. Only one trained checkpoint of this model exists in the project, so the formats were tuned on one. |
 

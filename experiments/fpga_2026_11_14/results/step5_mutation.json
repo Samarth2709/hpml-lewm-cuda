@@ -1,11 +1,31 @@
 {
- "mutants": 34,
- "caught": 34,
+ "mutants": 38,
+ "caught": 38,
  "rows": [
   {
    "mutant": "ew_no_rounding",
    "caught": true,
    "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "ew_overflow_flag_ignored",
+   "caught": true,
+   "caught_by": "random_elementwise_shifts"
+  },
+  {
+   "mutant": "ew_overflow_mask_off_by_one",
+   "caught": true,
+   "caught_by": "random_elementwise_shifts"
+  },
+  {
+   "mutant": "ew_shift_stage_dropped",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "ew_top_shift_no_sign_extension",
+   "caught": true,
+   "caught_by": "random_full_range_weights"
   },
   {
    "mutant": "matvec_no_rounding",
