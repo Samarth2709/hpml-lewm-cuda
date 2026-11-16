@@ -1,0 +1,26 @@
+{
+ "W": 10,
+ "L": 16,
+ "kind": "ESTIMATE from published 45 nm per-operation figures; not a measurement; no FPGA static power",
+ "source": "Horowitz, ISSCC 2014, Computing's energy problem (and what we can do about it)",
+ "counts_per_call": {
+  "matvec_multiplies": 35131392,
+  "other_multiplies": 168192,
+  "row_memory_word_accesses": 2227167,
+  "weight_stream_bits": 124006400
+ },
+ "microjoules_per_call": {
+  "matvec_multiply_add_uJ": 20.7,
+  "other_multiply_add_uJ": 0.2,
+  "row_memory_access_uJ": 178.2,
+  "weight_stream_from_external_memory_uJ": 2480.1
+ },
+ "total_millijoules_per_call": 2.679,
+ "share": {
+  "matvec_multiply_add_uJ": 0.0077,
+  "other_multiply_add_uJ": 0.0001,
+  "row_memory_access_uJ": 0.0665,
+  "weight_stream_from_external_memory_uJ": 0.9257
+ },
+ "joules_per_native_search_45000_calls": 120.6
+}
