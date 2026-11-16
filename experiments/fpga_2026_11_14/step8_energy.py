@@ -21,7 +21,7 @@ ws_bits = ws_words * L * W
 nw = lambda n: -(-n // L)
 reads = sum(nw(o['n']) * (1 + (o['b'][0] == 'vm') + (o['c'] is not None)) for o in pr.ops if o['op'] == 'EW') \
       + sum(nw(o['n']) * (2 if o['op'] == 'DOT' else 1) for o in pr.ops if o['op'] in ('SUM', 'SUMSQ', 'DOT')) \
-      + sum(nw(o['k']) for o in pr.ops if o['op'] == 'MATVEC')
+      + sum(o['n'] * nw(o['k']) for o in pr.ops if o['op'] == 'MATVEC')      # the input vector is re-read for every output row
 writes = sum(nw(o['n']) for o in pr.ops if o['op'] in ('EW', 'MATVEC', 'LOAD'))
 row_acc = (reads + writes) * F.R
 e = {'matvec_multiply_add_uJ': mv * (mul_pj(16, W) + PJ_ADD32) * 1e-6,
