@@ -290,7 +290,11 @@ module wm_engine #(
         wire signed [15:0] mean_r = sc_mean[gr*16 +: 16];
         wire signed [17:0] bscal = (i_bidx == 2'd0) ? sc_rm[gr*18 +: 18] : (i_bidx == 2'd1) ? sc_p[(gr*R+0)*18 +: 18]
                                  : (i_bidx == 2'd2) ? sc_p[(gr*R+1)*18 +: 18] : sc_p[(gr*R+2)*18 +: 18];
-        wire [5:0] ew_sh = i_dynsh ? sc_sh[gr*6 +: 6] : i_sh;
+        // elementwise shift is limited to 0..31 (emit.py checks the program); ew_m[k] = bit k+18 of the
+        // shifted-out part still matters for overflow. Computed once per row, shared by all lanes.
+        wire [4:0] ew_sh = i_dynsh ? sc_sh[gr*6 +: 5] : i_sh[4:0];
+        reg [16:0] ew_m; integer mk;
+        always @* for (mk = 0; mk < 17; mk = mk + 1) ew_m[mk] = ew_sh <= mk;
         wire [L*A-1:0] ew_y;
         for (gl = 0; gl < L; gl = gl + 1) begin : g_lane
             wire signed [15:0] a_l = ra[gl*A +: A];
@@ -299,10 +303,21 @@ module wm_engine #(
             wire signed [W-1:0] w_l = wq1[gl*W +: W];
             wire signed [17:0] b_s = is_mv ? w_l : (i_bsel == 2'd0) ? b_l : (i_bsel == 2'd1) ? bscal
                                    : (i_bsel == 2'd2) ? $signed(i_imm) : a_s;
-            wire signed [35:0] sh1 = $signed({prod[gl], 1'b0}) >>> ew_sh;
+            // rnd(prod, sh) + c, saturated to 16 bits. Only a 19-bit window of the shifted product is built
+            // (largest shift first so unused bits are never made); anything above it is an overflow flag.
+            wire        p_sg = prod[gl][34];
+            wire [35:0] x0 = {prod[gl], 1'b0};
+            wire [33:0] x1 = ew_sh[4] ? {{14{p_sg}}, x0[35:16]} : x0[33:0];
+            wire [25:0] x2 = ew_sh[3] ? x1[33:8] : x1[25:0];
+            wire [21:0] x3 = ew_sh[2] ? x2[25:4] : x2[21:0];
+            wire [19:0] x4 = ew_sh[1] ? x3[21:2] : x3[19:0];
+            wire [18:0] x5 = ew_sh[0] ? x4[19:1] : x4[18:0];
+            wire        big = |((prod[gl][33:17] ^ {17{p_sg}}) & ew_m);
             wire signed [15:0] c_l = rcb[gl*A +: A];
-            wire signed [36:0] ysum = (sh1 >>> 1) + $signed({36'd0, sh1[0]}) + (i_cen ? c_l : 16'sd0);
-            assign ew_y[gl*A +: A] = (ysum > 37'sd32767) ? 16'sd32767 : (ysum < -37'sd32768) ? -16'sd32768 : ysum[15:0];
+            wire signed [19:0] ysum = $signed(x5[18:1]) + (i_cen ? c_l : 16'sd0) + $signed({19'd0, x5[0]});
+            wire        y_hi = big ? !p_sg : (!ysum[19] && ysum[18:15] != 4'b0000);
+            wire        y_lo = big ?  p_sg : ( ysum[19] && ysum[18:15] != 4'b1111);
+            assign ew_y[gl*A +: A] = y_hi ? 16'sd32767 : y_lo ? -16'sd32768 : ysum[15:0];
             always @(posedge clk) if (en) begin
                 opa[gl] <= a_s; opb[gl] <= b_s;
                 prod[gl] <= opa[gl] * opb[gl];

@@ -4,9 +4,13 @@ import numpy as np
 import kernel as K, fixed as F, run_sim as S, tests as T
 
 MUTANTS = [
-    ('ew_no_rounding', "(sh1 >>> 1) + $signed({36'd0, sh1[0]})", "(sh1 >>> 1)"),
+    ('ew_no_rounding', " + $signed({19'd0, x5[0]});", ";"),
+    ('ew_overflow_flag_ignored', "wire        big = |((prod[gl][33:17] ^ {17{p_sg}}) & ew_m);", "wire        big = 1'b0;"),
+    ('ew_overflow_mask_off_by_one', "ew_m[mk] = ew_sh <= mk;", "ew_m[mk] = ew_sh < mk;"),
+    ('ew_shift_stage_dropped', "wire [25:0] x2 = ew_sh[3] ? x1[33:8] : x1[25:0];", "wire [25:0] x2 = x1[25:0];"),
+    ('ew_top_shift_no_sign_extension', "{{14{p_sg}}, x0[35:16]}", "{14'd0, x0[35:16]}"),
     ('matvec_no_rounding', "(rs1 >>> 1) + $signed({48'd0, rs1[0]})", "(rs1 >>> 1)"),
-    ('ew_no_positive_saturation', "(ysum > 37'sd32767) ? 16'sd32767 : (ysum", "(ysum"),
+    ('ew_no_positive_saturation', "y_hi ? 16'sd32767 : y_lo", "y_lo"),
     ('matvec_no_positive_saturation', "(yfull > 49'sd32767) ? 16'sd32767 : (yfull", "(yfull"),
     ('matvec_no_negative_saturation', "(yfull < -49'sd32768) ? -16'sd32768 : yfull[15:0]", "yfull[15:0]"),
     ('bias_sign_extension', "$signed({{8{h6[39]}}, h6[39:0]})", "$signed({8'd0, h6[39:0]})"),

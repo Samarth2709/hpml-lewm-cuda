@@ -47,7 +47,9 @@ def encode(pr, lay):
             else: f.update(bsel=2, imm=bv)
             if o['c'] is not None: f.update(cen=1, c=lay.addr(o['c']))
             if o['sh'] == 'dyn': f.update(dynsh=1)
-            else: f.update(sh=o['sh'])
+            else:
+                assert 0 <= o['sh'] <= 31, 'elementwise shift must fit the 5-bit engine shifter'
+                f.update(sh=o['sh'])
         g = lambda n: f.get(n, 0)
         assert g('imm') < 2 ** 17 and g('nw') < 1024 and g('nout') < 4096
         w = (g('op') | g('dst') << 4 | g('a') << 17 | g('b') << 30 | g('c') << 43 | g('nw') << 56 | g('nout') << 66

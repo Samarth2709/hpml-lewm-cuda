@@ -4,15 +4,16 @@ import kernel as K, fixed as F, emit as E, run_sim as S
 
 L = int(sys.argv[1]); W = int(sys.argv[2]); freq = sys.argv[3] if len(sys.argv) > 3 else '50'
 tag = sys.argv[4] if len(sys.argv) > 4 else f'pnr_L{L}W{W}'
+flags = sys.argv[5] if len(sys.argv) > 5 else '-abc9 -nowidelut'   # wide-LUT mapping roughly doubled the mux logic
 P, pr, z, a = S.setup(W)
 lay = E.Layout(pr, L); d = K.HERE / 'build' / tag; d.mkdir(parents=True, exist_ok=True)
 E.write_hex(d / 'prog.hex', E.encode(pr, lay) + [0] * (1024 - len(pr.ops) - 1), 128)
 E.write_hex(d / 'act_table.hex', E.table_words(pr), 32)
 ys = (f"read_verilog -sv {K.HERE}/rtl/wm_engine.v {K.HERE}/rtl/wm_top.v; chparam -set L {L} -set W {W} -set MAW {lay.maw} wm_top; "
-      f"synth_ecp5 -abc9 -top wm_top -json out.json; tee -o stat.txt stat")
+      f"synth_ecp5 {flags} -top wm_top -json out.json; tee -o stat.txt stat")
 t = time.time()
 r = subprocess.run(['yosys', '-q', '-l', 'yosys.log', '-p', ys], cwd=d, capture_output=True, text=True)
-rep = {'L': L, 'W': W, 'part': 'Lattice ECP5 LFE5UM5G-85F CABGA756', 'synth_seconds': round(time.time() - t), 'synth_ok': r.returncode == 0}
+rep = {'L': L, 'W': W, 'synth_flags': flags, 'freq_target': freq, 'part': 'Lattice ECP5 LFE5UM5G-85F CABGA756', 'synth_seconds': round(time.time() - t), 'synth_ok': r.returncode == 0}
 if r.returncode: rep['error'] = (r.stdout + r.stderr)[-1500:]
 else:
     st = (d / 'stat.txt').read_text()
