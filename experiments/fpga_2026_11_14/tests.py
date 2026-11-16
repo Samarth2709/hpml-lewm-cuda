@@ -45,6 +45,12 @@ def cases(P, pr, z, a, W):
     for name, (wi, bi, sh) in pr.mats.items():                                      # every weight at an extreme
         pre.mats[name] = (np.where(rng.random(wi.shape) < 0.5, -lim, lim - 1), np.where(rng.random(bi.shape) < 0.5, -2 ** 39, 2 ** 39 - 1), sh)
     out['extreme_weights_saturated_inputs'] = (pre, corner[1:3])
+    # random elementwise shifts: the real program never pushes an elementwise product past the shifter's 19-bit window,
+    # so its overflow flag would otherwise go untested
+    prs = copy.copy(pr); prs.ops = [dict(o) for o in pr.ops]
+    for o in prs.ops:
+        if o['op'] == 'EW' and o['sh'] != 'dyn': o['sh'] = int(rng.integers(0, 16))
+    out['random_elementwise_shifts'] = (prs, [(full(F.R, F.D), full(F.R, 10)), S.real_calls(P, pr, z, a, 16, 1)[0]])
     return out, (c1, f1)
 
 

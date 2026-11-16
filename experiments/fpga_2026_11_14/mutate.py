@@ -49,9 +49,12 @@ if __name__ == '__main__':
     P, pr, z, a = S.setup(W)
     cs, _ = T.cases(P, pr, z, a, W)
     src = (K.HERE / 'rtl/wm_engine.v').read_text()
-    subset = ['real_scenes_dev', 'rollouts_real_and_random_actions', 'random_full_range_weights', 'corner_zero_and_saturated']
+    subset = ['real_scenes_dev', 'rollouts_real_and_random_actions', 'random_full_range_weights', 'corner_zero_and_saturated',
+              'random_elementwise_shifts']
+    only = sys.argv[1].split(',') if len(sys.argv) > 1 else None
     rows = []
     for name, old, new in MUTANTS:
+        if only and name not in only: continue
         assert src.count(old) == 1, (name, src.count(old))
         mdir = K.HERE / 'build/mut'; mdir.mkdir(parents=True, exist_ok=True)
         (mdir / 'mutant.v').write_text(src.replace(old, new))
@@ -69,5 +72,5 @@ if __name__ == '__main__':
         rows.append({'mutant': name, 'caught': killed_by is not None, 'caught_by': killed_by})
         print(name, 'CAUGHT by ' + killed_by if killed_by else 'SURVIVED', flush=True)
     json.dump({'mutants': len(rows), 'caught': sum(r['caught'] for r in rows), 'rows': rows},
-              open(K.HERE / 'results/step5_mutation.json', 'w'), indent=1)
+              open(K.HERE / ('results/step5_mutation.json' if not only else 'build/mut_partial.json'), 'w'), indent=1)
     print(sum(r['caught'] for r in rows), 'of', len(rows), 'caught')
