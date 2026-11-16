@@ -102,7 +102,17 @@ A 32-lane build was also attempted on the same part. It synthesizes to 43,351 LU
 
 ### 8. Energy
 
-Not estimated. No board, so nothing was measured.
+An estimate only. No board, so nothing was measured. `step8_energy.py` multiplies the verified operation counts by the rough 45 nm per-operation figures in Horowitz, "Computing's energy problem (and what we can do about it)", ISSCC 2014: 8-bit multiply 0.2 pJ, 32-bit multiply 3.1 pJ, 32-bit add 0.1 pJ, on-chip memory access about 10 pJ, external DRAM about 20 pJ per bit. Those figures describe custom silicon. FPGA logic costs several times more and FPGA static power is not counted at all.
+
+| Component, 16 lanes, 10-bit weights | Per call | Share |
+|---|---|---|
+| Weight stream from external memory | 2,480 µJ | 92.6% |
+| Row-memory accesses | 178 µJ | 6.7% |
+| Matrix multiply-adds | 20.7 µJ | 0.8% |
+| Other multiply-adds | 0.2 µJ | under 0.1% |
+| **Total** | **2.68 mJ** | |
+
+That is about 121 J for a native 45,000-call search. Memory traffic is over 99% of the estimate, so the thing to reduce is how often each weight is re-read, not the multipliers.
 
 ## What can and cannot be claimed
 
@@ -138,6 +148,7 @@ python3 step3_budget.py 10        # step 3
 python3 tests.py 10 16,32,8,64    # step 5 regression
 python3 mutate.py                 # step 5 mutation testing
 python3 pnr.py 16 10 70           # step 6
+python3 step8_energy.py 10 16     # step 8 estimate
 ```
 
 ## Files
@@ -152,5 +163,6 @@ python3 pnr.py 16 10 70           # step 6
 | `tb/tb.sv` | Testbench with per-operation checksum logging and random stalls |
 | `run_sim.py`, `tests.py`, `mutate.py` | Simulation harness, regression suite, mutation testing |
 | `pnr.py` | Synthesis and place and route |
+| `step8_energy.py` | Energy estimate from operation counts |
 | `real_latents.npz` | Encoded latents and actions for the 24 recorded PushT scenes |
 | `results/` | JSON output of every step |
