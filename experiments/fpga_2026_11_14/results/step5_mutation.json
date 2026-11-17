@@ -1,6 +1,6 @@
 {
- "mutants": 38,
- "caught": 38,
+ "mutants": 43,
+ "caught": 43,
  "rows": [
   {
    "mutant": "ew_no_rounding",
@@ -191,6 +191,31 @@
    "mutant": "mac_counter",
    "caught": true,
    "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "mac_counter_ignores_candidates",
+   "caught": true,
+   "caught_by": "candidates_2"
+  },
+  {
+   "mutant": "load_ignores_candidate",
+   "caught": true,
+   "caught_by": "candidates_2"
+  },
+  {
+   "mutant": "store_always_first_candidate",
+   "caught": true,
+   "caught_by": "candidates_2"
+  },
+  {
+   "mutant": "store_candidate_not_delayed",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "load_skips_last_candidate",
+   "caught": true,
+   "caught_by": "candidates_2"
   }
  ]
 }

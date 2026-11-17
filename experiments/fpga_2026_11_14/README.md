@@ -72,7 +72,7 @@ Row memory is 786 kbit allocated for the three rows at every lane count. The pro
 
 `fixed.py` compiles the float model into an operation list and integer weights and executes them exactly. `emit.py` predicts the cycle count, multiply count and a checksum of all state after every operation. The testbench logs the same three numbers after every operation and the comparison must be exact.
 
-Final regression on the current RTL at 10-bit weights: **44 runs, 224 predictor calls, all passed** at 8, 16, 32 and 64 lanes. Cases:
+Final regression on the current RTL at 10-bit weights: **60 runs, 256 batched calls, all passed** at 8, 16, 32 and 64 lanes. Cases:
 
 - real scenes the formats were tuned on, and 12 they were not
 - two full 5-call planning rollouts, where history grows 1, 2, 3 tokens and stale data is left in unused rows
@@ -80,11 +80,12 @@ Final regression on the current RTL at 10-bit weights: **44 runs, 224 predictor 
 - random states over the full signed range
 - random weights, biases and shifts over their full range
 - zero, all-maximum, all-minimum and alternating inputs with every weight at an extreme
+- 2 and 4 candidates sharing every weight read, each candidate with different real and random inputs
 - random elementwise shifts with full-range inputs, added after mutation testing showed the real program never overflows the output shifter
 
 The rollout case also checks that the hardware's final latent equals a stateless run of the integer model, which confirms that stale rows cannot leak into a causal prediction.
 
-Mutation testing: **38 of 38 injected bugs caught**. Two earlier rounds found gaps:
+Mutation testing: **43 of 43 injected bugs caught**, including five that mix candidates up. Two earlier rounds found gaps:
 
 - The first round caught 27 of 30. The three survivors were equivalent mutations; two of them exposed redundant logic that was then removed, and all three were replaced with real bugs.
 - After the output shifter was rewritten (iteration 5 below), two real bugs in its overflow logic survived. The suite was too weak: no case pushed an elementwise product past the shifter's window. The random-shift case above was added and catches both.
@@ -162,7 +163,7 @@ Logic runs out before multipliers do. At 70 candidates per pass a search needs 5
 
 | Claim | Status |
 |---|---|
-| Matches the model | Yes, for the integer model: bit exact on 224 calls. The integer model differs from PyTorch by 0.41% latent error after 5 steps at 10-bit weights. |
+| Matches the model | Yes, for the integer model: bit exact on 256 batched calls. The integer model differs from PyTorch by 0.41% latent error after 5 steps at 10-bit weights. |
 | Runs at 63.9 MHz | Post-route, ECP5-85, 16 lanes, current RTL. The previous RTL routed at 66.7 MHz. |
 | Fits on an ECP5-85 | Logic, multipliers and block memory fit at 16 lanes. The weights do not: they need about 15 MB of external memory, which was modeled as a stream and not implemented. |
 | Faster than the GPU | **No.** At 63.9 MHz and 16 lanes one call takes 12.7 ms, so a native 45,000-call search would take about 9.5 minutes against about 0.8 s on the Apple GPU. That is roughly 700 times slower. The part has 156 multipliers, so no design on it could come within 100 times of the GPU. |
