@@ -1,5 +1,6 @@
 // World-model predictor engine: a small programmed vector machine.
-// R token rows share every weight word; L lanes per word; all shapes fixed by the program ROM.
+// C candidates x R token rows share every weight word; L lanes per word; all shapes fixed by the program ROM.
+// Multipliers = C * R * L. Each candidate has its own row memories and LayerNorm/softmax unit; control is shared.
 // Value and cycle behaviour is specified by fixed.py / emit.py and checked bit-for-bit in simulation.
 `default_nettype none
 
@@ -138,6 +139,7 @@ endmodule
 
 module wm_engine #(
     parameter integer L = 16, parameter integer W = 8, parameter integer MAW = 10, parameter integer PCW = 10,
+    parameter integer C = 1,
     parameter PROG = "prog.hex", parameter TABLE = "act_table.hex",
     parameter [17:0] MREC = 18'd87381, parameter [39:0] NUM = 40'd952205001410, parameter integer KSH = 25,
     parameter integer DR_EW = 6, parameter integer DR_RED = 9, parameter integer DR_MV = 13) (
@@ -147,6 +149,7 @@ module wm_engine #(
     output wire [L*16-1:0] o_data, output wire o_valid, input wire o_ready,
     output reg [47:0] cyc_active, output reg [47:0] mac_count, output reg [PCW-1:0] pc, output wire op_done, output wire en);
     localparam R = 3, A = 16, AW = 13;
+    localparam CW = (C > 1) ? $clog2(C) : 1;
     localparam OP_HALT=0, OP_LOAD=1, OP_STORE=2, OP_EW=3, OP_MATVEC=4, OP_SUM=5, OP_SUMSQ=6, OP_DOT=7,
                OP_LNMEAN=8, OP_LNINV=9, OP_SOFTMAX=10;
     localparam S_IDLE=0, S_FETCH=1, S_DEC=2, S_RUN=3, S_DRAIN=4, S_SCAL=5, S_DONE=6;
@@ -175,6 +178,8 @@ module wm_engine #(
 
     // ---------------- control ----------------
     reg [2:0] st; reg [9:0] ci; reg [11:0] cn; reg [1:0] ph, row; reg [4:0] drain; reg hdr_next;
+    reg [CW-1:0] cand, t1cand;                    // candidate being loaded or stored
+    wire cand_last = cand == C - 1;
     wire run = st == S_RUN;
     wire ph_last = (ph == 2'd0) ? (is_dot ? 1'b0 : !(is_ew && (i_bsel == 2'd0 || i_cen)))
                  : (ph == 2'd1) ? (is_dot ? 1'b1 : !(i_bsel == 2'd0 && i_cen)) : 1'b1;
@@ -193,12 +198,7 @@ module wm_engine #(
     assign d_ready = iss_needd && !(o_valid && !o_ready);
     assign busy = st != S_IDLE && st != S_DONE;
 
-    reg sc_start; wire sc_done;
-    wire [R*16-1:0] sc_mean; wire [R*18-1:0] sc_rm; wire [R*6-1:0] sc_sh; wire [R*R*18-1:0] sc_p;
-    wire [R*48-1:0] accr; wire [R*R*32-1:0] score;
-    wm_scalar #(.R(R), .MREC(MREC), .NUM(NUM), .KSH(KSH), .TABLE(TABLE)) u_sc (
-        .clk(clk), .rst(rst), .en(en), .start(sc_start), .cmd(i_op[1:0]),
-        .accr(accr), .score(score), .eps(i_imm), .mean(sc_mean), .rm(sc_rm), .shv(sc_sh), .p(sc_p), .done(sc_done));
+    reg sc_start; wire [C-1:0] sc_done_c; wire sc_done = sc_done_c[0];   // every candidate's unit takes the same cycles
 
     assign op_done = en && ((st == S_DRAIN && drain == 5'd0) || (st == S_SCAL && sc_done));
 
@@ -218,29 +218,38 @@ module wm_engine #(
             sc_start <= 1'b0;
             // stage 0 -> 1
             t1A <= iss_word && !ph_isB && !ph_isC; t1B <= iss_word && ph_isB; t1C <= iss_word && ph_isC;
-            t1store <= iss_store;
+            t1store <= iss_store; t1cand <= cand;
             tv[1] <= iss_fire; thdr[1] <= iss_hdr; tfirst[1] <= iss_fire && ci == 10'd0 && !is_mv; tlast[1] <= iss_fire && word_last && !is_ew;
             twidx[1] <= ci;
             tv[10:2] <= tv[9:1]; thdr[10:2] <= thdr[9:1]; tfirst[10:2] <= tfirst[9:1]; tlast[10:2] <= tlast[9:1];
             twidx[2] <= twidx[1]; twidx[3] <= twidx[2]; twidx[4] <= twidx[3];
             wq0 <= w_data; wq1 <= wq0;
             h3 <= wq1[45:0]; h4 <= h3; h5 <= h4; h6 <= h5;
-            if (iss_fire) mac_count <= mac_count + L * R;
+            if (iss_fire) mac_count <= mac_count + L * R * C;
             case (st)
             S_IDLE: if (start) begin pc <= 0; done <= 1'b0; cyc_active <= 0; mac_count <= 0; st <= S_FETCH; end
             S_FETCH: begin ir <= rom[pc]; st <= S_DEC; end
             S_DEC: begin
-                ci <= 0; cn <= 0; ph <= 0; row <= 0; hdr_next <= 1'b1;
+                ci <= 0; cn <= 0; ph <= 0; row <= 0; cand <= 0; hdr_next <= 1'b1;
                 if (i_op == OP_HALT) begin st <= S_DONE; done <= 1'b1; end
                 else if (i_op >= OP_LNMEAN) begin sc_start <= 1'b1; st <= S_SCAL; end
                 else st <= S_RUN;
             end
             S_RUN: begin
                 if (i_op == OP_LOAD) begin
-                    if (word_last) begin ci <= 0; row <= row + 2'd1; if (row == R-1) begin drain <= 5'd1; st <= S_DRAIN; end end
+                    if (word_last) begin
+                        ci <= 0;
+                        if (row == R-1) begin
+                            row <= 0; cand <= cand + 1'b1;
+                            if (cand_last) begin drain <= 5'd1; st <= S_DRAIN; end
+                        end else row <= row + 2'd1;
+                    end
                     else ci <= ci + 10'd1;
                 end else if (i_op == OP_STORE) begin
-                    if (word_last) begin drain <= 5'd2; st <= S_DRAIN; end else ci <= ci + 10'd1;
+                    if (word_last) begin
+                        ci <= 0; cand <= cand + 1'b1;
+                        if (cand_last) begin drain <= 5'd2; st <= S_DRAIN; end
+                    end else ci <= ci + 10'd1;
                 end else if (is_mv) begin
                     if (hdr_next) hdr_next <= 1'b0;
                     else if (word_last) begin
@@ -264,17 +273,25 @@ module wm_engine #(
     end
 
     // ---------------- datapath ----------------
-    wire [L*A-1:0] rq [0:R-1];
-    wire [L*A-1:0] rq_a = rq[i_arow];
-    wire [L*A-1:0] rq_j = rq[i_jrow];
+    wire [L*A-1:0] rqj_c [0:C-1];
     assign o_valid = t1store;
-    assign o_data = rq_j;
+    assign o_data = rqj_c[t1cand];
     reg [9:0] pk_widx; reg [7:0] pk_cnt; reg pk_we;
     reg [5:0] hsh_cur, res_sh;
     reg ew_we; reg [AW-1:0] ew_wa;
 
-    genvar gr, gl, gg;
-    generate for (gr = 0; gr < R; gr = gr + 1) begin : g_row
+    genvar gc, gr, gl, gg;
+    generate for (gc = 0; gc < C; gc = gc + 1) begin : g_c
+      wire [R*16-1:0] sc_mean; wire [R*18-1:0] sc_rm; wire [R*6-1:0] sc_sh; wire [R*R*18-1:0] sc_p;
+      wire [R*48-1:0] accr; wire [R*R*32-1:0] score;
+      wm_scalar #(.R(R), .MREC(MREC), .NUM(NUM), .KSH(KSH), .TABLE(TABLE)) u_sc (
+          .clk(clk), .rst(rst), .en(en), .start(sc_start), .cmd(i_op[1:0]),
+          .accr(accr), .score(score), .eps(i_imm), .mean(sc_mean), .rm(sc_rm), .shv(sc_sh), .p(sc_p), .done(sc_done_c[gc]));
+      wire [L*A-1:0] rq [0:R-1];
+      wire [L*A-1:0] rq_a = rq[i_arow];
+      wire [L*A-1:0] rq_j = rq[i_jrow];
+      assign rqj_c[gc] = rq_j;
+      for (gr = 0; gr < R; gr = gr + 1) begin : g_row
         reg [L*A-1:0] ra, rb, rc, rcb, ew_wd, pk_word, pk_wd;
         reg signed [16:0] opa [0:L-1];
         reg signed [17:0] opb [0:L-1];
@@ -347,12 +364,13 @@ module wm_engine #(
             if (tlast[10] && is_mv) begin pk_word <= pk_next; pk_wd <= pk_next; end
         end
         wm_act #(.TABLE(TABLE)) u_act (.clk(clk), .en(en), .fn(i_act), .v(y7), .y(y9));
-        wire load_we = iss_needd && en && row == gr;
+        wire load_we = iss_needd && en && row == gr && cand == gc;
         wire m_we = load_we || (en && (ew_we || pk_we));
         wire [AW-1:0] m_wa = load_we ? (i_dst + {3'd0, ci}) : ew_we ? ew_wa : (i_dst + {3'd0, pk_widx});
         wire [L*A-1:0] m_wd = load_we ? d_data : ew_we ? ew_wd : pk_wd;
         wm_vmem #(.DW(L*A), .AW(MAW)) u_mem (.clk(clk), .re(en), .ra(iss_addr[MAW-1:0]), .rq(rq[gr]),
                                              .we(m_we), .wa(m_wa[MAW-1:0]), .wd(m_wd));
+      end
     end endgenerate
 
     always @(posedge clk) begin

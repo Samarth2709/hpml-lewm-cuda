@@ -7,6 +7,7 @@ OPC = dict(HALT=0, LOAD=1, STORE=2, EW=3, MATVEC=4, SUM=5, SUMSQ=6, DOT=7, LNMEA
 SCIDX = dict(RM=0, P0=1, P1=2, P2=3)
 DR_EW, DR_RED, DR_MV = 6, 9, 13
 PRIME = 0x100000001B3
+CFOLD = 0x9E3779B97F4A7C15
 
 
 class Layout:
@@ -93,10 +94,11 @@ def pack_words(vec, L):
 
 
 def din_stream(pr, L, x, pos, act):
-    """LOAD order: X, POS, ACT; each row by row."""
+    """LOAD order: X, POS, ACT; within each, candidate by candidate, row by row. x, act: [C, R, n]; pos: [R, n]."""
     out = []
-    for arr in (x, pos, act):
-        for r in range(R): out += pack_words(arr[r], L)
+    for arr in (x, np.broadcast_to(pos, (x.shape[0],) + pos.shape), act):
+        for c in range(x.shape[0]):
+            for r in range(R): out += pack_words(arr[c, r], L)
     return out
 
 
@@ -108,11 +110,11 @@ def table_words(pr):
     return t
 
 
-def op_cycles(o, L):
+def op_cycles(o, L, C=1):
     """Active clock cycles of one operation, including its fetch and decode."""
     k = o['op']; nw = lambda n: -(-n // L)
-    if k == 'LOAD': c = R * nw(o['n']) + 2
-    elif k == 'STORE': c = nw(o['n']) + 3
+    if k == 'LOAD': c = C * R * nw(o['n']) + 2
+    elif k == 'STORE': c = C * nw(o['n']) + 3
     elif k == 'MATVEC': c = o['n'] * (nw(o['k']) + 1) + DR_MV + 1
     elif k in ('SUM', 'SUMSQ'): c = nw(o['n']) + DR_RED + 1
     elif k == 'DOT': c = 2 * nw(o['n']) + DR_RED + 1
@@ -123,18 +125,18 @@ def op_cycles(o, L):
     return c + 2
 
 
-def op_macs(o, L):
+def op_macs(o, L, C=1):
     k = o['op']; nw = lambda n: -(-n // L)
-    if k == 'MATVEC': return o['n'] * nw(o['k']) * L * R
-    if k in ('SUM', 'SUMSQ', 'DOT', 'EW'): return nw(o['n']) * L * R
+    if k == 'MATVEC': return o['n'] * nw(o['k']) * L * R * C
+    if k in ('SUM', 'SUMSQ', 'DOT', 'EW'): return nw(o['n']) * L * R * C
     return 0
 
 
 class Mirror:
     """Runs the integer machine for one hardware call and records what the testbench must see."""
 
-    def __init__(self, pr, L):
-        self.pr, self.lay = pr, Layout(pr, L)
+    def __init__(self, pr, L, C=1):
+        self.pr, self.lay, self.C = pr, Layout(pr, L), C
         n = R * self.lay.depth * L + R * 6 + R * R + R
         pw = np.ones(n, dtype=np.uint64); pw[1:] = np.uint64(PRIME)
         with np.errstate(over='ignore'): self.pow = np.multiply.accumulate(pw)[::-1].copy()
@@ -142,21 +144,24 @@ class Mirror:
         self.trace, self.cyc, self.mac = [], 0, 0
 
     def _hook(self, oi, o, vm, sc, score, acc):
-        lay, L = self.lay, self.lay.L
-        img = np.zeros((R, lay.depth * L), dtype=np.int64)
-        for name, n in self.pr.slots.items():
-            b = lay.base[name] * L; img[:, b:b + n] = vm[name][0]
-        scal = np.stack([sc[k][0] for k in ('MEAN', 'RM', 'SH', 'P0', 'P1', 'P2')], 1)   # [R, 6]
-        vals = np.concatenate([(img & 0xFFFF).ravel(), scal.ravel() & np.array([0xFFFF, 0x3FFFF, 0x3F, 0x3FFFF, 0x3FFFF, 0x3FFFF] * R),
-                               score[0].ravel() & 0xFFFFFFFF, acc[0] & ((1 << 48) - 1)])
-        with np.errstate(over='ignore'):
-            h = int(np.sum((vals.astype(np.uint64) + np.uint64(1)) * self.pow, dtype=np.uint64))
-        self.cyc += op_cycles(o, L); self.mac += op_macs(o, L)
-        self.trace.append((oi, self.cyc, self.mac, h))
+        lay, L, hall = self.lay, self.lay.L, 0
+        for c in range(self.C):                                  # one checksum per candidate, then folded together
+            img = np.zeros((R, lay.depth * L), dtype=np.int64)
+            for name, n in self.pr.slots.items():
+                b = lay.base[name] * L; img[:, b:b + n] = vm[name][c]
+            scal = np.stack([sc[k][c] for k in ('MEAN', 'RM', 'SH', 'P0', 'P1', 'P2')], 1)   # [R, 6]
+            vals = np.concatenate([(img & 0xFFFF).ravel(), scal.ravel() & np.array([0xFFFF, 0x3FFFF, 0x3F, 0x3FFFF, 0x3FFFF, 0x3FFFF] * R),
+                                   score[c].ravel() & 0xFFFFFFFF, acc[c] & ((1 << 48) - 1)])
+            with np.errstate(over='ignore'):
+                h = int(np.sum((vals.astype(np.uint64) + np.uint64(1)) * self.pow, dtype=np.uint64))
+            hall = (hall * CFOLD + h) & (2 ** 64 - 1)
+        self.cyc += op_cycles(o, L, self.C); self.mac += op_macs(o, L, self.C)
+        self.trace.append((oi, self.cyc, self.mac, hall))
 
     def call(self, x, pos, act):
+        """x: [C, R, 192], act: [C, R, 10], pos: [R, 192]. Returns every candidate's rows, [C, R, 192]."""
         self.cyc, self.mac = 0, 0
-        return self.mach.run(x[None], pos[None], act[None])[0]          # [R, 192], all rows
+        return self.mach.run(x, pos[None], act)
 
 
 def write_hex(path, words, bits):

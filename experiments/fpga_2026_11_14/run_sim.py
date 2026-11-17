@@ -15,19 +15,22 @@ def setup(W=8):
     return P, pr, z, a
 
 
-def build(L, W, lay, wdepth, ddepth, ncalls, rtl, bdir):
+def build(L, W, lay, wdepth, ddepth, ncalls, rtl, bdir, C=1):
     cmd = ['verilator', '--binary', '-j', '4', '--timing', '-Wno-fatal', '-O3', '--top-module', 'tb', '-Mdir', str(bdir / 'obj'),
-           f'-GL={L}', f'-GW={W}', f'-GMAW={lay.maw}', f'-GWDEPTH={wdepth}', f'-GDDEPTH={ddepth}', f'-GNCALLS={ncalls}',
+           f'-GL={L}', f'-GW={W}', f'-GMAW={lay.maw}', f'-GWDEPTH={wdepth}', f'-GDDEPTH={ddepth}', f'-GNCALLS={ncalls}', f'-GC={C}',
            str(HERE / 'tb/tb.sv'), str(rtl)]
     r = subprocess.run(cmd, cwd=bdir, capture_output=True, text=True)
     if r.returncode: sys.exit(r.stdout[-3000:] + r.stderr[-3000:])
 
 
-def run_case(P, pr, L, calls, stall=0, rtl=None, tag='sim', keep_build=False):
-    """calls: list of (x[R,192], act[R,10]) integer arrays. Returns comparison dict."""
+def run_case(P, pr, L, calls, stall=0, rtl=None, tag='sim', keep_build=False, C=None):
+    """calls: list of (x[C,R,192], act[C,R,10]) integer arrays (the candidate axis may be omitted when C is 1)."""
+    calls = [(x[None], a[None]) if x.ndim == 2 else (x, a) for x, a in calls]
+    C = C or calls[0][0].shape[0]
+    assert all(x.shape[0] == C for x, _ in calls)
     rtl = rtl or HERE / 'rtl/wm_engine.v'
     bdir = HERE / 'build' / tag; bdir.mkdir(parents=True, exist_ok=True)
-    lay = E.Layout(pr, L); mir = E.Mirror(pr, L)
+    lay = E.Layout(pr, L); mir = E.Mirror(pr, L, C)
     pos = F.sat(np.round(P['pos'] * (1 << pr.f['x'])).astype(np.int64))
     din, exp_out, exp_trace = [], [], []
     for x, act in calls:
@@ -39,14 +42,14 @@ def run_case(P, pr, L, calls, stall=0, rtl=None, tag='sim', keep_build=False):
     E.write_hex(bdir / 'wstream.hex', ws, L * pr.W)
     E.write_hex(bdir / 'din.hex', din, L * 16)
     if not (keep_build and (bdir / 'obj/Vtb').exists()):
-        build(L, pr.W, lay, len(ws), len(din), len(calls), rtl, bdir)
+        build(L, pr.W, lay, len(ws), len(din), len(calls), rtl, bdir, C)
     t = time.time()
     r = subprocess.run([str(bdir / 'obj/Vtb'), f'+stall={stall}'], cwd=bdir, capture_output=True, text=True, timeout=3600)
     lines = (bdir / 'trace.txt').read_text().split('\n') if (bdir / 'trace.txt').exists() else []
     got = [l.split() for l in lines if l and not l.startswith('END')]
     end = [l.split() for l in lines if l.startswith('END')]
     flat = [t_ for c in exp_trace for t_ in c]
-    res = dict(L=L, W=pr.W, calls=len(calls), stall=stall, ops_expected=len(flat), ops_seen=len(got), finished=bool(end),
+    res = dict(L=L, W=pr.W, C=C, calls=len(calls), stall=stall, ops_expected=len(flat), ops_seen=len(got), finished=bool(end),
                sim_seconds=round(time.time() - t, 1))
     bad_sum = bad_cyc = bad_mac = 0; first = None
     for i, (e, g) in enumerate(zip(flat, got)):
@@ -55,7 +58,7 @@ def run_case(P, pr, L, calls, stall=0, rtl=None, tag='sim', keep_build=False):
         if first is None and not (ok_s and ok_c and ok_m):
             first = dict(index=i, op=pr.ops[e[0]]['op'], pc=int(g[0]), cyc=(int(g[1]), e[1] - 1), mac=(int(g[2]), e[2]), checksum_ok=ok_s)
     outw = [int(l, 16) for l in (bdir / 'out.hex').read_text().split()] if (bdir / 'out.hex').exists() else []
-    exp_words = [w for o in exp_out for row in o for w in E.pack_words(row, L)]
+    exp_words = [w for o in exp_out for r in range(F.R) for c in range(C) for w in E.pack_words(o[c, r], L)]
     res.update(checksum_mismatches=bad_sum, cycle_mismatches=bad_cyc, mac_mismatches=bad_mac, first_mismatch=first,
                output_words_match=outw == exp_words, cycles_per_call=flat[len(exp_trace[0]) - 1][1] if flat else None,
                macs_per_call=exp_trace[0][-1][2], weight_words_per_call=len(ws),

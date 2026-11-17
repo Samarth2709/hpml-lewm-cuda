@@ -51,6 +51,10 @@ def cases(P, pr, z, a, W):
     for o in prs.ops:
         if o['op'] == 'EW' and o['sh'] != 'dyn': o['sh'] = int(rng.integers(0, 16))
     out['random_elementwise_shifts'] = (prs, [(full(F.R, F.D), full(F.R, 10)), S.real_calls(P, pr, z, a, 16, 1)[0]])
+    # several candidates sharing every weight read; each candidate gets different inputs
+    for C, s0 in ((2, 18), (4, 20)):
+        rc = S.real_calls(P, pr, z, a, s0, C)
+        out[f'candidates_{C}'] = (pr, [(np.stack([x for x, _ in rc]), np.stack([t for _, t in rc])), (full(C, F.R, F.D), full(C, F.R, 10))])
     return out, (c1, f1)
 
 
@@ -62,13 +66,13 @@ if __name__ == '__main__':
     results = []
     for L in Ls:
         for name, (prog, calls) in cs.items():
-            for stall in ((0, 1) if name in ('real_scenes_dev', 'rollouts_real_and_random_actions', 'random_full_range_weights') else (0,)):
+            for stall in ((0, 1) if name in ('real_scenes_dev', 'rollouts_real_and_random_actions', 'random_full_range_weights', 'candidates_2', 'candidates_4') else (0,)):
                 res, exp_out = S.run_case(P, prog, L, calls, stall=stall, tag=f'test_L{L}W{W}')
                 res['case'] = name
                 if name == 'rollouts_real_and_random_actions':
                     # hardware keeps junk in unused rows between calls; the stateless reference must still agree on row T-1
-                    res['rollout_final_latent_matches_stateless_model'] = bool(np.array_equal(exp_out[4][2], q(exp_out[4][2] / 1.0, 0)) and
-                                                                               np.array_equal(exp_out[4][2], f1))
+                    res['rollout_final_latent_matches_stateless_model'] = bool(np.array_equal(exp_out[4][0][2], q(exp_out[4][0][2] / 1.0, 0)) and
+                                                                               np.array_equal(exp_out[4][0][2], f1))
                 results.append(res)
                 print(L, name, 'stall' if stall else '', 'PASS' if res['passed'] else 'FAIL', res['first_mismatch'] or '', flush=True)
     ok = all(r['passed'] and r.get('rollout_final_latent_matches_stateless_model', True) for r in results)

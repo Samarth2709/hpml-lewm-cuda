@@ -41,7 +41,12 @@ MUTANTS = [
     ('exp_table_offset', "fn == 2'd3 ? 12'sd512 : 12'sd256", "fn == 2'd3 ? 12'sd511 : 12'sd256"),
     ('softmax_exp_sum', "esum <= esum + {1'b0, act_out};", "esum <= {1'b0, act_out};"),
     ('score_written_to_wrong_slot', "score_r[i_jrow] <= yfull[31:0];", "score_r[0] <= yfull[31:0];"),
-    ('mac_counter', "mac_count <= mac_count + L * R;", "mac_count <= mac_count + L;"),
+    ('mac_counter', "mac_count <= mac_count + L * R * C;", "mac_count <= mac_count + L * C;"),
+    ('mac_counter_ignores_candidates', "mac_count <= mac_count + L * R * C;", "mac_count <= mac_count + L * R;"),
+    ('load_ignores_candidate', "&& row == gr && cand == gc;", "&& row == gr;"),
+    ('store_always_first_candidate', "assign o_data = rqj_c[t1cand];", "assign o_data = rqj_c[0];"),
+    ('store_candidate_not_delayed', "assign o_data = rqj_c[t1cand];", "assign o_data = rqj_c[cand];"),
+    ('load_skips_last_candidate', "if (cand_last) begin drain <= 5'd1; st <= S_DRAIN; end", "if (cand == C - 2 || cand_last) begin drain <= 5'd1; st <= S_DRAIN; end"),
 ]
 
 if __name__ == '__main__':
@@ -50,7 +55,7 @@ if __name__ == '__main__':
     cs, _ = T.cases(P, pr, z, a, W)
     src = (K.HERE / 'rtl/wm_engine.v').read_text()
     subset = ['real_scenes_dev', 'rollouts_real_and_random_actions', 'random_full_range_weights', 'corner_zero_and_saturated',
-              'random_elementwise_shifts']
+              'random_elementwise_shifts', 'candidates_2']
     only = sys.argv[1].split(',') if len(sys.argv) > 1 else None
     rows = []
     for name, old, new in MUTANTS:
