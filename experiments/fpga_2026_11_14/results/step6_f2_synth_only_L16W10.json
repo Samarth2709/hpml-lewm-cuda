@@ -1,0 +1,43 @@
+{
+ "kind": "SYNTHESIS ONLY (Yosys 0.33 synth_xilinx -family xcup). No place and route, no timing, UltraRAM not mapped.",
+ "lanes": 16,
+ "W": 10,
+ "one_candidate": {
+  "LUT": 16257,
+  "DSP48E2": 53,
+  "FF": 10678,
+  "RAMB18E2": 50,
+  "RAMB36E2": 8
+ },
+ "two_candidates": {
+  "LUT": 32461,
+  "DSP48E2": 106,
+  "FF": 20821,
+  "RAMB18E2": 95,
+  "RAMB36E2": 16
+ },
+ "per_extra_candidate": {
+  "LUT": 16204,
+  "DSP48E2": 53,
+  "FF": 10143,
+  "RAMB18E2": 45,
+  "RAMB36E2": 8
+ },
+ "part": "AMD VU47P: 9,024 DSP, about 1.30 million LUTs, 2,016 RAMB36, 960 UltraRAM; AWS small shell leaves about 88%",
+ "candidates_that_fit_by_luts": 70,
+ "candidates_that_fit_by_dsp": 149,
+ "note": "Logic, not multipliers, limits the candidate count. Most of the per-lane logic is the elementwise datapath, which matrix products do not use.",
+ "logic_limited_projection": {
+  "candidates_per_pass": 70,
+  "passes_per_step": 5,
+  "batched_calls_per_search": 750,
+  "cycles_per_batched_call_approx": 817885,
+  "seconds_per_search": {
+   "150": 4.09,
+   "200": 3.07,
+   "250": 2.45,
+   "300": 2.04
+  },
+  "gpu_reference_seconds": 0.793
+ }
+}
