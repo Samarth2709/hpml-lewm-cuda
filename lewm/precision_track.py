@@ -18,6 +18,24 @@ import optimized as O
 _CAST_MODEL_CACHE = {}
 
 
+class _FP32Module(torch.nn.Module):
+    """Force a submodule to run in strict FP32 even inside torch.amp.autocast."""
+
+    def __init__(self, inner):
+        super().__init__()
+        self.inner = inner
+
+    def __getattr__(self, name):
+        try:
+            return super().__getattr__(name)
+        except AttributeError:
+            return getattr(self.inner, name)
+
+    def forward(self, x):
+        with torch.amp.autocast(device_type=x.device.type, enabled=False):
+            return self.inner(x.float())
+
+
 def get_cast_model(model, precision, keep_head_fp32=False):
     """Return a cached model copy with Linear/Conv weights pre-cast to BF16/FP16 (norms stay FP32).
 
@@ -42,6 +60,11 @@ def get_cast_model(model, precision, keep_head_fp32=False):
             continue
         if isinstance(mod, (torch.nn.Linear, torch.nn.Conv1d, torch.nn.Conv2d)):
             mod.to(dtype=amp_dtype)
+    if keep_head_fp32:
+        for attr in ('action_encoder', 'pred_proj'):
+            sub = getattr(m_cast, attr, None)
+            if sub is not None and not isinstance(sub, _FP32Module):
+                setattr(m_cast, attr, _FP32Module(sub))
     _CAST_MODEL_CACHE[key] = m_cast.eval()
     return _CAST_MODEL_CACHE[key]
 
@@ -51,7 +74,18 @@ def precision_context(device, precision):
     """Scoped precision context that never leaks TF32 or autocast settings to strict-FP32 configs."""
     dev_type = torch.device(device).type
     if precision == 'fp32':
-        yield
+        if dev_type == 'cuda':
+            prev_mm = torch.backends.cuda.matmul.allow_tf32
+            prev_cd = torch.backends.cudnn.allow_tf32
+            torch.backends.cuda.matmul.allow_tf32 = False
+            torch.backends.cudnn.allow_tf32 = False
+            try:
+                yield
+            finally:
+                torch.backends.cuda.matmul.allow_tf32 = prev_mm
+                torch.backends.cudnn.allow_tf32 = prev_cd
+        else:
+            yield
         return
     if precision == 'tf32':
         if dev_type == 'cuda':
@@ -176,6 +210,7 @@ class CompiledPrecisionCUDARunner:
         self._out_std = None
         self._out_cost = None
         self.build_ms = None
+        self.used_compile = False
 
     def _build(self, z, target):
         device = z.device
@@ -201,14 +236,22 @@ class CompiledPrecisionCUDARunner:
             return elites.mean(dim=1), elites.std(dim=1), vals.mean(dim=1)
 
         with precision_context(device, self.precision):
-            self._compiled_round = torch.compile(one_round, mode='max-autotune-no-cudagraphs', dynamic=False)
             self._z = z.clone()
             self._target = target.clone()
             self._noise = torch.randn(self.max_rounds, 1, M.CANDIDATES, M.HORIZON, M.ACTION_DIM, device=device)
             m0 = torch.zeros(1, M.HORIZON, M.ACTION_DIM, device=device)
             s0 = torch.ones_like(m0)
-            for _ in range(3):
-                self._compiled_round(self._z, self._target, m0, s0, self._noise[0])
+            try:
+                compiled = torch.compile(one_round, mode='max-autotune-no-cudagraphs', dynamic=False)
+                for _ in range(3):
+                    compiled(self._z, self._target, m0, s0, self._noise[0])
+                self._compiled_round = compiled
+                self.used_compile = True
+            except Exception:
+                self._compiled_round = one_round
+                self.used_compile = False
+                for _ in range(3):
+                    one_round(self._z, self._target, m0, s0, self._noise[0])
             torch.cuda.synchronize(device)
 
             self._graph = torch.cuda.CUDAGraph()
@@ -237,7 +280,8 @@ class CompiledPrecisionCUDARunner:
         self._z.copy_(z)
         self._target.copy_(target)
         gen = torch.Generator(device=device).manual_seed(seed)
-        torch.randn(self._noise.shape, generator=gen, device=device, out=self._noise)
+        for r in range(self.max_rounds):
+            torch.randn(self._noise[r].shape, generator=gen, device=device, out=self._noise[r])
         with precision_context(device, self.precision):
             self._graph.replay()
         return {
@@ -254,6 +298,8 @@ PRECISION_CONFIGS = {
     'baseline_tf32': dict(precision='tf32', layout=None, use_baseline_rollout=True),
     'baseline_bf16': dict(precision='bf16', layout=None, use_baseline_rollout=True),
     'baseline_fp16': dict(precision='fp16', layout=None, use_baseline_rollout=True),
+    # Strict-FP32 whole-search CUDA Graph reference for PRECISION_TRACK comparisons
+    'optimized_tree_fp32_graph': dict(precision='fp32', layout='late'),
     # Precision-track optimized_tree (same 'late' 30->30->60->60->300 tree, 30 rounds)
     'optimized_tree_tf32': dict(precision='tf32', layout='late'),
     'optimized_tree_bf16': dict(precision='bf16', layout='late'),
