@@ -1,0 +1,181 @@
+{
+  "tool": "Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)",
+  "kind": "SYNTHESIS ONLY (synth_xilinx -family xcup). No place-and-route, no timing, UltraRAM not mapped.",
+  "runs": {
+    "v1_L16W10_C1": {
+      "tag": "v1_L16W10_C1",
+      "params": {
+        "L": 16,
+        "W": 10,
+        "MAW": 10
+      },
+      "synth_seconds": 0.0,
+      "cells": {
+        "LUT": 1743,
+        "DSP48E2": 18,
+        "FF": 2322,
+        "RAMB18E2": 15,
+        "RAMB36E2": 0,
+        "CARRY4": 105
+      }
+    },
+    "v2_W8A16_L16EW2_C1": {
+      "tag": "v2_W8A16_L16EW2_C1",
+      "params": {
+        "L": 16,
+        "EW_L": 2,
+        "W": 8,
+        "MAW": 12,
+        "C": 1,
+        "MANTISSA_SCALE": 1,
+        "DUAL_MAC": 0,
+        "A_MV": 16
+      },
+      "synth_seconds": 0.0,
+      "cells": {
+        "LUT": 4042,
+        "DSP48E2": 24,
+        "FF": 4436,
+        "RAMB18E2": 5,
+        "RAMB36E2": 33,
+        "CARRY4": 355
+      }
+    },
+    "v2_W8A16_L16EW2_C2": {
+      "tag": "v2_W8A16_L16EW2_C2",
+      "params": {
+        "L": 16,
+        "EW_L": 2,
+        "W": 8,
+        "MAW": 12,
+        "C": 2,
+        "MANTISSA_SCALE": 1,
+        "DUAL_MAC": 0,
+        "A_MV": 16
+      },
+      "synth_seconds": 0.0,
+      "cells": {
+        "LUT": 8032,
+        "DSP48E2": 48,
+        "FF": 7902,
+        "RAMB18E2": 5,
+        "RAMB36E2": 66,
+        "CARRY4": 649
+      }
+    },
+    "v2_W8A9_DUALMAC_L16EW2_C2": {
+      "tag": "v2_W8A9_DUALMAC_L16EW2_C2",
+      "params": {
+        "L": 16,
+        "EW_L": 2,
+        "W": 8,
+        "MAW": 12,
+        "C": 2,
+        "MANTISSA_SCALE": 1,
+        "DUAL_MAC": 1,
+        "A_MV": 9
+      },
+      "synth_seconds": 0.0,
+      "cells": {
+        "LUT": 9529,
+        "DSP48E2": 32,
+        "FF": 7506,
+        "RAMB18E2": 5,
+        "RAMB36E2": 66,
+        "CARRY4": 873
+      }
+    },
+    "v2_W8A9_DUALMAC_L16EW2_C4": {
+      "tag": "v2_W8A9_DUALMAC_L16EW2_C4",
+      "params": {
+        "L": 16,
+        "EW_L": 2,
+        "W": 8,
+        "MAW": 12,
+        "C": 4,
+        "MANTISSA_SCALE": 1,
+        "DUAL_MAC": 1,
+        "A_MV": 9
+      },
+      "synth_seconds": 0.0,
+      "cells": {
+        "LUT": 18506,
+        "DSP48E2": 64,
+        "FF": 14037,
+        "RAMB18E2": 5,
+        "RAMB36E2": 132,
+        "CARRY4": 1685
+      }
+    },
+    "v2_W8A9_DUALMAC_L64EW4_C2": {
+      "tag": "v2_W8A9_DUALMAC_L64EW4_C2",
+      "params": {
+        "L": 64,
+        "EW_L": 4,
+        "W": 8,
+        "MAW": 10,
+        "C": 2,
+        "MANTISSA_SCALE": 1,
+        "DUAL_MAC": 1,
+        "A_MV": 9
+      },
+      "synth_seconds": 52.9,
+      "cells": {
+        "LUT": 28248,
+        "DSP48E2": 84,
+        "FF": 23441,
+        "RAMB18E2": 119,
+        "RAMB36E2": 8,
+        "CARRY4": 2307
+      }
+    },
+    "v2_W8A9_DUALMAC_L64EW4_C4": {
+      "tag": "v2_W8A9_DUALMAC_L64EW4_C4",
+      "params": {
+        "L": 64,
+        "EW_L": 4,
+        "W": 8,
+        "MAW": 10,
+        "C": 4,
+        "MANTISSA_SCALE": 1,
+        "DUAL_MAC": 1,
+        "A_MV": 9
+      },
+      "synth_seconds": 98.4,
+      "cells": {
+        "LUT": 55285,
+        "DSP48E2": 168,
+        "FF": 43988,
+        "RAMB18E2": 233,
+        "RAMB36E2": 16,
+        "CARRY4": 4552
+      }
+    }
+  },
+  "marginal_per_candidate": {
+    "v2_W8A16_L16EW2": {
+      "LUT": 3990.0,
+      "DSP48E2": 24.0,
+      "FF": 3466.0,
+      "RAMB18E2": 0.0,
+      "RAMB36E2": 33.0,
+      "CARRY4": 294.0
+    },
+    "v2_W8A9_DUALMAC_L16EW2": {
+      "LUT": 4488.5,
+      "DSP48E2": 16.0,
+      "FF": 3265.5,
+      "RAMB18E2": 0.0,
+      "RAMB36E2": 33.0,
+      "CARRY4": 406.0
+    },
+    "v2_W8A9_DUALMAC_L64EW4": {
+      "LUT": 13518.5,
+      "DSP48E2": 42.0,
+      "FF": 10273.5,
+      "RAMB18E2": 57.0,
+      "RAMB36E2": 4.0,
+      "CARRY4": 1122.5
+    }
+  }
+}

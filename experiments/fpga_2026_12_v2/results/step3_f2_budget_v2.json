@@ -1,0 +1,166 @@
+{
+  "kind": "Post-synthesis resource capacity (Yosys 0.71 synth_xilinx -family xcup) + Verilator-verified exact cycle counts + assumed clock sweep. No Vivado P&R or on-board timing.",
+  "part": {
+    "part": "AMD Virtex UltraScale+ HBM VU47P (AWS F2)",
+    "shell_factor": 0.88,
+    "lut_total": 1303680,
+    "dsp_total": 9024,
+    "ramb36_total": 2016,
+    "bram_mbit_total": 70.9,
+    "uram_mbit_total": 270.0
+  },
+  "usable_after_shell": {
+    "LUT": 1147238,
+    "DSP48E2": 7941,
+    "on_chip_mbit": 300.0
+  },
+  "v1_f2_250mhz_seconds": 2.45,
+  "apple_gpu_seconds": 0.793,
+  "l4_fp32_seconds": 0.09424,
+  "configs": [
+    {
+      "name": "v2_W8A16_L16EW2_late",
+      "source": "direct Yosys synth_xilinx",
+      "L": 16,
+      "EW_L": 2,
+      "W": 8,
+      "dual_mac": 0,
+      "tree_layout": [
+        30,
+        30,
+        60,
+        60,
+        300
+      ],
+      "lut_per_cand": 3990.0,
+      "dsp_per_cand": 24.0,
+      "act_mbit_per_cand": 0.636,
+      "weight_mbit_on_chip_uram": 93.6,
+      "weights_fit_on_chip_uram": true,
+      "max_cands_by_lut": 287,
+      "max_cands_by_dsp": 330,
+      "max_cands_by_mem_with_resident_weights": 324,
+      "cands_used_per_pass": 287,
+      "passes_per_round": 10,
+      "cycles_per_round": 9816456,
+      "cycles_per_30_round_search": 294493680,
+      "seconds_per_search": {
+        "150": 1.963,
+        "200": 1.472,
+        "250": 1.178,
+        "300": 0.982
+      },
+      "speedup_vs_v1_f2_at_250mhz": 2.08,
+      "vs_apple_gpu_at_250mhz": 0.67,
+      "vs_l4_fp32_at_250mhz": 0.08
+    },
+    {
+      "name": "v2_W8A9_DUALMAC_L16EW2_late",
+      "source": "direct Yosys synth_xilinx",
+      "L": 16,
+      "EW_L": 2,
+      "W": 8,
+      "dual_mac": 1,
+      "tree_layout": [
+        30,
+        30,
+        60,
+        60,
+        300
+      ],
+      "lut_per_cand": 4488.5,
+      "dsp_per_cand": 16.0,
+      "act_mbit_per_cand": 0.636,
+      "weight_mbit_on_chip_uram": 93.6,
+      "weights_fit_on_chip_uram": true,
+      "max_cands_by_lut": 255,
+      "max_cands_by_dsp": 496,
+      "max_cands_by_mem_with_resident_weights": 324,
+      "cands_used_per_pass": 254,
+      "passes_per_round": 10,
+      "cycles_per_round": 9675918,
+      "cycles_per_30_round_search": 290277540,
+      "seconds_per_search": {
+        "150": 1.935,
+        "200": 1.451,
+        "250": 1.161,
+        "300": 0.968
+      },
+      "speedup_vs_v1_f2_at_250mhz": 2.11,
+      "vs_apple_gpu_at_250mhz": 0.68,
+      "vs_l4_fp32_at_250mhz": 0.081
+    },
+    {
+      "name": "v2_W8A9_DUALMAC_L64EW4_late",
+      "source": "direct Yosys synth_xilinx",
+      "L": 64,
+      "EW_L": 4,
+      "W": 8,
+      "dual_mac": 1,
+      "tree_layout": [
+        30,
+        30,
+        60,
+        60,
+        300
+      ],
+      "lut_per_cand": 13518.5,
+      "dsp_per_cand": 42.0,
+      "act_mbit_per_cand": 0.637,
+      "weight_mbit_on_chip_uram": 93.6,
+      "weights_fit_on_chip_uram": true,
+      "max_cands_by_lut": 84,
+      "max_cands_by_dsp": 189,
+      "max_cands_by_mem_with_resident_weights": 324,
+      "cands_used_per_pass": 84,
+      "passes_per_round": 12,
+      "cycles_per_round": 3280316,
+      "cycles_per_30_round_search": 98409480,
+      "seconds_per_search": {
+        "150": 0.656,
+        "200": 0.492,
+        "250": 0.394,
+        "300": 0.328
+      },
+      "speedup_vs_v1_f2_at_250mhz": 6.22,
+      "vs_apple_gpu_at_250mhz": 2.01,
+      "vs_l4_fp32_at_250mhz": 0.239
+    },
+    {
+      "name": "v2_W8A9_DUALMAC_L64EW4_l16",
+      "source": "direct Yosys synth_xilinx",
+      "L": 64,
+      "EW_L": 4,
+      "W": 8,
+      "dual_mac": 1,
+      "tree_layout": [
+        16,
+        16,
+        32,
+        64,
+        300
+      ],
+      "lut_per_cand": 13518.5,
+      "dsp_per_cand": 42.0,
+      "act_mbit_per_cand": 0.637,
+      "weight_mbit_on_chip_uram": 93.6,
+      "weights_fit_on_chip_uram": true,
+      "max_cands_by_lut": 84,
+      "max_cands_by_dsp": 189,
+      "max_cands_by_mem_with_resident_weights": 324,
+      "cands_used_per_pass": 84,
+      "passes_per_round": 12,
+      "cycles_per_round": 3262628,
+      "cycles_per_30_round_search": 97878840,
+      "seconds_per_search": {
+        "150": 0.653,
+        "200": 0.489,
+        "250": 0.392,
+        "300": 0.326
+      },
+      "speedup_vs_v1_f2_at_250mhz": 6.25,
+      "vs_apple_gpu_at_250mhz": 2.02,
+      "vs_l4_fp32_at_250mhz": 0.24
+    }
+  ]
+}
