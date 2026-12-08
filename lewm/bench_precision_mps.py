@@ -74,15 +74,15 @@ def main():
     summary = {}
     for cfg in args.configs:
         st = S.summarize_timings(samples[cfg])
-        sp = S.bootstrap_speedup_ci(samples[ref_cfg], samples[cfg]) if cfg != ref_cfg else (1.0, (1.0, 1.0))
+        sp = S.bootstrap_speedup_ci(samples[ref_cfg], samples[cfg]) if cfg != ref_cfg else dict(ratio=1.0, ci=[1.0, 1.0])
         summary[cfg] = {
             'cold_start_ms': cold_ms[cfg],
-            'median_ms': round(st['median'], 2),
-            'ci_95': [round(st['ci_95'][0], 2), round(st['ci_95'][1], 2)],
-            'p95_ms': round(st['p95'], 2),
-            'iqr_ms': round(st['iqr'], 2),
-            'speedup_vs_ref': round(sp[0], 3),
-            'speedup_ci_95': [round(sp[1][0], 3), round(sp[1][1], 3)],
+            'median_ms': round(st['median_ms'], 2),
+            'ci_95': [round(st['median_ci_ms'][0], 2), round(st['median_ci_ms'][1], 2)],
+            'p95_ms': round(st['p95_ms'], 2),
+            'iqr_ms': round(st['iqr_ms'], 2),
+            'speedup_vs_ref': round(sp['ratio'], 3),
+            'speedup_ci_95': [round(sp['ci'][0], 3), round(sp['ci'][1], 3)],
             'rounds_mean': round(sum(rounds_seen[cfg]) / len(rounds_seen[cfg]), 2),
         }
         print(f"{cfg:24s}  median={summary[cfg]['median_ms']:7.2f} ms  "
