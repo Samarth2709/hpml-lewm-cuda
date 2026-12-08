@@ -260,12 +260,12 @@ def run_eval96(args, device_str):
                       f"({100.0 * wins / len(recs):.1f}%)  elapsed={time.perf_counter() - t0:.1f}s", flush=True)
 
         wall_s = round(time.perf_counter() - t0, 2)
-        gate = S.quality_gate(ref_records, recs, margin=0.075)
+        gate = S.quality_gate(ref_records + recs, 'baseline', cfg, margin=0.075)
         summary[cfg] = {
             'successes': f'{wins}/288',
             'rate': round(wins / 288.0, 4),
             'diff_vs_ref': round(gate['difference'], 4),
-            'ci_95': [round(gate['ci'][0], 4), round(gate['ci'][1], 4)],
+            'ci_95': [round(gate['ci_95'][0], 4), round(gate['ci_95'][1], 4)],
             'gate_passed': bool(gate['passed']),
             'gained': int(gate['gained']),
             'lost': int(gate['lost']),
@@ -277,7 +277,7 @@ def run_eval96(args, device_str):
         all_records[cfg] = recs
         status = 'PASS' if gate['passed'] else 'FAIL'
         print(f"[eval96] {cfg:28s} {wins}/288 ({100.0*wins/288:.2f}%)  "
-              f"diff={gate['difference']*100:+.2f} pp  CI=[{gate['ci'][0]*100:+.2f}, {gate['ci'][1]*100:+.2f}] pp  "
+              f"diff={gate['difference']*100:+.2f} pp  CI=[{gate['ci_95'][0]*100:+.2f}, {gate['ci_95'][1]*100:+.2f}] pp  "
               f"McNemar p={gate['mcnemar_p']:.4f}  {status}  ({wall_s:.1f}s)", flush=True)
 
         # Save incremental checkpoint after each config
