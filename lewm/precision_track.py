@@ -10,6 +10,7 @@ Strictly separated from the strict-FP32 track (`docs/evaluation-protocol.md` and
 """
 import copy
 from contextlib import contextmanager
+import importlib.util
 import time
 import torch
 import model as M
@@ -241,13 +242,17 @@ class CompiledPrecisionCUDARunner:
             self._noise = torch.randn(self.max_rounds, 1, M.CANDIDATES, M.HORIZON, M.ACTION_DIM, device=device)
             m0 = torch.zeros(1, M.HORIZON, M.ACTION_DIM, device=device)
             s0 = torch.ones_like(m0)
-            try:
-                compiled = torch.compile(one_round, mode='max-autotune-no-cudagraphs', dynamic=False)
-                for _ in range(3):
-                    compiled(self._z, self._target, m0, s0, self._noise[0])
-                self._compiled_round = compiled
-                self.used_compile = True
-            except Exception:
+            has_triton = importlib.util.find_spec('triton') is not None
+            if has_triton:
+                try:
+                    compiled = torch.compile(one_round, mode='max-autotune-no-cudagraphs', dynamic=False)
+                    for _ in range(3):
+                        compiled(self._z, self._target, m0, s0, self._noise[0])
+                    self._compiled_round = compiled
+                    self.used_compile = True
+                except Exception:
+                    has_triton = False
+            if not has_triton:
                 self._compiled_round = one_round
                 self.used_compile = False
                 for _ in range(3):
