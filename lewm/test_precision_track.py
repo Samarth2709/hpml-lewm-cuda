@@ -70,6 +70,19 @@ class PrecisionTrackUnitTests(unittest.TestCase):
         # Original model stays untouched FP32
         self.assertEqual(m[0].weight.dtype, torch.float32)
 
+    def test_keep_head_fp32_preserves_action_encoder_and_pred_proj(self):
+        class Dummy(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.action_encoder = torch.nn.Linear(4, 4)
+                self.predictor = torch.nn.Linear(4, 4)
+                self.pred_proj = torch.nn.Linear(4, 4)
+        m = Dummy().eval()
+        mc = PT.get_cast_model(m, 'bf16', keep_head_fp32=True)
+        self.assertEqual(mc.action_encoder.weight.dtype, torch.float32)
+        self.assertEqual(mc.pred_proj.weight.dtype, torch.float32)
+        self.assertEqual(mc.predictor.weight.dtype, torch.bfloat16)
+
 
 if __name__ == '__main__':
     unittest.main()
