@@ -17,19 +17,35 @@ Hardware: AWS `g6.xlarge` (1× NVIDIA L4 24 GB, 72 W TDP), strict FP32 (`TF32` o
 
 ## 2. Separately Labeled `PRECISION_TRACK` & Search-Changing Variants (`lewm/precision_track.py`)
 
-Hardware: Apple M3 Pro (18 GB unified memory, PyTorch 2.15.0 MPS), 3 warm-ups + 15 shuffled interleaved repeats on scene 12, plus closed-loop PushT `dev24` (48 eps) and `eval96` (288 eps) vs frozen `baseline` (`198/288`).
+### 2A. NVIDIA GeForce RTX 3060 CUDA (`cheese`, Ampere SM 8.6, 12 GB VRAM, PyTorch `2.11.0+cu128`)
+
+5 warm-ups + 50 shuffled interleaved repeats (scene 12, seed 47), whole-search `torch.cuda.CUDAGraph`, paired against `baseline` (`1686.58 ms`) and strict-FP32 `optimized_tree_fp32_graph` (`273.05 ms`, `0.0000` plan diff vs `optimized_tree`). Closed-loop PushT `eval96` (288 episodes) paired vs frozen L4 `baseline` (`198/288 = 68.75%`, pass if 95% cluster-bootstrap CI lower bound `> -7.5 pp`).
+
+| Config | RTX 3060 Median (95% CI) | vs Baseline | vs FP32 Graph | PushT `eval96` (288 eps) | Raw Artifact |
+| --- | ---: | ---: | ---: | --- | --- |
+| `baseline` (FP32 eager) | `1686.58 ms` `[1685.7, 1687.4]` | `1.00×` | `0.16×` | `198/288` (`68.75%`, frozen L4 REF) | `results/20261208-cheese-rtx3060-cuda/bench_rtx3060_cuda.json` |
+| `baseline_bf16` (unmodified rollout + graph) | `541.94 ms` `[541.4, 543.3]` | `3.11×` | `0.50×` | — | `results/20261208-cheese-rtx3060-cuda/bench_rtx3060_cuda.json` |
+| `baseline_fp16` (unmodified rollout + graph) | `534.26 ms` `[533.8, 535.9]` | `3.16×` | `0.51×` | — | `results/20261208-cheese-rtx3060-cuda/bench_rtx3060_cuda.json` |
+| `optimized_tree_fp32_graph` (strict FP32) | `273.05 ms` `[272.8, 273.4]` | `6.18×` | `1.00×` | `196/288` (`68.06%`, `0.0000` diff) | `results/20261208-cheese-rtx3060-cuda/bench_rtx3060_cuda.json` |
+| `optimized_tree_tf32` (`tf32_best`) | **`229.25 ms`** `[229.0, 229.6]` | **`7.36×`** | **`1.19×`** | **`204/288` (`70.83%`, `+2.08 pp`, CI `[-3.47, +7.29]`, PASS)** | `results/20261208-cheese-rtx3060-cuda/eval96_rtx3060_precision.json` |
+| `optimized_tree_bf16_safe` (`bf16_safe`) | **`223.35 ms`** `[223.1, 223.7]` | **`7.55×`** | **`1.22×`** | **`202/288` (`70.14%`, `+1.39 pp`, CI `[-3.47, +6.25]`, PASS)** | `results/20261208-cheese-rtx3060-cuda/eval96_rtx3060_precision.json` |
+| `optimized_tree_fp16_safe` (`fp16_safe`) | **`211.99 ms`** `[211.6, 212.2]` | **`7.96×`** | **`1.29×`** | **`203/288` (`70.49%`, `+1.74 pp`, CI `[-3.47, +6.94]`, PASS)** | `results/20261208-cheese-rtx3060-cuda/eval96_rtx3060_precision.json` |
+| `optimized_tree_bf16` / `optimized_tree_fp16` | `208.83` / `195.85 ms` | `8.08×` / `8.61×` | `1.31×` / `1.39×` | `191/288` (`-2.43 pp`, CI `[-8.68, +3.47]`, all-FP16 ablation) | `results/20261208-cheese-rtx3060-cuda/bench_rtx3060_cuda.json` |
+| `fast_search_bf16_safe` (20 rounds, FP32 heads) | **`153.09 ms`** `[153.0, 153.2]` | **`11.02×`** | **`1.78×`** | **`198/288` (`68.75%`, `+0.00 pp`, CI `[-5.21, +4.86]`, `p=1.000`, PASS)** | `results/20261208-cheese-rtx3060-cuda/eval96_rtx3060_precision.json` |
+
+### 2B. Apple M3 Pro MPS Screening (18 GB unified memory, PyTorch 2.15.0 MPS)
+
+3 warm-ups + 15 shuffled interleaved repeats on scene 12, plus closed-loop PushT `dev24` (48 eps) and all-FP16 `eval96` (288 eps) ablation showing why protecting `action_encoder` + `pred_proj` in FP32 (`*_safe`) is essential.
 
 | Config | M3 Pro MPS Median (95% CI) | Speedup vs MPS Baseline | PushT `dev24` (48 eps) | PushT `eval96` (288 eps) | Raw Artifact |
 | --- | --- | --- | --- | --- | --- |
 | `baseline` (FP32) | `1607.8 ms` `[1603.6, 1612.2]` | `1.00×` | — | `198/288` (`68.75%`, frozen L4) | `results/20261208-m3pro-mps/bench_m3pro_mps.json` |
 | `baseline_fp16` | `1514.9 ms` `[1512.6, 1517.3]` | `1.06×` | — | — | `results/20261208-m3pro-mps/bench_m3pro_mps.json` |
 | `optimized_tree` (FP32) | `500.3 ms` `[497.8, 503.8]` | `3.21×` | `32/48` (`66.7%`) | `196/288` (`68.06%`, PASS) | `results/20261208-m3pro-mps/dev24_precision_screen.json` |
-| `optimized_tree_fp16` (`fp16_best`) | `517.7 ms` `[516.3, 522.1]` | `3.11×` | **`33/48`** (`68.8%`, PASS) | `191/288` (`66.32%`, `-2.43 pp`, `p=0.464`, CI `[-8.68, +3.47]`) | `results/20261208-m3pro-mps/eval96_precision_track.json` |
-| `optimized_tree_bf16` (`bf16_best`) | `518.1 ms` `[517.6, 519.6]` | `3.10×` | **`33/48`** (`68.8%`) | — | `results/20261208-m3pro-mps/dev24_precision_screen.json` |
+| `optimized_tree_fp16` (all-FP16 ablation) | `517.7 ms` `[516.3, 522.1]` | `3.11×` | **`33/48`** (`68.8%`, PASS) | `191/288` (`66.32%`, `-2.43 pp`, `p=0.464`, CI `[-8.68, +3.47]`) | `results/20261208-m3pro-mps/eval96_precision_track.json` |
+| `optimized_tree_bf16` | `518.1 ms` `[517.6, 519.6]` | `3.10×` | **`33/48`** (`68.8%`) | — | `results/20261208-m3pro-mps/dev24_precision_screen.json` |
 | `fast_search_fp16` (20 rnd + early-stop) | **`379.6 ms`** `[378.1, 380.5]` | **`4.24×`** | `31/48` (`64.6%`) | — | `results/20261208-m3pro-mps/bench_m3pro_mps.json` |
 | `ultra_fast_fp16` (15 rnd + early-stop) | **`285.7 ms`** `[284.3, 287.6]` | **`5.63×`** | `32/48` (`66.7%`) | `183/288` (`63.54%`, `-5.21 pp`, `p=0.067`) | `results/20261208-m3pro-mps/eval96_precision_track.json` |
-
-*Note:* `CompiledPrecisionCUDARunner` (`torch.compile` + CUDA Graph + pre-cast BF16/FP16 weights) is implemented and unit-tested (`744/744` non-CUDA tests pass) and ready to benchmark on an NVIDIA Tensor Core GPU (`windows-pc` or AWS `g6.xlarge`).
 
 ## 3. Hardware Comparison Appendix — FPGA Predictor Engine v1 → v2 (`experiments/fpga_2026_12_v2/`)
 
