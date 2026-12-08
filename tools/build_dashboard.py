@@ -49,6 +49,8 @@ def collect_data():
              artifact='results/20261202T154006Z-g6_xlarge-cuda/throughput_final.json'),
     ]
 
+    rtx_bench = load_json('results/20261208-cheese-rtx3060-cuda/bench_rtx3060_cuda.json')
+    rtx_eval96 = load_json('results/20261208-cheese-rtx3060-cuda/eval96_rtx3060_precision.json')
     mps_bench = load_json('results/20261208-m3pro-mps/bench_m3pro_mps.json')
     mps_eval96 = load_json('results/20261208-m3pro-mps/eval96_precision_track.json')
     mps_dev24 = load_json('results/20261208-m3pro-mps/dev24_precision_screen.json')
@@ -59,6 +61,8 @@ def collect_data():
     return {
         'l4_latency': l4_latency,
         'l4_throughput': l4_throughput,
+        'rtx_bench': rtx_bench,
+        'rtx_eval96': rtx_eval96['summary'] if rtx_eval96 else None,
         'mps_bench': mps_bench,
         'mps_eval96': mps_eval96,
         'mps_dev24': mps_dev24['summary'] if mps_dev24 else None,
@@ -123,16 +127,24 @@ HTML_TEMPLATE = """<!doctype html>
     <table id="tbl-l4-thr"></table>
   </section>
 
+  <section id="sec-rtx">
+    <h2>3. NVIDIA RTX 3060 CUDA PRECISION_TRACK (TF32 / BF16 / FP16 + Whole-Search CUDA Graph)</h2>
+    <p class="muted">Hardware: <code>NVIDIA GeForce RTX 3060</code> (12 GB, Ampere SM 8.6, CUDA 12.8, 50 shuffled repeats). Separately labeled precision &amp; algorithmic track with FP32-head protection (<code>action_encoder</code> + <code>pred_proj</code> in FP32). All 4 gated configs <strong>PASS</strong> the frozen 288-episode PushT <code>eval96</code> gate vs FP32 <code>baseline</code> (198/288 = 68.75%).</p>
+    <table id="tbl-rtx"></table>
+    <h3 style="margin-top:18px;font-size:14px;">RTX 3060 Closed-Loop PushT eval96 Quality Gate (288 paired episodes, 4/4 PASS)</h3>
+    <table id="tbl-rtx-eval96"></table>
+  </section>
+
   <section id="sec-mps">
-    <h2>3. PRECISION_TRACK (FP16 / BF16) &amp; Search-Changing Variants (Apple M3 Pro MPS + PushT eval96 Gate)</h2>
-    <p class="muted">Separately labeled precision &amp; algorithmic track. Quality validated on the frozen 288-episode PushT <code>eval96</code> cohort vs strict-FP32 <code>baseline</code> (198/288, pass if 95% cluster-bootstrap CI lower bound &gt; &minus;7.5 pp).</p>
+    <h2>4. Apple M3 Pro MPS PRECISION_TRACK &amp; Search-Changing Screening</h2>
+    <p class="muted">Local Apple Silicon MPS benchmark (15 shuffled repeats) and initial all-FP16 ablation (showing why keeping <code>action_encoder</code> + <code>pred_proj</code> in FP32 is critical to pass <code>eval96</code>).</p>
     <table id="tbl-mps"></table>
-    <h3 style="margin-top:18px;font-size:14px;">Closed-Loop PushT eval96 Quality Gate (288 paired episodes)</h3>
+    <h3 style="margin-top:18px;font-size:14px;">M3 Pro MPS All-FP16 Ablation (288 paired episodes)</h3>
     <table id="tbl-eval96"></table>
   </section>
 
   <section id="sec-fpga">
-    <h2>4. Hardware Appendix — FPGA Predictor Engine v1 → v2 (Verilator + Yosys VU47P Post-Synthesis)</h2>
+    <h2>5. Hardware Appendix — FPGA Predictor Engine v1 → v2 (Verilator + Yosys VU47P Post-Synthesis)</h2>
     <p class="muted">Bit-exact &amp; cycle-exact Verilator 5.054 (15/15 regression, 18/18 mutants caught) + real Yosys 0.71 <code>synth_xilinx -family xcup</code>. Clock frequency is an explicit sweep (no Vivado P&amp;R or board run).</p>
     <table id="tbl-fpga"></table>
   </section>
@@ -151,7 +163,7 @@ function el(tag, attrs, html) {
 const kpis = [
   { label: 'L4 Strict-FP32 Latency', val: '9.54×', sub: '914.0 ms → 94.24 ms (I45, 6.77 J/req)' },
   { label: 'L4 Strict-FP32 Throughput', val: '13.02×', sub: '14.07 req/s @ R=16 (T29, 196/288 PASS)' },
-  { label: 'PushT eval96 Quality Gate', val: 'PASS', sub: 'Strict FP32 & FP16/Fast-Search within −7.5 pp' },
+  { label: 'RTX 3060 PRECISION_TRACK', val: '11.02×', sub: '1686.6 → 153.1 ms (198/288 PASS, 4/4 gate PASS)' },
   { label: 'FPGA v2 Appendix (Post-Synth)', val: '6.22× ↑', sub: '4.1× fewer LUTs, 0.5 DSP/lane, >200× less est. J' },
 ];
 const kpiWrap = document.getElementById('kpi-cards');
@@ -190,6 +202,43 @@ DATA.l4_throughput.forEach(r => {
     <td><code>${r.artifact}</code></td>
   </tr>`;
 });
+
+// RTX 3060 CUDA Precision Track table
+const rtxTbl = document.getElementById('tbl-rtx');
+if (DATA.rtx_bench && DATA.rtx_bench.results) {
+  rtxTbl.innerHTML = '<tr><th>Config</th><th>Tag</th><th>Median (ms)</th><th>95% CI (ms)</th><th>vs Baseline</th><th>vs FP32 Graph</th></tr>';
+  Object.entries(DATA.rtx_bench.results).forEach(([k, v]) => {
+    const tag = k.startsWith('baseline') ? 'baseline' : 'optimized';
+    const sp = v.speedup_vs_baseline;
+    const spg = v.speedup_vs_fp32_graph;
+    const pct = Math.min(100, (sp / 12.0) * 100);
+    rtxTbl.innerHTML += `<tr>
+      <td><strong>${k}</strong></td>
+      <td><span class="tag ${tag}">${tag}</span></td>
+      <td>${v.median_ms.toFixed(2)} ms</td>
+      <td>[${v.ci_95[0].toFixed(1)}, ${v.ci_95[1].toFixed(1)}]</td>
+      <td><span class="bar-wrap"><span class="bar ${tag==='baseline'?'base':'green'}" style="width:${pct}%"></span></span><strong>${sp.toFixed(2)}×</strong></td>
+      <td>${spg ? spg.toFixed(2) + '×' : '—'}</td>
+    </tr>`;
+  });
+}
+
+// RTX 3060 eval96 table
+const rtxE96 = document.getElementById('tbl-rtx-eval96');
+if (DATA.rtx_eval96) {
+  rtxE96.innerHTML = '<tr><th>Policy</th><th>Successes (288 eps)</th><th>Rate</th><th>Diff vs FP32 Baseline</th><th>95% Cluster CI</th><th>McNemar p</th><th>Gate</th></tr>';
+  Object.entries(DATA.rtx_eval96).forEach(([k, v]) => {
+    rtxE96.innerHTML += `<tr>
+      <td><strong>${k}</strong></td>
+      <td>${v.successes}</td>
+      <td>${(v.rate*100).toFixed(2)}%</td>
+      <td>${(v.diff_vs_ref*100 >= 0 ? '+' : '') + (v.diff_vs_ref*100).toFixed(2)} pp</td>
+      <td>[${(v.ci_95[0]*100).toFixed(2)}, ${(v.ci_95[1]*100 >= 0 ? '+' : '') + (v.ci_95[1]*100).toFixed(2)}] pp</td>
+      <td>${v.mcnemar_p}</td>
+      <td><span class="tag ${v.gate_passed ? 'pass' : 'baseline'}">${v.gate_passed ? 'PASS' : 'FAIL'}</span></td>
+    </tr>`;
+  });
+}
 
 // MPS Precision Track table
 const mpsTbl = document.getElementById('tbl-mps');
