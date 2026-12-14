@@ -231,17 +231,25 @@ def predicted_latents(model, hidden):
     return model.pred_proj(flat).reshape(rows, 1, -1)
 
 
+def layer_terms(block, c, index):
+    # The BF16 path supplies all layers' precomputed modulation rows.
+    if c.ndim == 4:
+        return c[:, :, index].chunk(6, -1)
+    return block.adaLN_modulation(c).chunk(6, -1)
+
+
 def prefix_step(model, x, c, position, cache):
     """Predict from one new token at prefix position 0/1/2 and append its K/V to the per-layer cache."""
     predictor = model.predictor
     transformer = predictor.transformer
     position_embedding = predictor.pos_embedding[:, position:position + 1]
     x = transformer.input_proj(predictor.dropout(x + position_embedding))
-    c = transformer.cond_proj(c)
+    if c.ndim == 3:
+        c = transformer.cond_proj(c)
     if position == 0:
         cache = [None] * len(transformer.layers)
     for index, block in enumerate(transformer.layers):
-        shift, scale, gate, shift_ff, scale_ff, gate_ff = block.adaLN_modulation(c).chunk(6, -1)
+        shift, scale, gate, shift_ff, scale_ff, gate_ff = layer_terms(block, c, index)
         attn = block.attn
         hidden = modulation(block.norm1(x), shift, scale)
         q, k, v = attn.to_qkv(attn.norm(hidden)).chunk(3, -1)
@@ -280,16 +288,17 @@ def window_step(model, x, c):
     transformer = predictor.transformer
     position_embedding = predictor.pos_embedding[:, :x.shape[1]]
     x = transformer.input_proj(predictor.dropout(x + position_embedding))
-    c = transformer.cond_proj(c)
-    for block in transformer.layers[:-1]:
-        shift, scale, gate, shift_ff, scale_ff, gate_ff = block.adaLN_modulation(c).chunk(6, -1)
+    if c.ndim == 3:
+        c = transformer.cond_proj(c)
+    for index, block in enumerate(transformer.layers[:-1]):
+        shift, scale, gate, shift_ff, scale_ff, gate_ff = layer_terms(block, c, index)
         hidden = modulation(block.norm1(x), shift, scale)
         x = residual(x, gate, window_attention(block.attn, hidden))
         hidden = modulation(block.norm2(x), shift_ff, scale_ff)
         x = residual(x, gate_ff, block.mlp(hidden))
 
     block = transformer.layers[-1]
-    shift, scale, gate, shift_ff, scale_ff, gate_ff = block.adaLN_modulation(c).chunk(6, -1)
+    shift, scale, gate, shift_ff, scale_ff, gate_ff = layer_terms(block, c, -1)
     attn = block.attn
     hidden = modulation(block.norm1(x), shift, scale)
     q, k, v = attn.to_qkv(attn.norm(hidden)).chunk(3, -1)
@@ -392,7 +401,7 @@ def rollout(model, z, actions, layout='independent', plan=None, use_shared_windo
     return prediction.reshape(roots, 300, 192)
 
 
-def compile_cem_round(model, layout, use_shared_window=True, batch_size=1):
+def compile_cem_round(model, layout, use_shared_window=True, batch_size=1, *, predict=None):
     """One complete CEM round as a single torch.compile function with static shapes.
 
     Inductor fuses the normalization, modulation, GELU, residual and CEM elementwise work and
@@ -408,12 +417,17 @@ def compile_cem_round(model, layout, use_shared_window=True, batch_size=1):
         candidates = torch.cat((mean.unsqueeze(1), candidates[:, 1:]), dim=1)
         if layout != 'independent':
             candidates = plan.materialize(candidates)
-        prediction = rollout(model, z, candidates, layout, plan=plan, use_shared_window=use_shared_window)
+        if predict is None:
+            prediction = rollout(model, z, candidates, layout, plan=plan, use_shared_window=use_shared_window)
+        else:
+            prediction = predict(z, candidates)
         costs = (prediction - target[:, None]).square().sum(-1)
         values, indices = torch.topk(costs, k=M.ELITES, dim=1, largest=False)
         elites = candidates[batch_index, indices]
         return elites.mean(dim=1), elites.std(dim=1), values
 
+    if device.type == 'xpu':  # XPUGraph captures the eager round directly.
+        return cem_round
     return torch.compile(cem_round, mode='max-autotune-no-cudagraphs', dynamic=False)
 
 

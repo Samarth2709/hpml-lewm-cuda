@@ -139,10 +139,16 @@ def quality_gate(records, reference_policy, variant_policy, margin=0.075,
     for record in records:
         key = (record['row'], record['seed'])
         if record['policy'] == reference_policy:
+            if key in reference_map:
+                raise ValueError(f'Duplicate reference episode {key}')
             reference_map[key] = bool(record['success'])
         if record['policy'] == variant_policy:
+            if key in variant_map:
+                raise ValueError(f'Duplicate variant episode {key}')
             variant_map[key] = bool(record['success'])
-    keys = sorted(set(reference_map) & set(variant_map))
+    if reference_map.keys() != variant_map.keys():
+        raise ValueError('Expected identical episode and seed pairs for both policies')
+    keys = sorted(reference_map)
     if not keys:
         raise ValueError(f'No paired episodes found between {reference_policy!r} and {variant_policy!r}')
     reference = [reference_map[key] for key in keys]
@@ -192,6 +198,8 @@ def quality_gate(records, reference_policy, variant_policy, margin=0.075,
 CONFIGS = ['baseline', 'baseline_compiled', 'optimized_cuda', 'optimized_tree_noshared_cuda',
            'optimized_tree_cuda']
 CPU_CONFIGS = ['baseline']
+# These change the arithmetic. Keep the default FP32 benchmark unchanged.
+BF16_CONFIGS = ['optimized_tree_bf16_safe', 'optimized_tree_bf16_safe_hoist_merge']
 # Same-search configurations must reproduce the baseline plan up to FP32 rounding.
 SAME_SEARCH = ['baseline_compiled', 'optimized_cuda']
 # Tree configurations change the proposals; they are compared with the same tree search
@@ -209,9 +217,14 @@ def cuda_planner(model, name, batch_size=1):
     if key in PLANNERS:
         return PLANNERS[key]
     device = str(next(model.parameters()).device)
-    if not device.startswith('cuda'):
+    if name in BF16_CONFIGS:
+        from bf16 import BF16Planner
+        if batch_size != 1:
+            raise ValueError('BF16 replay supports one request at a time')
+        planner = BF16Planner(model, hoist_merge=name.endswith('_hoist_merge'))
+    elif not device.startswith('cuda'):
         raise ValueError(f'{name} requires --device cuda')
-    if name == 'baseline_compiled':
+    elif name == 'baseline_compiled':
         if batch_size != 1:
             raise ValueError('baseline_compiled serves one request at a time')
         planner = O.CompiledGraphBaseline(model)
@@ -250,6 +263,8 @@ def output_checks(model, pair, seed, outputs):
         for name in SAME_SEARCH:
             if name in outputs:
                 checks[f'{name}_vs_baseline_max_abs'] = max_difference(outputs['baseline'], outputs[name])
+    if all(name in outputs for name in BF16_CONFIGS):
+        checks['hoist_merge_vs_bf16_max_abs'] = max_difference(*(outputs[name] for name in BF16_CONFIGS))
     tree_names = [name for name in TREE_SEARCH if name in outputs]
     if tree_names:
         pixels, goal = pair
@@ -265,8 +280,8 @@ def output_checks(model, pair, seed, outputs):
 # ---------------------------------------------------------------------------
 
 def sync(device):
-    if device.startswith('cuda'):
-        torch.cuda.synchronize()
+    if device.startswith(('cuda', 'xpu')):
+        torch.get_device_module(torch.device(device)).synchronize(device)
 
 
 def run_command(command):
@@ -317,6 +332,8 @@ def environment_record(device):
             'total_memory_bytes': properties.total_memory,
         }
         record['gpu_before'] = gpu_snapshot()
+    if device.startswith('xpu'):
+        record['xpu'] = {'name': torch.xpu.get_device_name(device)}
     return record
 
 
@@ -463,6 +480,10 @@ def benchmark(args):
             'speedups_vs_baseline': speedups_vs_baseline,
             'speedups_vs_baseline_compiled': speedups_vs_compiled,
         }
+        if all(name in samples for name in BF16_CONFIGS):
+            comparison = bootstrap_speedup_ci(*(samples[k] for k in BF16_CONFIGS), resamples=args.bootstrap_resamples)
+            report['scenes'][str(scene)]['hoist_merge_vs_bf16'] = comparison
+            print(f"Hoist + merge vs BF16: {comparison['ratio']:.3f}x (95% CI {comparison['ci'][0]:.3f}-{comparison['ci'][1]:.3f})")
         print_scene_table(scene, args, configs, summary, speedups_vs_baseline, speedups_vs_compiled)
         rounded = {name: round(value, 1) for name, value in cold_start_ms.items()}
         print('Cold start (ms):', rounded)
@@ -656,6 +677,10 @@ def latency_rows(run_id, artifact, report, problems):
     commit = report['environment'].get('git_commit')
     for scene, result in report['scenes'].items():
         samples = result['samples_ms']
+        if 'hoist_merge_vs_bf16' in result:
+            pair = result['hoist_merge_vs_bf16']
+            computed = bootstrap_speedup_ci(*(samples[k] for k in BF16_CONFIGS), resamples=pair['resamples'])
+            check_same(problems, f'{artifact} BF16 speedup', computed, pair)
         for name, values in samples.items():
             summary = summarize_timings(values)
             check_same(problems, f'{artifact} {name} summary', summary, result['summary'][name])
@@ -783,7 +808,7 @@ def main():
 
     bench = commands.add_parser('benchmark', help='Full-request latency of each configuration.')
     bench.add_argument('--device', default=default_device)
-    bench.add_argument('--configs', nargs='+', choices=CONFIGS, default=None)
+    bench.add_argument('--configs', nargs='+', choices=CONFIGS + BF16_CONFIGS, default=None)
     bench.add_argument('--scenes', type=int, nargs='+', default=[12])
     bench.add_argument('--seed', type=int, default=47)
     bench.add_argument('--repeats', type=int, default=30)
@@ -799,7 +824,7 @@ def main():
     quality = commands.add_parser('evaluate', help='Closed-loop PushT task quality of each planner.')
     quality.add_argument('--device', default=default_device)
     quality.add_argument('--set', choices=SETS, default='eval96')
-    quality.add_argument('--policies', nargs='+', choices=CONFIGS, default=['baseline'])
+    quality.add_argument('--policies', nargs='+', choices=CONFIGS + BF16_CONFIGS, default=['baseline'])
     quality.add_argument('--max-rows', type=int, default=None, help='Optional cap on episodes (smoke tests).')
     quality.add_argument('--controls', action=argparse.BooleanOptionalAction, default=True,
                          help='Run the expert_25 and zero_50 simulator controls (default: on).')
