@@ -6,7 +6,8 @@
 
 Speed up LeWorldModel planning on NVIDIA GPUs while preserving task success.
 The original comparisons keep the weights, strict FP32 arithmetic and search
-budget fixed. The optional BF16 comparison changes precision at the same budget.
+budget fixed. [Tree replay](#optional-tree-replay) adds a strict FP32 path and an
+optional BF16 comparison at the same budget.
 
 ## Background context
 
@@ -171,15 +172,24 @@ Outputs are saved under `runs/reproduction/`. Initial compilation can take over 
 minute. Evaluation runs 96 episodes × 3 seeds per planner. Use
 `python experiments.py benchmark --help` for batching and other options.
 
-## Optional BF16 comparison
+## Optional tree replay
 
-See the [L4 latency and PushT results](results/dashboard/) for the matched comparison.
+[Tree replay](tree_replay.py) computes each shared action's effect once per round,
+combines parent and child projections, and captures both images in one encoder
+graph. The FP32 path keeps TF32 off. All variants use one request, 300 candidates
+and 30 rounds. [L4 results](results/dashboard/) include startup and PushT quality.
 
-[bf16.py](bf16.py) keeps the 300-candidate, 30-round tree and uses BF16 for matrix
-operations while retaining FP32 action encoding, prediction head, costs and CEM
-updates. Both BF16 variants replay the image encoder and search. The second
-computes conditioning once per distinct action and projects shared and child
-window rows together. Compare those two variants to isolate the additional gain.
+```bash
+python experiments.py benchmark --device cuda --scenes 12 6 20 --seed 47 --warmups 3 --repeats 30 \
+    --configs baseline_compiled optimized_tree_cuda optimized_tree_fp32_replay \
+    --output runs/fp32/benchmark.json
+python experiments.py evaluate --device cuda --set eval96 \
+    --policies optimized_tree_cuda optimized_tree_fp32_replay --output runs/fp32/eval96.json
+```
+
+Both BF16 variants replay the encoder and keep action encoding, the prediction
+head, scoring and search updates in FP32. The second also reuses conditioning
+and merges projections. Default benchmarks are unchanged.
 
 ```bash
 python experiments.py benchmark --device cuda --scenes 12 6 20 --seed 47 --warmups 3 --repeats 20 \
@@ -190,10 +200,8 @@ python experiments.py evaluate --device cuda --set eval96 \
     --output runs/bf16/eval96.json
 ```
 
-Use a BF16-capable GPU. On Intel Arc with XPU-enabled PyTorch, change the device
-to `xpu` and omit the CUDA-only `baseline_compiled` and `optimized_tree_cuda`.
-Compare warm latency within one device and check the paired 288-case quality
-gate. Neither BF16 variant is selected by default.
+On Intel Arc with XPU-enabled PyTorch, change the device to `xpu` and omit
+the CUDA-only `baseline_compiled` and `optimized_tree_cuda`.
 
 ## Experiment record
 
@@ -247,6 +255,6 @@ Raw results: [planning time](results/20261122T182400Z-g6_xlarge-cuda/benchmark.j
 Sayem Kamal, Samarth Kumbla, Samay Lakhani and Jivin Yalamanchili.
 Sayem contributed model integration and computation reuse. Samarth contributed
 NVIDIA benchmarking, compilation, CUDA graphs, the Triton attempt, and batching.
-Jivin ported the BF16 planner with conditioning reuse, merged window projections
-and encoder replay. He added replay tests and evaluated the planner on two L4 instances.
+Jivin ported conditioning reuse, merged projections and encoder replay to the FP32
+and BF16 planners. He added replay tests and compared speed and task success on L4 GPUs.
 AI coding assistance was used.

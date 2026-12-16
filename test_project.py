@@ -205,13 +205,29 @@ class RolloutTest(unittest.TestCase):
         torch.testing.assert_close(shared, separate, rtol=1e-5, atol=1e-5)
 
 
-class BF16Test(unittest.TestCase):
+class ReplayTest(unittest.TestCase):
+    @torch.inference_mode()
+    def test_fp32_reuse_matches_independent_leaves(self):
+        from tree_replay import ReplayTree
+        model = cpu_model()
+        tree = ReplayTree(model)
+        gen = torch.Generator().manual_seed(47)
+        for scene in (12, 6, 20):
+            z = model.encode({'pixels': M.image_pair(scene)[0]})['emb']
+            actions = tree.plan.materialize(torch.randn(1, 300, 5, 10, generator=gen))
+            expected = O.rollout(model, z, actions, 'independent')
+            actual = tree(z, actions)
+            self.assertEqual(actual.dtype, torch.float32)
+            torch.testing.assert_close(actual, expected, rtol=1e-5, atol=1e-5)
+        with self.assertRaisesRegex(ValueError, 'one request'):
+            E.cuda_planner(model, E.FP32_REPLAY, batch_size=2)
+
     @torch.inference_mode()
     def test_hoisted_tree_matches_bf16_control_on_fixed_actions(self):
-        from bf16 import BF16Tree
+        from tree_replay import ReplayTree
         model = cpu_model()
-        parent = BF16Tree(model, hoist_merge=False)
-        merged = BF16Tree(model, hoist_merge=True)
+        parent = ReplayTree(model, bf16=True, hoist_merge=False)
+        merged = ReplayTree(model, bf16=True, hoist_merge=True)
         for seed in (12, 6, 20):
             gen = torch.Generator().manual_seed(seed)
             z = torch.randn(1, 1, 192, generator=gen)
@@ -275,6 +291,22 @@ def cuda_model():
 
 @unittest.skipUnless(torch.cuda.is_available(), 'CUDA not available')
 class CudaTest(unittest.TestCase):
+    def test_fp32_replay_refreshes_inputs_and_matches_tree(self):
+        model = cuda_model()
+        planner = E.cuda_planner(model, E.FP32_REPLAY)
+        self.assertFalse(torch.backends.cuda.matmul.allow_tf32 or torch.backends.cudnn.allow_tf32)
+        tree = E.cuda_planner(model, 'optimized_tree_cuda')
+        for i, (scene, seed) in enumerate(((12, 47), (6, 47), (6, 42), (12, 47))):
+            pair = M.image_pair(scene)
+            actual = planner.request(*pair, seed)
+            assert_plans_close(actual, tree.request(*pair, seed))
+            if i == 0:
+                first = actual
+                saved = {k: v.clone() for k, v in first.items()}
+        for k in saved:
+            self.assertTrue(torch.equal(saved[k], first[k]))
+            self.assertTrue(torch.equal(saved[k], actual[k]))
+
     def test_compiled_baseline_matches_eager_baseline(self):
         model = cuda_model()
         pair = M.image_pair(12)

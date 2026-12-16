@@ -1,7 +1,32 @@
 # PushT on NVIDIA L4
 
-December 14, 2026. PyTorch 2.8.0, CUDA 12.8, one request, 300 candidates and 30 rounds.
-Scene 12, seed 47, three warm-ups and 20 interleaved timings per planner. [Run the comparison](../../README.md#optional-bf16-comparison).
+## Strict FP32 replay, December 16
+
+We tested [public main at 98d2512](https://github.com/Samarth2709/hpml-lewm-cuda/commit/98d2512) with PyTorch 2.8.0 and CUDA 12.8. TF32 was off.
+Each request used 300 candidates and 30 rounds. Each scene used seed 47, three warm-ups
+and 30 paired timings in shuffled order. The table shows warm medians and speedup over
+the public tree with paired 95% bootstrap intervals.
+
+| Scene | Compiled FP32 | Public tree | Replay | Tree / replay |
+|---|---:|---:|---:|---:|
+| 12 | 900.91 ms | 153.13 ms | 118.26 ms | 1.295× [1.289, 1.301] |
+| 6 | 893.00 ms | 151.77 ms | 117.14 ms | 1.296× [1.292, 1.302] |
+| 20 | 899.69 ms | 152.99 ms | 118.07 ms | 1.296× [1.290, 1.300] |
+
+Replay won all 90 pairs. A second 30-pair run on scene 12 measured 1.298×.
+The first call on scene 12 took 74.9 s with replay and 33.0 s with the public tree.
+Both trees succeeded on the same 196 of 288 PushT trials.
+On task 82, seed 43, replay first succeeded at step 48 instead of 50. All other first-success
+steps matched. Median position and angle errors agreed to four decimal places.
+
+Eager FP32 scored 198/288 in a separate L4 run. Replay’s paired difference was
+−0.69 points (95% interval −5.90 to +4.17), within the 7.5-point margin.
+[Reproduce the comparison](../../README.md#optional-tree-replay).
+
+## Mixed precision, December 14
+
+PyTorch 2.8.0, CUDA 12.8, one request, 300 candidates and 30 rounds.
+Scene 12, seed 47, three warm-ups and 20 interleaved timings per planner.
 
 | Planner | Median (ms) | p95 (ms) | vs compiled | Successes / 288 |
 |---|---:|---:|---:|---:|
@@ -15,4 +40,4 @@ Across scenes 12, 6 and 20, the combined planner ran 2.64–2.72× faster than t
 
 On 96 episodes with three seeds each, the combined planner gained 35 successes and lost 27 against eager FP32. The paired 95% interval was −2.78 to +8.33 percentage points, above the −7.5 point lower limit. A second L4 instance scored 202/288. We evaluated the compiled baseline for timing only.
 
-Across the first job, including setup and tests, Cloud Monitoring sampled peaks of 100% GPU utilization and 1.28 GiB GPU memory.
+During the first December 14 job, including setup and tests, Cloud Monitoring sampled peaks of 100% GPU utilization and 1.28 GiB GPU memory.

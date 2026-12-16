@@ -198,13 +198,14 @@ def quality_gate(records, reference_policy, variant_policy, margin=0.075,
 CONFIGS = ['baseline', 'baseline_compiled', 'optimized_cuda', 'optimized_tree_noshared_cuda',
            'optimized_tree_cuda']
 CPU_CONFIGS = ['baseline']
+FP32_REPLAY = 'optimized_tree_fp32_replay'
 # These change the arithmetic. Keep the default FP32 benchmark unchanged.
 BF16_CONFIGS = ['optimized_tree_bf16_safe', 'optimized_tree_bf16_safe_hoist_merge']
 # Same-search configurations must reproduce the baseline plan up to FP32 rounding.
 SAME_SEARCH = ['baseline_compiled', 'optimized_cuda']
 # Tree configurations change the proposals; they are compared with the same tree search
 # evaluated leaf by leaf (the 'independent' rollout on tree-shaped candidates).
-TREE_SEARCH = ['optimized_tree_noshared_cuda', 'optimized_tree_cuda']
+TREE_SEARCH = ['optimized_tree_noshared_cuda', 'optimized_tree_cuda', FP32_REPLAY]
 # Whole-search CUDA graph planners can serve R requests together (multi-request batching).
 GRAPH_CONFIGS = ['optimized_cuda', 'optimized_tree_noshared_cuda', 'optimized_tree_cuda']
 
@@ -217,11 +218,11 @@ def cuda_planner(model, name, batch_size=1):
     if key in PLANNERS:
         return PLANNERS[key]
     device = str(next(model.parameters()).device)
-    if name in BF16_CONFIGS:
-        from bf16 import BF16Planner
+    if name == FP32_REPLAY or name in BF16_CONFIGS:
+        from tree_replay import ReplayPlanner
         if batch_size != 1:
-            raise ValueError('BF16 replay supports one request at a time')
-        planner = BF16Planner(model, hoist_merge=name.endswith('_hoist_merge'))
+            raise ValueError('Tree replay supports one request at a time')
+        planner = ReplayPlanner(model, bf16=name in BF16_CONFIGS, hoist_merge=name != BF16_CONFIGS[0])
     elif not device.startswith('cuda'):
         raise ValueError(f'{name} requires --device cuda')
     elif name == 'baseline_compiled':
@@ -808,7 +809,7 @@ def main():
 
     bench = commands.add_parser('benchmark', help='Full-request latency of each configuration.')
     bench.add_argument('--device', default=default_device)
-    bench.add_argument('--configs', nargs='+', choices=CONFIGS + BF16_CONFIGS, default=None)
+    bench.add_argument('--configs', nargs='+', choices=CONFIGS + [FP32_REPLAY] + BF16_CONFIGS, default=None)
     bench.add_argument('--scenes', type=int, nargs='+', default=[12])
     bench.add_argument('--seed', type=int, default=47)
     bench.add_argument('--repeats', type=int, default=30)
@@ -824,7 +825,7 @@ def main():
     quality = commands.add_parser('evaluate', help='Closed-loop PushT task quality of each planner.')
     quality.add_argument('--device', default=default_device)
     quality.add_argument('--set', choices=SETS, default='eval96')
-    quality.add_argument('--policies', nargs='+', choices=CONFIGS + BF16_CONFIGS, default=['baseline'])
+    quality.add_argument('--policies', nargs='+', choices=CONFIGS + [FP32_REPLAY] + BF16_CONFIGS, default=['baseline'])
     quality.add_argument('--max-rows', type=int, default=None, help='Optional cap on episodes (smoke tests).')
     quality.add_argument('--controls', action=argparse.BooleanOptionalAction, default=True,
                          help='Run the expert_25 and zero_50 simulator controls (default: on).')

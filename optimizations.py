@@ -232,7 +232,7 @@ def predicted_latents(model, hidden):
 
 
 def layer_terms(block, c, index):
-    # The BF16 path supplies all layers' precomputed modulation rows.
+    # The replay tree supplies all layers' precomputed modulation rows.
     if c.ndim == 4:
         return c[:, :, index].chunk(6, -1)
     return block.adaLN_modulation(c).chunk(6, -1)

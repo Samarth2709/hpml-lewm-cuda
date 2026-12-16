@@ -1,4 +1,4 @@
-"""Opt-in, single-request BF16 tree with FP32 action and prediction heads."""
+"""Single-request tree replay in strict FP32 or mixed BF16."""
 from copy import deepcopy
 
 import torch
@@ -48,20 +48,22 @@ def merged_window(model, x, terms, parent):
     return O.predicted_latents(model, h)
 
 
-class BF16Tree:
-    """The public late tree, with a switch for the matched unmodified BF16 control."""
+class ReplayTree:
+    """Use the same tree topology for both precisions and the BF16 control."""
 
-    def __init__(self, model, hoist_merge):
+    def __init__(self, model, *, bf16=False, hoist_merge=True):
         self.device = next(model.parameters()).device
-        self.model = deepcopy(model).eval()
+        self.bf16 = bf16
+        self.model = deepcopy(model).eval() if bf16 else model
         self.plan = O.tree_plan('late', str(self.device))
         self.hoist_merge = hoist_merge
-        for part in (self.model.encoder, self.model.projector, self.model.predictor):
-            for layer in part.modules():
-                if isinstance(layer, (torch.nn.Linear, torch.nn.Conv2d)):
-                    layer.bfloat16()
-        self.model.action_encoder = FP32(self.model.action_encoder)
-        self.model.pred_proj = FP32(self.model.pred_proj)
+        if bf16:
+            for part in (self.model.encoder, self.model.projector, self.model.predictor):
+                for layer in part.modules():
+                    if isinstance(layer, (torch.nn.Linear, torch.nn.Conv2d)):
+                        layer.bfloat16()
+            self.model.action_encoder = FP32(self.model.action_encoder)
+            self.model.pred_proj = FP32(self.model.pred_proj)
         if hoist_merge:
             layers = self.model.predictor.transformer.layers
             self.weight = torch.cat([b.adaLN_modulation[1].weight.detach() for b in layers])
@@ -76,7 +78,7 @@ class BF16Tree:
         return table.unflatten(-1, (-1, 6 * 192)).split(self.plan.counts)
 
     def __call__(self, z, actions):
-        with torch.autocast(self.device.type, dtype=torch.bfloat16, cache_enabled=False):
+        with torch.autocast(self.device.type, dtype=torch.bfloat16, enabled=self.bf16, cache_enabled=False):
             if not self.hoist_merge:
                 return O.rollout(self.model, z, actions, 'late', self.plan).float()
             # The late tree branches at depths 2 and 4. Propagate each prefix once.
@@ -111,16 +113,17 @@ def capture(device, operation):
     return graph, output
 
 
-class BF16Planner:
+class ReplayPlanner:
     """Capture image encoding and the fixed-budget search. Random draws stay outside capture."""
 
-    def __init__(self, model, hoist_merge=True):
+    def __init__(self, model, *, bf16=False, hoist_merge=True):
         self.device = next(model.parameters()).device
         if self.device.type not in ('cuda', 'xpu'):
-            raise ValueError('BF16 graph replay requires CUDA or XPU')
-        if self.device.type == 'cuda' and not torch.cuda.is_bf16_supported():
+            raise ValueError('Graph replay requires CUDA or XPU')
+        if bf16 and self.device.type == 'cuda' and not torch.cuda.is_bf16_supported():
             raise ValueError('This CUDA device does not support BF16')
-        self.tree = BF16Tree(model, hoist_merge)
+        self.bf16 = bf16
+        self.tree = ReplayTree(model, bf16=bf16, hoist_merge=hoist_merge)
         self.images = torch.empty(2, 1, 3, 224, 224, device=self.device)
         self.mean = torch.zeros(1, M.HORIZON, M.ACTION_DIM, device=self.device)
         self.std = torch.ones_like(self.mean)
@@ -131,7 +134,7 @@ class BF16Planner:
         self.encoder = self.graph = None
 
     def encode(self):
-        with torch.autocast(self.device.type, dtype=torch.bfloat16, cache_enabled=False):
+        with torch.autocast(self.device.type, dtype=torch.bfloat16, enabled=self.bf16, cache_enabled=False):
             if self.device.type == 'xpu':
                 # Match the original single-image arithmetic on Arc.
                 return torch.cat([self.tree.model.encode({'pixels': x})['emb'].float()
