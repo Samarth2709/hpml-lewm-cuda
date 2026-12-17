@@ -1,6 +1,27 @@
 # PushT on NVIDIA L4
 
-## Strict FP32 replay, December 16
+## Direct comparison on one L4, December 16
+
+![Warm request speedups over compiled FP32, scene 12](matched_l4.png)
+
+We timed all four planners together at [6420bf9](https://github.com/jiviny/hpml-lewm-cuda/commit/6420bf9). Each scene used seed 47, three warm-ups and 30 shuffled sets. The compiled flat search is the timing baseline. The public tree is the FP32 planner from [main at 98d2512](https://github.com/Samarth2709/hpml-lewm-cuda/commit/98d2512).
+
+On scene 12, FP32 replay ran **1.30×** as fast as the public tree. BF16 replay ran **2.66×** as fast. The first requests took 135.8, 206.3 and 213.2 seconds for the public tree, FP32 replay and BF16 replay, respectively.
+
+The latest PushT evaluation paired 96 starts with three seeds each. Both FP32 trees solved the same 196 trials. BF16 replay solved 200, gaining 15 and losing 11 against the public tree. Relative to eager FP32 (198), its 95% interval was −4.51 to +5.56 percentage points, above the −7.5 point limit.
+
+[Warm medians, p95 times, paired 95% intervals and first calls](matched_l4.csv) for scenes 12, 6 and 20 include the additional eager control.
+
+```bash
+python experiments.py benchmark --device cuda --scenes 12 6 20 --seed 47 --warmups 3 --repeats 30 \
+    --configs baseline baseline_compiled optimized_tree_cuda optimized_tree_fp32_replay optimized_tree_bf16_safe_hoist_merge \
+    --output runs/comparison/benchmark.json
+python experiments.py evaluate --device cuda --set eval96 \
+    --policies optimized_tree_cuda optimized_tree_fp32_replay optimized_tree_bf16_safe_hoist_merge \
+    --output runs/comparison/eval96.json
+```
+
+## Separate FP32 comparison, December 16
 
 We tested [public main at 98d2512](https://github.com/Samarth2709/hpml-lewm-cuda/commit/98d2512) with PyTorch 2.8.0 and CUDA 12.8. TF32 was off.
 Each request used 300 candidates and 30 rounds. Each scene used seed 47, three warm-ups
