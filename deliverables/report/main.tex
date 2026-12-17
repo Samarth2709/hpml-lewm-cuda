@@ -1,0 +1,177 @@
+% !TeX program = xelatex
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\ifdefined\XeTeXversion\usepackage{mathptmx}\fi
+\usepackage{amsmath,graphicx,booktabs,array,balance}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\graphicspath{{figures/}}
+\newcommand{\by}{\ensuremath{\times}}
+
+\title{Faster GPU Planning for LeWorldModel on PushT}
+\author{\IEEEauthorblockN{Sayem Kamal, Samarth Kumbla, Samay Lakhani, and Jivin Yalamanchili}
+\IEEEauthorblockA{Columbia University \qquad COMS 6998 High Performance Machine Learning \qquad Team 25}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A robot that plans with a learned world model has to compare possible actions before it moves. We reduced the time that LeWorldModel takes to return a PushT plan on one NVIDIA L4 while keeping 300 candidate sequences and 30 search rounds. On scene 12, median warm latency fell from 877.76\,ms for compiled FP32 search to 149.69\,ms for the public FP32 tree. Reusing action calculations, combining matrix projections and replaying the image encoder reduced it to 115.32\,ms in strict FP32. Mixed BF16 reached 56.34\,ms, or $15.58\by$ the speed of the compiled baseline. The two FP32 trees succeeded on the same 196 of 288 trials. BF16 succeeded on 200. Both replay variants met the prespecified quality margin against the original planner's 198 successes. Extra setup time makes replay most useful for repeated requests.
+\end{abstract}
+\begin{IEEEkeywords}world models, model predictive control, GPU inference, mixed precision, FPGA\end{IEEEkeywords}
+
+\section{Introduction}
+In PushT, a robot must maneuver a T-shaped block from an observed starting pose to a target pose. A planner can test actions inside a learned model before committing to a move. LeWorldModel (LeWM) makes this practical by predicting compact latent representations of future observations \cite{lewm}. The latency of one such prediction is only part of the control problem. A request includes image encoding, sampling actions, evaluating trajectories, selecting promising candidates, and returning a plan to the host. A change that saves time inside the predictor can have little effect on the time the robot waits.
+
+We study inference with the released PushT weights. Our initial proposal targeted a GPU--FPGA comparison on matched predictor inputs. The project produced a GPU planning system and a simulated and synthesized FPGA predictor. On the GPU, the central question became how much of a roughly 0.9-second request could be removed while retaining the behavior needed for control. The hardware study addresses the arithmetic and storage costs of a future accelerator. Its clock-dependent projections have a different measurement boundary from the GPU requests.
+
+We ask how much of the gain requires lower precision. First we compare the public tree with an optimized implementation of the same search in strict FP32. We then run the same optimized planner in mixed BF16. We use compiled FP32 for timing and the original eager FP32 policy for task success.
+
+\noindent\textit{Code and experiment dashboard}\\
+\url{https://github.com/Samarth2709/hpml-lewm-cuda}\\
+\href{https://github.com/jiviny/hpml-lewm-cuda/tree/9fc95d3/results/dashboard}{\nolinkurl{https://github.com/jiviny/hpml-lewm-cuda/}\allowbreak\nolinkurl{tree/9fc95d3/results/dashboard}}
+
+\section{Workload and Related Work}
+\subsection{A request in the PushT planner}
+A 224\by224 RGB observation and a goal image are encoded into latent vectors. The released predictor has six transformer layers, a 192-dimensional latent, and a three-frame context. One candidate consists of five action blocks. Each block contains ten numbers representing five successive two-dimensional commands. Given the initial embedding and the candidate actions, the model predicts the terminal embedding. The search minimizes its squared Euclidean distance from the goal embedding.
+
+The cross-entropy method (CEM) maintains a Gaussian over action sequences. A round draws 300 trajectories, includes the current mean, evaluates their costs, and selects the 30 lowest-cost candidates. Their mean and standard deviation define the following round. The native budget therefore implies $30\cdot300\cdot5=45{,}000$ candidate--time-step evaluations per request. These evaluations are batched. This count describes the work requested of the flat search. The profiler counts the kernels that execute it. The recurrent dependence between rounds limits parallelism across them because the next sample distribution depends on which trajectories entered the preceding elite set.
+
+\subsection{Prior approaches}
+Maes \emph{et al.} show that a joint-embedding world model can learn end to end from pixels and plan in latent space \cite{lewm}. We reuse their trained model and optimize repeated inference. Pinneri \emph{et al.} improve CEM sample efficiency by reusing trajectories and introducing temporal correlations \cite{icem}. Such methods can lower the cost of search, but their outcome depends on which trajectories remain available. We therefore evaluate an implementation that keeps the original proposals and a second implementation that shares prefixes across candidates.
+
+PyTorch 2 compiles captured model computations into optimized code \cite{torch}. CUDA Graphs let an application define a sequence of operations and replay it with less host launch overhead \cite{cuda}. Both are attractive here because the candidate count, horizon, and latent dimensions recur on each request. FPGA inference work such as FlightLLM also emphasizes mapping arithmetic to available resources and keeping weights close to compute \cite{flight}. Our hardware question concerns a small autoregressive predictor repeatedly evaluated inside CEM. The useful comparison is its own resource and accuracy trade-off at the required shapes.
+
+\section{Experimental Method}
+\subsection{Baselines and measurement boundaries}
+Our public reference at revision \texttt{98d2512} includes eager FP32, compiled flat search and the shared-prefix FP32 tree. We tested the reference before applying the changes in \href{https://github.com/Samarth2709/hpml-lewm-cuda/pull/1}{pull request 1}. We verified the Python source hashes against \texttt{6420bf9} and ran the combined benchmark from a clean checkout of that revision. Both replay variants are opt-in.
+
+We measure a complete planning call from preprocessed image tensors on the CPU to a plan returned to the CPU. Image rendering and preprocessing occur before timing starts. Timed requests include input staging, both image embeddings, search, and output transfer. Device synchronization brackets each measurement. Steady-state trials follow initialization and warm-up. First-call timing begins after loading the weights and inputs and includes compiler cache lookup and loading, any required compilation, CUDA Graph construction, and the first plan. The unit of work in a throughput trial is one independent robot request. A batch of eight returns eight plans.
+
+We ran PyTorch 2.8.0 and CUDA 12.8 on NVIDIA L4 GPUs with TensorFloat-32 disabled. We fixed the weights and solver seed (47), then used development scenes 12, 6 and 20 in that order. For Fig.~\ref{fig:strict}, one process ran all planners, including the eager control. On each scene, three warm-ups preceded 30 sets of measurements with planner order shuffled within each set. A separate comparison used the same protocol for compiled search and the two FP32 trees. We repeated scene 12 in a fresh process. Each job used eight virtual CPUs and 32\,GiB of host memory.
+\par Earlier BF16 experiments used 20 measurements per scene on two L4 instances (A and B). They isolate the effect of individual changes. We keep their controls separate from the direct comparison. Across setup, tests and evaluation on A, Cloud Monitoring sampled peaks of 1.28\,GiB of GPU memory and 100\% utilization.
+For reference times $t_b$ and candidate times $t_o$, we report $S=\mathrm{median}(t_b)/\mathrm{median}(t_o)$. The reduction in latency is $100(1-1/S)$ percent. We resampled timing pairs 10,000 times for 95\% percentile intervals. A median alone can hide long requests, so we report the 95th percentile (p95) separately. Intervals describe repeat timing within a scene and an instance.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{matched_l4.pdf}
+\caption{Speedup over compiled FP32 on one NVIDIA L4, scene 12. Each bar compares median warm request times from the same 30 shuffled sets. Times at right include both image embeddings, all 30 search rounds and the transfer of the plan back to the CPU.}
+\label{fig:strict}
+\end{figure*}
+
+\subsection{Numerical and closed-loop checks}
+All 17 tests passed on the original revision and all 22 passed on the revised CUDA implementation. We compared tree predictions against an independent evaluation of the same leaves. We changed the images and seed, then repeated the first request to check that the graphs use new inputs and do not overwrite earlier results. On 24 development scenes, a separate fixed-action CPU check found a maximum absolute latent difference of $1.91\times10^{-6}$ between the FP32 trees. The BF16 outputs matched the previous implementation exactly on these fixtures. We tested task success separately.
+
+For closed-loop evaluation, we use 96 frozen PushT episodes, four from each of 24 strata, with solver seeds 42, 43, and 44. Each episode starts from the recorded state. The goal comes from the state after 25 recorded commands. A policy executes 25 commands from its first plan, receives an updated observation, and replans once with the next seed. An episode succeeds if, after any command, the Euclidean distance in the four agent/block position coordinates is below 20 and the wrapped block-angle error is below $\pi/9$. The recorded expert actions succeeded in 96 of 96 episodes. The zero-action control succeeded in zero.
+
+We pair outcomes by episode and seed. For episode $i$, let $d_i$ be the mean of the three candidate-minus-reference success indicators. We resample 96 episodes with replacement, keeping each episode's three seeds together. We use the 2.5th and 97.5th percentiles of 10,000 resampled differences. The prespecified noninferiority rule requires the lower bound to exceed $-7.5$ percentage points. A passing result allows a small loss in success rate. We also count cases where only one planner succeeded.
+
+\section{Where the Planner Spends Time}
+\subsection{Profiling the search}
+A November 28 Nsight Systems capture timed two complete requests from the compiled FP32 planner. Search accounted for 846.40 of 861.03\,ms per request, or 98.3\%. Encoding both images took another 14.08\,ms. Even eliminating the entire image-encoding stage would therefore leave a request longer than 0.84\,s in this trace. We first looked for work repeated across candidate paths and search rounds.
+
+A companion capture of three FP32 tree requests measured 132.80\,ms inside search replay and 149.10\,ms in total. That comparison located the main savings inside search. It also showed that image encoding becomes more important after search speeds up. We use these traces for diagnosis and the separate synchronized measurements for speedups.
+\subsection{From repeated work to a shared tree}
+The baseline repeatedly computes prefixes of the same candidate as it unrolls a trajectory. In the growing part of the three-frame context, earlier keys and values can be cached when one token is appended. When the window slides, positions shift and that cache is no longer valid in the same form. The implementation reuses the work that is common to a parent and its children in the shifted window. Preallocated buffers and a captured search graph then allow repeated requests to replay the same sequence of operations with new observations and noise.
+
+The public project's November 22 comparison separated implementation changes from a change to the proposals. Compiled flat search took 914.02\,ms. The optimized flat version reused computations and replayed all 30 rounds in a CUDA Graph in 357.10\,ms. It matched all 198 successes and 90 failures of the original policy. In the same run the shared-prefix tree took 152.20\,ms. The comparison suggests that the GPU execution strategy can help even before changing what the planner searches.
+
+The shared-prefix tree makes a second, algorithmic change. Its five depths have 30, 30, 60, 60, and 300 unique nodes. Evaluating those 480 nodes in a round replaces 1,500 candidate--step evaluations of the corresponding 300 independent paths. The tree still ranks 300 complete trajectories, but some early actions are now shared by construction. This makes reuse possible across candidates while reducing the diversity of independent early choices. We therefore compare a tree implementation with an independently materialized tree for numerical tests and with the flat baseline for task success.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{speedups.pdf}
+\caption{Earlier strict-FP32 development experiments. Single-request comparisons pool 10 pairs per scene on scenes 12 and 20. Serving comparisons time batches of eight. Each ratio uses its own compiled control. B and C in this figure refer only to archived development runs.}
+\label{fig:bf}
+\end{figure*}
+
+\subsection{Earlier experiments in strict FP32}
+During development, we also tested how far a strict-FP32 implementation could go. We pooled ten timing pairs on each of scenes 12 and 20. In this experiment the compiled planner took 901.11\,ms, the optimized flat planner 354.11\,ms and the tree 154.81\,ms. A further tuned tree, labeled I45, took 93.13\,ms (Fig.~\ref{fig:bf}). Its actions differed by at most $3.81\times10^{-6}$ from those of the independent tree on the numerical fixtures. It gained 28 trials and lost 30 relative to eager FP32. This specialized version remained in the development repository. The public comparison uses the portable FP32 tree as its starting point.
+
+Table~\ref{tab:ablation} shows a separate cumulative experiment on scenes 6 and 20, with 12 timing pairs each. Each row adds one change or a group of related changes. Computing shared action information once, capturing the encoder and combining the window products all reduced the median. The last two stages specialized the GPU kernels and reserved part of the L2 cache for model weights. Since each step depends on earlier ones, these measurements do not establish the speed of each change in isolation.
+
+\begin{table}[t]
+\caption{Cumulative strict-FP32 ablation. Each row includes the preceding changes. Timings pool 24 requests per stage.}
+\label{tab:ablation}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Configuration & p50 (ms)&p95 (ms)& Prior p50 / new\\\midrule
+Shared-prefix CUDA tree &153.18&154.64&1.000\by\\
+Shared conditioning &135.65&137.36&1.129\by\\
+Graphed image encoder &127.56&129.24&1.063\by\\
+Merged window products &118.01&119.05&1.081\by\\
+Tuned kernel stack &97.80&100.19&1.207\by\\
+27\,MiB L2 reservation (I45) &93.01&94.64&1.051\by\\\bottomrule
+\end{tabular}
+\end{table}
+
+Every adjacent step reduced both p50 and p95 on this workload. The smallest lower confidence bound for an adjacent speedup was 1.043, for the L2 reservation. The largest action discrepancy across stages was $4.30\times10^{-6}$. The largest discrepancy in the reported cost was $3.052\times10^{-5}$. Giving the two values separately matters because a cost and an action have different units.
+
+Profiling explains why subsequent work concentrated on matrix products. In an archived Nsight Systems trace of two I45 requests, matrix-multiplication kernels occupied 72.371\,ms per request, or 86.9\% of summed GPU kernel time. The trace classified 5,278 such kernels per request. The captured search replay spent only 1.3\% of its span idle. Eliminating a small host-side gap could still help, but the longer remaining opportunity was the arithmetic and memory traffic inside repeated products. The trace gives attribution within an instrumented run. We use the independent synchronized request timings for the headline speedups.
+
+\section{Results on the Public Implementation}
+\subsection{What replay changes}
+Both replay variants retain the public tree's 300 leaves, 30 elites, five steps and 30 rounds. They encode the observation and goal together in one CUDA Graph, then replay the search graph with new inputs. The FP32 version keeps full precision. The mixed version uses BF16 for most matrix operations while retaining FP32 for the action encoder, prediction head, costs and search updates.
+We also remove repeated work inside the search. When several paths share an action, we compute its effect on all six transformer layers once per node in that round. In the final window, two slots belong to the parent and one to the child. We project the parent and child rows together, giving the GPU larger matrix operations. Grouping the arithmetic differently can change rounding, which in turn can affect candidate rankings in later rounds.
+
+\subsection{Matched request latency}
+In the direct comparison on scene 12, compiled FP32 took 877.76\,ms and the public tree took 149.69\,ms. The FP32 and BF16 replay medians were 115.32 and 56.34\,ms, with p95 values of 117.09 and 58.37\,ms. Relative to compiled FP32, replay achieved $7.61\by$ in FP32 and $15.58\by$ in BF16 (Fig.~\ref{fig:strict}). Against the public tree, the respective speedups were $1.30\by$ and $2.66\by$, with 95\% paired intervals of $[1.29,1.34]$ and $[2.61,2.68]$. Switching the replay implementation from FP32 to BF16 gave $2.05\by$. On scenes 6 and 20, FP32 replay took 115.77 and 115.01\,ms, while BF16 took 57.19 and 56.79\,ms.
+\par The separate strict-FP32 run reduced median latency from 153.13 to 118.26\,ms on scene 12, 151.77 to 117.14\,ms on scene 6 and 152.99 to 118.07\,ms on scene 20. Replay was faster in all 90 pairs. Each scene showed a 22.8\% reduction, or about $1.30\by$. The speedup against compiled search was $7.62\by$ on all three scenes. A fresh process reproduced a $1.298\by$ speedup over the public tree on scene 12.
+\par To isolate conditioning reuse and merged projections, we also compared two BF16 planners on A. Both replayed the encoder. The two search changes reduced latency from 65.67 to 55.50\,ms on scene 12, a $1.183\by$ speedup with a 95\% interval of $[1.121,1.330]$.
+\subsection{Task outcomes}
+The public tree and FP32 replay succeeded on exactly the same 196 trials. The first successful command agreed on 195 of those trials. On episode 82 with seed 43, replay succeeded at command 48 instead of 50. The two median position errors were 21.85017 and 21.85018. Median angle errors agreed to six decimal places. Thus, identical success decisions can coexist with small trajectory differences.
+\par Mixed BF16 gained 15 successes and lost 11 against the public tree. Against eager FP32, it gained 32 and lost 30 (Table~\ref{tab:quality}). The confidence intervals for both replay variants against eager FP32 include zero and clear the $-7.5$ point margin. Earlier BF16 runs on A and B reached 206 and 202 successes, with 16 outcomes differing between them. We report the current run separately because these trials reuse the same initial states.
+\begin{table}[t]
+\caption{Paired PushT results on 288 trials per policy. The change and 95\% interval use percentage points. The original eager reference ran on a separate L4.}
+\label{tab:quality}\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrl@{}}\toprule
+Replay & Reference & Ref. & New & Gain/loss & Change [95\% CI]\\\midrule
+FP32 & Eager &198&196&28/30 &$-0.69$ [$-5.90,4.17$]\\
+FP32 & Public tree &196&196&0/0 &$0.00$ [$0.00,0.00$]\\
+BF16 & Eager &198&200&32/30 &$+0.69$ [$-4.51,5.56$]\\
+BF16 & Public tree &196&200&15/11 &$+1.39$ [$-1.74,4.51$]\\\bottomrule
+\end{tabular}
+\end{table}
+\subsection{What encoder replay adds}
+On B, we alternated between replaying the encoder graph and calling the encoder normally, keeping the search graph fixed. On scene 12 the median fell from 55.18 to 51.96\,ms. Its speedup interval $[0.991,1.220]$ includes one. On scenes 6 and 20 the intervals were $[1.003,1.231]$ and $[1.013,1.252]$. Across 576 planning calls, the two modes returned identical actions, standard deviations and costs. This test measures encoder replay alone. Figure~\ref{fig:strict} measures the full planners.
+\section{Deployment Trade-offs}
+\subsection{Startup and warm requests}
+In the direct comparison the first calls took 135.8\,s for the public tree, 206.3\,s for FP32 replay and 213.2\,s for BF16 replay. BF16 required an extra 77.3\,s on startup but saved 93.35\,ms per warm request. At those rates the difference would disappear after about 830 additional requests. With FP32 replay, the corresponding estimate is about 2,050 requests. The calculation assumes a resident planner and a workload like scene 12. \par Startup depends on the compiler cache. The separate FP32 experiment ran after the CUDA tests. Its first requests took 33.0\,s for the public tree and 74.9\,s for FP32 replay. The direct comparison started in a new container. We measured each configuration once per job in a fixed order, so these observations illustrate the range of setup costs. They cannot isolate the effect of caching.
+\subsection{Serving eight independent requests}
+We tested batching separately in the earlier strict-FP32 implementation. These runs used a planner called T29 on two development L4 instances. Each request had its own images, solver seed and distribution. We timed a batch against a compiled batch of the same size and compared each plan to its own single-request result with an absolute action tolerance of $10^{-5}$. Both public replay variants serve one request at a time.
+
+At eight requests on scene 12, batch latency fell from 7,166.20 to 590.59\,ms on one L4 and from 7,288.38 to 610.02\,ms on another. These are $12.134\by$ and $11.948\by$ speedups over the respective compiled batches. In separate sustained windows the optimized implementation completed 13.60 and 13.10 requests/s. A robot submitting one request cannot use the batch service time divided by eight as its response latency. All eight roots met the action tolerance on both cards. The largest discrepancies were $5.96\times10^{-7}$ and $2.38\times10^{-6}$, respectively.
+
+At 16 requests the optimized batch on the first development instance took 1,173.2\,ms versus 14,728.2\,ms for its compiled reference. Two roots, 9 and 11, exceeded the standard action tolerance on scene 12. The largest discrepancy was 0.04176. Another L4 passed on the same scene and seed against an independently materialized eager-tree reference. Device and reference implementation both changed in the latter experiment. The R16 controller equaled I45's 196 aggregate successes in the full evaluation, yet its success total cannot certify per-root numerical agreement. This is why we retain batch eight for the strict serving result.
+
+\subsection{Why we kept all 30 rounds}
+
+Reducing the round count can save more time than a kernel optimization. A 20-round BF16 policy took 48.87\,ms in a fixed-scene timing run. It reached 198/288 and passed on one L4, then reached 193/288 and failed on a second. A safe 30-round FP16 path took 65.49\,ms and failed its quality gate on both launches (193 and 192 successes). With the same checkpoint and seeds, seven success decisions for the 20-round BF16 policy differed between the two cards. A pass on a single launch would have led us to choose a different final planner.
+
+\section{FPGA Evidence and Its Limits}
+The FPGA work addresses the predictor's arithmetic and weight movement. The first engine replicated scaling and saturation logic across multiply--accumulate lanes. The revised design separates the multiply--accumulate array from a narrower, time-multiplexed elementwise unit. A second option packs two low-precision activations sharing a weight into one DSP multiplication. This reduces resource demand at the cost of narrower activations. We evaluated those two decisions separately.
+
+At 16 lanes, Yosys synthesis for the VU47P target gives 16,204 marginal lookup tables (LUTs) and 53 DSPs per candidate in the original design. The revised eight-bit-weight, 16-bit-activation configuration uses 3,990 LUTs and 24 DSPs. The dual-MAC variant with nine-bit activations uses 4,489 LUTs and 16 DSPs. The 3,990-LUT and 16-DSP figures belong to different configurations. On 12 held-out scenes, eight-bit weights with mantissa scaling and 16-bit activations gave 1.088\% relative $L_2$ error, compared with 1.424\% for power-of-two scaling. With nine-bit activations the measured error rose to 3.992\%.
+
+The independent five-step floating-point predictor matched its PyTorch reference to a maximum absolute difference of $4.04\times10^{-5}$. Verilator passed 15 bit- and cycle-level cases covering multiple candidates, stalls and dual-MAC arithmetic. A separate mutation test caught all 18 deliberately injected arithmetic faults. Those results test the arithmetic and cycle schedule. The achievable board clock, PCIe transfer cost, and board power require measurements on hardware. At an assumed 250\,MHz the 64-lane dual-MAC design projects a search time of 0.394\,s. We report it as a projection and exclude it from the measured GPU speedup figures. A matched physical comparison still requires place-and-route, verified clock, board execution, and transfers at the same predictor boundary.
+
+\section{Discussion}
+The largest latency reduction occurred between compiled flat search and the public tree. The tree evaluates 68\% fewer distinct nodes per round, and the captured graph reduces launch overhead. We can then measure the additional gains without changing the proposals. Strict FP32 replay saved about 35\,ms per warm request in the independent comparison. The BF16 result includes both reuse and a change in arithmetic. Its advantage depends on hardware support for lower-precision matrix products.
+\subsection{Limits of the comparison}
+The timing distribution covers three scenes and a single checkpoint. The task comparison uses 96 distinct starts, so three seeds per start do not give 288 independent initial states. In an earlier development check with 15 additional starts and two new seeds, a related BF16 planner and the strict reference each succeeded in 20 of 30 trials. The interval against strict spanned $[-16.67,16.67]$ percentage points. More distinct initial states would narrow uncertainty about generalization more directly than additional timing repeats.
+
+A controlled replay illustrates how a small arithmetic difference can change a plan. A four-root CPU test had produced an action error of 0.62064 against the matching single-root plan. In a fresh two-thread CPU run, the original implementations agreed to $1.19\times10^{-7}$. Feeding identical cost vectors into both solvers reproduced every candidate across all 30 rounds. We then exchanged the costs of two near-tied trajectories across the elite cutoff in round six and let subsequent rounds proceed normally. This intervention reproduced the archived maximum error at the same action coordinate. The original machine retained its final output only, so the swap demonstrates a sufficient explanation. Once one trajectory enters the elite set, the two optimizers can explore different parts of action space. This sensitivity makes task outcomes a necessary complement to numerical tolerances.
+\subsection{Choosing a planner}
+For applications that require strict FP32, replay preserved the public tree's success decisions while saving roughly a fifth of the time. For a service that permits mixed precision, BF16 roughly doubled warm speed again. The task-level comparison highlights a practical difference between those choices. Eleven trials that the public tree solved failed under BF16, even though BF16 solved more trials in total. If particular starts matter more than the cohort average, the choice should account for which trials changed.
+\par A useful follow-up would save the elite set and the gap between the last selected candidate and the first rejected candidate at each round. Replaying identical inputs across devices could then identify the first round where small cost differences change an action. That would help separate arithmetic sensitivity from differences in graph execution.
+\balance
+\section{Conclusion}
+The public FP32 tree and FP32 replay solved the same 196 of 288 trials. Reuse and encoder replay cut warm latency by 22.8\% in the strict-FP32 comparison. With mixed precision, the fastest planner took 56.34\,ms against 877.76\,ms for compiled search in the direct comparison. Both replay variants met the quality margin. We favor a resident planner for repeated requests and would next test startup under controlled cache conditions.
+
+\begin{thebibliography}{7}
+\bibitem{lewm} L. Maes, Q. Le Lidec, D. Scieur, Y. LeCun, and R. Balestriero, ``LeWorldModel: Stable end-to-end joint-embedding predictive architecture from pixels,'' arXiv:2603.19312, 2026. \href{https://arxiv.org/abs/2603.19312}{doi:10.48550/arXiv.2603.19312}.
+\bibitem{icem} C. Pinneri \emph{et al.}, ``Sample-efficient cross-entropy method for real-time planning,'' in \emph{Proc. Conf. Robot Learning}, PMLR, vol. 155, 2021, pp. 1049--1065. \href{https://proceedings.mlr.press/v155/pinneri21a.html}{Online proceedings}.
+\bibitem{torch} J. Ansel \emph{et al.}, ``PyTorch 2: Faster machine learning through dynamic Python bytecode transformation and graph compilation,'' in \emph{Proc. ASPLOS}, 2024. \href{https://doi.org/10.1145/3620665.3640366}{doi:10.1145/3620665.3640366}.
+\bibitem{cuda} NVIDIA, ``CUDA graphs,'' \emph{CUDA Programming Guide}, sec. 4.2. \href{https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html}{Online documentation}.
+\bibitem{flight} S. Zeng \emph{et al.}, ``FlightLLM: Efficient large language model inference with a complete mapping flow on FPGAs,'' in \emph{Proc. ACM/SIGDA Int. Symp. Field-Programmable Gate Arrays}, 2024. \href{https://doi.org/10.1145/3626202.3637562}{doi:10.1145/3626202.3637562}.
+
+\end{thebibliography}
+\end{document}

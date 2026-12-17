@@ -1,6 +1,6 @@
 # GPU Optimization for LeWorldModel Planning
 
-**Preliminary results, 22 November 2026.**
+[IEEE report](deliverables/Team25_HPML_Final_Report.pdf) · [Presentation](deliverables/Team25_HPML_Final_Presentation.pptx) · [L4 comparison](results/dashboard/) · [LaTeX source](deliverables/report/main.tex)
 
 ## Project goal
 
