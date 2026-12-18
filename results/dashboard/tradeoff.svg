@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" role="img" aria-label="Latency and task success" font-family="system-ui, sans-serif" font-size="13">
+<style>text{fill:#191919}.muted{fill:#666}.grid{stroke:#e3e3e3}.roof{stroke:#666}.dot{fill:#257de0}.ring{fill:none;stroke:#f47230;stroke-width:2.5}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.grid{stroke:#333}.roof{stroke:#9c9c9c}.dot{fill:#338ced}.ring{stroke:#e76624}}</style>
+<line class="grid" x1="70.0" x2="70.0" y1="16" y2="316"/><text class="muted" x="70.0" y="334" text-anchor="middle">10</text>
+<line class="grid" x1="380.0" x2="380.0" y1="16" y2="316"/><text class="muted" x="380.0" y="334" text-anchor="middle">100</text>
+<line class="grid" x1="690.0" x2="690.0" y1="16" y2="316"/><text class="muted" x="690.0" y="334" text-anchor="middle">1000</text>
+<line class="grid" x1="70" x2="690" y1="316.0" y2="316.0"/><text class="muted" x="62" y="320.0" text-anchor="end">180</text>
+<line class="grid" x1="70" x2="690" y1="256.0" y2="256.0"/><text class="muted" x="62" y="260.0" text-anchor="end">185</text>
+<line class="grid" x1="70" x2="690" y1="196.0" y2="196.0"/><text class="muted" x="62" y="200.0" text-anchor="end">190</text>
+<line class="grid" x1="70" x2="690" y1="136.0" y2="136.0"/><text class="muted" x="62" y="140.0" text-anchor="end">195</text>
+<line class="grid" x1="70" x2="690" y1="76.0" y2="76.0"/><text class="muted" x="62" y="80.0" text-anchor="end">200</text>
+<line class="grid" x1="70" x2="690" y1="16.0" y2="16.0"/><text class="muted" x="62" y="20.0" text-anchor="end">205</text>
+<text x="380.0" y="358" text-anchor="middle">Median latency per call in ms (log scale)</text><text transform="translate(16 166.0) rotate(-90)" text-anchor="middle">Task successes out of 288</text>
+<circle class="dot" cx="679.5" cy="100.0" r="6"><title>Eager baseline: 924.8, 198.00</title></circle><text x="669.5" y="104.0" text-anchor="end">Eager baseline</text>
+<circle class="ring" cx="371.6" cy="196.0" r="6"><title>Search tree, TF32 (fail): 93.9, 190.00</title></circle><text x="381.6" y="200.0" text-anchor="start">Search tree, TF32 (fail)</text>
+<circle class="ring" cx="323.0" cy="172.0" r="6"><title>Search tree, FP16 (fail): 65.5, 192.00</title></circle><text x="333.0" y="176.0" text-anchor="start">Search tree, FP16 (fail)</text>
+<circle class="dot" cx="332.3" cy="76.0" r="6"><title>BF16 search tree (pass): 70.2, 200.00</title></circle><text x="342.3" y="80.0" text-anchor="start">BF16 search tree (pass)</text>
+<circle class="ring" cx="283.6" cy="160.0" r="6"><title>BF16 search tree, 20 rounds (fail): 48.9, 193.00</title></circle><text x="273.6" y="164.0" text-anchor="end">BF16 search tree, 20 rounds (fail)</text>
+<circle class="dot" cx="370.4" cy="124.0" r="6"><title>Final, one call, FP32 (pass): 93.1, 196.00</title></circle><text x="380.4" y="128.0" text-anchor="start">Final, one call, FP32 (pass)</text>
+</svg>

@@ -1,0 +1,283 @@
+{
+  "results_dir": "/home/ubuntu/HPML-final-project/results/20261201T105951Z-g6_xlarge-cuda",
+  "inputs": [
+    "nsys_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27_cuda_api_sum.csv",
+    "nsys_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27_cuda_gpu_kern_sum.csv",
+    "nsys_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27_cuda_gpu_trace.csv",
+    "nsys_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27_nvtx_pushpop_trace.csv",
+    "nsys_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27_nvtx_sum.csv"
+  ],
+  "power_limited": null,
+  "components": {},
+  "nsys": {
+    "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27": {
+      "config": "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27",
+      "requests": 2,
+      "request_source": "nvtx request ranges",
+      "nvtx_available": true,
+      "trace_rows": 15218,
+      "categories": {
+        "gemm": {
+          "count_per_request": 5278.0,
+          "ms_per_request": 72.3707885,
+          "pct_of_gpu_time": 86.85335586303479,
+          "mean_kernel_us": 13.711782588101554,
+          "classification": "mixed/low-utilization"
+        },
+        "short_attention": {
+          "count_per_request": 0.0,
+          "ms_per_request": 0.0,
+          "pct_of_gpu_time": 0.0,
+          "mean_kernel_us": null,
+          "classification": "\u2014"
+        },
+        "topk_sort": {
+          "count_per_request": 60.0,
+          "ms_per_request": 0.424576,
+          "pct_of_gpu_time": 0.5095405367720135,
+          "mean_kernel_us": 7.076266666666666,
+          "classification": "mixed/low-utilization"
+        },
+        "reduction_norm": {
+          "count_per_request": 958.0,
+          "ms_per_request": 5.161006,
+          "pct_of_gpu_time": 6.193806921548986,
+          "mean_kernel_us": 5.387271398747391,
+          "classification": "mixed/low-utilization"
+        },
+        "pointwise": {
+          "count_per_request": 523.0,
+          "ms_per_request": 1.8287035,
+          "pct_of_gpu_time": 2.1946566998296175,
+          "mean_kernel_us": 3.4965650095602294,
+          "classification": "mixed/low-utilization"
+        },
+        "copy_memset": {
+          "count_per_request": 40.0,
+          "ms_per_request": 0.132832,
+          "pct_of_gpu_time": 0.15941383540402684,
+          "mean_kernel_us": 3.3208,
+          "classification": "sync/transfer-bound"
+        },
+        "other": {
+          "count_per_request": 750.0,
+          "ms_per_request": 3.4073585,
+          "pct_of_gpu_time": 4.089226143410562,
+          "mean_kernel_us": 4.543144666666667,
+          "classification": "mixed/low-utilization"
+        }
+      },
+      "gaps": {
+        "scope": "search_replay",
+        "ranges": 2,
+        "nvtx_range_ms": 82.456152,
+        "span_ms": 82.364177,
+        "kernel_sum_ms": 81.2797135,
+        "busy_ms": 81.2786415,
+        "idle_ms": 1.0855355,
+        "idle_share": 0.01317970432704014,
+        "kernels": 7411.0,
+        "mean_kernel_us": 10.91882234013971,
+        "mean_gap_us": 0.1458465000671772,
+        "share_gaps_over_5us": 0.00013435442697836894
+      },
+      "amdahl_top_category": {
+        "component": "gemm",
+        "share": 0.868533558630348,
+        "ceiling_x": 7.606503907626437
+      }
+    }
+  },
+  "stages": {},
+  "top_kernels": {
+    "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27": [
+      {
+        "name": "ampere_sgemm_128x64_tn",
+        "category": "gemm",
+        "calls_per_request": 522.0,
+        "ms_per_request": 18.9662425,
+        "pct_of_kernel_time": 22.7980381508859,
+        "mean_us": 36.333797892720305,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "ampere_sgemm_64x64_tn",
+        "category": "gemm",
+        "calls_per_request": 390.0,
+        "ms_per_request": 11.2763445,
+        "pct_of_kernel_time": 13.554531537468868,
+        "mean_us": 28.913703846153847,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "void <unnamed>::narrow_linear_async_kernel<(int)64, (int)64, (int)32, (int)4, (int)4, (int)4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+        "category": "gemm",
+        "calls_per_request": 660.0,
+        "ms_per_request": 7.4008915,
+        "pct_of_kernel_time": 8.896111434174015,
+        "mean_us": 11.21347196969697,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "ampere_sgemm_128x128_tn",
+        "category": "gemm",
+        "calls_per_request": 90.0,
+        "ms_per_request": 5.5987655,
+        "pct_of_kernel_time": 6.729897578124068,
+        "mean_us": 62.20850555555556,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "void <unnamed>::narrow_linear_kernel<(int)32, (int)16, (int)64, (int)2, (int)2>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+        "category": "gemm",
+        "calls_per_request": 540.0,
+        "ms_per_request": 5.019357,
+        "pct_of_kernel_time": 6.033429783412091,
+        "mean_us": 9.295105555555557,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "void <unnamed>::narrow_linear_async_kernel<(int)32, (int)64, (int)32, (int)4, (int)4, (int)3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+        "category": "gemm",
+        "calls_per_request": 780.0,
+        "ms_per_request": 4.9425575,
+        "pct_of_kernel_time": 5.94111429546191,
+        "mean_us": 6.3366121794871795,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "void <unnamed>::narrow_linear_kernel<(int)64, (int)64, (int)32, (int)4, (int)4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+        "category": "gemm",
+        "calls_per_request": 150.0,
+        "ms_per_request": 3.417598,
+        "pct_of_kernel_time": 4.108063554939327,
+        "mean_us": 22.783986666666667,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "ampere_sgemm_64x32_sliced1x4_tn",
+        "category": "gemm",
+        "calls_per_request": 271.0,
+        "ms_per_request": 3.3738055,
+        "pct_of_kernel_time": 4.055423550693749,
+        "mean_us": 12.449466789667897,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "void <unnamed>::narrow_linear_kernel<(int)64, (int)64, (int)16, (int)4, (int)8>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+        "category": "gemm",
+        "calls_per_request": 150.0,
+        "ms_per_request": 3.1963195,
+        "pct_of_kernel_time": 3.842079626653542,
+        "mean_us": 21.308796666666666,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "void <unnamed>::narrow_linear_async_kernel<(int)64, (int)64, (int)16, (int)4, (int)8, (int)3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+        "category": "gemm",
+        "calls_per_request": 150.0,
+        "ms_per_request": 1.743471,
+        "pct_of_kernel_time": 2.0957086451342795,
+        "mean_us": 11.62314,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "_split_attention_kernel",
+        "category": "other",
+        "calls_per_request": 390.0,
+        "ms_per_request": 1.523247,
+        "pct_of_kernel_time": 1.8309922600231698,
+        "mean_us": 3.9057615384615385,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "ampere_sgemm_32x32_sliced1x4_tn",
+        "category": "gemm",
+        "calls_per_request": 120.0,
+        "ms_per_request": 1.3963675,
+        "pct_of_kernel_time": 1.6784789890594918,
+        "mean_us": 11.636395833333333,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "void <unnamed>::narrow_linear_async_kernel<(int)64, (int)64, (int)32, (int)4, (int)4, (int)3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+        "category": "gemm",
+        "calls_per_request": 210.0,
+        "ms_per_request": 1.154143,
+        "pct_of_kernel_time": 1.3873172899470154,
+        "mean_us": 5.495919047619048,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "_merged_attention_kernel",
+        "category": "other",
+        "calls_per_request": 150.0,
+        "ms_per_request": 1.124208,
+        "pct_of_kernel_time": 1.3513344498010682,
+        "mean_us": 7.49472,
+        "ncu_match": null,
+        "ncu": null
+      },
+      {
+        "name": "triton_poi_fused_gelu_lt_linear_partials_64",
+        "category": "pointwise",
+        "calls_per_request": 150.0,
+        "ms_per_request": 0.7785435,
+        "pct_of_kernel_time": 0.9358345183619916,
+        "mean_us": 5.19029,
+        "ncu_match": null,
+        "ncu": null
+      }
+    ]
+  },
+  "ncu_configs": [],
+  "ncu_round": {},
+  "ncu_by_category": {},
+  "device_state": null,
+  "cpu": null,
+  "rules": [
+    {
+      "label": "power/clock-limited",
+      "rule": "mean board power >= 68 W or nvidia-smi clock reasons show a power cap (0x4 SW power cap or 0x80 HW power brake). Device state is sampled over the whole components run, so this is applied only to rows with >= 10% of the time."
+    },
+    {
+      "label": "latency/launch-bound",
+      "rule": "idle share of the graph-replay span > 25%, or mean kernel duration < 10 us with SM throughput < 40% (ncu)."
+    },
+    {
+      "label": "memory-bandwidth-bound",
+      "rule": "DRAM throughput >= 60% of peak (ncu, duration-weighted)."
+    },
+    {
+      "label": "compute-bound",
+      "rule": "SM throughput >= 60% of peak (ncu, duration-weighted). For stages-mode rows, achieved dense FP32 TFLOP/s >= 60% of the 30.3 TFLOPS peak is used as the proxy."
+    },
+    {
+      "label": "CPU/host-bound",
+      "rule": "host-minus-GPU time > 20% of the stage host time."
+    },
+    {
+      "label": "sync/transfer-bound",
+      "rule": "h2d / d2h request stages and the copy_memset kernel category (copies by definition)."
+    },
+    {
+      "label": "mixed/low-utilization",
+      "rule": "none of the above."
+    }
+  ],
+  "fp32_peak_tflops": 30.3,
+  "power_limit_w": 68.0
+}

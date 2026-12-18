@@ -1,94 +1,173 @@
-# PushT on NVIDIA L4
+# TreeCEM results dashboard
 
-## Direct comparison on one L4, December 16
+Open [`index.html`](index.html) in a browser for the full page. The same numbers are below.
+Rebuild it with `python src/build_dashboard.py` from the repository root.
 
-![Warm request speedups over compiled FP32, scene 12](matched_l4.png)
+| Result | Detail |
+| --- | --- |
+| 9.7× faster | One call: 901 ms to 93 ms |
+| 12.1× more calls/s | Batch of 8: 1.12 to 13.55 calls per second |
+| 12× less energy | 62.9 J to 5.2 J per call |
+| 196 vs 198 | Task successes out of 288, final vs baseline |
 
-| Scene 12 | Role | Warm median | p95 | vs. compiled | vs. public tree | Plans/s | First call |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Compiled FP32 | Baseline | 877.76 ms | 891.28 ms | 1.00× | 0.17× | 1.14 | 88.0 s |
-| Public FP32 tree | Reference | 149.69 ms | 152.49 ms | 5.86× | 1.00× | 6.70 | 135.8 s |
-| FP32 replay | Optimized | 115.32 ms | 117.09 ms | 7.61× | 1.30× | 8.76 | 206.3 s |
-| BF16 replay | Optimized | 56.34 ms | 58.37 ms | 15.58× | 2.66× | 17.77 | 213.2 s |
+## 1. Run setup
 
-The paired 95% interval for BF16 vs. compiled FP32 was 15.30–15.73×.
-On the other two scenes the median ratios were 15.43× and 15.47×.
-Each first call is a single observation. We excluded it from the warm statistics.
-Plans/s divides 30 serial requests by their summed warm time. This measures one request at a time.
-The December 16 GPU snapshots cover only the start and end of the job. The utilization and memory peaks below belong to December 14.
+Every run uses these settings.
 
-### Check the numbers
+| Setting | Value |
+| --- | --- |
+| Model | Pretrained LeWorldModel for PushT (quentinll/lewm-pusht), weights unchanged |
+| Task | Plan robot pushing actions from two images (current view and goal) |
+| Search | Cross-entropy method, 300 plans per round, 30 rounds, 5 steps ahead, keep best 30 |
+| Test set | 96 fixed start states, 3 seeds each, 288 episodes |
+| GPU | NVIDIA L4 24 GB, 72 W power limit |
+| Software | PyTorch 2.8.0, CUDA 12.8, Python 3.11 |
+| Precision | FP32 with TF32 off, unless a row says BF16 |
+| Baseline | Original planner compiled with torch.compile, FP32, 901 ms per call. All speedups use it. The eager (not compiled) planner, about 925 ms, is the reference only in the precision tests. |
+| Timing | Whole call: images to GPU, full search, plan back to CPU. Warm-up calls first, then the median. |
 
-Run `python scripts/verify_report.py` from the root with NumPy installed.
-The [measurement archive](measurements.zip) contains the following evidence.
+## 2. Runs
 
-- `matched.json` includes 450 measurements across five configurations, three scenes and 30 shuffled sets. It includes the eager control and GPU snapshots before and after the run.
-- `quality.json` and `eager.json` contain the outcomes for 96 starts and three seeds per start. The eager control ran separately. For task success we resample all three seeds together. For latency we resample paired timings within a scene.
-- `source_sha256.json` records the tested Python sources. The quality job ran with local changes on 98d2512. Its six Python files match 6420bf9. The five-way timing job ran from a clean checkout.
-- `nvtx.csv` records the earlier Nsight Systems profile. Search used 846.4 of 861.0 ms on average. These instrumented requests locate the bottleneck. The table uses separate warm measurements.
-- `fpga.json` summarizes the separate predictor study. Resource pairs give marginal LUTs and DSPs per candidate. The 64-lane estimate divides 98,409,480 simulated cycles by an assumed 250 MHz. We did not measure board performance.
+Each row is one configuration measured on the same L4. The tag column marks baseline and optimized runs. Speedup compares each row with the baseline of the same kind.
 
-### Run on a GPU
+| Run | Tag | Precision | Workload | Result (median) | Speedup | Name in code | Data |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Compiled baseline | baseline | FP32 | One call | 901.1 ms | 1.0× | `baseline_compiled` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Cached + CUDA Graph | optimized | FP32 | One call | 354.1 ms | 2.5× | `optimized_cuda` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Search tree | optimized | FP32 | One call | 154.8 ms | 5.8× | `optimized_tree_cuda` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Final, one call | optimized | FP32 | One call | 93.1 ms | 9.7× | `fp32_best_latency` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Compiled baseline, batch | baseline | FP32 | Batch of 8 | 1.12 calls/s | 1.0× | `baseline_compiled_batched` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Final, batch | optimized | FP32 | Batch of 8 | 13.55 calls/s | 12.1× | `fp32_best_throughput` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| BF16 search tree | baseline | BF16 | One call | 65.9 ms | 1.0× | `optimized_tree_bf16_safe` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| BF16 search tree, optimized | optimized | BF16 | One call | 56.7 ms | 1.16× | `optimized_tree_bf16_safe_hoist_merge` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
 
-We timed the four planners above and the eager control together at [6420bf9](https://github.com/Samarth2709/hpml-lewm-cuda/commit/6420bf9). Each scene used seed 47, three warm-ups and 30 shuffled sets. The compiled flat search is the timing baseline. The public tree is the FP32 planner from [main at 98d2512](https://github.com/Samarth2709/hpml-lewm-cuda/commit/98d2512).
+## 3. Report comparison on one L4
 
-On scene 12, FP32 replay ran **1.30×** as fast as the public tree. BF16 replay ran **2.66×** as fast. The first requests took 135.8, 206.3 and 213.2 seconds for the public tree, FP32 replay and BF16 replay, respectively.
+The main comparison in the report. One process timed these planners together on one L4 on December 16 (scene 12, 30 shuffled sets). It uses the short planner in the repository root. The <a href="matched_l4.md">notes</a> have the commands, the other two scenes and the task results.
 
-The latest PushT evaluation paired 96 starts with three seeds each. Both FP32 trees solved the same 196 trials. BF16 replay solved 200, gaining 15 and losing 11 against the public tree. Relative to eager FP32 (198), its 95% interval was −4.51 to +5.56 percentage points, above the −7.5 point limit.
+| Planner | Median | 95th percentile | Against compiled baseline | Against search tree | First call | Name in code |
+| --- | --- | --- | --- | --- | --- | --- |
+| Eager baseline | 911.8 ms | 929.1 ms | 0.96× | 0.16× | 1 s | `baseline` |
+| Compiled baseline | 877.8 ms | 891.3 ms | 1.00× | 0.17× | 88 s | `baseline_compiled` |
+| Search tree | 149.7 ms | 152.5 ms | 5.86× | 1.00× | 136 s | `optimized_tree_cuda` |
+| Search tree with shared work, FP32 | 115.3 ms | 117.1 ms | 7.61× | 1.30× | 206 s | `optimized_tree_fp32_replay` |
+| BF16 search tree, optimized | 56.3 ms | 58.4 ms | 15.58× | 2.66× | 213 s | `optimized_tree_bf16_safe_hoist_merge` |
 
-[Warm medians, p95 times, paired 95% intervals and first calls](matched_l4.csv) for scenes 12, 6 and 20 include the additional eager control.
+## 4. Latency of one planning call
 
-```bash
-python experiments.py benchmark --device cuda --scenes 12 6 20 --seed 47 --warmups 3 --repeats 30 \
-    --configs baseline baseline_compiled optimized_tree_cuda optimized_tree_fp32_replay optimized_tree_bf16_safe_hoist_merge \
-    --output runs/comparison/benchmark.json
-python experiments.py evaluate --device cuda --set eval96 \
-    --policies baseline --output runs/comparison/eager.json
-python experiments.py evaluate --device cuda --set eval96 \
-    --policies optimized_tree_cuda optimized_tree_fp32_replay optimized_tree_bf16_safe_hoist_merge \
-    --output runs/comparison/eval96.json
-```
+Lower is better. The final version is 9.7× faster than the compiled baseline.
 
-These commands mirror the two archived quality jobs. For an automatic comparison against eager FP32 in one job, put `baseline` first in the list of policies.
+![Latency of one planning call](latency.svg)
 
-## Separate FP32 comparison, December 16
+## 5. Latency after each change
 
-We tested [public main at 98d2512](https://github.com/Samarth2709/hpml-lewm-cuda/commit/98d2512) with PyTorch 2.8.0 and CUDA 12.8. TF32 was off.
-Each request used 300 candidates and 30 rounds. Each scene used seed 47, three warm-ups
-and 30 paired timings in shuffled order. The table shows warm medians and speedup over
-the public tree with paired 95% bootstrap intervals.
+This project only speeds up inference, so there are no training or validation curves. This chart shows the same idea for our work: latency after each change we kept, measured again on one L4. Each row includes the changes above it.
 
-| Scene | Compiled FP32 | Public tree | Replay | Tree / replay |
-|---|---:|---:|---:|---:|
-| 12 | 900.91 ms | 153.13 ms | 118.26 ms | 1.295× [1.289, 1.301] |
-| 6 | 893.00 ms | 151.77 ms | 117.14 ms | 1.296× [1.292, 1.302] |
-| 20 | 899.69 ms | 152.99 ms | 118.07 ms | 1.296× [1.290, 1.300] |
+![Latency after each change](steps.svg)
 
-Replay won all 90 pairs. A second 30-pair run on scene 12 measured 1.298×.
-The first call on scene 12 took 74.9 s with replay and 33.0 s with the public tree.
-Both trees succeeded on the same 196 of 288 PushT trials.
-On task 82, seed 43, replay first succeeded at step 48 instead of 50. All other first-success
-steps matched. Median position and angle errors agreed to four decimal places.
+| Step | Median | 95th percentile |
+| --- | --- | --- |
+| Search tree | 153.2 ms | 154.6 ms |
+| + shared conditioning | 135.7 ms | 137.4 ms |
+| + graphed image encoder | 127.6 ms | 129.2 ms |
+| + merged window products | 118.0 ms | 119.1 ms |
+| + tuned matrix kernels | 97.8 ms | 100.2 ms |
+| + 27 MB of weights pinned in L2 | 93.0 ms | 94.6 ms |
 
-Eager FP32 scored 198/288 in a separate L4 run. Replay’s paired difference was
-−0.69 points (95% interval −5.90 to +4.17), within the 7.5-point margin.
-[Reproduce the comparison](../../README.md#optional-tree-replay).
+## 6. Where the GPU time goes
 
-## Mixed precision, December 14
+From Nsight Systems traces of one planning call. In the baseline, one attention kernel took 60% of the time because every round recomputed the same early steps for all 300 plans. The search tree removed that repeated work. The rest is thousands of small matrix multiplies, which became the target of the later changes.
 
-PyTorch 2.8.0, CUDA 12.8, one request, 300 candidates and 30 rounds.
-Scene 12, seed 47, three warm-ups and 20 interleaved timings per planner.
+![Where the GPU time goes](profile.svg)
 
-| Planner | Median (ms) | p95 (ms) | vs compiled | Successes / 288 |
-|---|---:|---:|---:|---:|
-| Eager FP32 | 924.57 | 935.41 | 0.95× | 198 |
-| Compiled FP32 | 877.42 | 890.45 | 1.00× | — |
-| FP32 tree | 150.92 | 153.10 | 5.81× | 196 |
-| BF16 tree | 65.67 | 68.58 | 13.36× | 200 |
-| BF16 with conditioning reuse and merged projections | 55.50 | 58.56 | 15.81× | 206 |
+| Version | GPU time per call | Kernels per call | Average kernel | GPU idle | Data |
+| --- | --- | --- | --- | --- | --- |
+| Compiled baseline | 846.4 ms | 6,047 | 67.3 µs | 0.4% | [raw data](../../results/profiles/before_baseline_and_tree/bottleneck_table.json) |
+| Search tree | 132.7 ms | 5,480 | 7.6 µs | 2.3% | [raw data](../../results/profiles/before_baseline_and_tree/bottleneck_table.json) |
+| Final, one call | 83.3 ms | 3,706 | 10.9 µs | 1.3% | [raw data](../../results/profiles/after_final_latency/bottleneck_table.json) |
 
-Across scenes 12, 6 and 20, the combined planner ran 2.64–2.72× faster than the FP32 tree and 1.17–1.19× faster than the BF16 tree. Both BF16 planners replay the encoder. The combined planner took 70.9 s on its first call versus 24.7 s for the FP32 tree. Its warm median corresponds to 18.0 sequential requests/s.
+## 7. Top five kernels
 
-On 96 episodes with three seeds each, the combined planner gained 35 successes and lost 27 against eager FP32. The paired 95% interval was −2.78 to +8.33 percentage points, above the −7.5 point lower limit. A second L4 instance scored 202/288. We evaluated the compiled baseline for timing only.
+The five kernels with the most GPU time in one planning call, before and after, from the Nsight Systems kernel summary. Before, one attention kernel (fmha) took 60% of the time. After, the time is spread over many small matrix multiplies, including our own narrow kernels.
 
-During the first December 14 job, including setup and tests, Cloud Monitoring sampled peaks of 100% GPU utilization and 1.28 GiB GPU memory.
+| Version | Kernel | Runs per planning call | Average time | Total per call | Share of GPU time |
+| --- | --- | --- | --- | --- | --- |
+| Compiled baseline | `fmha_cutlassF_f32_aligned_64x64_rf_sm80` | 924 | 549.4 µs | 507.6 ms | 60% |
+| Compiled baseline | `ampere_sgemm_128x32_tn` | 2,072 | 59.1 µs | 122.5 ms | 14% |
+| Compiled baseline | `ampere_sgemm_64x64_tn` | 1,650 | 53.8 µs | 88.7 ms | 10% |
+| Compiled baseline | `ampere_sgemm_128x64_tn` | 750 | 93.5 µs | 70.1 ms | 8% |
+| Compiled baseline | `ampere_sgemm_32x128_tn` | 390 | 23.5 µs | 9.2 ms | 1% |
+| Final, one call | `ampere_sgemm_128x64_tn` | 522 | 36.3 µs | 19.0 ms | 23% |
+| Final, one call | `ampere_sgemm_64x64_tn` | 390 | 28.9 µs | 11.3 ms | 14% |
+| Final, one call | `narrow_linear_async_kernel (our kernel)` | 660 | 11.2 µs | 7.4 ms | 9% |
+| Final, one call | `ampere_sgemm_128x128_tn` | 90 | 62.2 µs | 5.6 ms | 7% |
+| Final, one call | `narrow_linear_kernel (our kernel)` | 540 | 9.3 µs | 5.0 ms | 6% |
+
+## 8. Roofline
+
+From Nsight Compute on one round of the search tree (548 kernels). The line shows the most the L4 can do: 300 GB/s from memory and 30.3 TFLOP/s in FP32. Every kernel type reaches only about half of the memory limit and a small part of the compute limit. The kernels are short (about 9 µs) and fill only about a quarter of the GPU, so fixed costs per kernel hold them back. This is why the later changes tuned each small matrix multiply and kept weights in L2. Nsight Compute times each kernel alone, so treat the rates as approximate. We have no such counters for the final version.
+
+![Roofline](roofline.svg)
+
+| Kernel type | Kernels | TFLOP/s | DRAM GB/s | FLOPs per byte | SM busy | Occupancy |
+| --- | --- | --- | --- | --- | --- | --- |
+| Norm | 113 | 0.17 | 139 | 1.2 | 8% | 24% |
+| Elementwise | 151 | 0.41 | 155 | 2.6 | 9% | 30% |
+| Matrix multiply | 282 | 4.78 | 134 | 35.7 | 32% | 27% |
+| Whole round | 548 | 3.60 | 137 | 26.2 | 25% | 27% |
+
+## 9. Throughput by batch size
+
+Higher is better. We ran batches of 8 and 16 planning calls at once. Batch size is in brackets.
+
+![Throughput by batch size](sweep.svg)
+
+## 10. GPU system metrics
+
+Measured with nvidia-smi about ten times a second while each version ran nonstop with batches of 8. The GPU is busy in both cases. The optimized version does about 12 times more work in the same time and power, so energy per call drops.
+
+| Metric | Compiled baseline, batch | Final, batch |
+| --- | --- | --- |
+| Calls per second | 1.11 | 13.60 |
+| GPU utilization (mean) | 96% | 99% |
+| GPU memory, peak allocated | 531 MiB | 505 MiB |
+| Board power (mean) | 70 W | 71 W |
+| Energy per call | 62.9 J | 5.2 J |
+
+## 11. Task success
+
+Speed only counts if the robot still solves the task. Each version ran the same 288 PushT episodes. We set the rule before testing: the 95% interval of the difference must stay above -7.5 points. Letters name separate L4 machines, as in the report.
+
+| Version | L4 | Baseline successes | Optimized successes | Difference (points) | 95% interval | Within margin |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cached + CUDA Graph | B | 198 (Eager baseline) | 198 | +0.0 | +0.0 to +0.0 | yes |
+| Final, one call | B | 198 (Eager baseline) | 196 | -0.7 | -5.9 to +4.2 | yes |
+| Final, one call | D | 198 (Eager baseline) | 196 | -0.7 | -5.9 to +4.2 | yes |
+| Final, batch of 16 | D | 198 (Eager baseline) | 196 | -0.7 | -5.9 to +4.2 | yes |
+| BF16 search tree, optimized | N | 198 (BF16 search tree) | 205 | +2.4 | -0.7 to +5.9 | yes |
+| BF16 search tree, optimized | I | 199 (BF16 search tree) | 200 | +0.3 | -2.8 to +3.5 | yes |
+
+## 12. Speed and task success together
+
+Lower precision and fewer search rounds make a call faster, but the robot may solve fewer episodes. Each point is one version. Further left is faster. Higher is better. Filled points kept task success within the margin (the 95% interval of the change stays above -7.5 points). Hollow points failed it. Points are from L4 E, except the final FP32 version, which is from L4 B. TF32, FP16 and 20 rounds lost too many episodes. BF16 with 30 rounds kept task success. The table timings come from a separate one-scene run, so they differ a little from the runs table.
+
+![Speed and task success together](tradeoff.svg)
+
+| Version | Rounds | Median latency | Successes on L4 A | Successes on L4 E |
+| --- | --- | --- | --- | --- |
+| Eager baseline | 30 | 924.8 ms | 198/288 reference | 198/288 reference |
+| Search tree, FP32 | 30 | 143.9 ms | not tested | not tested |
+| Search tree, TF32 | 30 | 93.9 ms | not tested | 190/288 fail |
+| Search tree, FP16 | 30 | 65.5 ms | 193/288 fail | 192/288 fail |
+| BF16 search tree | 30 | 70.2 ms | not tested | 200/288 pass |
+| BF16 search tree, 20 rounds | 20 | 48.9 ms | 198/288 pass | 193/288 fail |
+
+## 13. Other hardware
+
+Smaller checks that the main ideas carry over to other GPUs. These use one scene and are not part of the headline results.
+
+| GPU | Precision | Before | Time | After | Time | Speedup | Data |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| NVIDIA RTX 3060 | FP32 | Eager baseline | 1,687 ms | Search tree with CUDA Graph | 273 ms | 6.2× | [raw data](../../results/other_gpus/rtx3060/bench_rtx3060_cuda.json) |
+| Apple M3 Pro | FP32 | Eager baseline | 1,608 ms | Search tree | 500 ms | 3.2× | [raw data](../../results/other_gpus/m3_pro/bench_m3pro_mps.json) |
+| Intel Arc 140V | BF16 | BF16 search tree, optimized | 2,422 ms | Same, whole call replayed as one graph | 474 ms | 5.1× | [raw data](../../results/bf16_graph_2026_12_13/arc_summary.json) |

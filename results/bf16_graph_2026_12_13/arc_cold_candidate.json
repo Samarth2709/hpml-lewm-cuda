@@ -1,0 +1,19 @@
+{
+  "mode": "cold-candidate",
+  "device": "Intel(R) Arc(TM) 140V GPU (8GB)",
+  "torch": "2.14.0+xpu",
+  "backend": "xpu",
+  "parent": "optimized_tree_bf16_safe_hoist_merge",
+  "candidate": "optimized_tree_bf16_safe_hoist_merge_xpu_graph",
+  "complete": true,
+  "source_sha256": {
+    "lewm/benchmark.py": "5f3ef1f26ee9fdee577b179731809af4747ddfe845760da70d0e3e0646e25499",
+    "lewm/precision_track.py": "8f79521e3891047d6871e3fe2c9db82f7e8d793c581ee3c3008f250beb6e8e5b",
+    "lewm/bf16_replay.py": "9f135869735d03fa440a0ad1e5e899cc94905e082a764179e17dffd68a96369d",
+    "lewm/evaluate.py": "bebb6bb5a53bb5a19adb638342b6d90625f817f1221ba6a6fd5837ce2f938ff7",
+    "lewm/fast_rollout.py": "67f49d40daa9aabe541103e194265e98170e0c626bc80c36bdb924287b71d2c3"
+  },
+  "policy": "optimized_tree_bf16_safe_hoist_merge_xpu_graph",
+  "first_call_ms": 4338.4292,
+  "plan_sha256": "829b72700e185770dfbe1b3a838ce3be810ee62c591d8a0eea6ef96a26356510"
+}

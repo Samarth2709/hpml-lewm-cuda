@@ -1,0 +1,212 @@
+{
+  "mode": "timing",
+  "trial": 1,
+  "parent": "optimized_tree_bf16_safe_hoist_merge_xpu_graph",
+  "candidate": "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused",
+  "complete": true,
+  "torch": "2.14.0+xpu",
+  "triton": "3.8.0",
+  "device": "Intel(R) Arc(TM) 140V GPU (8GB)",
+  "source_sha256": {
+    "lewm/benchmark.py": "eed3b37208c274404ea837d2f8a9851bd2f4a724f36fcf27bd94cb31408c97a8",
+    "lewm/bf16_replay.py": "7155ac10c5047706da15e7347d9725151bca0fa312ee5297e5c30f222f9727fc",
+    "lewm/bf16_xpu_fused.py": "709436759cba5b92ed509080d5bfc9da0e6300c9d5cadc4c049eee1cfcd4c7a1",
+    "lewm/precision_track.py": "780a742d2b73eae649bf0b24c69f837a0a84159b4ed975a7b82576628eed2712",
+    "lewm/optimized.py": "e79d7f7df0242f9918e9397988dee49d006202464a5b8378914477049def0c85",
+    "lewm/fast_rollout.py": "e7253dd6a2e9c49af0d4128032fab0e994d6bf0fddc5f690d8150b65874c26f9",
+    "lewm/model.py": "a6710e09c233a3ba3c4154e91aec9af6d8d408f5a3984b5e80fb337cd897389e",
+    "lewm/evaluate.py": "bebb6bb5a53bb5a19adb638342b6d90625f817f1221ba6a6fd5837ce2f938ff7",
+    "tools/verify_bf16_graph.py": "6cf9c1cd0871b22f2570afe3e00c749ee9d0c6367711138eb832b312f8169dd1",
+    "tools/verify_bf16_fused.py": "7ae09b8a1c9df2eebe0ff6b8d500948a88f126a1000dff2b48419fed0b92e98e"
+  },
+  "warmups": 3,
+  "repeats": 25,
+  "scenes": {
+    "12": {
+      "seed": 47,
+      "plan_sha256": "829b72700e185770dfbe1b3a838ce3be810ee62c591d8a0eea6ef96a26356510",
+      "request": {
+        "raw_ms": {
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph": [488.8701, 496.5572, 482.5287, 482.1145, 483.5888, 488.6626, 481.6831, 483.3675, 479.4741, 482.3737, 481.1422, 479.6855, 482.5398, 483.3078, 482.8965, 482.7046, 481.9844, 483.5373, 483.7353, 489.3601, 467.3943, 460.5639, 481.5993, 497.5505, 472.0161],
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused": [292.1453, 302.3419, 295.0964, 292.9844, 293.3196, 298.2332, 295.4767, 292.7302, 293.4531, 293.2872, 293.2144, 292.536, 293.0441, 296.5878, 293.6497, 293.8672, 292.4723, 294.1731, 293.2085, 304.1223, 282.2612, 280.1804, 282.7106, 300.0389, 281.2997]
+        },
+        "orders": [
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"]
+        ],
+        "summary": {
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph": {
+            "n": 25,
+            "median_ms": 482.5398,
+            "median_ci_ms": [481.6831, 483.5373],
+            "p95_ms": 495.11778,
+            "iqr_ms": 1.989499999999964,
+            "mean_ms": 482.3695160000001,
+            "min_ms": 460.5639,
+            "max_ms": 497.5505
+          },
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused": {
+            "n": 25,
+            "median_ms": 293.2872,
+            "median_ci_ms": [292.7302, 294.1731],
+            "p95_ms": 301.8813,
+            "iqr_ms": 2.5604000000000156,
+            "mean_ms": 292.897368,
+            "min_ms": 280.1804,
+            "max_ms": 304.1223
+          }
+        },
+        "speedups": {
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused": {"ratio": 1.6452808032536028, "ci": [1.6419957722399776, 1.6485453184338106], "confidence": 0.95, "resamples": 10000}
+        }
+      }
+    },
+    "6": {
+      "seed": 42,
+      "plan_sha256": "2d329ad066c7efc3cd548631f6f51d1783e5a2f55c63d0a7b5093fc3e9078c7d",
+      "request": {
+        "raw_ms": {
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph": [461.2279, 503.5779, 486.682, 488.3418, 488.1515, 498.5061, 486.6546, 485.5947, 492.3067, 466.9629, 473.5133, 493.5965, 494.766, 462.495, 461.3654, 461.6925, 459.6281, 480.6499, 465.5739, 463.054, 501.8144, 468.414, 461.3639, 488.9809, 495.9234],
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused": [282.175, 281.6571, 295.8227, 294.1767, 303.123, 298.4478, 293.7848, 294.9799, 302.2935, 286.0484, 306.8434, 293.3157, 302.77, 281.3015, 282.2188, 282.3886, 281.6263, 302.6251, 291.4867, 281.1094, 281.4669, 282.6097, 280.1157, 281.3229, 293.3763]
+        },
+        "orders": [
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"]
+        ],
+        "summary": {
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph": {
+            "n": 25,
+            "median_ms": 485.5947,
+            "median_ci_ms": [465.5739, 488.9809],
+            "p95_ms": 501.15274,
+            "iqr_ms": 29.252700000000004,
+            "mean_ms": 479.633492,
+            "min_ms": 459.6281,
+            "max_ms": 503.5779
+          },
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused": {
+            "n": 25,
+            "median_ms": 291.4867,
+            "median_ci_ms": [282.175, 294.9799],
+            "p95_ms": 303.0524,
+            "iqr_ms": 14.165599999999984,
+            "mean_ms": 290.283436,
+            "min_ms": 280.1157,
+            "max_ms": 306.8434
+          }
+        },
+        "speedups": {
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused": {"ratio": 1.6659240370143817, "ci": [1.61176922699881, 1.7272991691367992], "confidence": 0.95, "resamples": 10000}
+        }
+      }
+    },
+    "20": {
+      "seed": 44,
+      "plan_sha256": "3a02852d5be948979446bac23cc002adf71b165eee5dd103d5d7eef48a2b4efb",
+      "request": {
+        "raw_ms": {
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph": [459.779, 458.0569, 458.4963, 458.1483, 458.8395, 456.6855, 457.2507, 457.2271, 455.6725, 456.3629, 457.4313, 456.4214, 457.3832, 457.1065, 493.3362, 459.8252, 466.4123, 502.4454, 480.8329, 467.7526, 480.3462, 460.7029, 460.597, 461.9779, 461.4183],
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused": [280.3736, 281.9363, 279.9854, 280.4948, 280.275, 282.0227, 280.8977, 281.6799, 281.576, 280.5305, 281.793, 280.3463, 282.7389, 282.7112, 280.4143, 280.512, 290.5041, 299.2062, 281.3313, 279.9939, 295.3638, 288.714, 281.8197, 292.9801, 289.5099]
+        },
+        "orders": [
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph", "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused"],
+          ["optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused", "optimized_tree_bf16_safe_hoist_merge_xpu_graph"]
+        ],
+        "summary": {
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph": {
+            "n": 25,
+            "median_ms": 458.8395,
+            "median_ci_ms": [457.3832, 461.4183],
+            "p95_ms": 490.83554,
+            "iqr_ms": 4.727199999999982,
+            "mean_ms": 464.02031999999997,
+            "min_ms": 455.6725,
+            "max_ms": 502.4454
+          },
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused": {
+            "n": 25,
+            "median_ms": 281.6799,
+            "median_ci_ms": [280.512, 282.7112],
+            "p95_ms": 294.88706,
+            "iqr_ms": 2.244100000000003,
+            "mean_ms": 283.90842399999997,
+            "min_ms": 279.9854,
+            "max_ms": 299.2062
+          }
+        },
+        "speedups": {
+          "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused": {"ratio": 1.6289394450935264, "ci": [1.6232152169892138, 1.6391272963189385], "confidence": 0.95, "resamples": 10000}
+        }
+      }
+    }
+  }
+}
