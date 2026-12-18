@@ -1,0 +1,4817 @@
+{
+ "kernels_profiled": {
+  "context": 247,
+  "flushed": 247
+ },
+ "name_mismatches": 217,
+ "kernels": [
+  {
+   "position": 0,
+   "name": "triton_poi_fused_convolution_2",
+   "name_flushed": "triton_poi_fused_cat_1",
+   "context": {
+    "time_us": 1.632,
+    "dram_mb": 0.0032,
+    "l2_hit": 118.6,
+    "sectors_per_request": 3.775147928994083,
+    "dram_gb_s": 1.9607843137254906
+   },
+   "flushed": {
+    "time_us": 2.88,
+    "dram_mb": 0.043776,
+    "l2_hit": 68.25,
+    "sectors_per_request": 1.591549295774648,
+    "dram_gb_s": 15.200000000000001
+   }
+  },
+  {
+   "position": 1,
+   "name": "ampere_sgemm_128x32_tn",
+   "name_flushed": "void convolve_common_engine_float_NHWC<float, float, 1024, 5, 5, 3, 3, 3, 1, 0, 0, 0, 0>(int, int, int, const T1 *, const T1 *, int, T2 *, conv_kernel_common_params, unsigned long long, unsigned long, float, float, bool, const T2 *, const T2 *, bool, bool)",
+   "context": {
+    "time_us": 5.184,
+    "dram_mb": 0.068352,
+    "l2_hit": 100.4,
+    "sectors_per_request": 2.8553299492385786,
+    "dram_gb_s": 13.185185185185183
+   },
+   "flushed": {
+    "time_us": 4.352,
+    "dram_mb": 0.054144,
+    "l2_hit": 81.72,
+    "sectors_per_request": 2.12,
+    "dram_gb_s": 12.441176470588234
+   }
+  },
+  {
+   "position": 2,
+   "name": "triton_poi_fused_silu_3",
+   "name_flushed": "triton_poi_fused_convolution_2",
+   "context": {
+    "time_us": 3.296,
+    "dram_mb": 0.004992,
+    "l2_hit": 100.51,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 1.5145631067961165
+   },
+   "flushed": {
+    "time_us": 2.048,
+    "dram_mb": 0.024704,
+    "l2_hit": 66.7,
+    "sectors_per_request": 3.875,
+    "dram_gb_s": 12.0625
+   }
+  },
+  {
+   "position": 3,
+   "name": "ampere_sgemm_64x32_sliced1x4_tn",
+   "name_flushed": "ampere_sgemm_128x32_tn",
+   "context": {
+    "time_us": 20.352,
+    "dram_mb": 2.59776,
+    "l2_hit": 85.97,
+    "sectors_per_request": 3.921423499207953,
+    "dram_gb_s": 127.64150943396227
+   },
+   "flushed": {
+    "time_us": 5.248,
+    "dram_mb": 0.068224,
+    "l2_hit": 97.28,
+    "sectors_per_request": 2.8458498023715415,
+    "dram_gb_s": 13.000000000000002
+   }
+  },
+  {
+   "position": 4,
+   "name": "triton_poi_fused_lt_linear_silu_4",
+   "name_flushed": "triton_poi_fused_silu_3",
+   "context": {
+    "time_us": 2.336,
+    "dram_mb": 0.004736,
+    "l2_hit": 101.38,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 2.0273972602739727
+   },
+   "flushed": {
+    "time_us": 7.776,
+    "dram_mb": 1.661824,
+    "l2_hit": 53.46,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 213.7119341563786
+   }
+  },
+  {
+   "position": 5,
+   "name": "ampere_sgemm_128x128_tn",
+   "name_flushed": "ampere_sgemm_64x32_sliced1x4_tn",
+   "context": {
+    "time_us": 112.032,
+    "dram_mb": 7.106048,
+    "l2_hit": 97.74,
+    "sectors_per_request": 1.229840192583541,
+    "dram_gb_s": 63.42873464724365
+   },
+   "flushed": {
+    "time_us": 20.192,
+    "dram_mb": 2.596608,
+    "l2_hit": 85.78,
+    "sectors_per_request": 3.901463201969101,
+    "dram_gb_s": 128.5958795562599
+   }
+  },
+  {
+   "position": 6,
+   "name": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_5",
+   "name_flushed": "triton_poi_fused_lt_linear_silu_4",
+   "context": {
+    "time_us": 2.816,
+    "dram_mb": 0.061824,
+    "l2_hit": 85.31,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 21.954545454545457
+   },
+   "flushed": {
+    "time_us": 3.392,
+    "dram_mb": 0.403072,
+    "l2_hit": 54.69,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 118.83018867924528
+   }
+  },
+  {
+   "position": 7,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 16, 64, 2, 2>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_128x128_tn",
+   "context": {
+    "time_us": 10.048,
+    "dram_mb": 1.829888,
+    "l2_hit": 52.78,
+    "sectors_per_request": 4.026382903878287,
+    "dram_gb_s": 182.11464968152865
+   },
+   "flushed": {
+    "time_us": 105.472,
+    "dram_mb": 7.096576,
+    "l2_hit": 97.63,
+    "sectors_per_request": 1.2306656875344226,
+    "dram_gb_s": 67.28398058252426
+   }
+  },
+  {
+   "position": 8,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_5",
+   "context": {
+    "time_us": 6.72,
+    "dram_mb": 0.960128,
+    "l2_hit": 71.91,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 142.8761904761905
+   },
+   "flushed": {
+    "time_us": 3.008,
+    "dram_mb": 0.06208,
+    "l2_hit": 74.6,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 20.638297872340427
+   }
+  },
+  {
+   "position": 9,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_6",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.424,
+    "dram_mb": 0.092544,
+    "l2_hit": 93.12,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 27.02803738317757
+   },
+   "flushed": {
+    "time_us": 12.32,
+    "dram_mb": 2.393856,
+    "l2_hit": 58.46,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 194.30649350649352
+   }
+  },
+  {
+   "position": 10,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 15.648,
+    "dram_mb": 2.296704,
+    "l2_hit": 62.83,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 146.77300613496934
+   },
+   "flushed": {
+    "time_us": 13.28,
+    "dram_mb": 1.411968,
+    "l2_hit": 54.01,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 106.32289156626506
+   }
+  },
+  {
+   "position": 11,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_6",
+   "context": {
+    "time_us": 42.4,
+    "dram_mb": 1.88032,
+    "l2_hit": 69.73,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 44.34716981132076
+   },
+   "flushed": {
+    "time_us": 3.712,
+    "dram_mb": 0.197504,
+    "l2_hit": 47.68,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 53.20689655172414
+   }
+  },
+  {
+   "position": 12,
+   "name": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_7",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.944,
+    "dram_mb": 0.115584,
+    "l2_hit": 75.68,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 39.2608695652174
+   },
+   "flushed": {
+    "time_us": 16.16,
+    "dram_mb": 2.032256,
+    "l2_hit": 41.48,
+    "sectors_per_request": 3.9846035411855274,
+    "dram_gb_s": 125.75841584158415
+   }
+  },
+  {
+   "position": 13,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 16, 64, 2, 2>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 10.112,
+    "dram_mb": 1.830144,
+    "l2_hit": 52.97,
+    "sectors_per_request": 4.018984004218668,
+    "dram_gb_s": 180.9873417721519
+   },
+   "flushed": {
+    "time_us": 27.232,
+    "dram_mb": 2.142208,
+    "l2_hit": 73.31,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.66509988249119
+   }
+  },
+  {
+   "position": 14,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_7",
+   "context": {
+    "time_us": 6.688,
+    "dram_mb": 0.96064,
+    "l2_hit": 71.79,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 143.63636363636365
+   },
+   "flushed": {
+    "time_us": 3.2,
+    "dram_mb": 0.138112,
+    "l2_hit": 46.76,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 43.160000000000004
+   }
+  },
+  {
+   "position": 15,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_8",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.232,
+    "dram_mb": 0.090624,
+    "l2_hit": 95.6,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 28.039603960396036
+   },
+   "flushed": {
+    "time_us": 12.608,
+    "dram_mb": 2.398976,
+    "l2_hit": 58.64,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 190.27411167512693
+   }
+  },
+  {
+   "position": 16,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 15.584,
+    "dram_mb": 2.292608,
+    "l2_hit": 62.78,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 147.1129363449692
+   },
+   "flushed": {
+    "time_us": 13.536,
+    "dram_mb": 1.405056,
+    "l2_hit": 54.11,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 103.80141843971633
+   }
+  },
+  {
+   "position": 17,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_8",
+   "context": {
+    "time_us": 42.304,
+    "dram_mb": 1.879296,
+    "l2_hit": 69.96,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 44.42360060514372
+   },
+   "flushed": {
+    "time_us": 3.584,
+    "dram_mb": 0.27072,
+    "l2_hit": 41.56,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 75.53571428571429
+   }
+  },
+  {
+   "position": 18,
+   "name": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_9",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.04,
+    "dram_mb": 0.110848,
+    "l2_hit": 74.15,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 36.463157894736845
+   },
+   "flushed": {
+    "time_us": 15.904,
+    "dram_mb": 2.032,
+    "l2_hit": 41.18,
+    "sectors_per_request": 3.9852609580377276,
+    "dram_gb_s": 127.76659959758551
+   }
+  },
+  {
+   "position": 19,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 16, 64, 2, 2>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 11.04,
+    "dram_mb": 1.82848,
+    "l2_hit": 52.84,
+    "sectors_per_request": 4.023214913823426,
+    "dram_gb_s": 165.62318840579712
+   },
+   "flushed": {
+    "time_us": 27.392,
+    "dram_mb": 2.141824,
+    "l2_hit": 73.33,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.19158878504675
+   }
+  },
+  {
+   "position": 20,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_9",
+   "context": {
+    "time_us": 6.72,
+    "dram_mb": 0.957696,
+    "l2_hit": 71.77,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 142.5142857142857
+   },
+   "flushed": {
+    "time_us": 3.296,
+    "dram_mb": 0.137088,
+    "l2_hit": 47.52,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 41.592233009708735
+   }
+  },
+  {
+   "position": 21,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_10",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.328,
+    "dram_mb": 0.088704,
+    "l2_hit": 93.29,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 26.653846153846157
+   },
+   "flushed": {
+    "time_us": 12.352,
+    "dram_mb": 2.397952,
+    "l2_hit": 58.65,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 194.13471502590673
+   }
+  },
+  {
+   "position": 22,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 15.424,
+    "dram_mb": 2.298112,
+    "l2_hit": 62.97,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 148.99585062240666
+   },
+   "flushed": {
+    "time_us": 13.472,
+    "dram_mb": 1.412992,
+    "l2_hit": 54.13,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 104.88361045130642
+   }
+  },
+  {
+   "position": 23,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_10",
+   "context": {
+    "time_us": 42.272,
+    "dram_mb": 1.879424,
+    "l2_hit": 70.05,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 44.46025738077215
+   },
+   "flushed": {
+    "time_us": 3.744,
+    "dram_mb": 0.267008,
+    "l2_hit": 41.13,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 71.31623931623932
+   }
+  },
+  {
+   "position": 24,
+   "name": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_11",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.944,
+    "dram_mb": 0.112128,
+    "l2_hit": 74.68,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 38.08695652173914
+   },
+   "flushed": {
+    "time_us": 16.224,
+    "dram_mb": 2.031104,
+    "l2_hit": 41.24,
+    "sectors_per_request": 3.9847126752818256,
+    "dram_gb_s": 125.1913214990138
+   }
+  },
+  {
+   "position": 25,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 16, 64, 2, 2>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 10.08,
+    "dram_mb": 1.829632,
+    "l2_hit": 53.19,
+    "sectors_per_request": 4.017229254571027,
+    "dram_gb_s": 181.5111111111111
+   },
+   "flushed": {
+    "time_us": 27.264,
+    "dram_mb": 2.14208,
+    "l2_hit": 73.62,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.5680751173709
+   }
+  },
+  {
+   "position": 26,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_11",
+   "context": {
+    "time_us": 6.688,
+    "dram_mb": 0.959872,
+    "l2_hit": 71.92,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 143.52153110047846
+   },
+   "flushed": {
+    "time_us": 3.136,
+    "dram_mb": 0.137856,
+    "l2_hit": 48.43,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 43.95918367346939
+   }
+  },
+  {
+   "position": 27,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_12",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.232,
+    "dram_mb": 0.089984,
+    "l2_hit": 95.4,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 27.841584158415838
+   },
+   "flushed": {
+    "time_us": 12.48,
+    "dram_mb": 2.389888,
+    "l2_hit": 58.59,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 191.4974358974359
+   }
+  },
+  {
+   "position": 28,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 15.712,
+    "dram_mb": 2.285184,
+    "l2_hit": 63.04,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 145.4419551934827
+   },
+   "flushed": {
+    "time_us": 13.344,
+    "dram_mb": 1.408768,
+    "l2_hit": 54.5,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 105.57314148681056
+   }
+  },
+  {
+   "position": 29,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_12",
+   "context": {
+    "time_us": 42.336,
+    "dram_mb": 1.87968,
+    "l2_hit": 69.73,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 44.399092970521544
+   },
+   "flushed": {
+    "time_us": 3.968,
+    "dram_mb": 0.269696,
+    "l2_hit": 41.29,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 67.96774193548387
+   }
+  },
+  {
+   "position": 30,
+   "name": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_13",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.88,
+    "dram_mb": 0.111872,
+    "l2_hit": 73.69,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 38.84444444444445
+   },
+   "flushed": {
+    "time_us": 16.32,
+    "dram_mb": 2.031232,
+    "l2_hit": 41.16,
+    "sectors_per_request": 3.985480145198548,
+    "dram_gb_s": 124.46274509803924
+   }
+  },
+  {
+   "position": 31,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 16, 64, 2, 2>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 11.232,
+    "dram_mb": 1.830656,
+    "l2_hit": 52.87,
+    "sectors_per_request": 4.022173339199296,
+    "dram_gb_s": 162.985754985755
+   },
+   "flushed": {
+    "time_us": 27.36,
+    "dram_mb": 2.141696,
+    "l2_hit": 73.4,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.27836257309941
+   }
+  },
+  {
+   "position": 32,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_13",
+   "context": {
+    "time_us": 6.496,
+    "dram_mb": 0.949888,
+    "l2_hit": 71.84,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 146.22660098522167
+   },
+   "flushed": {
+    "time_us": 3.296,
+    "dram_mb": 0.137216,
+    "l2_hit": 48.07,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 41.63106796116505
+   }
+  },
+  {
+   "position": 33,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_14",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.392,
+    "dram_mb": 0.09216,
+    "l2_hit": 94.12,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 27.16981132075472
+   },
+   "flushed": {
+    "time_us": 12.448,
+    "dram_mb": 2.396928,
+    "l2_hit": 58.52,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 192.55526992287918
+   }
+  },
+  {
+   "position": 34,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 15.616,
+    "dram_mb": 2.291712,
+    "l2_hit": 62.97,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 146.75409836065572
+   },
+   "flushed": {
+    "time_us": 13.216,
+    "dram_mb": 1.412096,
+    "l2_hit": 53.94,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 106.84745762711866
+   }
+  },
+  {
+   "position": 35,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_14",
+   "context": {
+    "time_us": 42.368,
+    "dram_mb": 1.877376,
+    "l2_hit": 70.13,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 44.31117824773414
+   },
+   "flushed": {
+    "time_us": 3.84,
+    "dram_mb": 0.267264,
+    "l2_hit": 41.0,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 69.60000000000001
+   }
+  },
+  {
+   "position": 36,
+   "name": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_15",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.944,
+    "dram_mb": 0.112128,
+    "l2_hit": 74.12,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 38.08695652173914
+   },
+   "flushed": {
+    "time_us": 15.776,
+    "dram_mb": 2.03136,
+    "l2_hit": 41.26,
+    "sectors_per_request": 3.9858070194740898,
+    "dram_gb_s": 128.76267748478702
+   }
+  },
+  {
+   "position": 37,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 16, 64, 2, 2>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 11.008,
+    "dram_mb": 1.831168,
+    "l2_hit": 52.85,
+    "sectors_per_request": 4.02393523407251,
+    "dram_gb_s": 166.34883720930233
+   },
+   "flushed": {
+    "time_us": 27.296,
+    "dram_mb": 2.141312,
+    "l2_hit": 73.41,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.44783118405628
+   }
+  },
+  {
+   "position": 38,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_15",
+   "context": {
+    "time_us": 6.72,
+    "dram_mb": 0.959488,
+    "l2_hit": 71.66,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 142.78095238095239
+   },
+   "flushed": {
+    "time_us": 3.168,
+    "dram_mb": 0.1376,
+    "l2_hit": 48.1,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 43.43434343434343
+   }
+  },
+  {
+   "position": 39,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_16",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.36,
+    "dram_mb": 0.087552,
+    "l2_hit": 93.07,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 26.057142857142857
+   },
+   "flushed": {
+    "time_us": 12.96,
+    "dram_mb": 2.3936,
+    "l2_hit": 58.59,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 184.69135802469137
+   }
+  },
+  {
+   "position": 40,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 15.776,
+    "dram_mb": 2.29312,
+    "l2_hit": 62.71,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 145.35496957403652
+   },
+   "flushed": {
+    "time_us": 13.408,
+    "dram_mb": 1.408896,
+    "l2_hit": 53.69,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 105.07875894988067
+   }
+  },
+  {
+   "position": 41,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_16",
+   "context": {
+    "time_us": 42.336,
+    "dram_mb": 1.873536,
+    "l2_hit": 69.78,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 44.25396825396826
+   },
+   "flushed": {
+    "time_us": 3.904,
+    "dram_mb": 0.268672,
+    "l2_hit": 40.99,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 68.81967213114756
+   }
+  },
+  {
+   "position": 42,
+   "name": "triton_per_fused_add_mul_native_layer_norm_17",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.464,
+    "dram_mb": 0.058368,
+    "l2_hit": 84.16,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 23.68831168831169
+   },
+   "flushed": {
+    "time_us": 15.808,
+    "dram_mb": 2.032512,
+    "l2_hit": 41.11,
+    "sectors_per_request": 3.9847126752818256,
+    "dram_gb_s": 128.57489878542512
+   }
+  },
+  {
+   "position": 43,
+   "name": "ampere_sgemm_32x32_sliced1x4_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 11.808,
+    "dram_mb": 1.967872,
+    "l2_hit": 52.79,
+    "sectors_per_request": 3.992271210258212,
+    "dram_gb_s": 166.65582655826557
+   },
+   "flushed": {
+    "time_us": 27.168,
+    "dram_mb": 2.141952,
+    "l2_hit": 73.46,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.84098939929328
+   }
+  },
+  {
+   "position": 44,
+   "name": "triton_poi_fused__native_batch_norm_legit_no_training_addmm_gelu_narrow_linear_async_18",
+   "name_flushed": "triton_per_fused_add_mul_native_layer_norm_17",
+   "context": {
+    "time_us": 2.528,
+    "dram_mb": 0.03328,
+    "l2_hit": 98.79,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 13.164556962025314
+   },
+   "flushed": {
+    "time_us": 2.592,
+    "dram_mb": 0.0832,
+    "l2_hit": 57.99,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 32.09876543209876
+   }
+  },
+  {
+   "position": 45,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 42.144,
+    "dram_mb": 1.87712,
+    "l2_hit": 69.79,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 44.54062262718299
+   },
+   "flushed": {
+    "time_us": 12.384,
+    "dram_mb": 1.997312,
+    "l2_hit": 50.83,
+    "sectors_per_request": 4.0005275652862045,
+    "dram_gb_s": 161.28165374677002
+   }
+  },
+  {
+   "position": 46,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_19",
+   "name_flushed": "triton_poi_fused__native_batch_norm_legit_no_training_addmm_gelu_narrow_linear_async_18",
+   "context": {
+    "time_us": 2.624,
+    "dram_mb": 0.060416,
+    "l2_hit": 85.49,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 23.024390243902438
+   },
+   "flushed": {
+    "time_us": 3.456,
+    "dram_mb": 0.317184,
+    "l2_hit": 75.62,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 91.77777777777779
+   }
+  },
+  {
+   "position": 47,
+   "name": "ampere_sgemm_64x32_sliced1x4_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 14.848,
+    "dram_mb": 2.932992,
+    "l2_hit": 40.63,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 197.53448275862067
+   },
+   "flushed": {
+    "time_us": 27.168,
+    "dram_mb": 2.141696,
+    "l2_hit": 73.43,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.83156654888104
+   }
+  },
+  {
+   "position": 48,
+   "name": "_split_attention_kernel",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_19",
+   "context": {
+    "time_us": 4.384,
+    "dram_mb": 0.694528,
+    "l2_hit": 24.82,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 158.42335766423358
+   },
+   "flushed": {
+    "time_us": 2.944,
+    "dram_mb": 0.085632,
+    "l2_hit": 63.47,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 29.086956521739133
+   }
+  },
+  {
+   "position": 49,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_64x32_sliced1x4_tn",
+   "context": {
+    "time_us": 6.528,
+    "dram_mb": 0.960256,
+    "l2_hit": 72.0,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 147.0980392156863
+   },
+   "flushed": {
+    "time_us": 17.216,
+    "dram_mb": 2.96192,
+    "l2_hit": 39.29,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 172.04460966542752
+   }
+  },
+  {
+   "position": 50,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_20",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 4.672,
+    "dram_mb": 0.500992,
+    "l2_hit": 35.89,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 107.23287671232877
+   },
+   "flushed": {
+    "time_us": 4.8,
+    "dram_mb": 0.697728,
+    "l2_hit": 23.43,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 145.36
+   }
+  },
+  {
+   "position": 51,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 16.128,
+    "dram_mb": 2.366976,
+    "l2_hit": 62.26,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 146.76190476190476
+   },
+   "flushed": {
+    "time_us": 13.504,
+    "dram_mb": 1.41312,
+    "l2_hit": 53.99,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 104.64454976303317
+   }
+  },
+  {
+   "position": 52,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_20",
+   "context": {
+    "time_us": 42.624,
+    "dram_mb": 2.164352,
+    "l2_hit": 64.33,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 50.77777777777778
+   },
+   "flushed": {
+    "time_us": 3.488,
+    "dram_mb": 0.21504,
+    "l2_hit": 48.92,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 61.65137614678899
+   }
+  },
+  {
+   "position": 53,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_21",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.88,
+    "dram_mb": 0.086528,
+    "l2_hit": 76.06,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 30.044444444444444
+   },
+   "flushed": {
+    "time_us": 16.192,
+    "dram_mb": 2.029568,
+    "l2_hit": 41.25,
+    "sectors_per_request": 3.984821821381434,
+    "dram_gb_s": 125.34387351778656
+   }
+  },
+  {
+   "position": 54,
+   "name": "ampere_sgemm_64x32_sliced1x4_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 17.696,
+    "dram_mb": 2.966016,
+    "l2_hit": 40.03,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 167.60940325497288
+   },
+   "flushed": {
+    "time_us": 27.104,
+    "dram_mb": 2.14208,
+    "l2_hit": 73.55,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 79.0318772136954
+   }
+  },
+  {
+   "position": 55,
+   "name": "_split_attention_kernel",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_21",
+   "context": {
+    "time_us": 3.2,
+    "dram_mb": 0.28288,
+    "l2_hit": 72.41,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 88.4
+   },
+   "flushed": {
+    "time_us": 3.168,
+    "dram_mb": 0.137088,
+    "l2_hit": 47.15,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 43.272727272727266
+   }
+  },
+  {
+   "position": 56,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_64x32_sliced1x4_tn",
+   "context": {
+    "time_us": 6.72,
+    "dram_mb": 0.962688,
+    "l2_hit": 71.9,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 143.25714285714287
+   },
+   "flushed": {
+    "time_us": 16.416,
+    "dram_mb": 2.96448,
+    "l2_hit": 39.29,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 180.58479532163744
+   }
+  },
+  {
+   "position": 57,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_22",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 4.416,
+    "dram_mb": 0.520448,
+    "l2_hit": 36.41,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 117.85507246376811
+   },
+   "flushed": {
+    "time_us": 4.576,
+    "dram_mb": 0.690432,
+    "l2_hit": 23.35,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 150.8811188811189
+   }
+  },
+  {
+   "position": 58,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 16.32,
+    "dram_mb": 2.358528,
+    "l2_hit": 62.1,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 144.51764705882354
+   },
+   "flushed": {
+    "time_us": 13.216,
+    "dram_mb": 1.41312,
+    "l2_hit": 53.94,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 106.92493946731236
+   }
+  },
+  {
+   "position": 59,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_22",
+   "context": {
+    "time_us": 42.592,
+    "dram_mb": 2.162304,
+    "l2_hit": 65.16,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 50.767843726521406
+   },
+   "flushed": {
+    "time_us": 3.648,
+    "dram_mb": 0.26432,
+    "l2_hit": 40.78,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 72.45614035087719
+   }
+  },
+  {
+   "position": 60,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_23",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.88,
+    "dram_mb": 0.084736,
+    "l2_hit": 75.88,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 29.422222222222224
+   },
+   "flushed": {
+    "time_us": 16.096,
+    "dram_mb": 2.031744,
+    "l2_hit": 41.48,
+    "sectors_per_request": 3.9852617685877694,
+    "dram_gb_s": 126.22664015904574
+   }
+  },
+  {
+   "position": 61,
+   "name": "ampere_sgemm_64x32_sliced1x4_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 17.632,
+    "dram_mb": 2.963456,
+    "l2_hit": 40.0,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 168.0725952813067
+   },
+   "flushed": {
+    "time_us": 27.328,
+    "dram_mb": 2.14208,
+    "l2_hit": 73.47,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.384074941452
+   }
+  },
+  {
+   "position": 62,
+   "name": "_split_attention_kernel",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_23",
+   "context": {
+    "time_us": 3.2,
+    "dram_mb": 0.282496,
+    "l2_hit": 72.33,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 88.28
+   },
+   "flushed": {
+    "time_us": 3.168,
+    "dram_mb": 0.137088,
+    "l2_hit": 48.37,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 43.272727272727266
+   }
+  },
+  {
+   "position": 63,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_64x32_sliced1x4_tn",
+   "context": {
+    "time_us": 6.528,
+    "dram_mb": 0.960384,
+    "l2_hit": 71.98,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 147.11764705882354
+   },
+   "flushed": {
+    "time_us": 17.696,
+    "dram_mb": 2.962816,
+    "l2_hit": 39.18,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 167.42857142857142
+   }
+  },
+  {
+   "position": 64,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_24",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 4.832,
+    "dram_mb": 0.524288,
+    "l2_hit": 34.36,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 108.50331125827815
+   },
+   "flushed": {
+    "time_us": 4.512,
+    "dram_mb": 0.690048,
+    "l2_hit": 23.34,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 152.93617021276597
+   }
+  },
+  {
+   "position": 65,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 15.424,
+    "dram_mb": 2.347008,
+    "l2_hit": 62.44,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 152.16597510373444
+   },
+   "flushed": {
+    "time_us": 13.376,
+    "dram_mb": 1.411584,
+    "l2_hit": 54.28,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 105.5311004784689
+   }
+  },
+  {
+   "position": 66,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_24",
+   "context": {
+    "time_us": 42.432,
+    "dram_mb": 2.162304,
+    "l2_hit": 64.44,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 50.95927601809954
+   },
+   "flushed": {
+    "time_us": 4.096,
+    "dram_mb": 0.275456,
+    "l2_hit": 36.08,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 67.24999999999999
+   }
+  },
+  {
+   "position": 67,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_25",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.784,
+    "dram_mb": 0.084864,
+    "l2_hit": 77.74,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 30.482758620689655
+   },
+   "flushed": {
+    "time_us": 15.936,
+    "dram_mb": 2.032256,
+    "l2_hit": 41.36,
+    "sectors_per_request": 3.9841671247938426,
+    "dram_gb_s": 127.52610441767068
+   }
+  },
+  {
+   "position": 68,
+   "name": "ampere_sgemm_64x32_sliced1x4_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 16.992,
+    "dram_mb": 2.964352,
+    "l2_hit": 40.11,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 174.4557438794727
+   },
+   "flushed": {
+    "time_us": 27.36,
+    "dram_mb": 2.141696,
+    "l2_hit": 73.43,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.27836257309941
+   }
+  },
+  {
+   "position": 69,
+   "name": "_split_attention_kernel",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_25",
+   "context": {
+    "time_us": 3.136,
+    "dram_mb": 0.2816,
+    "l2_hit": 72.42,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 89.79591836734694
+   },
+   "flushed": {
+    "time_us": 3.168,
+    "dram_mb": 0.1376,
+    "l2_hit": 47.23,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 43.43434343434343
+   }
+  },
+  {
+   "position": 70,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_64x32_sliced1x4_tn",
+   "context": {
+    "time_us": 6.688,
+    "dram_mb": 0.957312,
+    "l2_hit": 71.88,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 143.13875598086125
+   },
+   "flushed": {
+    "time_us": 17.504,
+    "dram_mb": 2.963072,
+    "l2_hit": 39.29,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 169.2797074954296
+   }
+  },
+  {
+   "position": 71,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_26",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 4.48,
+    "dram_mb": 0.521088,
+    "l2_hit": 33.81,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 116.3142857142857
+   },
+   "flushed": {
+    "time_us": 4.576,
+    "dram_mb": 0.69248,
+    "l2_hit": 23.3,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 151.32867132867133
+   }
+  },
+  {
+   "position": 72,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 15.84,
+    "dram_mb": 2.35904,
+    "l2_hit": 62.4,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 148.9292929292929
+   },
+   "flushed": {
+    "time_us": 13.28,
+    "dram_mb": 1.4112,
+    "l2_hit": 53.95,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 106.26506024096385
+   }
+  },
+  {
+   "position": 73,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_26",
+   "context": {
+    "time_us": 42.496,
+    "dram_mb": 2.164608,
+    "l2_hit": 64.34,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 50.9367469879518
+   },
+   "flushed": {
+    "time_us": 3.84,
+    "dram_mb": 0.267136,
+    "l2_hit": 40.64,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 69.56666666666666
+   }
+  },
+  {
+   "position": 74,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_27",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.944,
+    "dram_mb": 0.086272,
+    "l2_hit": 76.01,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 29.304347826086957
+   },
+   "flushed": {
+    "time_us": 16.224,
+    "dram_mb": 2.030592,
+    "l2_hit": 41.21,
+    "sectors_per_request": 3.983837273227048,
+    "dram_gb_s": 125.15976331360945
+   }
+  },
+  {
+   "position": 75,
+   "name": "ampere_sgemm_64x32_sliced1x4_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 16.192,
+    "dram_mb": 2.964864,
+    "l2_hit": 40.07,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 183.10671936758894
+   },
+   "flushed": {
+    "time_us": 27.328,
+    "dram_mb": 2.142464,
+    "l2_hit": 73.43,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.39812646370022
+   }
+  },
+  {
+   "position": 76,
+   "name": "_split_attention_kernel",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_27",
+   "context": {
+    "time_us": 3.328,
+    "dram_mb": 0.279552,
+    "l2_hit": 72.46,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 84.0
+   },
+   "flushed": {
+    "time_us": 3.296,
+    "dram_mb": 0.137344,
+    "l2_hit": 47.79,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 41.66990291262136
+   }
+  },
+  {
+   "position": 77,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_64x32_sliced1x4_tn",
+   "context": {
+    "time_us": 6.656,
+    "dram_mb": 0.95168,
+    "l2_hit": 71.82,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 142.98076923076925
+   },
+   "flushed": {
+    "time_us": 17.184,
+    "dram_mb": 2.96448,
+    "l2_hit": 39.27,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 172.51396648044692
+   }
+  },
+  {
+   "position": 78,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_28",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 4.672,
+    "dram_mb": 0.518528,
+    "l2_hit": 34.09,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 110.98630136986303
+   },
+   "flushed": {
+    "time_us": 4.608,
+    "dram_mb": 0.691072,
+    "l2_hit": 23.22,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 149.97222222222223
+   }
+  },
+  {
+   "position": 79,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 15.968,
+    "dram_mb": 2.369792,
+    "l2_hit": 62.24,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 148.40881763527054
+   },
+   "flushed": {
+    "time_us": 13.408,
+    "dram_mb": 1.414528,
+    "l2_hit": 54.2,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 105.49880668257757
+   }
+  },
+  {
+   "position": 80,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_28",
+   "context": {
+    "time_us": 42.336,
+    "dram_mb": 2.161792,
+    "l2_hit": 64.38,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 51.06273620559335
+   },
+   "flushed": {
+    "time_us": 3.52,
+    "dram_mb": 0.271232,
+    "l2_hit": 41.41,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 77.05454545454545
+   }
+  },
+  {
+   "position": 81,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_29",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.912,
+    "dram_mb": 0.086272,
+    "l2_hit": 77.09,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 29.626373626373628
+   },
+   "flushed": {
+    "time_us": 15.936,
+    "dram_mb": 2.03136,
+    "l2_hit": 41.32,
+    "sectors_per_request": 3.984822656035194,
+    "dram_gb_s": 127.46987951807229
+   }
+  },
+  {
+   "position": 82,
+   "name": "ampere_sgemm_64x32_sliced1x4_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 16.128,
+    "dram_mb": 2.964352,
+    "l2_hit": 40.12,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 183.8015873015873
+   },
+   "flushed": {
+    "time_us": 27.296,
+    "dram_mb": 2.141568,
+    "l2_hit": 73.54,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.45720984759672
+   }
+  },
+  {
+   "position": 83,
+   "name": "_split_attention_kernel",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_29",
+   "context": {
+    "time_us": 3.264,
+    "dram_mb": 0.277376,
+    "l2_hit": 72.41,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 84.98039215686276
+   },
+   "flushed": {
+    "time_us": 3.104,
+    "dram_mb": 0.137344,
+    "l2_hit": 47.41,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 44.24742268041237
+   }
+  },
+  {
+   "position": 84,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_64x32_sliced1x4_tn",
+   "context": {
+    "time_us": 7.168,
+    "dram_mb": 1.107712,
+    "l2_hit": 66.03,
+    "sectors_per_request": 2.283400809716599,
+    "dram_gb_s": 154.53571428571428
+   },
+   "flushed": {
+    "time_us": 16.736,
+    "dram_mb": 2.963456,
+    "l2_hit": 39.18,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 177.07074569789674
+   }
+  },
+  {
+   "position": 85,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_30",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 4.32,
+    "dram_mb": 0.513408,
+    "l2_hit": 33.77,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 118.84444444444443
+   },
+   "flushed": {
+    "time_us": 4.768,
+    "dram_mb": 0.690304,
+    "l2_hit": 23.35,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 144.7785234899329
+   }
+  },
+  {
+   "position": 86,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 16.064,
+    "dram_mb": 2.360704,
+    "l2_hit": 62.16,
+    "sectors_per_request": 1.6,
+    "dram_gb_s": 146.9561752988048
+   },
+   "flushed": {
+    "time_us": 13.408,
+    "dram_mb": 1.412864,
+    "l2_hit": 54.34,
+    "sectors_per_request": 1.6022727272727273,
+    "dram_gb_s": 105.37470167064438
+   }
+  },
+  {
+   "position": 87,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_30",
+   "context": {
+    "time_us": 42.688,
+    "dram_mb": 2.162048,
+    "l2_hit": 64.46,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 50.64767616191904
+   },
+   "flushed": {
+    "time_us": 3.584,
+    "dram_mb": 0.265472,
+    "l2_hit": 40.84,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 74.07142857142857
+   }
+  },
+  {
+   "position": 88,
+   "name": "triton_per_fused_add_mul_native_layer_norm_31",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<64, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.4,
+    "dram_mb": 0.032512,
+    "l2_hit": 93.31,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 13.546666666666667
+   },
+   "flushed": {
+    "time_us": 15.968,
+    "dram_mb": 2.032,
+    "l2_hit": 41.3,
+    "sectors_per_request": 3.985260147398526,
+    "dram_gb_s": 127.25450901803606
+   }
+  },
+  {
+   "position": 89,
+   "name": "ampere_sgemm_32x32_sliced1x4_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 12.16,
+    "dram_mb": 1.998464,
+    "l2_hit": 52.11,
+    "sectors_per_request": 3.997010331941086,
+    "dram_gb_s": 164.34736842105264
+   },
+   "flushed": {
+    "time_us": 27.2,
+    "dram_mb": 2.141696,
+    "l2_hit": 73.43,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.73882352941176
+   }
+  },
+  {
+   "position": 90,
+   "name": "triton_poi_fused__native_batch_norm_legit_no_training_addmm_gelu_narrow_linear_async_18",
+   "name_flushed": "triton_per_fused_add_mul_native_layer_norm_31",
+   "context": {
+    "time_us": 2.368,
+    "dram_mb": 0.035328,
+    "l2_hit": 98.64,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 14.918918918918918
+   },
+   "flushed": {
+    "time_us": 2.752,
+    "dram_mb": 0.083328,
+    "l2_hit": 58.14,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 30.27906976744186
+   }
+  },
+  {
+   "position": 91,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 42.496,
+    "dram_mb": 2.162944,
+    "l2_hit": 64.35,
+    "sectors_per_request": 2.2817171330011496,
+    "dram_gb_s": 50.89759036144578
+   },
+   "flushed": {
+    "time_us": 11.904,
+    "dram_mb": 1.996544,
+    "l2_hit": 50.69,
+    "sectors_per_request": 3.996660074708855,
+    "dram_gb_s": 167.72043010752688
+   }
+  },
+  {
+   "position": 92,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_32",
+   "name_flushed": "triton_poi_fused__native_batch_norm_legit_no_training_addmm_gelu_narrow_linear_async_18",
+   "context": {
+    "time_us": 3.296,
+    "dram_mb": 0.11968,
+    "l2_hit": 83.22,
+    "sectors_per_request": 3.938775510204082,
+    "dram_gb_s": 36.310679611650485
+   },
+   "flushed": {
+    "time_us": 3.36,
+    "dram_mb": 0.313728,
+    "l2_hit": 75.5,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 93.37142857142858
+   }
+  },
+  {
+   "position": 93,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 16, 64, 2, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 15.552,
+    "dram_mb": 3.01568,
+    "l2_hit": 79.76,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 193.90946502057616
+   },
+   "flushed": {
+    "time_us": 27.2,
+    "dram_mb": 2.143744,
+    "l2_hit": 73.51,
+    "sectors_per_request": 2.280660986315518,
+    "dram_gb_s": 78.81411764705882
+   }
+  },
+  {
+   "position": 94,
+   "name": "_split3_attention_kernel",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_32",
+   "context": {
+    "time_us": 7.168,
+    "dram_mb": 1.384064,
+    "l2_hit": 40.61,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 193.08928571428572
+   },
+   "flushed": {
+    "time_us": 3.584,
+    "dram_mb": 0.145152,
+    "l2_hit": 63.53,
+    "sectors_per_request": 3.938775510204082,
+    "dram_gb_s": 40.5
+   }
+  },
+  {
+   "position": 95,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 8.864,
+    "dram_mb": 1.260544,
+    "l2_hit": 67.74,
+    "sectors_per_request": 2.289230769230769,
+    "dram_gb_s": 142.20938628158845
+   },
+   "flushed": {
+    "time_us": 16.16,
+    "dram_mb": 3.015936,
+    "l2_hit": 78.02,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 186.62970297029702
+   }
+  },
+  {
+   "position": 96,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_33",
+   "name_flushed": "_split3_attention_kernel",
+   "context": {
+    "time_us": 3.392,
+    "dram_mb": 0.167424,
+    "l2_hit": 85.37,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 49.35849056603774
+   },
+   "flushed": {
+    "time_us": 7.264,
+    "dram_mb": 1.384832,
+    "l2_hit": 39.71,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 190.6431718061674
+   }
+  },
+  {
+   "position": 97,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 15.168,
+    "dram_mb": 2.068096,
+    "l2_hit": 71.37,
+    "sectors_per_request": 2.2886386898669397,
+    "dram_gb_s": 136.34599156118145
+   },
+   "flushed": {
+    "time_us": 15.744,
+    "dram_mb": 1.308544,
+    "l2_hit": 67.58,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 83.11382113821138
+   }
+  },
+  {
+   "position": 98,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_33",
+   "context": {
+    "time_us": 85.952,
+    "dram_mb": 2.644608,
+    "l2_hit": 61.72,
+    "sectors_per_request": 2.2891751586233418,
+    "dram_gb_s": 30.76842889054356
+   },
+   "flushed": {
+    "time_us": 3.712,
+    "dram_mb": 0.318208,
+    "l2_hit": 49.07,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 85.72413793103448
+   }
+  },
+  {
+   "position": 99,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_34",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.232,
+    "dram_mb": 0.21952,
+    "l2_hit": 69.13,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 67.92079207920791
+   },
+   "flushed": {
+    "time_us": 16.352,
+    "dram_mb": 2.077312,
+    "l2_hit": 77.91,
+    "sectors_per_request": 2.286896551724138,
+    "dram_gb_s": 127.0371819960861
+   }
+  },
+  {
+   "position": 100,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 15.68,
+    "dram_mb": 3.015552,
+    "l2_hit": 79.65,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 192.31836734693877
+   },
+   "flushed": {
+    "time_us": 13.152,
+    "dram_mb": 2.776704,
+    "l2_hit": 62.11,
+    "sectors_per_request": 1.5965665236051503,
+    "dram_gb_s": 211.1240875912409
+   }
+  },
+  {
+   "position": 101,
+   "name": "_split3_attention_kernel",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_34",
+   "context": {
+    "time_us": 6.048,
+    "dram_mb": 1.111808,
+    "l2_hit": 52.93,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 183.83068783068782
+   },
+   "flushed": {
+    "time_us": 5.888,
+    "dram_mb": 1.010304,
+    "l2_hit": 23.34,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 171.58695652173913
+   }
+  },
+  {
+   "position": 102,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 8.8,
+    "dram_mb": 1.260928,
+    "l2_hit": 67.79,
+    "sectors_per_request": 2.289230769230769,
+    "dram_gb_s": 143.2872727272727
+   },
+   "flushed": {
+    "time_us": 15.936,
+    "dram_mb": 3.014784,
+    "l2_hit": 78.08,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 189.18072289156626
+   }
+  },
+  {
+   "position": 103,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_35",
+   "name_flushed": "_split3_attention_kernel",
+   "context": {
+    "time_us": 3.392,
+    "dram_mb": 0.164096,
+    "l2_hit": 86.28,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 48.37735849056603
+   },
+   "flushed": {
+    "time_us": 7.072,
+    "dram_mb": 1.378304,
+    "l2_hit": 39.65,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 194.89592760180997
+   }
+  },
+  {
+   "position": 104,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 15.168,
+    "dram_mb": 2.065152,
+    "l2_hit": 71.34,
+    "sectors_per_request": 2.2886386898669397,
+    "dram_gb_s": 136.15189873417722
+   },
+   "flushed": {
+    "time_us": 15.616,
+    "dram_mb": 1.308288,
+    "l2_hit": 67.84,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 83.77868852459015
+   }
+  },
+  {
+   "position": 105,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_35",
+   "context": {
+    "time_us": 86.048,
+    "dram_mb": 2.646784,
+    "l2_hit": 60.36,
+    "sectors_per_request": 2.2891751586233418,
+    "dram_gb_s": 30.75939010784678
+   },
+   "flushed": {
+    "time_us": 4.32,
+    "dram_mb": 0.419328,
+    "l2_hit": 42.5,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 97.06666666666666
+   }
+  },
+  {
+   "position": 106,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_36",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.072,
+    "dram_mb": 0.2144,
+    "l2_hit": 69.86,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 69.79166666666667
+   },
+   "flushed": {
+    "time_us": 16.608,
+    "dram_mb": 2.073984,
+    "l2_hit": 77.78,
+    "sectors_per_request": 2.286896551724138,
+    "dram_gb_s": 124.878612716763
+   }
+  },
+  {
+   "position": 107,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 15.712,
+    "dram_mb": 3.013248,
+    "l2_hit": 79.66,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 191.78004073319755
+   },
+   "flushed": {
+    "time_us": 13.12,
+    "dram_mb": 2.774016,
+    "l2_hit": 62.05,
+    "sectors_per_request": 1.5965665236051503,
+    "dram_gb_s": 211.43414634146342
+   }
+  },
+  {
+   "position": 108,
+   "name": "_split3_attention_kernel",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_36",
+   "context": {
+    "time_us": 6.112,
+    "dram_mb": 1.10656,
+    "l2_hit": 52.94,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 181.04712041884815
+   },
+   "flushed": {
+    "time_us": 5.856,
+    "dram_mb": 1.021696,
+    "l2_hit": 23.68,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 174.46994535519124
+   }
+  },
+  {
+   "position": 109,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 8.928,
+    "dram_mb": 1.260544,
+    "l2_hit": 67.73,
+    "sectors_per_request": 2.289230769230769,
+    "dram_gb_s": 141.1899641577061
+   },
+   "flushed": {
+    "time_us": 15.776,
+    "dram_mb": 3.016192,
+    "l2_hit": 78.1,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 191.18864097363084
+   }
+  },
+  {
+   "position": 110,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_37",
+   "name_flushed": "_split3_attention_kernel",
+   "context": {
+    "time_us": 3.264,
+    "dram_mb": 0.167424,
+    "l2_hit": 85.79,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 51.294117647058826
+   },
+   "flushed": {
+    "time_us": 7.168,
+    "dram_mb": 1.377664,
+    "l2_hit": 39.57,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 192.19642857142858
+   }
+  },
+  {
+   "position": 111,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 15.264,
+    "dram_mb": 2.062336,
+    "l2_hit": 71.44,
+    "sectors_per_request": 2.2886386898669397,
+    "dram_gb_s": 135.11111111111111
+   },
+   "flushed": {
+    "time_us": 15.552,
+    "dram_mb": 1.308288,
+    "l2_hit": 67.81,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 84.12345679012346
+   }
+  },
+  {
+   "position": 112,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_37",
+   "context": {
+    "time_us": 85.632,
+    "dram_mb": 2.634368,
+    "l2_hit": 61.24,
+    "sectors_per_request": 2.2891751586233418,
+    "dram_gb_s": 30.76382660687593
+   },
+   "flushed": {
+    "time_us": 4.32,
+    "dram_mb": 0.422144,
+    "l2_hit": 42.53,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 97.71851851851851
+   }
+  },
+  {
+   "position": 113,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_38",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.168,
+    "dram_mb": 0.218496,
+    "l2_hit": 69.68,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 68.96969696969695
+   },
+   "flushed": {
+    "time_us": 16.032,
+    "dram_mb": 2.076416,
+    "l2_hit": 77.79,
+    "sectors_per_request": 2.286896551724138,
+    "dram_gb_s": 129.51696606786427
+   }
+  },
+  {
+   "position": 114,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 15.808,
+    "dram_mb": 3.022976,
+    "l2_hit": 79.73,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 191.23076923076923
+   },
+   "flushed": {
+    "time_us": 13.088,
+    "dram_mb": 2.78976,
+    "l2_hit": 62.1,
+    "sectors_per_request": 1.5965665236051503,
+    "dram_gb_s": 213.15403422982885
+   }
+  },
+  {
+   "position": 115,
+   "name": "_split3_attention_kernel",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_38",
+   "context": {
+    "time_us": 3.904,
+    "dram_mb": 0.284672,
+    "l2_hit": 89.71,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 72.91803278688525
+   },
+   "flushed": {
+    "time_us": 6.144,
+    "dram_mb": 1.023232,
+    "l2_hit": 23.76,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 166.54166666666666
+   }
+  },
+  {
+   "position": 116,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 8.832,
+    "dram_mb": 1.261696,
+    "l2_hit": 68.16,
+    "sectors_per_request": 2.289230769230769,
+    "dram_gb_s": 142.8550724637681
+   },
+   "flushed": {
+    "time_us": 16.032,
+    "dram_mb": 3.014016,
+    "l2_hit": 78.01,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 188.0
+   }
+  },
+  {
+   "position": 117,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_39",
+   "name_flushed": "_split3_attention_kernel",
+   "context": {
+    "time_us": 3.456,
+    "dram_mb": 0.163456,
+    "l2_hit": 86.41,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 47.2962962962963
+   },
+   "flushed": {
+    "time_us": 7.104,
+    "dram_mb": 1.379968,
+    "l2_hit": 39.58,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 194.25225225225225
+   }
+  },
+  {
+   "position": 118,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 14.848,
+    "dram_mb": 1.980544,
+    "l2_hit": 72.24,
+    "sectors_per_request": 2.2886386898669397,
+    "dram_gb_s": 133.38793103448276
+   },
+   "flushed": {
+    "time_us": 15.584,
+    "dram_mb": 1.308416,
+    "l2_hit": 67.65,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 83.95893223819301
+   }
+  },
+  {
+   "position": 119,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_39",
+   "context": {
+    "time_us": 84.832,
+    "dram_mb": 2.027648,
+    "l2_hit": 71.35,
+    "sectors_per_request": 2.2891751586233418,
+    "dram_gb_s": 23.901923802338743
+   },
+   "flushed": {
+    "time_us": 4.384,
+    "dram_mb": 0.420608,
+    "l2_hit": 42.55,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 95.94160583941606
+   }
+  },
+  {
+   "position": 120,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_40",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.2,
+    "dram_mb": 0.216448,
+    "l2_hit": 69.49,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 67.63999999999999
+   },
+   "flushed": {
+    "time_us": 16.032,
+    "dram_mb": 2.074496,
+    "l2_hit": 77.91,
+    "sectors_per_request": 2.286896551724138,
+    "dram_gb_s": 129.39720558882235
+   }
+  },
+  {
+   "position": 121,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 16.032,
+    "dram_mb": 3.012992,
+    "l2_hit": 79.68,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 187.936127744511
+   },
+   "flushed": {
+    "time_us": 13.088,
+    "dram_mb": 2.784768,
+    "l2_hit": 62.06,
+    "sectors_per_request": 1.5965665236051503,
+    "dram_gb_s": 212.77261613691934
+   }
+  },
+  {
+   "position": 122,
+   "name": "_split3_attention_kernel",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_40",
+   "context": {
+    "time_us": 3.84,
+    "dram_mb": 0.281472,
+    "l2_hit": 89.64,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 73.3
+   },
+   "flushed": {
+    "time_us": 6.272,
+    "dram_mb": 1.022336,
+    "l2_hit": 23.47,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 162.99999999999997
+   }
+  },
+  {
+   "position": 123,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 8.832,
+    "dram_mb": 1.264,
+    "l2_hit": 67.98,
+    "sectors_per_request": 2.289230769230769,
+    "dram_gb_s": 143.1159420289855
+   },
+   "flushed": {
+    "time_us": 16.128,
+    "dram_mb": 3.016448,
+    "l2_hit": 78.06,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 187.03174603174602
+   }
+  },
+  {
+   "position": 124,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_41",
+   "name_flushed": "_split3_attention_kernel",
+   "context": {
+    "time_us": 3.424,
+    "dram_mb": 0.17088,
+    "l2_hit": 86.26,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 49.90654205607477
+   },
+   "flushed": {
+    "time_us": 7.168,
+    "dram_mb": 1.390848,
+    "l2_hit": 39.48,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 194.03571428571428
+   }
+  },
+  {
+   "position": 125,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 14.784,
+    "dram_mb": 1.983104,
+    "l2_hit": 72.42,
+    "sectors_per_request": 2.2886386898669397,
+    "dram_gb_s": 134.13852813852813
+   },
+   "flushed": {
+    "time_us": 16.0,
+    "dram_mb": 1.308288,
+    "l2_hit": 67.55,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 81.76799999999999
+   }
+  },
+  {
+   "position": 126,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_41",
+   "context": {
+    "time_us": 85.312,
+    "dram_mb": 2.026624,
+    "l2_hit": 71.27,
+    "sectors_per_request": 2.2891751586233418,
+    "dram_gb_s": 23.75543885971493
+   },
+   "flushed": {
+    "time_us": 4.288,
+    "dram_mb": 0.431744,
+    "l2_hit": 36.87,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 100.68656716417911
+   }
+  },
+  {
+   "position": 127,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_42",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 3.328,
+    "dram_mb": 0.218624,
+    "l2_hit": 69.68,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 65.69230769230771
+   },
+   "flushed": {
+    "time_us": 16.128,
+    "dram_mb": 2.072064,
+    "l2_hit": 77.7,
+    "sectors_per_request": 2.286896551724138,
+    "dram_gb_s": 128.47619047619048
+   }
+  },
+  {
+   "position": 128,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 15.808,
+    "dram_mb": 3.017344,
+    "l2_hit": 79.68,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 190.8744939271255
+   },
+   "flushed": {
+    "time_us": 13.024,
+    "dram_mb": 2.768512,
+    "l2_hit": 62.01,
+    "sectors_per_request": 1.5965665236051503,
+    "dram_gb_s": 212.57002457002457
+   }
+  },
+  {
+   "position": 129,
+   "name": "_split3_attention_kernel",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_42",
+   "context": {
+    "time_us": 6.144,
+    "dram_mb": 1.104256,
+    "l2_hit": 52.96,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 179.72916666666663
+   },
+   "flushed": {
+    "time_us": 6.176,
+    "dram_mb": 1.024768,
+    "l2_hit": 23.59,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 165.92746113989634
+   }
+  },
+  {
+   "position": 130,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 8.864,
+    "dram_mb": 0.974976,
+    "l2_hit": 77.1,
+    "sectors_per_request": 2.289230769230769,
+    "dram_gb_s": 109.99277978339349
+   },
+   "flushed": {
+    "time_us": 15.872,
+    "dram_mb": 3.016832,
+    "l2_hit": 78.02,
+    "sectors_per_request": 2.2904564315352696,
+    "dram_gb_s": 190.07258064516128
+   }
+  },
+  {
+   "position": 131,
+   "name": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_43",
+   "name_flushed": "_split3_attention_kernel",
+   "context": {
+    "time_us": 3.296,
+    "dram_mb": 0.164608,
+    "l2_hit": 86.5,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 49.94174757281554
+   },
+   "flushed": {
+    "time_us": 7.2,
+    "dram_mb": 1.393536,
+    "l2_hit": 39.74,
+    "sectors_per_request": 3.986666666666667,
+    "dram_gb_s": 193.54666666666668
+   }
+  },
+  {
+   "position": 132,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 14.656,
+    "dram_mb": 1.982592,
+    "l2_hit": 72.24,
+    "sectors_per_request": 2.2886386898669397,
+    "dram_gb_s": 135.27510917030565
+   },
+   "flushed": {
+    "time_us": 15.648,
+    "dram_mb": 1.308288,
+    "l2_hit": 67.44,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 83.60736196319019
+   }
+  },
+  {
+   "position": 133,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_43",
+   "context": {
+    "time_us": 85.184,
+    "dram_mb": 2.025088,
+    "l2_hit": 71.33,
+    "sectors_per_request": 2.2891751586233418,
+    "dram_gb_s": 23.773102930127724
+   },
+   "flushed": {
+    "time_us": 4.128,
+    "dram_mb": 0.419328,
+    "l2_hit": 42.6,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 101.5813953488372
+   }
+  },
+  {
+   "position": 134,
+   "name": "triton_per_fused_add_mul_narrow_linear_native_layer_norm_44",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.656,
+    "dram_mb": 0.110464,
+    "l2_hit": 80.24,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 41.59036144578313
+   },
+   "flushed": {
+    "time_us": 15.872,
+    "dram_mb": 2.071552,
+    "l2_hit": 77.85,
+    "sectors_per_request": 2.286896551724138,
+    "dram_gb_s": 130.51612903225808
+   }
+  },
+  {
+   "position": 135,
+   "name": "void <unnamed>::narrow_linear_kernel<64, 32, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 15.712,
+    "dram_mb": 2.012544,
+    "l2_hit": 70.36,
+    "sectors_per_request": 3.9696055892275997,
+    "dram_gb_s": 128.08961303462323
+   },
+   "flushed": {
+    "time_us": 12.992,
+    "dram_mb": 2.768896,
+    "l2_hit": 62.04,
+    "sectors_per_request": 1.5965665236051503,
+    "dram_gb_s": 213.12315270935957
+   }
+  },
+  {
+   "position": 136,
+   "name": "triton_poi_fused__native_batch_norm_legit_no_training_gelu_narrow_linear_async_45",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_44",
+   "context": {
+    "time_us": 2.944,
+    "dram_mb": 0.029184,
+    "l2_hit": 99.78,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 9.91304347826087
+   },
+   "flushed": {
+    "time_us": 5.696,
+    "dram_mb": 0.921088,
+    "l2_hit": 22.16,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 161.7078651685393
+   }
+  },
+  {
+   "position": 137,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": null,
+   "context": {
+    "time_us": 84.928,
+    "dram_mb": 2.01792,
+    "l2_hit": 70.06,
+    "sectors_per_request": 2.2891751586233418,
+    "dram_gb_s": 23.760361718161267
+   },
+   "flushed": {
+    "time_us": 14.848,
+    "dram_mb": 2.04608,
+    "l2_hit": 69.87,
+    "sectors_per_request": 2.2886386898669397,
+    "dram_gb_s": 137.80172413793102
+   }
+  },
+  {
+   "position": 138,
+   "name": "triton_poi_fused_cat_46",
+   "name_flushed": "triton_poi_fused__native_batch_norm_legit_no_training_gelu_narrow_linear_partials_async_45",
+   "context": {
+    "time_us": 2.432,
+    "dram_mb": 0.00576,
+    "l2_hit": 103.71,
+    "sectors_per_request": 3.717391304347826,
+    "dram_gb_s": 2.368421052631579
+   },
+   "flushed": {
+    "time_us": 4.608,
+    "dram_mb": 0.595328,
+    "l2_hit": 73.79,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 129.19444444444446
+   }
+  },
+  {
+   "position": 139,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_47",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 4.352,
+    "dram_mb": 0.271872,
+    "l2_hit": 72.87,
+    "sectors_per_request": 3.908604363935776,
+    "dram_gb_s": 62.47058823529411
+   },
+   "flushed": {
+    "time_us": 12.8,
+    "dram_mb": 2.768896,
+    "l2_hit": 62.09,
+    "sectors_per_request": 1.5965665236051503,
+    "dram_gb_s": 216.32
+   }
+  },
+  {
+   "position": 140,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "triton_poi_fused_add_46",
+   "context": {
+    "time_us": 29.056,
+    "dram_mb": 3.1136,
+    "l2_hit": 95.7,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 107.15859030837004
+   },
+   "flushed": {
+    "time_us": 4.704,
+    "dram_mb": 0.814976,
+    "l2_hit": 14.67,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 173.25170068027214
+   }
+  },
+  {
+   "position": 141,
+   "name": "_split_attention_kernel",
+   "name_flushed": "triton_poi_fused_cat_47",
+   "context": {
+    "time_us": 11.296,
+    "dram_mb": 2.48128,
+    "l2_hit": 59.51,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 219.6600566572238
+   },
+   "flushed": {
+    "time_us": 2.72,
+    "dram_mb": 0.10688,
+    "l2_hit": 76.5,
+    "sectors_per_request": 3.8155737704918034,
+    "dram_gb_s": 39.29411764705882
+   }
+  },
+  {
+   "position": 142,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 32, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_48",
+   "context": {
+    "time_us": 19.52,
+    "dram_mb": 1.021824,
+    "l2_hit": 95.34,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 52.347540983606564
+   },
+   "flushed": {
+    "time_us": 4.384,
+    "dram_mb": 0.423808,
+    "l2_hit": 52.8,
+    "sectors_per_request": 3.908604363935776,
+    "dram_gb_s": 96.67153284671532
+   }
+  },
+  {
+   "position": 143,
+   "name": "triton_per_fused_add_mul_narrow_linear_blocked_native_layer_norm_48",
+   "name_flushed": "ampere_sgemm_128x64_tn",
+   "context": {
+    "time_us": 4.576,
+    "dram_mb": 0.407424,
+    "l2_hit": 80.49,
+    "sectors_per_request": 3.9581369036394496,
+    "dram_gb_s": 89.03496503496504
+   },
+   "flushed": {
+    "time_us": 28.896,
+    "dram_mb": 3.110144,
+    "l2_hit": 94.91,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 107.63233665559247
+   }
+  },
+  {
+   "position": 144,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 25.504,
+    "dram_mb": 2.186112,
+    "l2_hit": 89.29,
+    "sectors_per_request": 3.97297084163003,
+    "dram_gb_s": 85.71643663739022
+   },
+   "flushed": {
+    "time_us": 11.52,
+    "dram_mb": 2.480896,
+    "l2_hit": 59.01,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 215.35555555555555
+   }
+  },
+  {
+   "position": 145,
+   "name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(T1::Params)",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<32, 32, 32, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 25.408,
+    "dram_mb": 2.015616,
+    "l2_hit": 97.46,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 79.32997481108313
+   },
+   "flushed": {
+    "time_us": 13.888,
+    "dram_mb": 1.879936,
+    "l2_hit": 82.28,
+    "sectors_per_request": 3.9954643851149365,
+    "dram_gb_s": 135.3640552995392
+   }
+  },
+  {
+   "position": 146,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_49",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_49",
+   "context": {
+    "time_us": 8.224,
+    "dram_mb": 1.644672,
+    "l2_hit": 32.36,
+    "sectors_per_request": 3.9689067910395024,
+    "dram_gb_s": 199.98443579766536
+   },
+   "flushed": {
+    "time_us": 9.568,
+    "dram_mb": 1.818496,
+    "l2_hit": 29.46,
+    "sectors_per_request": 3.981978374048859,
+    "dram_gb_s": 190.0602006688963
+   }
+  },
+  {
+   "position": 147,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 29.728,
+    "dram_mb": 3.118336,
+    "l2_hit": 95.72,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 104.89558665231431
+   },
+   "flushed": {
+    "time_us": 47.552,
+    "dram_mb": 2.037248,
+    "l2_hit": 93.98,
+    "sectors_per_request": 2.281855293092084,
+    "dram_gb_s": 42.84253028263795
+   }
+  },
+  {
+   "position": 148,
+   "name": "_split_attention_kernel",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 11.328,
+    "dram_mb": 2.481536,
+    "l2_hit": 59.56,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 219.06214689265542
+   },
+   "flushed": {
+    "time_us": 27.008,
+    "dram_mb": 3.84896,
+    "l2_hit": 79.5,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 142.51184834123222
+   }
+  },
+  {
+   "position": 149,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 32, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_50",
+   "context": {
+    "time_us": 19.232,
+    "dram_mb": 1.020672,
+    "l2_hit": 95.27,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 53.07154742096506
+   },
+   "flushed": {
+    "time_us": 9.12,
+    "dram_mb": 1.794688,
+    "l2_hit": 25.17,
+    "sectors_per_request": 3.968626342566422,
+    "dram_gb_s": 196.78596491228072
+   }
+  },
+  {
+   "position": 150,
+   "name": "triton_per_fused_add_mul_narrow_linear_blocked_native_layer_norm_50",
+   "name_flushed": "ampere_sgemm_128x64_tn",
+   "context": {
+    "time_us": 4.704,
+    "dram_mb": 0.532224,
+    "l2_hit": 76.23,
+    "sectors_per_request": 3.9629753168779187,
+    "dram_gb_s": 113.14285714285715
+   },
+   "flushed": {
+    "time_us": 29.408,
+    "dram_mb": 3.11232,
+    "l2_hit": 94.93,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 105.83242655059847
+   }
+  },
+  {
+   "position": 151,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 28.992,
+    "dram_mb": 2.182656,
+    "l2_hit": 88.24,
+    "sectors_per_request": 4.022211175183934,
+    "dram_gb_s": 75.28476821192054
+   },
+   "flushed": {
+    "time_us": 11.552,
+    "dram_mb": 2.48,
+    "l2_hit": 58.96,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 214.6814404432133
+   }
+  },
+  {
+   "position": 152,
+   "name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(T1::Params)",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<32, 32, 32, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 24.96,
+    "dram_mb": 2.015744,
+    "l2_hit": 97.38,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 80.75897435897436
+   },
+   "flushed": {
+    "time_us": 13.664,
+    "dram_mb": 1.884032,
+    "l2_hit": 82.22,
+    "sectors_per_request": 3.9996559080586334,
+    "dram_gb_s": 137.88290398126463
+   }
+  },
+  {
+   "position": 153,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_51",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_51",
+   "context": {
+    "time_us": 7.808,
+    "dram_mb": 1.629312,
+    "l2_hit": 32.75,
+    "sectors_per_request": 3.9689067910395024,
+    "dram_gb_s": 208.672131147541
+   },
+   "flushed": {
+    "time_us": 9.76,
+    "dram_mb": 2.071552,
+    "l2_hit": 23.79,
+    "sectors_per_request": 3.973024339402857,
+    "dram_gb_s": 212.24918032786886
+   }
+  },
+  {
+   "position": 154,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 29.856,
+    "dram_mb": 3.115392,
+    "l2_hit": 95.69,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 104.34726688102893
+   },
+   "flushed": {
+    "time_us": 47.456,
+    "dram_mb": 2.036096,
+    "l2_hit": 94.03,
+    "sectors_per_request": 2.2818446622584143,
+    "dram_gb_s": 42.90492245448416
+   }
+  },
+  {
+   "position": 155,
+   "name": "_split_attention_kernel",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 11.36,
+    "dram_mb": 2.482304,
+    "l2_hit": 59.56,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 218.51267605633802
+   },
+   "flushed": {
+    "time_us": 27.072,
+    "dram_mb": 3.848448,
+    "l2_hit": 79.53,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 142.15602836879432
+   }
+  },
+  {
+   "position": 156,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 32, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_52",
+   "context": {
+    "time_us": 19.264,
+    "dram_mb": 1.023872,
+    "l2_hit": 95.28,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 53.14950166112956
+   },
+   "flushed": {
+    "time_us": 8.768,
+    "dram_mb": 1.777152,
+    "l2_hit": 25.57,
+    "sectors_per_request": 3.9689067910395024,
+    "dram_gb_s": 202.68613138686132
+   }
+  },
+  {
+   "position": 157,
+   "name": "triton_per_fused_add_mul_narrow_linear_blocked_native_layer_norm_52",
+   "name_flushed": "ampere_sgemm_128x64_tn",
+   "context": {
+    "time_us": 4.864,
+    "dram_mb": 0.532736,
+    "l2_hit": 76.34,
+    "sectors_per_request": 3.9629753168779187,
+    "dram_gb_s": 109.52631578947368
+   },
+   "flushed": {
+    "time_us": 29.6,
+    "dram_mb": 3.113088,
+    "l2_hit": 94.88,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 105.17189189189189
+   }
+  },
+  {
+   "position": 158,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 29.44,
+    "dram_mb": 2.187264,
+    "l2_hit": 88.83,
+    "sectors_per_request": 3.994368089794386,
+    "dram_gb_s": 74.29565217391304
+   },
+   "flushed": {
+    "time_us": 11.36,
+    "dram_mb": 2.481024,
+    "l2_hit": 58.91,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 218.4
+   }
+  },
+  {
+   "position": 159,
+   "name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(T1::Params)",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<32, 32, 32, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 24.992,
+    "dram_mb": 2.01344,
+    "l2_hit": 97.26,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 80.56338028169014
+   },
+   "flushed": {
+    "time_us": 13.728,
+    "dram_mb": 1.881344,
+    "l2_hit": 82.38,
+    "sectors_per_request": 3.9937571818135043,
+    "dram_gb_s": 137.04428904428903
+   }
+  },
+  {
+   "position": 160,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_53",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_53",
+   "context": {
+    "time_us": 8.32,
+    "dram_mb": 1.645056,
+    "l2_hit": 32.45,
+    "sectors_per_request": 3.9689067910395024,
+    "dram_gb_s": 197.72307692307692
+   },
+   "flushed": {
+    "time_us": 9.536,
+    "dram_mb": 2.076416,
+    "l2_hit": 23.68,
+    "sectors_per_request": 3.973024339402857,
+    "dram_gb_s": 217.74496644295306
+   }
+  },
+  {
+   "position": 161,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 28.608,
+    "dram_mb": 3.115008,
+    "l2_hit": 95.67,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 108.88590604026847
+   },
+   "flushed": {
+    "time_us": 48.32,
+    "dram_mb": 2.037248,
+    "l2_hit": 93.96,
+    "sectors_per_request": 2.281574863411212,
+    "dram_gb_s": 42.16158940397351
+   }
+  },
+  {
+   "position": 162,
+   "name": "_split_attention_kernel",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 11.296,
+    "dram_mb": 2.48192,
+    "l2_hit": 59.55,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 219.71671388101984
+   },
+   "flushed": {
+    "time_us": 26.784,
+    "dram_mb": 3.84832,
+    "l2_hit": 79.55,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 143.67980884109917
+   }
+  },
+  {
+   "position": 163,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 32, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_54",
+   "context": {
+    "time_us": 19.36,
+    "dram_mb": 1.02144,
+    "l2_hit": 95.33,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 52.760330578512395
+   },
+   "flushed": {
+    "time_us": 8.576,
+    "dram_mb": 1.778048,
+    "l2_hit": 25.55,
+    "sectors_per_request": 3.9689067910395024,
+    "dram_gb_s": 207.32835820895522
+   }
+  },
+  {
+   "position": 164,
+   "name": "triton_per_fused_add_mul_narrow_linear_blocked_native_layer_norm_54",
+   "name_flushed": "ampere_sgemm_128x64_tn",
+   "context": {
+    "time_us": 4.736,
+    "dram_mb": 0.532224,
+    "l2_hit": 76.37,
+    "sectors_per_request": 3.9629753168779187,
+    "dram_gb_s": 112.37837837837839
+   },
+   "flushed": {
+    "time_us": 29.536,
+    "dram_mb": 3.110784,
+    "l2_hit": 95.01,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 105.32177681473456
+   }
+  },
+  {
+   "position": 165,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 26.08,
+    "dram_mb": 2.185728,
+    "l2_hit": 88.92,
+    "sectors_per_request": 3.9929180560063737,
+    "dram_gb_s": 83.80858895705524
+   },
+   "flushed": {
+    "time_us": 11.52,
+    "dram_mb": 2.48192,
+    "l2_hit": 59.0,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 215.44444444444446
+   }
+  },
+  {
+   "position": 166,
+   "name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(T1::Params)",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<32, 32, 32, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 25.408,
+    "dram_mb": 2.017408,
+    "l2_hit": 97.46,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 79.40050377833754
+   },
+   "flushed": {
+    "time_us": 13.504,
+    "dram_mb": 1.886592,
+    "l2_hit": 82.3,
+    "sectors_per_request": 3.9955379361238395,
+    "dram_gb_s": 139.70616113744077
+   }
+  },
+  {
+   "position": 167,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_55",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_55",
+   "context": {
+    "time_us": 8.352,
+    "dram_mb": 1.64352,
+    "l2_hit": 32.35,
+    "sectors_per_request": 3.9689067910395024,
+    "dram_gb_s": 196.7816091954023
+   },
+   "flushed": {
+    "time_us": 9.92,
+    "dram_mb": 2.095616,
+    "l2_hit": 23.43,
+    "sectors_per_request": 3.9727807748896518,
+    "dram_gb_s": 211.25161290322583
+   }
+  },
+  {
+   "position": 168,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 29.792,
+    "dram_mb": 3.113856,
+    "l2_hit": 95.77,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 104.51987110633728
+   },
+   "flushed": {
+    "time_us": 48.288,
+    "dram_mb": 2.036224,
+    "l2_hit": 94.0,
+    "sectors_per_request": 2.2817506298568073,
+    "dram_gb_s": 42.16832339297548
+   }
+  },
+  {
+   "position": 169,
+   "name": "_split_attention_kernel",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 11.424,
+    "dram_mb": 2.48896,
+    "l2_hit": 59.55,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 217.87114845938376
+   },
+   "flushed": {
+    "time_us": 27.136,
+    "dram_mb": 3.846912,
+    "l2_hit": 79.45,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 141.76415094339623
+   }
+  },
+  {
+   "position": 170,
+   "name": "void <unnamed>::narrow_linear_async_kernel<32, 32, 32, 2, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_56",
+   "context": {
+    "time_us": 19.328,
+    "dram_mb": 1.020544,
+    "l2_hit": 95.28,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 52.80132450331126
+   },
+   "flushed": {
+    "time_us": 8.992,
+    "dram_mb": 1.801344,
+    "l2_hit": 25.32,
+    "sectors_per_request": 3.9689067910395024,
+    "dram_gb_s": 200.32740213523132
+   }
+  },
+  {
+   "position": 171,
+   "name": "triton_per_fused_add_mul_narrow_linear_blocked_native_layer_norm_56",
+   "name_flushed": "ampere_sgemm_128x64_tn",
+   "context": {
+    "time_us": 4.928,
+    "dram_mb": 0.535424,
+    "l2_hit": 76.56,
+    "sectors_per_request": 3.963305812692853,
+    "dram_gb_s": 108.64935064935065
+   },
+   "flushed": {
+    "time_us": 29.856,
+    "dram_mb": 3.11296,
+    "l2_hit": 94.9,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 104.26580921757771
+   }
+  },
+  {
+   "position": 172,
+   "name": "void <unnamed>::narrow_linear_kernel<32, 64, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 28.448,
+    "dram_mb": 2.187008,
+    "l2_hit": 89.4,
+    "sectors_per_request": 3.9667735411631235,
+    "dram_gb_s": 76.87739032620922
+   },
+   "flushed": {
+    "time_us": 11.488,
+    "dram_mb": 2.48064,
+    "l2_hit": 59.01,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 215.933147632312
+   }
+  },
+  {
+   "position": 173,
+   "name": "void cutlass::Kernel2<cutlass_80_simt_sgemm_128x64_8x5_tn_align1>(T1::Params)",
+   "name_flushed": "void <unnamed>::narrow_linear_kernel<32, 32, 32, 2, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 23.36,
+    "dram_mb": 2.015872,
+    "l2_hit": 97.42,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 86.2958904109589
+   },
+   "flushed": {
+    "time_us": 13.696,
+    "dram_mb": 1.874432,
+    "l2_hit": 82.25,
+    "sectors_per_request": 3.996008190092741,
+    "dram_gb_s": 136.85981308411215
+   }
+  },
+  {
+   "position": 174,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_57",
+   "name_flushed": "triton_per_fused_add_mul_narrow_linear_async_native_layer_norm_57",
+   "context": {
+    "time_us": 8.32,
+    "dram_mb": 1.64672,
+    "l2_hit": 32.48,
+    "sectors_per_request": 3.9689067910395024,
+    "dram_gb_s": 197.92307692307693
+   },
+   "flushed": {
+    "time_us": 9.824,
+    "dram_mb": 2.096512,
+    "l2_hit": 23.43,
+    "sectors_per_request": 3.973024339402857,
+    "dram_gb_s": 213.40716612377852
+   }
+  },
+  {
+   "position": 175,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<32, 32, 64, 2, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 29.952,
+    "dram_mb": 3.115392,
+    "l2_hit": 95.75,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 104.0128205128205
+   },
+   "flushed": {
+    "time_us": 48.032,
+    "dram_mb": 2.035968,
+    "l2_hit": 93.94,
+    "sectors_per_request": 2.2818356738139025,
+    "dram_gb_s": 42.387741505662895
+   }
+  },
+  {
+   "position": 176,
+   "name": "_split_attention_kernel",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 8.864,
+    "dram_mb": 1.9392,
+    "l2_hit": 16.05,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 218.7725631768953
+   },
+   "flushed": {
+    "time_us": 27.36,
+    "dram_mb": 3.848192,
+    "l2_hit": 79.45,
+    "sectors_per_request": 2.2868852459016393,
+    "dram_gb_s": 140.65029239766082
+   }
+  },
+  {
+   "position": 177,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_58",
+   "context": {
+    "time_us": 8.704,
+    "dram_mb": 0.9728,
+    "l2_hit": 76.87,
+    "sectors_per_request": 2.289230769230769,
+    "dram_gb_s": 111.76470588235293
+   },
+   "flushed": {
+    "time_us": 8.8,
+    "dram_mb": 1.8016,
+    "l2_hit": 25.46,
+    "sectors_per_request": 3.9689067910395024,
+    "dram_gb_s": 204.72727272727272
+   }
+  },
+  {
+   "position": 178,
+   "name": "triton_red_fused_add_mul_narrow_linear_async_native_layer_norm_58",
+   "name_flushed": "ampere_sgemm_128x64_tn",
+   "context": {
+    "time_us": 3.552,
+    "dram_mb": 0.155904,
+    "l2_hit": 94.09,
+    "sectors_per_request": 3.970703125,
+    "dram_gb_s": 43.89189189189189
+   },
+   "flushed": {
+    "time_us": 29.664,
+    "dram_mb": 3.110528,
+    "l2_hit": 94.78,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 104.85868392664509
+   }
+  },
+  {
+   "position": 179,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 14.88,
+    "dram_mb": 1.983488,
+    "l2_hit": 72.48,
+    "sectors_per_request": 2.2886386898669397,
+    "dram_gb_s": 133.2989247311828
+   },
+   "flushed": {
+    "time_us": 9.024,
+    "dram_mb": 1.935872,
+    "l2_hit": 15.98,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 214.52482269503548
+   }
+  },
+  {
+   "position": 180,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 85.056,
+    "dram_mb": 2.025344,
+    "l2_hit": 71.31,
+    "sectors_per_request": 2.2891751586233418,
+    "dram_gb_s": 23.81188863807374
+   },
+   "flushed": {
+    "time_us": 15.904,
+    "dram_mb": 1.30816,
+    "l2_hit": 67.52,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 82.25352112676056
+   }
+  },
+  {
+   "position": 181,
+   "name": "triton_red_fused_add_mul_narrow_linear_native_layer_norm_59",
+   "name_flushed": "triton_red_fused_add_mul_narrow_linear_async_native_layer_norm_59",
+   "context": {
+    "time_us": 2.816,
+    "dram_mb": 0.043136,
+    "l2_hit": 106.78,
+    "sectors_per_request": 3.909090909090909,
+    "dram_gb_s": 15.31818181818182
+   },
+   "flushed": {
+    "time_us": 4.608,
+    "dram_mb": 0.429824,
+    "l2_hit": 47.36,
+    "sectors_per_request": 3.9548192771084336,
+    "dram_gb_s": 93.27777777777779
+   }
+  },
+  {
+   "position": 182,
+   "name": "void <unnamed>::narrow_linear_kernel<64, 32, 32, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 32, 32, 4, 4, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 15.424,
+    "dram_mb": 2.012928,
+    "l2_hit": 70.4,
+    "sectors_per_request": 3.9707331641033297,
+    "dram_gb_s": 130.50622406639005
+   },
+   "flushed": {
+    "time_us": 16.032,
+    "dram_mb": 2.0736,
+    "l2_hit": 77.74,
+    "sectors_per_request": 2.286896551724138,
+    "dram_gb_s": 129.34131736526948
+   }
+  },
+  {
+   "position": 183,
+   "name": "triton_poi_fused__native_batch_norm_legit_no_training_gelu_narrow_linear_async_45",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 2.944,
+    "dram_mb": 0.030336,
+    "l2_hit": 99.69,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 10.304347826086955
+   },
+   "flushed": {
+    "time_us": 12.928,
+    "dram_mb": 2.779904,
+    "l2_hit": 62.26,
+    "sectors_per_request": 1.5965665236051503,
+    "dram_gb_s": 215.02970297029702
+   }
+  },
+  {
+   "position": 184,
+   "name": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "name_flushed": "triton_red_fused_add_mul_narrow_linear_async_native_layer_norm_60",
+   "context": {
+    "time_us": 84.928,
+    "dram_mb": 2.029184,
+    "l2_hit": 71.1,
+    "sectors_per_request": 2.2891751586233418,
+    "dram_gb_s": 23.89299171062547
+   },
+   "flushed": {
+    "time_us": 6.016,
+    "dram_mb": 0.919296,
+    "l2_hit": 26.35,
+    "sectors_per_request": 3.9762658227848102,
+    "dram_gb_s": 152.80851063829786
+   }
+  },
+  {
+   "position": 185,
+   "name": "triton_per_fused_add_cat_mul_native_layer_norm_60",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 32, 4, 4, 4>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 6.432,
+    "dram_mb": 0.744704,
+    "l2_hit": 65.24,
+    "sectors_per_request": 3.8424323124722592,
+    "dram_gb_s": 115.78109452736318
+   },
+   "flushed": {
+    "time_us": 14.688,
+    "dram_mb": 2.04544,
+    "l2_hit": 69.91,
+    "sectors_per_request": 2.2886386898669397,
+    "dram_gb_s": 139.25925925925927
+   }
+  },
+  {
+   "position": 186,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "triton_poi_fused__native_batch_norm_legit_no_training_gelu_narrow_linear_partials_async_45",
+   "context": {
+    "time_us": 45.056,
+    "dram_mb": 3.35552,
+    "l2_hit": 97.23,
+    "sectors_per_request": 1.0082168402211693,
+    "dram_gb_s": 74.47443181818183
+   },
+   "flushed": {
+    "time_us": 4.704,
+    "dram_mb": 0.588032,
+    "l2_hit": 73.85,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 125.00680272108843
+   }
+  },
+  {
+   "position": 187,
+   "name": "_merged_attention_kernel",
+   "name_flushed": "void <unnamed>::narrow_linear_async_kernel<64, 64, 16, 4, 8, 3>(const float *, long, const float *, const float *, float *, int, int, int, int, int)",
+   "context": {
+    "time_us": 15.584,
+    "dram_mb": 3.934464,
+    "l2_hit": 67.32,
+    "sectors_per_request": 3.9901996317613118,
+    "dram_gb_s": 252.46817248459962
+   },
+   "flushed": {
+    "time_us": 12.864,
+    "dram_mb": 2.782464,
+    "l2_hit": 62.03,
+    "sectors_per_request": 1.5965665236051503,
+    "dram_gb_s": 216.29850746268656
+   }
+  },
+  {
+   "position": 188,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "triton_poi_fused_add_46",
+   "context": {
+    "time_us": 24.608,
+    "dram_mb": 3.073408,
+    "l2_hit": 95.28,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 124.89466840052016
+   },
+   "flushed": {
+    "time_us": 5.024,
+    "dram_mb": 0.813824,
+    "l2_hit": 14.78,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 161.98726114649682
+   }
+  },
+  {
+   "position": 189,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_61",
+   "name_flushed": "triton_per_fused_add_cat_mul_native_layer_norm_61",
+   "context": {
+    "time_us": 16.704,
+    "dram_mb": 4.04736,
+    "l2_hit": 24.87,
+    "sectors_per_request": 3.974518255578093,
+    "dram_gb_s": 242.29885057471265
+   },
+   "flushed": {
+    "time_us": 6.848,
+    "dram_mb": 0.900352,
+    "l2_hit": 55.9,
+    "sectors_per_request": 3.8424323124722592,
+    "dram_gb_s": 131.4766355140187
+   }
+  },
+  {
+   "position": 190,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 32.928,
+    "dram_mb": 2.38464,
+    "l2_hit": 98.25,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 72.4198250728863
+   },
+   "flushed": {
+    "time_us": 44.352,
+    "dram_mb": 3.34656,
+    "l2_hit": 97.67,
+    "sectors_per_request": 0.9991599712387503,
+    "dram_gb_s": 75.45454545454547
+   }
+  },
+  {
+   "position": 191,
+   "name": "triton_poi_fused_gelu_lt_linear_partials_62",
+   "name_flushed": "_merged_attention_kernel",
+   "context": {
+    "time_us": 4.992,
+    "dram_mb": 0.005248,
+    "l2_hit": 100.25,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 1.0512820512820513
+   },
+   "flushed": {
+    "time_us": 22.336,
+    "dram_mb": 5.7824,
+    "l2_hit": 51.31,
+    "sectors_per_request": 3.9914719575338293,
+    "dram_gb_s": 258.8825214899714
+   }
+  },
+  {
+   "position": 192,
+   "name": "ampere_sgemm_64x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 36.736,
+    "dram_mb": 6.164992,
+    "l2_hit": 94.92,
+    "sectors_per_request": 1.005113284716469,
+    "dram_gb_s": 167.81881533101046
+   },
+   "flushed": {
+    "time_us": 23.392,
+    "dram_mb": 3.039488,
+    "l2_hit": 95.53,
+    "sectors_per_request": 1.0012615543030936,
+    "dram_gb_s": 129.93707250341998
+   }
+  },
+  {
+   "position": 193,
+   "name": "triton_per_fused_add_mul_native_layer_norm_63",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_62",
+   "context": {
+    "time_us": 27.392,
+    "dram_mb": 7.349888,
+    "l2_hit": 19.07,
+    "sectors_per_request": 3.986043806939329,
+    "dram_gb_s": 268.322429906542
+   },
+   "flushed": {
+    "time_us": 28.192,
+    "dram_mb": 7.373056,
+    "l2_hit": 11.82,
+    "sectors_per_request": 3.990408835496997,
+    "dram_gb_s": 261.5300794551646
+   }
+  },
+  {
+   "position": 194,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 45.216,
+    "dram_mb": 3.354752,
+    "l2_hit": 97.22,
+    "sectors_per_request": 1.0087765890882192,
+    "dram_gb_s": 74.19391365888181
+   },
+   "flushed": {
+    "time_us": 33.248,
+    "dram_mb": 2.382208,
+    "l2_hit": 97.81,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 71.64966313763234
+   }
+  },
+  {
+   "position": 195,
+   "name": "_merged_attention_kernel",
+   "name_flushed": "triton_poi_fused_gelu_lt_linear_partials_63",
+   "context": {
+    "time_us": 22.688,
+    "dram_mb": 5.789824,
+    "l2_hit": 51.63,
+    "sectors_per_request": 3.992345274511794,
+    "dram_gb_s": 255.1932299012694
+   },
+   "flushed": {
+    "time_us": 14.752,
+    "dram_mb": 3.703168,
+    "l2_hit": 50.4,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 251.0281995661605
+   }
+  },
+  {
+   "position": 196,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "ampere_sgemm_64x64_tn",
+   "context": {
+    "time_us": 20.96,
+    "dram_mb": 0.9696,
+    "l2_hit": 99.08,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 46.25954198473283
+   },
+   "flushed": {
+    "time_us": 38.176,
+    "dram_mb": 6.138496,
+    "l2_hit": 94.8,
+    "sectors_per_request": 1.00085104543951,
+    "dram_gb_s": 160.79463537300919
+   }
+  },
+  {
+   "position": 197,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_64",
+   "name_flushed": "triton_per_fused_add_mul_native_layer_norm_64",
+   "context": {
+    "time_us": 16.48,
+    "dram_mb": 4.0384,
+    "l2_hit": 24.96,
+    "sectors_per_request": 3.9750221884113097,
+    "dram_gb_s": 245.04854368932038
+   },
+   "flushed": {
+    "time_us": 30.176,
+    "dram_mb": 8.101504,
+    "l2_hit": 10.87,
+    "sectors_per_request": 3.986114048072179,
+    "dram_gb_s": 268.475079533404
+   }
+  },
+  {
+   "position": 198,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 33.28,
+    "dram_mb": 2.385536,
+    "l2_hit": 98.23,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 71.68076923076923
+   },
+   "flushed": {
+    "time_us": 45.184,
+    "dram_mb": 3.34848,
+    "l2_hit": 97.54,
+    "sectors_per_request": 1.001051879766113,
+    "dram_gb_s": 74.10764872521247
+   }
+  },
+  {
+   "position": 199,
+   "name": "triton_poi_fused_gelu_lt_linear_partials_62",
+   "name_flushed": "_merged_attention_kernel",
+   "context": {
+    "time_us": 4.96,
+    "dram_mb": 0.005248,
+    "l2_hit": 100.21,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 1.0580645161290323
+   },
+   "flushed": {
+    "time_us": 22.272,
+    "dram_mb": 5.788416,
+    "l2_hit": 51.31,
+    "sectors_per_request": 3.9904304832605955,
+    "dram_gb_s": 259.89655172413796
+   }
+  },
+  {
+   "position": 200,
+   "name": "ampere_sgemm_64x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 37.792,
+    "dram_mb": 6.164864,
+    "l2_hit": 94.5,
+    "sectors_per_request": 1.0110233157632755,
+    "dram_gb_s": 163.12616426756983
+   },
+   "flushed": {
+    "time_us": 23.808,
+    "dram_mb": 3.051904,
+    "l2_hit": 95.75,
+    "sectors_per_request": 0.9976918187040871,
+    "dram_gb_s": 128.18817204301075
+   }
+  },
+  {
+   "position": 201,
+   "name": "triton_per_fused_add_mul_native_layer_norm_65",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_65",
+   "context": {
+    "time_us": 27.36,
+    "dram_mb": 7.362304,
+    "l2_hit": 18.94,
+    "sectors_per_request": 3.986114537444934,
+    "dram_gb_s": 269.09005847953216
+   },
+   "flushed": {
+    "time_us": 27.84,
+    "dram_mb": 7.3504,
+    "l2_hit": 11.84,
+    "sectors_per_request": 3.987073803165757,
+    "dram_gb_s": 264.02298850574715
+   }
+  },
+  {
+   "position": 202,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 45.824,
+    "dram_mb": 3.352448,
+    "l2_hit": 97.29,
+    "sectors_per_request": 1.008394304222602,
+    "dram_gb_s": 73.15921787709497
+   },
+   "flushed": {
+    "time_us": 33.088,
+    "dram_mb": 2.382848,
+    "l2_hit": 97.82,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 72.01547388781432
+   }
+  },
+  {
+   "position": 203,
+   "name": "_merged_attention_kernel",
+   "name_flushed": "triton_poi_fused_gelu_lt_linear_partials_63",
+   "context": {
+    "time_us": 22.08,
+    "dram_mb": 5.791104,
+    "l2_hit": 51.65,
+    "sectors_per_request": 3.991705817527986,
+    "dram_gb_s": 262.27826086956526
+   },
+   "flushed": {
+    "time_us": 14.656,
+    "dram_mb": 3.70176,
+    "l2_hit": 50.29,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 252.5764192139738
+   }
+  },
+  {
+   "position": 204,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "ampere_sgemm_64x64_tn",
+   "context": {
+    "time_us": 20.928,
+    "dram_mb": 0.989824,
+    "l2_hit": 99.09,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 47.296636085626915
+   },
+   "flushed": {
+    "time_us": 37.376,
+    "dram_mb": 6.15552,
+    "l2_hit": 94.58,
+    "sectors_per_request": 1.003821653947088,
+    "dram_gb_s": 164.69178082191783
+   }
+  },
+  {
+   "position": 205,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_66",
+   "name_flushed": "triton_per_fused_add_mul_native_layer_norm_66",
+   "context": {
+    "time_us": 16.704,
+    "dram_mb": 4.04864,
+    "l2_hit": 25.02,
+    "sectors_per_request": 3.974518255578093,
+    "dram_gb_s": 242.37547892720303
+   },
+   "flushed": {
+    "time_us": 30.464,
+    "dram_mb": 8.119808,
+    "l2_hit": 10.86,
+    "sectors_per_request": 3.9910507828358606,
+    "dram_gb_s": 266.5378151260505
+   }
+  },
+  {
+   "position": 206,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 33.568,
+    "dram_mb": 2.386432,
+    "l2_hit": 98.26,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 71.0924690181125
+   },
+   "flushed": {
+    "time_us": 43.776,
+    "dram_mb": 3.34976,
+    "l2_hit": 97.86,
+    "sectors_per_request": 0.996421889713765,
+    "dram_gb_s": 76.5204678362573
+   }
+  },
+  {
+   "position": 207,
+   "name": "triton_poi_fused_gelu_lt_linear_partials_62",
+   "name_flushed": "_merged_attention_kernel",
+   "context": {
+    "time_us": 4.928,
+    "dram_mb": 0.005376,
+    "l2_hit": 100.2,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 1.090909090909091
+   },
+   "flushed": {
+    "time_us": 22.112,
+    "dram_mb": 5.793536,
+    "l2_hit": 51.35,
+    "sectors_per_request": 3.990490272824795,
+    "dram_gb_s": 262.0086830680174
+   }
+  },
+  {
+   "position": 208,
+   "name": "ampere_sgemm_64x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 36.704,
+    "dram_mb": 6.149632,
+    "l2_hit": 94.65,
+    "sectors_per_request": 1.009192460239027,
+    "dram_gb_s": 167.54664341761116
+   },
+   "flushed": {
+    "time_us": 23.744,
+    "dram_mb": 3.043456,
+    "l2_hit": 95.94,
+    "sectors_per_request": 0.9940091497847406,
+    "dram_gb_s": 128.177897574124
+   }
+  },
+  {
+   "position": 209,
+   "name": "triton_per_fused_add_mul_native_layer_norm_67",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_67",
+   "context": {
+    "time_us": 27.584,
+    "dram_mb": 7.36896,
+    "l2_hit": 18.94,
+    "sectors_per_request": 3.9861842916806176,
+    "dram_gb_s": 267.1461716937355
+   },
+   "flushed": {
+    "time_us": 28.192,
+    "dram_mb": 7.379712,
+    "l2_hit": 11.66,
+    "sectors_per_request": 3.985145929636578,
+    "dram_gb_s": 261.76617480136207
+   }
+  },
+  {
+   "position": 210,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 46.176,
+    "dram_mb": 3.353856,
+    "l2_hit": 97.24,
+    "sectors_per_request": 1.0090183383072269,
+    "dram_gb_s": 72.63201663201663
+   },
+   "flushed": {
+    "time_us": 32.672,
+    "dram_mb": 2.383232,
+    "l2_hit": 97.8,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 72.9441723800196
+   }
+  },
+  {
+   "position": 211,
+   "name": "_merged_attention_kernel",
+   "name_flushed": "triton_poi_fused_gelu_lt_linear_partials_63",
+   "context": {
+    "time_us": 22.496,
+    "dram_mb": 5.795072,
+    "l2_hit": 51.68,
+    "sectors_per_request": 3.9908973634242146,
+    "dram_gb_s": 257.6045519203414
+   },
+   "flushed": {
+    "time_us": 14.656,
+    "dram_mb": 3.702656,
+    "l2_hit": 50.36,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 252.63755458515286
+   }
+  },
+  {
+   "position": 212,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "ampere_sgemm_64x64_tn",
+   "context": {
+    "time_us": 20.992,
+    "dram_mb": 0.978816,
+    "l2_hit": 98.9,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 46.6280487804878
+   },
+   "flushed": {
+    "time_us": 37.472,
+    "dram_mb": 6.164992,
+    "l2_hit": 95.26,
+    "sectors_per_request": 0.9970105593959847,
+    "dram_gb_s": 164.52263023057216
+   }
+  },
+  {
+   "position": 213,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_68",
+   "name_flushed": "triton_per_fused_add_mul_native_layer_norm_68",
+   "context": {
+    "time_us": 16.608,
+    "dram_mb": 4.039808,
+    "l2_hit": 24.98,
+    "sectors_per_request": 3.9750221884113097,
+    "dram_gb_s": 243.24470134874755
+   },
+   "flushed": {
+    "time_us": 30.464,
+    "dram_mb": 8.1152,
+    "l2_hit": 10.77,
+    "sectors_per_request": 3.9859735682819384,
+    "dram_gb_s": 266.38655462184875
+   }
+  },
+  {
+   "position": 214,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 32.64,
+    "dram_mb": 2.38528,
+    "l2_hit": 98.32,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 73.07843137254902
+   },
+   "flushed": {
+    "time_us": 45.632,
+    "dram_mb": 3.350016,
+    "l2_hit": 97.8,
+    "sectors_per_request": 0.9958808882086092,
+    "dram_gb_s": 73.41374474053298
+   }
+  },
+  {
+   "position": 215,
+   "name": "triton_poi_fused_gelu_lt_linear_partials_62",
+   "name_flushed": "_merged_attention_kernel",
+   "context": {
+    "time_us": 5.024,
+    "dram_mb": 0.005248,
+    "l2_hit": 100.24,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 1.0445859872611465
+   },
+   "flushed": {
+    "time_us": 22.432,
+    "dram_mb": 5.787008,
+    "l2_hit": 51.35,
+    "sectors_per_request": 3.9899681066975936,
+    "dram_gb_s": 257.9800285306705
+   }
+  },
+  {
+   "position": 216,
+   "name": "ampere_sgemm_64x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 37.376,
+    "dram_mb": 6.1536,
+    "l2_hit": 94.2,
+    "sectors_per_request": 1.0152905552598783,
+    "dram_gb_s": 164.6404109589041
+   },
+   "flushed": {
+    "time_us": 23.168,
+    "dram_mb": 3.05088,
+    "l2_hit": 95.66,
+    "sectors_per_request": 0.9980601952056193,
+    "dram_gb_s": 131.68508287292818
+   }
+  },
+  {
+   "position": 217,
+   "name": "triton_per_fused_add_mul_native_layer_norm_69",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_69",
+   "context": {
+    "time_us": 27.552,
+    "dram_mb": 7.36,
+    "l2_hit": 18.95,
+    "sectors_per_request": 3.9858330983930084,
+    "dram_gb_s": 267.13124274099886
+   },
+   "flushed": {
+    "time_us": 27.968,
+    "dram_mb": 7.36384,
+    "l2_hit": 11.61,
+    "sectors_per_request": 3.9844523514851486,
+    "dram_gb_s": 263.29519450800916
+   }
+  },
+  {
+   "position": 218,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 43.936,
+    "dram_mb": 3.355008,
+    "l2_hit": 97.14,
+    "sectors_per_request": 1.010156533540617,
+    "dram_gb_s": 76.36125273124546
+   },
+   "flushed": {
+    "time_us": 31.968,
+    "dram_mb": 2.381312,
+    "l2_hit": 97.72,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 74.49049049049049
+   }
+  },
+  {
+   "position": 219,
+   "name": "_merged_attention_kernel",
+   "name_flushed": "triton_poi_fused_gelu_lt_linear_partials_63",
+   "context": {
+    "time_us": 22.048,
+    "dram_mb": 5.794688,
+    "l2_hit": 51.69,
+    "sectors_per_request": 3.989970142331217,
+    "dram_gb_s": 262.8214804063861
+   },
+   "flushed": {
+    "time_us": 14.592,
+    "dram_mb": 3.700736,
+    "l2_hit": 50.29,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 253.6140350877193
+   }
+  },
+  {
+   "position": 220,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": "ampere_sgemm_64x64_tn",
+   "context": {
+    "time_us": 21.28,
+    "dram_mb": 0.98624,
+    "l2_hit": 99.09,
+    "sectors_per_request": 1.0,
+    "dram_gb_s": 46.34586466165413
+   },
+   "flushed": {
+    "time_us": 37.28,
+    "dram_mb": 6.155008,
+    "l2_hit": 94.43,
+    "sectors_per_request": 1.0058086637753165,
+    "dram_gb_s": 165.1021459227468
+   }
+  },
+  {
+   "position": 221,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_70",
+   "name_flushed": "triton_per_fused_add_mul_native_layer_norm_70",
+   "context": {
+    "time_us": 16.576,
+    "dram_mb": 4.053248,
+    "l2_hit": 25.31,
+    "sectors_per_request": 3.9841340497917397,
+    "dram_gb_s": 244.52509652509653
+   },
+   "flushed": {
+    "time_us": 30.272,
+    "dram_mb": 8.096768,
+    "l2_hit": 10.72,
+    "sectors_per_request": 3.9858330983930084,
+    "dram_gb_s": 267.4672304439747
+   }
+  },
+  {
+   "position": 222,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 31.84,
+    "dram_mb": 2.386304,
+    "l2_hit": 98.31,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 74.94673366834171
+   },
+   "flushed": {
+    "time_us": 45.216,
+    "dram_mb": 3.348352,
+    "l2_hit": 97.67,
+    "sectors_per_request": 0.9988334227848242,
+    "dram_gb_s": 74.05237084217977
+   }
+  },
+  {
+   "position": 223,
+   "name": "triton_poi_fused_gelu_lt_linear_partials_62",
+   "name_flushed": "_merged_attention_kernel",
+   "context": {
+    "time_us": 4.928,
+    "dram_mb": 0.005376,
+    "l2_hit": 100.22,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 1.090909090909091
+   },
+   "flushed": {
+    "time_us": 22.08,
+    "dram_mb": 5.790336,
+    "l2_hit": 51.36,
+    "sectors_per_request": 3.9914159356195174,
+    "dram_gb_s": 262.24347826086955
+   }
+  },
+  {
+   "position": 224,
+   "name": "ampere_sgemm_64x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 37.472,
+    "dram_mb": 6.160384,
+    "l2_hit": 94.08,
+    "sectors_per_request": 1.0165829428800541,
+    "dram_gb_s": 164.39965841161398
+   },
+   "flushed": {
+    "time_us": 23.136,
+    "dram_mb": 3.036288,
+    "l2_hit": 95.69,
+    "sectors_per_request": 0.997428463295622,
+    "dram_gb_s": 131.23651452282155
+   }
+  },
+  {
+   "position": 225,
+   "name": "triton_per_fused_add_mul_native_layer_norm_71",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_71",
+   "context": {
+    "time_us": 27.424,
+    "dram_mb": 7.370752,
+    "l2_hit": 19.0,
+    "sectors_per_request": 3.986114048072179,
+    "dram_gb_s": 268.7701283547258
+   },
+   "flushed": {
+    "time_us": 28.032,
+    "dram_mb": 7.381504,
+    "l2_hit": 11.66,
+    "sectors_per_request": 3.984375302148396,
+    "dram_gb_s": 263.324200913242
+   }
+  },
+  {
+   "position": 226,
+   "name": "ampere_sgemm_128x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 45.088,
+    "dram_mb": 3.35552,
+    "l2_hit": 97.32,
+    "sectors_per_request": 1.0077115821042377,
+    "dram_gb_s": 74.42157558552164
+   },
+   "flushed": {
+    "time_us": 32.384,
+    "dram_mb": 2.382592,
+    "l2_hit": 97.87,
+    "sectors_per_request": 1.1515151515151516,
+    "dram_gb_s": 73.57312252964427
+   }
+  },
+  {
+   "position": 227,
+   "name": "_split_attention_kernel",
+   "name_flushed": "triton_poi_fused_gelu_lt_linear_partials_63",
+   "context": {
+    "time_us": 20.192,
+    "dram_mb": 5.234816,
+    "l2_hit": 44.78,
+    "sectors_per_request": 3.988880718807726,
+    "dram_gb_s": 259.2519809825674
+   },
+   "flushed": {
+    "time_us": 14.688,
+    "dram_mb": 3.702784,
+    "l2_hit": 50.34,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 252.09586056644878
+   }
+  },
+  {
+   "position": 228,
+   "name": "ampere_sgemm_64x64_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 18.272,
+    "dram_mb": 0.956672,
+    "l2_hit": 101.72,
+    "sectors_per_request": 0.9586188852115877,
+    "dram_gb_s": 52.35726795096323
+   },
+   "flushed": {
+    "time_us": 36.32,
+    "dram_mb": 6.150784,
+    "l2_hit": 95.04,
+    "sectors_per_request": 0.9990547909463413,
+    "dram_gb_s": 169.34977973568283
+   }
+  },
+  {
+   "position": 229,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_72",
+   "name_flushed": "triton_per_fused_add_mul_native_layer_norm_72",
+   "context": {
+    "time_us": 19.616,
+    "dram_mb": 4.984064,
+    "l2_hit": 17.06,
+    "sectors_per_request": 3.983249221518308,
+    "dram_gb_s": 254.0815660685155
+   },
+   "flushed": {
+    "time_us": 30.304,
+    "dram_mb": 8.111872,
+    "l2_hit": 10.72,
+    "sectors_per_request": 3.986043806939329,
+    "dram_gb_s": 267.68321013727564
+   }
+  },
+  {
+   "position": 230,
+   "name": "ampere_sgemm_128x128_tn",
+   "name_flushed": "ampere_sgemm_128x64_tn",
+   "context": {
+    "time_us": 32.416,
+    "dram_mb": 2.264832,
+    "l2_hit": 97.19,
+    "sectors_per_request": 1.2043596730245232,
+    "dram_gb_s": 69.86771964461995
+   },
+   "flushed": {
+    "time_us": 45.632,
+    "dram_mb": 3.346688,
+    "l2_hit": 97.49,
+    "sectors_per_request": 1.001001742281305,
+    "dram_gb_s": 73.34081346423562
+   }
+  },
+  {
+   "position": 231,
+   "name": "triton_poi_fused_lt_linear_partials_73",
+   "name_flushed": "_split_attention_kernel",
+   "context": {
+    "time_us": 4.128,
+    "dram_mb": 0.004096,
+    "l2_hit": 100.22,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 0.9922480620155039
+   },
+   "flushed": {
+    "time_us": 20.352,
+    "dram_mb": 5.23776,
+    "l2_hit": 44.48,
+    "sectors_per_request": 3.988809182209469,
+    "dram_gb_s": 257.3584905660377
+   }
+  },
+  {
+   "position": 232,
+   "name": "ampere_sgemm_64x32_sliced1x4_tn",
+   "name_flushed": "ampere_sgemm_32x32_sliced1x4_tn",
+   "context": {
+    "time_us": 37.76,
+    "dram_mb": 5.061376,
+    "l2_hit": 83.28,
+    "sectors_per_request": 4.007642788506935,
+    "dram_gb_s": 134.0406779661017
+   },
+   "flushed": {
+    "time_us": 21.856,
+    "dram_mb": 2.537216,
+    "l2_hit": 87.03,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 116.08784773060029
+   }
+  },
+  {
+   "position": 233,
+   "name": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_74",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_73",
+   "context": {
+    "time_us": 4.992,
+    "dram_mb": 0.531072,
+    "l2_hit": 80.89,
+    "sectors_per_request": 3.974385311677473,
+    "dram_gb_s": 106.38461538461539
+   },
+   "flushed": {
+    "time_us": 7.968,
+    "dram_mb": 1.563648,
+    "l2_hit": 31.99,
+    "sectors_per_request": 3.9482243611018917,
+    "dram_gb_s": 196.24096385542168
+   }
+  },
+  {
+   "position": 234,
+   "name": "ampere_sgemm_128x128_tn",
+   "name_flushed": null,
+   "context": {
+    "time_us": 30.88,
+    "dram_mb": 2.269184,
+    "l2_hit": 97.11,
+    "sectors_per_request": 1.2043596730245232,
+    "dram_gb_s": 73.48393782383421
+   },
+   "flushed": {
+    "time_us": 31.04,
+    "dram_mb": 2.265344,
+    "l2_hit": 96.43,
+    "sectors_per_request": 1.2043596730245232,
+    "dram_gb_s": 72.98144329896907
+   }
+  },
+  {
+   "position": 235,
+   "name": "triton_poi_fused__native_batch_norm_legit_no_training_gelu_lt_linear_partials_75",
+   "name_flushed": "triton_poi_fused_lt_linear_partials_74",
+   "context": {
+    "time_us": 5.376,
+    "dram_mb": 0.03072,
+    "l2_hit": 100.12,
+    "sectors_per_request": 3.994385308223184,
+    "dram_gb_s": 5.714285714285714
+   },
+   "flushed": {
+    "time_us": 11.776,
+    "dram_mb": 2.772096,
+    "l2_hit": 50.56,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 235.40217391304347
+   }
+  },
+  {
+   "position": 236,
+   "name": "ampere_sgemm_64x32_sliced1x4_tn",
+   "name_flushed": "ampere_sgemm_128x64_tn",
+   "context": {
+    "time_us": 37.504,
+    "dram_mb": 5.059968,
+    "l2_hit": 83.29,
+    "sectors_per_request": 4.006998561406822,
+    "dram_gb_s": 134.91808873720137
+   },
+   "flushed": {
+    "time_us": 33.088,
+    "dram_mb": 4.907008,
+    "l2_hit": 93.46,
+    "sectors_per_request": 1.000562156569842,
+    "dram_gb_s": 148.30174081237914
+   }
+  },
+  {
+   "position": 237,
+   "name": "triton_per_fused_pow_sub_sum_76",
+   "name_flushed": "triton_per_fused_add_lt_linear_rows_mul_native_layer_norm_75",
+   "context": {
+    "time_us": 2.56,
+    "dram_mb": 0.005248,
+    "l2_hit": 101.44,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 2.0500000000000003
+   },
+   "flushed": {
+    "time_us": 18.752,
+    "dram_mb": 4.728576,
+    "l2_hit": 9.3,
+    "sectors_per_request": 3.9814572685130156,
+    "dram_gb_s": 252.1638225255973
+   }
+  },
+  {
+   "position": 238,
+   "name": "void sbtopk::gatherTopK<float, unsigned int, 1, 0>(at::TensorInfo<const T1, T2>, T2, T2, bool, T2, T2, at::TensorInfo<T1, T2>, T2, at::TensorInfo<long, T2>, T2, T1 *)",
+   "name_flushed": "ampere_sgemm_128x128_tn",
+   "context": {
+    "time_us": 7.2,
+    "dram_mb": 0.019712,
+    "l2_hit": 436.71,
+    "sectors_per_request": 3.8,
+    "dram_gb_s": 2.7377777777777776
+   },
+   "flushed": {
+    "time_us": 30.496,
+    "dram_mb": 2.265856,
+    "l2_hit": 96.36,
+    "sectors_per_request": 1.2043596730245232,
+    "dram_gb_s": 74.30010493179432
+   }
+  },
+  {
+   "position": 239,
+   "name": "void at::bitonicSortKVInPlace<(int)-2, (int)-1, 16, 16, float, long, at::LTOp<float, 1>, unsigned int>(at::TensorInfo<T5, T8>, T8, T8, T8, at::TensorInfo<T6, T8>, T8, T7)",
+   "name_flushed": "triton_poi_fused__native_batch_norm_legit_no_training_gelu_lt_linear_partials_76",
+   "context": {
+    "time_us": 5.28,
+    "dram_mb": 0.017536,
+    "l2_hit": 431.73,
+    "sectors_per_request": 3.0,
+    "dram_gb_s": 3.3212121212121213
+   },
+   "flushed": {
+    "time_us": 11.456,
+    "dram_mb": 2.696448,
+    "l2_hit": 63.68,
+    "sectors_per_request": 3.998357289527721,
+    "dram_gb_s": 235.37430167597768
+   }
+  },
+  {
+   "position": 240,
+   "name": "triton_per_fused_index_mean_std_77",
+   "name_flushed": "ampere_sgemm_128x64_tn",
+   "context": {
+    "time_us": 2.24,
+    "dram_mb": 0.004736,
+    "l2_hit": 118.12,
+    "sectors_per_request": 1.1818181818181819,
+    "dram_gb_s": 2.114285714285714
+   },
+   "flushed": {
+    "time_us": 32.128,
+    "dram_mb": 4.91584,
+    "l2_hit": 93.47,
+    "sectors_per_request": 1.0008389040430954,
+    "dram_gb_s": 153.00796812749005
+   }
+  },
+  {
+   "position": 241,
+   "name": "triton_poi_fused_stack_0",
+   "name_flushed": "triton_per_fused_add_pow_sub_sum_77",
+   "context": {
+    "time_us": 4.064,
+    "dram_mb": 0.052096,
+    "l2_hit": 105.62,
+    "sectors_per_request": 1.3706331877729259,
+    "dram_gb_s": 12.818897637795276
+   },
+   "flushed": {
+    "time_us": 16.352,
+    "dram_mb": 4.134272,
+    "l2_hit": 4.02,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 252.8297455968689
+   }
+  },
+  {
+   "position": 242,
+   "name": "triton_poi_fused_cat_1",
+   "name_flushed": "void sbtopk::gatherTopK<float, unsigned int, 1, 0>(at::TensorInfo<const T1, T2>, T2, T2, bool, T2, T2, at::TensorInfo<T1, T2>, T2, at::TensorInfo<long, T2>, T2, T1 *)",
+   "context": {
+    "time_us": 2.56,
+    "dram_mb": 0.00768,
+    "l2_hit": 123.88,
+    "sectors_per_request": 1.5865834633385336,
+    "dram_gb_s": 3.0
+   },
+   "flushed": {
+    "time_us": 7.392,
+    "dram_mb": 0.021248,
+    "l2_hit": 80.66,
+    "sectors_per_request": 3.8,
+    "dram_gb_s": 2.874458874458874
+   }
+  },
+  {
+   "position": 243,
+   "name": "void convolve_common_engine_float_NHWC<float, float, 1024, 5, 5, 3, 3, 3, 1, 0, 0, 0, 0>(int, int, int, const T1 *, const T1 *, int, T2 *, conv_kernel_common_params, unsigned long long, unsigned long, float, float, bool, const T2 *, const T2 *, bool, bool)",
+   "name_flushed": "void at::bitonicSortKVInPlace<(int)-2, (int)-1, 16, 16, float, long, at::LTOp<float, 1>, unsigned int>(at::TensorInfo<T5, T8>, T8, T8, T8, at::TensorInfo<T6, T8>, T8, T7)",
+   "context": {
+    "time_us": 3.968,
+    "dram_mb": 0.029952,
+    "l2_hit": 170.48,
+    "sectors_per_request": 2.12,
+    "dram_gb_s": 7.548387096774194
+   },
+   "flushed": {
+    "time_us": 5.344,
+    "dram_mb": 0.018176,
+    "l2_hit": 77.88,
+    "sectors_per_request": 3.0,
+    "dram_gb_s": 3.401197604790419
+   }
+  },
+  {
+   "position": 244,
+   "name": "triton_poi_fused_convolution_2",
+   "name_flushed": "triton_per_fused_index_mean_std_78",
+   "context": {
+    "time_us": 1.632,
+    "dram_mb": 0.003328,
+    "l2_hit": 121.79,
+    "sectors_per_request": 3.775147928994083,
+    "dram_gb_s": 2.03921568627451
+   },
+   "flushed": {
+    "time_us": 2.688,
+    "dram_mb": 0.013952,
+    "l2_hit": 91.43,
+    "sectors_per_request": 1.1818181818181819,
+    "dram_gb_s": 5.190476190476191
+   }
+  },
+  {
+   "position": 245,
+   "name": "ampere_sgemm_128x32_tn",
+   "name_flushed": "triton_poi_fused_stack_0",
+   "context": {
+    "time_us": 5.184,
+    "dram_mb": 0.067968,
+    "l2_hit": 100.15,
+    "sectors_per_request": 2.8445006321112514,
+    "dram_gb_s": 13.11111111111111
+   },
+   "flushed": {
+    "time_us": 4.608,
+    "dram_mb": 0.064512,
+    "l2_hit": 75.41,
+    "sectors_per_request": 1.3888274336283186,
+    "dram_gb_s": 14.0
+   }
+  },
+  {
+   "position": 246,
+   "name": "triton_poi_fused_silu_3",
+   "name_flushed": "triton_poi_fused_cat_1",
+   "context": {
+    "time_us": 3.296,
+    "dram_mb": 0.005888,
+    "l2_hit": 100.54,
+    "sectors_per_request": 4.0,
+    "dram_gb_s": 1.7864077669902914
+   },
+   "flushed": {
+    "time_us": 2.816,
+    "dram_mb": 0.043648,
+    "l2_hit": 63.74,
+    "sectors_per_request": 1.5890625,
+    "dram_gb_s": 15.5
+   }
+  }
+ ],
+ "stages": {
+  "sample": {
+   "context": {
+    "time_us": 6.816,
+    "dram_mb": 0.07155199999999999,
+    "dram_gb_s": 10.497652582159624,
+    "l2_hit": 104.75774647887324
+   },
+   "flushed": {
+    "time_us": 7.232,
+    "dram_mb": 0.09792000000000001,
+    "dram_gb_s": 13.539823008849558,
+    "l2_hit": 76.35584070796459
+   }
+  },
+  "conditioning": {
+   "context": {
+    "time_us": 157.6,
+    "dram_mb": 12.565376,
+    "dram_gb_s": 79.72954314720813,
+    "l2_hit": 92.14197563451775
+   },
+   "flushed": {
+    "time_us": 147.136,
+    "dram_mb": 11.913088,
+    "dram_gb_s": 80.96650717703349,
+    "l2_hit": 91.76570247933884
+   }
+  },
+  "depth0": {
+   "context": {
+    "time_us": 550.08,
+    "dram_mb": 47.69344,
+    "dram_gb_s": 86.70273414776032,
+    "l2_hit": 66.9145904595695
+   },
+   "flushed": {
+    "time_us": 502.72,
+    "dram_mb": 54.726271999999994,
+    "dram_gb_s": 108.8603437301082,
+    "l2_hit": 59.04253469127943
+   }
+  },
+  "depth1": {
+   "context": {
+    "time_us": 628.0640000000002,
+    "dram_mb": 62.803072,
+    "dram_gb_s": 99.99470117695009,
+    "l2_hit": 60.70078004789319
+   },
+   "flushed": {
+    "time_us": 573.7919999999999,
+    "dram_mb": 65.39135999999999,
+    "dram_gb_s": 113.96352685293625,
+    "l2_hit": 54.37961184540738
+   }
+  },
+  "depth2": {
+   "context": {
+    "time_us": 961.3120000000001,
+    "dram_mb": 64.28979199999998,
+    "dram_gb_s": 66.87713458273689,
+    "l2_hit": 70.48463633034852
+   },
+   "flushed": {
+    "time_us": 497.6000000000002,
+    "dram_mb": 75.55276799999999,
+    "dram_gb_s": 151.83434083601276,
+    "l2_hit": 62.91739871382634
+   }
+  },
+  "depth3": {
+   "context": {
+    "time_us": 966.4319999999999,
+    "dram_mb": 90.08780800000002,
+    "dram_gb_s": 93.2169133472402,
+    "l2_hit": 82.41056885533594
+   },
+   "flushed": {
+    "time_us": 923.7439999999998,
+    "dram_mb": 108.93900799999999,
+    "dram_gb_s": 117.9320331174005,
+    "l2_hit": 77.98019018256143
+   }
+  },
+  "depth4": {
+   "context": {
+    "time_us": 1180.6719999999998,
+    "dram_mb": 163.72607999999994,
+    "dram_gb_s": 138.67194275802254,
+    "l2_hit": 81.10535207068519
+   },
+   "flushed": {
+    "time_us": 1411.8080000000002,
+    "dram_mb": 237.53408000000013,
+    "dram_gb_s": 168.24814705682365,
+    "l2_hit": 68.59767220471903
+   }
+  },
+  "score": {
+   "context": {
+    "time_us": 14.079999999999998,
+    "dram_mb": 0.10713600000000001,
+    "dram_gb_s": 7.609090909090911,
+    "l2_hit": 122.56984090909091
+   },
+   "flushed": {
+    "time_us": 15.456,
+    "dram_mb": 0.140288,
+    "dram_gb_s": 9.076604554865424,
+    "l2_hit": 76.92389233954451
+   }
+  }
+ },
+ "note": null
+}

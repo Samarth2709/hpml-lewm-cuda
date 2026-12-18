@@ -1,0 +1,15 @@
+Start (ns),End (ns),Duration (ns),DurChild (ns),DurNonChild (ns),Name,PID,TID,Lvl,NumChild,RangeId,ParentId,RangeStack,NameTree
+33621789,117110803,83489014,83159066,329948,:request_0_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27,3247,3247,0,1,1,,:1,:request_0_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27
+33913986,117073052,83159066,82067625,1091441,:total,3247,3247,1,5,2,1,:1:2,--:total
+34900227,35370967,470740,0,470740,:h2d,3247,3247,2,0,3,2,:1:2:3,----:h2d
+35384627,37387500,2002873,0,2002873,:encode_both,3247,3247,2,0,4,2,:1:2:4,----:encode_both
+37398690,38046714,648024,0,648024,:noise,3247,3247,2,0,5,2,:1:2:5,----:noise
+38055874,116712825,78656951,0,78656951,:search_replay,3247,3247,2,0,6,2,:1:2:6,----:search_replay
+116743525,117032562,289037,0,289037,:d2h,3247,3247,2,0,7,2,:1:2:7,----:d2h
+117192325,207193608,90001283,89870761,130522,:request_1_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27,3247,3247,0,1,8,,:8,:request_1_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27
+117297327,207168088,89870761,89755449,115312,:total,3247,3247,1,5,9,8,:8:9,--:total
+117332038,117645635,313597,0,313597,:h2d,3247,3247,2,0,10,9,:8:9:10,----:h2d
+117654795,120034916,2380121,0,2380121,:encode_both,3247,3247,2,0,11,9,:8:9:11,----:encode_both
+120044786,120643789,599003,0,599003,:noise,3247,3247,2,0,12,9,:8:9:12,----:noise
+120652089,206907442,86255353,0,86255353,:search_replay,3247,3247,2,0,13,9,:8:9:13,----:search_replay
+206925652,207133027,207375,0,207375,:d2h,3247,3247,2,0,14,9,:8:9:14,----:d2h
