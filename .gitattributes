@@ -1,0 +1,3 @@
+# The loader checks these upstream Python sources byte for byte.
+/lewm/vendor/encoder_sources/hf_vit_5_3.py text eol=lf
+/lewm/simulator/source/**/*.py text eol=lf

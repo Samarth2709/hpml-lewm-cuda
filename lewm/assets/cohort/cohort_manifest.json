@@ -1,0 +1,3010 @@
+{
+  "metadata": {
+    "schema_version": 1,
+    "data_kind": "hf_lance_mirror_prespecified_evaluation_cohort",
+    "protocol_version": "2026-11-10",
+    "source_repo": "galilai-group/lewm-pusht",
+    "source_revision": "ea321e392348e3c65a18ab0d685f00e57be2c3e0",
+    "source_dataset_path": "pusht_expert_train.lance",
+    "source_dataset_version": 1,
+    "original_hdf5_source_url": "https://drive.usercontent.google.com/download?id=1JwsNso_ZWBh2FyVKObR4Km2XmjCN1-HM&export=download&confirm=t",
+    "original_hdf5_source_size_bytes": 46300921856,
+    "original_pixels": false,
+    "pixels_decoded_from_jpeg": true,
+    "pixel_decoder": {
+      "pillow": "12.3.0",
+      "libjpeg_turbo": "3.1.4.1"
+    },
+    "mirror_check_file": "mirror_validation.json",
+    "mirror_check_sha256": "df05944d64ce54628df7a8dfbbcf62ce63a032101cdbef81d456f5bb75216b8f",
+    "source_mirror_file": "source_mirror.json",
+    "source_mirror_sha256": "b3245da043fc044cf00654f3854ea062052d7febc23d2fa60346809f0c2f05c7",
+    "episode_ids": [
+      404,
+      505,
+      606,
+      707,
+      1212,
+      1313,
+      1414,
+      1515,
+      2020,
+      2121,
+      2222,
+      2323,
+      2727,
+      2828,
+      2929,
+      3030,
+      3535,
+      3636,
+      3737,
+      3838,
+      4343,
+      4444,
+      4545,
+      4646,
+      4747,
+      5151,
+      5252,
+      5353,
+      5858,
+      5959,
+      6060,
+      6161,
+      6666,
+      6767,
+      6868,
+      6969,
+      7474,
+      7575,
+      7676,
+      7777,
+      8181,
+      8282,
+      8383,
+      8484,
+      8989,
+      9090,
+      9191,
+      9292,
+      9393,
+      9797,
+      9898,
+      10100,
+      10201,
+      10605,
+      10706,
+      10807,
+      11312,
+      11413,
+      11514,
+      11615,
+      12120,
+      12221,
+      12322,
+      12423,
+      12928,
+      13029,
+      13130,
+      13231,
+      13635,
+      13736,
+      13837,
+      13938,
+      14443,
+      14544,
+      14645,
+      14746,
+      15251,
+      15352,
+      15453,
+      15554,
+      15655,
+      16059,
+      16160,
+      16261,
+      16766,
+      16867,
+      16968,
+      17069,
+      17574,
+      17675,
+      17776,
+      17877,
+      17978,
+      18382,
+      18483,
+      18584
+    ],
+    "strata": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      11,
+      11,
+      11,
+      11,
+      12,
+      12,
+      12,
+      12,
+      13,
+      13,
+      13,
+      13,
+      14,
+      14,
+      14,
+      14,
+      15,
+      15,
+      15,
+      15,
+      16,
+      16,
+      16,
+      16,
+      17,
+      17,
+      17,
+      17,
+      18,
+      18,
+      18,
+      18,
+      19,
+      19,
+      19,
+      19,
+      20,
+      20,
+      20,
+      20,
+      21,
+      21,
+      21,
+      21,
+      22,
+      22,
+      22,
+      22,
+      23,
+      23,
+      23,
+      23
+    ],
+    "frame_steps": [
+      0,
+      24,
+      25
+    ],
+    "selection_rule_sha256": "117ea22893226437fd91b2d149c636e953b11ab5f7537b490764e919c703d111",
+    "selection_manifest_sha256": "53f7eb636b7f68dd2236cbc4d097ebd46c64ba03ec3d4f3636a60e5fd1fca7d4",
+    "held_out_from_our_tuning": true,
+    "held_out_from_our_development": true,
+    "held_out_from_pretrained_model_training": false,
+    "closed_loop_quality_measured": false,
+    "mirror_whole_file_hash_verified": false,
+    "normalization_file": "experiments/frontier_2026_09_26/round37/data_sources/normalization.json",
+    "normalization_sha256": "203a1c0f342309896c96167a8df64159d5629c803022fd245baa0b6134c85795",
+    "reset_seed_available": false,
+    "reset_variation_metadata_available": false
+  },
+  "sample_file": "pusht_96_episode_evaluation_cohort.npz",
+  "npz_sha256": "0a7e80f12cdbd06c87367b7f3e184271d903e916ff3b95be47a8186486dc488a",
+  "npz_bytes": 3862574,
+  "arrays": {
+    "episode_ids": {
+      "shape": [
+        96
+      ],
+      "dtype": "int32"
+    },
+    "episode_strata": {
+      "shape": [
+        96
+      ],
+      "dtype": "int32"
+    },
+    "episode_lengths": {
+      "shape": [
+        96
+      ],
+      "dtype": "int32"
+    },
+    "trajectory_row_indices": {
+      "shape": [
+        96,
+        26
+      ],
+      "dtype": "int64"
+    },
+    "raw_actions": {
+      "shape": [
+        96,
+        25,
+        2
+      ],
+      "dtype": "float32"
+    },
+    "normalized_actions": {
+      "shape": [
+        96,
+        25,
+        2
+      ],
+      "dtype": "float32"
+    },
+    "states": {
+      "shape": [
+        96,
+        26,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "proprio": {
+      "shape": [
+        96,
+        26,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "pixels": {
+      "shape": [
+        288,
+        224,
+        224,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    "frame_episode_ids": {
+      "shape": [
+        288
+      ],
+      "dtype": "int32"
+    },
+    "frame_steps": {
+      "shape": [
+        288
+      ],
+      "dtype": "int32"
+    },
+    "frame_row_indices": {
+      "shape": [
+        288
+      ],
+      "dtype": "int64"
+    }
+  },
+  "episodes": [
+    {
+      "episode_id": 404,
+      "stratum": 0,
+      "length": 69,
+      "first_source_row": 46258
+    },
+    {
+      "episode_id": 505,
+      "stratum": 0,
+      "length": 126,
+      "first_source_row": 53227
+    },
+    {
+      "episode_id": 606,
+      "stratum": 0,
+      "length": 158,
+      "first_source_row": 65953
+    },
+    {
+      "episode_id": 707,
+      "stratum": 0,
+      "length": 125,
+      "first_source_row": 81911
+    },
+    {
+      "episode_id": 1212,
+      "stratum": 1,
+      "length": 117,
+      "first_source_row": 147460
+    },
+    {
+      "episode_id": 1313,
+      "stratum": 1,
+      "length": 159,
+      "first_source_row": 159277
+    },
+    {
+      "episode_id": 1414,
+      "stratum": 1,
+      "length": 92,
+      "first_source_row": 175336
+    },
+    {
+      "episode_id": 1515,
+      "stratum": 1,
+      "length": 137,
+      "first_source_row": 184628
+    },
+    {
+      "episode_id": 2020,
+      "stratum": 2,
+      "length": 140,
+      "first_source_row": 242400
+    },
+    {
+      "episode_id": 2121,
+      "stratum": 2,
+      "length": 78,
+      "first_source_row": 256540
+    },
+    {
+      "episode_id": 2222,
+      "stratum": 2,
+      "length": 140,
+      "first_source_row": 264418
+    },
+    {
+      "episode_id": 2323,
+      "stratum": 2,
+      "length": 78,
+      "first_source_row": 278558
+    },
+    {
+      "episode_id": 2727,
+      "stratum": 3,
+      "length": 98,
+      "first_source_row": 318251
+    },
+    {
+      "episode_id": 2828,
+      "stratum": 3,
+      "length": 143,
+      "first_source_row": 328149
+    },
+    {
+      "episode_id": 2929,
+      "stratum": 3,
+      "length": 246,
+      "first_source_row": 342592
+    },
+    {
+      "episode_id": 3030,
+      "stratum": 3,
+      "length": 133,
+      "first_source_row": 367438
+    },
+    {
+      "episode_id": 3535,
+      "stratum": 4,
+      "length": 127,
+      "first_source_row": 431068
+    },
+    {
+      "episode_id": 3636,
+      "stratum": 4,
+      "length": 146,
+      "first_source_row": 443895
+    },
+    {
+      "episode_id": 3737,
+      "stratum": 4,
+      "length": 137,
+      "first_source_row": 458641
+    },
+    {
+      "episode_id": 3838,
+      "stratum": 4,
+      "length": 169,
+      "first_source_row": 472478
+    },
+    {
+      "episode_id": 4343,
+      "stratum": 5,
+      "length": 99,
+      "first_source_row": 535906
+    },
+    {
+      "episode_id": 4444,
+      "stratum": 5,
+      "length": 159,
+      "first_source_row": 545905
+    },
+    {
+      "episode_id": 4545,
+      "stratum": 5,
+      "length": 71,
+      "first_source_row": 561964
+    },
+    {
+      "episode_id": 4646,
+      "stratum": 5,
+      "length": 160,
+      "first_source_row": 569135
+    },
+    {
+      "episode_id": 4747,
+      "stratum": 6,
+      "length": 148,
+      "first_source_row": 585295
+    },
+    {
+      "episode_id": 5151,
+      "stratum": 6,
+      "length": 152,
+      "first_source_row": 650642
+    },
+    {
+      "episode_id": 5252,
+      "stratum": 6,
+      "length": 110,
+      "first_source_row": 665994
+    },
+    {
+      "episode_id": 5353,
+      "stratum": 6,
+      "length": 138,
+      "first_source_row": 677104
+    },
+    {
+      "episode_id": 5858,
+      "stratum": 7,
+      "length": 148,
+      "first_source_row": 729523
+    },
+    {
+      "episode_id": 5959,
+      "stratum": 7,
+      "length": 107,
+      "first_source_row": 744471
+    },
+    {
+      "episode_id": 6060,
+      "stratum": 7,
+      "length": 170,
+      "first_source_row": 755278
+    },
+    {
+      "episode_id": 6161,
+      "stratum": 7,
+      "length": 141,
+      "first_source_row": 772448
+    },
+    {
+      "episode_id": 6666,
+      "stratum": 8,
+      "length": 83,
+      "first_source_row": 830624
+    },
+    {
+      "episode_id": 6767,
+      "stratum": 8,
+      "length": 121,
+      "first_source_row": 839007
+    },
+    {
+      "episode_id": 6868,
+      "stratum": 8,
+      "length": 149,
+      "first_source_row": 851228
+    },
+    {
+      "episode_id": 6969,
+      "stratum": 8,
+      "length": 105,
+      "first_source_row": 866277
+    },
+    {
+      "episode_id": 7474,
+      "stratum": 9,
+      "length": 165,
+      "first_source_row": 925362
+    },
+    {
+      "episode_id": 7575,
+      "stratum": 9,
+      "length": 109,
+      "first_source_row": 942027
+    },
+    {
+      "episode_id": 7676,
+      "stratum": 9,
+      "length": 105,
+      "first_source_row": 953036
+    },
+    {
+      "episode_id": 7777,
+      "stratum": 9,
+      "length": 64,
+      "first_source_row": 963641
+    },
+    {
+      "episode_id": 8181,
+      "stratum": 10,
+      "length": 162,
+      "first_source_row": 1006667
+    },
+    {
+      "episode_id": 8282,
+      "stratum": 10,
+      "length": 167,
+      "first_source_row": 1023029
+    },
+    {
+      "episode_id": 8383,
+      "stratum": 10,
+      "length": 139,
+      "first_source_row": 1039896
+    },
+    {
+      "episode_id": 8484,
+      "stratum": 10,
+      "length": 105,
+      "first_source_row": 1053935
+    },
+    {
+      "episode_id": 8989,
+      "stratum": 11,
+      "length": 60,
+      "first_source_row": 1115545
+    },
+    {
+      "episode_id": 9090,
+      "stratum": 11,
+      "length": 112,
+      "first_source_row": 1121605
+    },
+    {
+      "episode_id": 9191,
+      "stratum": 11,
+      "length": 118,
+      "first_source_row": 1132917
+    },
+    {
+      "episode_id": 9292,
+      "stratum": 11,
+      "length": 81,
+      "first_source_row": 1144835
+    },
+    {
+      "episode_id": 9393,
+      "stratum": 12,
+      "length": 89,
+      "first_source_row": 1153016
+    },
+    {
+      "episode_id": 9797,
+      "stratum": 12,
+      "length": 127,
+      "first_source_row": 1197557
+    },
+    {
+      "episode_id": 9898,
+      "stratum": 12,
+      "length": 141,
+      "first_source_row": 1210384
+    },
+    {
+      "episode_id": 10100,
+      "stratum": 12,
+      "length": 186,
+      "first_source_row": 1233917
+    },
+    {
+      "episode_id": 10201,
+      "stratum": 13,
+      "length": 155,
+      "first_source_row": 1252703
+    },
+    {
+      "episode_id": 10605,
+      "stratum": 13,
+      "length": 150,
+      "first_source_row": 1308758
+    },
+    {
+      "episode_id": 10706,
+      "stratum": 13,
+      "length": 98,
+      "first_source_row": 1323908
+    },
+    {
+      "episode_id": 10807,
+      "stratum": 13,
+      "length": 171,
+      "first_source_row": 1333806
+    },
+    {
+      "episode_id": 11312,
+      "stratum": 14,
+      "length": 186,
+      "first_source_row": 1408748
+    },
+    {
+      "episode_id": 11413,
+      "stratum": 14,
+      "length": 149,
+      "first_source_row": 1427534
+    },
+    {
+      "episode_id": 11514,
+      "stratum": 14,
+      "length": 157,
+      "first_source_row": 1442583
+    },
+    {
+      "episode_id": 11615,
+      "stratum": 14,
+      "length": 94,
+      "first_source_row": 1458440
+    },
+    {
+      "episode_id": 12120,
+      "stratum": 15,
+      "length": 131,
+      "first_source_row": 1516010
+    },
+    {
+      "episode_id": 12221,
+      "stratum": 15,
+      "length": 159,
+      "first_source_row": 1529241
+    },
+    {
+      "episode_id": 12322,
+      "stratum": 15,
+      "length": 145,
+      "first_source_row": 1545300
+    },
+    {
+      "episode_id": 12423,
+      "stratum": 15,
+      "length": 83,
+      "first_source_row": 1559945
+    },
+    {
+      "episode_id": 12928,
+      "stratum": 16,
+      "length": 112,
+      "first_source_row": 1624080
+    },
+    {
+      "episode_id": 13029,
+      "stratum": 16,
+      "length": 120,
+      "first_source_row": 1635392
+    },
+    {
+      "episode_id": 13130,
+      "stratum": 16,
+      "length": 152,
+      "first_source_row": 1647512
+    },
+    {
+      "episode_id": 13231,
+      "stratum": 16,
+      "length": 153,
+      "first_source_row": 1662864
+    },
+    {
+      "episode_id": 13635,
+      "stratum": 17,
+      "length": 123,
+      "first_source_row": 1720939
+    },
+    {
+      "episode_id": 13736,
+      "stratum": 17,
+      "length": 65,
+      "first_source_row": 1733362
+    },
+    {
+      "episode_id": 13837,
+      "stratum": 17,
+      "length": 113,
+      "first_source_row": 1739927
+    },
+    {
+      "episode_id": 13938,
+      "stratum": 17,
+      "length": 176,
+      "first_source_row": 1751340
+    },
+    {
+      "episode_id": 14443,
+      "stratum": 18,
+      "length": 186,
+      "first_source_row": 1817192
+    },
+    {
+      "episode_id": 14544,
+      "stratum": 18,
+      "length": 122,
+      "first_source_row": 1835978
+    },
+    {
+      "episode_id": 14645,
+      "stratum": 18,
+      "length": 156,
+      "first_source_row": 1848300
+    },
+    {
+      "episode_id": 14746,
+      "stratum": 18,
+      "length": 80,
+      "first_source_row": 1864056
+    },
+    {
+      "episode_id": 15251,
+      "stratum": 19,
+      "length": 97,
+      "first_source_row": 1917586
+    },
+    {
+      "episode_id": 15352,
+      "stratum": 19,
+      "length": 70,
+      "first_source_row": 1927383
+    },
+    {
+      "episode_id": 15453,
+      "stratum": 19,
+      "length": 73,
+      "first_source_row": 1934453
+    },
+    {
+      "episode_id": 15554,
+      "stratum": 19,
+      "length": 111,
+      "first_source_row": 1941826
+    },
+    {
+      "episode_id": 15655,
+      "stratum": 20,
+      "length": 205,
+      "first_source_row": 1953037
+    },
+    {
+      "episode_id": 16059,
+      "stratum": 20,
+      "length": 197,
+      "first_source_row": 2012728
+    },
+    {
+      "episode_id": 16160,
+      "stratum": 20,
+      "length": 229,
+      "first_source_row": 2032625
+    },
+    {
+      "episode_id": 16261,
+      "stratum": 20,
+      "length": 103,
+      "first_source_row": 2055754
+    },
+    {
+      "episode_id": 16766,
+      "stratum": 21,
+      "length": 49,
+      "first_source_row": 2113324
+    },
+    {
+      "episode_id": 16867,
+      "stratum": 21,
+      "length": 112,
+      "first_source_row": 2118273
+    },
+    {
+      "episode_id": 16968,
+      "stratum": 21,
+      "length": 67,
+      "first_source_row": 2129585
+    },
+    {
+      "episode_id": 17069,
+      "stratum": 21,
+      "length": 159,
+      "first_source_row": 2136352
+    },
+    {
+      "episode_id": 17574,
+      "stratum": 22,
+      "length": 146,
+      "first_source_row": 2206547
+    },
+    {
+      "episode_id": 17675,
+      "stratum": 22,
+      "length": 139,
+      "first_source_row": 2221293
+    },
+    {
+      "episode_id": 17776,
+      "stratum": 22,
+      "length": 193,
+      "first_source_row": 2235332
+    },
+    {
+      "episode_id": 17877,
+      "stratum": 22,
+      "length": 136,
+      "first_source_row": 2254825
+    },
+    {
+      "episode_id": 17978,
+      "stratum": 23,
+      "length": 89,
+      "first_source_row": 2268561
+    },
+    {
+      "episode_id": 18382,
+      "stratum": 23,
+      "length": 96,
+      "first_source_row": 2305022
+    },
+    {
+      "episode_id": 18483,
+      "stratum": 23,
+      "length": 105,
+      "first_source_row": 2314718
+    },
+    {
+      "episode_id": 18584,
+      "stratum": 23,
+      "length": 113,
+      "first_source_row": 2325323
+    }
+  ],
+  "frames": [
+    {
+      "episode_id": 404,
+      "step": 0,
+      "row": 46258,
+      "jpeg_bytes": 6577,
+      "jpeg_sha256": "aca8f36393a986695ea91fdbb67fabf5c1ef67f3f34c7e4e89cb50f292901f38"
+    },
+    {
+      "episode_id": 404,
+      "step": 24,
+      "row": 46282,
+      "jpeg_bytes": 5913,
+      "jpeg_sha256": "7607d33b19bd08852a42413d9c6bb343b31729f7d1b662fe7e70e60becacc902"
+    },
+    {
+      "episode_id": 404,
+      "step": 25,
+      "row": 46283,
+      "jpeg_bytes": 5857,
+      "jpeg_sha256": "643eb1fbf0ddbd8c0a170c422f5a969dd60e48f3fe6db341e4ea4f4762eb44a3"
+    },
+    {
+      "episode_id": 505,
+      "step": 0,
+      "row": 53227,
+      "jpeg_bytes": 6603,
+      "jpeg_sha256": "989f7375b687742d087bfbee25e6531a9c16b665b85eb844d6e7044af314a2e7"
+    },
+    {
+      "episode_id": 505,
+      "step": 24,
+      "row": 53251,
+      "jpeg_bytes": 6521,
+      "jpeg_sha256": "1e47fbc89def1f5e2e38550dff039ca5c14d8bd153defa31c8c7efb7ec67fe44"
+    },
+    {
+      "episode_id": 505,
+      "step": 25,
+      "row": 53252,
+      "jpeg_bytes": 6498,
+      "jpeg_sha256": "b37a37e2755c1839c12c6a65a2e948f1096031e35e3203091a89ef5203773803"
+    },
+    {
+      "episode_id": 606,
+      "step": 0,
+      "row": 65953,
+      "jpeg_bytes": 6807,
+      "jpeg_sha256": "f93932d7b6d86f8826b575ab132f20450a9b86656b44896c5d9d5719656c4754"
+    },
+    {
+      "episode_id": 606,
+      "step": 24,
+      "row": 65977,
+      "jpeg_bytes": 6770,
+      "jpeg_sha256": "f9528acf733252636d3bedcf4a292b4d7e05bd360f765f7a940ab861684b5f51"
+    },
+    {
+      "episode_id": 606,
+      "step": 25,
+      "row": 65978,
+      "jpeg_bytes": 6778,
+      "jpeg_sha256": "442db50c1f013088dcf886d45984c7de3434bafb8a30f862dc89bde2ee1dd207"
+    },
+    {
+      "episode_id": 707,
+      "step": 0,
+      "row": 81911,
+      "jpeg_bytes": 6290,
+      "jpeg_sha256": "c2352d535275033fd5b9c0f1eeaabf5bc5824b8db22d0011e66c6469edd002e5"
+    },
+    {
+      "episode_id": 707,
+      "step": 24,
+      "row": 81935,
+      "jpeg_bytes": 6180,
+      "jpeg_sha256": "d3725ae734a07bc0a0603cbeda939c534ccdc3a20a35c974083ad1e0d1c8bec1"
+    },
+    {
+      "episode_id": 707,
+      "step": 25,
+      "row": 81936,
+      "jpeg_bytes": 6108,
+      "jpeg_sha256": "ab7cb328f30bdd3c715aac76fc3a32e3fc86e82d261ca859280f115a42313703"
+    },
+    {
+      "episode_id": 1212,
+      "step": 0,
+      "row": 147460,
+      "jpeg_bytes": 6035,
+      "jpeg_sha256": "18aceaaaa5838632e1bb04b5714d18d26977094ccd60c728def23e9dad8feb3b"
+    },
+    {
+      "episode_id": 1212,
+      "step": 24,
+      "row": 147484,
+      "jpeg_bytes": 6057,
+      "jpeg_sha256": "6d11d76f32588db31b7dbf58cef3b3a56e58d82b357ceb44af338badcfa45124"
+    },
+    {
+      "episode_id": 1212,
+      "step": 25,
+      "row": 147485,
+      "jpeg_bytes": 6098,
+      "jpeg_sha256": "3358d634f124a887964524bfb43f76d4792aa4f51aa9f3c6f7ad216972c05cac"
+    },
+    {
+      "episode_id": 1313,
+      "step": 0,
+      "row": 159277,
+      "jpeg_bytes": 6284,
+      "jpeg_sha256": "f53c883d7bacbecca0363aac0fec6681fa2653584456a6ff3726ef4812c2403a"
+    },
+    {
+      "episode_id": 1313,
+      "step": 24,
+      "row": 159301,
+      "jpeg_bytes": 6563,
+      "jpeg_sha256": "b1c280d01595cb224cce60b7e01b567ed8a5064cced26c50269abba11e1605b5"
+    },
+    {
+      "episode_id": 1313,
+      "step": 25,
+      "row": 159302,
+      "jpeg_bytes": 6466,
+      "jpeg_sha256": "6bcd0fa2ffadec3394414d7b5ba5a43178974be9f5abde15a107c84588825b11"
+    },
+    {
+      "episode_id": 1414,
+      "step": 0,
+      "row": 175336,
+      "jpeg_bytes": 6177,
+      "jpeg_sha256": "5731af1209ad4adf2c55a58c0f138714062f5876e89977bccfc34b21a6646b3a"
+    },
+    {
+      "episode_id": 1414,
+      "step": 24,
+      "row": 175360,
+      "jpeg_bytes": 6038,
+      "jpeg_sha256": "2a61fc9cb056319c5be3ee0f2ff90e331956b50d82066d74a1abb727e1d4212b"
+    },
+    {
+      "episode_id": 1414,
+      "step": 25,
+      "row": 175361,
+      "jpeg_bytes": 6072,
+      "jpeg_sha256": "7144c97d2fa0814a17959bca7f580f91099b16e58d213aa3d912c489a2f78f1e"
+    },
+    {
+      "episode_id": 1515,
+      "step": 0,
+      "row": 184628,
+      "jpeg_bytes": 6693,
+      "jpeg_sha256": "bebd841a4e697fe67fc4e487269430d74c258d729f5f9a98c8ef8e8b3f3e6c10"
+    },
+    {
+      "episode_id": 1515,
+      "step": 24,
+      "row": 184652,
+      "jpeg_bytes": 6725,
+      "jpeg_sha256": "3f31ecd27647f22f6905cc46609e55febb80863a9c3bab472a35aea990a284ba"
+    },
+    {
+      "episode_id": 1515,
+      "step": 25,
+      "row": 184653,
+      "jpeg_bytes": 6683,
+      "jpeg_sha256": "4e7e6894413671dcbd7878cc0239bbf19a5d28aaed77b1a29334d5126454c2c5"
+    },
+    {
+      "episode_id": 2020,
+      "step": 0,
+      "row": 242400,
+      "jpeg_bytes": 6069,
+      "jpeg_sha256": "31397170d48f5167d96e80e01156d2e2704a519a04456e0ce2e31c36fe327712"
+    },
+    {
+      "episode_id": 2020,
+      "step": 24,
+      "row": 242424,
+      "jpeg_bytes": 6262,
+      "jpeg_sha256": "5222023f80a0f89e3f5ea9eed0851fe3697819efe1d7aca201eb8768b5d60ef3"
+    },
+    {
+      "episode_id": 2020,
+      "step": 25,
+      "row": 242425,
+      "jpeg_bytes": 6128,
+      "jpeg_sha256": "323fa214475e8e85cc2a3c593eb903bb367d246dae878aa6a4aff1b218b961c3"
+    },
+    {
+      "episode_id": 2121,
+      "step": 0,
+      "row": 256540,
+      "jpeg_bytes": 6365,
+      "jpeg_sha256": "dbcbb1e1b7dd3b52a3ce9ee640deb0a31e105b0c477a1a0b5ecbeaa04057289f"
+    },
+    {
+      "episode_id": 2121,
+      "step": 24,
+      "row": 256564,
+      "jpeg_bytes": 6348,
+      "jpeg_sha256": "71d48fee8a60d3f57e2324e6ba069a5eb2263bf5badf1a3c14dcd28bd79659c2"
+    },
+    {
+      "episode_id": 2121,
+      "step": 25,
+      "row": 256565,
+      "jpeg_bytes": 6349,
+      "jpeg_sha256": "3c89f0bf1840272fa2ed8febe4c127cc959028adb3670bd868ed6d50e1d27ef2"
+    },
+    {
+      "episode_id": 2222,
+      "step": 0,
+      "row": 264418,
+      "jpeg_bytes": 5211,
+      "jpeg_sha256": "8c73819b6dce7724beb7bdff1010094a848db937aac9da7d252da0c0639e73d2"
+    },
+    {
+      "episode_id": 2222,
+      "step": 24,
+      "row": 264442,
+      "jpeg_bytes": 5495,
+      "jpeg_sha256": "0aacce2aaab651af6f85835f62837f2f5d5a7925f1c0c98b07c878b625b514dc"
+    },
+    {
+      "episode_id": 2222,
+      "step": 25,
+      "row": 264443,
+      "jpeg_bytes": 5618,
+      "jpeg_sha256": "de97d58bb8452b41d1ccfe1dbb2808d41758b9ca974e54ca0141f572e2962a34"
+    },
+    {
+      "episode_id": 2323,
+      "step": 0,
+      "row": 278558,
+      "jpeg_bytes": 6338,
+      "jpeg_sha256": "d983c4092299f0ab8f69800053bd3782ca7464a5f5d16948ff6c9abc649352a0"
+    },
+    {
+      "episode_id": 2323,
+      "step": 24,
+      "row": 278582,
+      "jpeg_bytes": 6341,
+      "jpeg_sha256": "ce7720d2a708b75e186ad004d1e93f67581d564a055528cc615b99424bd3ce08"
+    },
+    {
+      "episode_id": 2323,
+      "step": 25,
+      "row": 278583,
+      "jpeg_bytes": 6350,
+      "jpeg_sha256": "dfb65ee6fc335b2a268464d7b7bbff624e08f086d5687665622d8a99c54bf154"
+    },
+    {
+      "episode_id": 2727,
+      "step": 0,
+      "row": 318251,
+      "jpeg_bytes": 5378,
+      "jpeg_sha256": "7e21383df5350c2e07cc05c996fa53cc61a1ad65bee3ea8e9e160c0b3e77166a"
+    },
+    {
+      "episode_id": 2727,
+      "step": 24,
+      "row": 318275,
+      "jpeg_bytes": 5973,
+      "jpeg_sha256": "2f293f2c947a212286ce57927a988c6dee7b836b0a6db47367d7e5bcbe9fe104"
+    },
+    {
+      "episode_id": 2727,
+      "step": 25,
+      "row": 318276,
+      "jpeg_bytes": 5788,
+      "jpeg_sha256": "9e9a6bf504fbb6e7db226f9558b3b028ffbb8a05204c5f9ef4bc1f635cf38486"
+    },
+    {
+      "episode_id": 2828,
+      "step": 0,
+      "row": 328149,
+      "jpeg_bytes": 6470,
+      "jpeg_sha256": "40028d5b23f65ec5bbbf66716d60ee94cab95975e496dc6db7e56a3ff83ab5c3"
+    },
+    {
+      "episode_id": 2828,
+      "step": 24,
+      "row": 328173,
+      "jpeg_bytes": 6597,
+      "jpeg_sha256": "43a42d779a2e05b6baa50f7808231afa6f55df92afd35fc42fd4530e4c934276"
+    },
+    {
+      "episode_id": 2828,
+      "step": 25,
+      "row": 328174,
+      "jpeg_bytes": 6583,
+      "jpeg_sha256": "9a4fab9092c41d4ac567801963d62a711427611649e6b5ca1362e1101b923d60"
+    },
+    {
+      "episode_id": 2929,
+      "step": 0,
+      "row": 342592,
+      "jpeg_bytes": 6583,
+      "jpeg_sha256": "e8f4912ea087de64348d83f5addf214ea22b0134cc2f660e3a8b33df45d356f1"
+    },
+    {
+      "episode_id": 2929,
+      "step": 24,
+      "row": 342616,
+      "jpeg_bytes": 6700,
+      "jpeg_sha256": "34599d25c0ed3088697a148f2e3692dcdbbfba9a82b5e3f8bc9c4e9b0e4fcb65"
+    },
+    {
+      "episode_id": 2929,
+      "step": 25,
+      "row": 342617,
+      "jpeg_bytes": 6576,
+      "jpeg_sha256": "0a512104fd1ba010dd4d4a6e6c662ab4095e13992b84e40e71848552a48a587d"
+    },
+    {
+      "episode_id": 3030,
+      "step": 0,
+      "row": 367438,
+      "jpeg_bytes": 6559,
+      "jpeg_sha256": "ace88e1ba6c2124c7a221674ef45bd8ddaf3d100bf3c25c6bd16fccdd65c5be7"
+    },
+    {
+      "episode_id": 3030,
+      "step": 24,
+      "row": 367462,
+      "jpeg_bytes": 6478,
+      "jpeg_sha256": "cd379d9f9f2d64a5efc94c95e11b543da2ab6f4db8afa358a3d0d463de10fc89"
+    },
+    {
+      "episode_id": 3030,
+      "step": 25,
+      "row": 367463,
+      "jpeg_bytes": 6487,
+      "jpeg_sha256": "33201256c48e58427a9d65a082211fe5892e01d0e78fa5798a3f6c9e08eb6ca9"
+    },
+    {
+      "episode_id": 3535,
+      "step": 0,
+      "row": 431068,
+      "jpeg_bytes": 6420,
+      "jpeg_sha256": "abad2f7772e5491cd9f339d7a7721e4316e01a818ce277b55b02daf939106252"
+    },
+    {
+      "episode_id": 3535,
+      "step": 24,
+      "row": 431092,
+      "jpeg_bytes": 6340,
+      "jpeg_sha256": "7e130186208d4f565354b08f39b4ab51c61acd983eef77bfa48768b790e82494"
+    },
+    {
+      "episode_id": 3535,
+      "step": 25,
+      "row": 431093,
+      "jpeg_bytes": 6352,
+      "jpeg_sha256": "8b35755ad92553ee5a951fec3f2f4eb1cc83923059acbf93af97ec932bacfb19"
+    },
+    {
+      "episode_id": 3636,
+      "step": 0,
+      "row": 443895,
+      "jpeg_bytes": 6144,
+      "jpeg_sha256": "4463b200cfaf5b41a87f0b00ecfbd10ec3364d5638779f8cba6135006fcba5de"
+    },
+    {
+      "episode_id": 3636,
+      "step": 24,
+      "row": 443919,
+      "jpeg_bytes": 5825,
+      "jpeg_sha256": "ec32c49858fdf6d36c8ea04cf4d08a9af36d5f05175de57d84afc3d5f21d0d42"
+    },
+    {
+      "episode_id": 3636,
+      "step": 25,
+      "row": 443920,
+      "jpeg_bytes": 5967,
+      "jpeg_sha256": "db01974a461a5b96009860be55ee24b3fdcc20c78b73187c3ee80a869e68f052"
+    },
+    {
+      "episode_id": 3737,
+      "step": 0,
+      "row": 458641,
+      "jpeg_bytes": 6260,
+      "jpeg_sha256": "1153ec77f0ca20d9cabbd05fb4eeee7a36844a5cef613aad23998a7cea4a2d8b"
+    },
+    {
+      "episode_id": 3737,
+      "step": 24,
+      "row": 458665,
+      "jpeg_bytes": 6251,
+      "jpeg_sha256": "1102b8a6f12912fb12f56357a0e227194cc6685f35ecd155d52c0aa24c6cd926"
+    },
+    {
+      "episode_id": 3737,
+      "step": 25,
+      "row": 458666,
+      "jpeg_bytes": 6178,
+      "jpeg_sha256": "72daac9b35b62e5939b11e0bd3a2b9db3549f37f8676ba86f44b6194d802efcb"
+    },
+    {
+      "episode_id": 3838,
+      "step": 0,
+      "row": 472478,
+      "jpeg_bytes": 6150,
+      "jpeg_sha256": "afa8e67a1a875ecc70e6424ccaa0639643874cf073e0a9f869be2336e3bb49aa"
+    },
+    {
+      "episode_id": 3838,
+      "step": 24,
+      "row": 472502,
+      "jpeg_bytes": 6441,
+      "jpeg_sha256": "294f7f7b68a314cd31f8b88f5d94374038f5dff2683895f0feb8b6105d14223a"
+    },
+    {
+      "episode_id": 3838,
+      "step": 25,
+      "row": 472503,
+      "jpeg_bytes": 6404,
+      "jpeg_sha256": "ac2af894720b9f9be2486d59f60afd831cb01c8d678a6c1c0d8b167b50a0b817"
+    },
+    {
+      "episode_id": 4343,
+      "step": 0,
+      "row": 535906,
+      "jpeg_bytes": 6417,
+      "jpeg_sha256": "ac33292da8ad61e4d0a0f15928c40cd87a8f9a5def64106d98bf4cd4a2a81eed"
+    },
+    {
+      "episode_id": 4343,
+      "step": 24,
+      "row": 535930,
+      "jpeg_bytes": 6499,
+      "jpeg_sha256": "679aecd02e70d12a9818c7b46f26d2a14de0a4f18b560b1682aef45ad7378e35"
+    },
+    {
+      "episode_id": 4343,
+      "step": 25,
+      "row": 535931,
+      "jpeg_bytes": 6367,
+      "jpeg_sha256": "87e4b1643fad9410fefbdeba99bdc5b1de6ebf5c0e9521c3f5fc17b16d5a4433"
+    },
+    {
+      "episode_id": 4444,
+      "step": 0,
+      "row": 545905,
+      "jpeg_bytes": 6731,
+      "jpeg_sha256": "fa1b5494a33f5909380fbc1555ccbc16d84af38940a80d331ec29aa2bcc14172"
+    },
+    {
+      "episode_id": 4444,
+      "step": 24,
+      "row": 545929,
+      "jpeg_bytes": 5515,
+      "jpeg_sha256": "8b0be8d96e502e23bdceb6c9048b445f898f641a64777999e207f365566df465"
+    },
+    {
+      "episode_id": 4444,
+      "step": 25,
+      "row": 545930,
+      "jpeg_bytes": 5628,
+      "jpeg_sha256": "635e2237f57c17583f7390cd5c21bdba1c842c8f7588e4dee499650967545102"
+    },
+    {
+      "episode_id": 4545,
+      "step": 0,
+      "row": 561964,
+      "jpeg_bytes": 6406,
+      "jpeg_sha256": "831d6cd38cfc0f499a5c3a228361ec42c297a2a15b560d250d342d7640e9ab70"
+    },
+    {
+      "episode_id": 4545,
+      "step": 24,
+      "row": 561988,
+      "jpeg_bytes": 6166,
+      "jpeg_sha256": "e1d568b70d54701643301350dfc67367fd1f1e50384160dfad66858e8b7511ae"
+    },
+    {
+      "episode_id": 4545,
+      "step": 25,
+      "row": 561989,
+      "jpeg_bytes": 6055,
+      "jpeg_sha256": "4fada333f1dacfb4651a9b47b60e25037a07dfe79c5a3a643ac5924169a3e76b"
+    },
+    {
+      "episode_id": 4646,
+      "step": 0,
+      "row": 569135,
+      "jpeg_bytes": 5660,
+      "jpeg_sha256": "f1f989db3600b03605b0a4c608984b69d32d10176bbde0311f336ae04dc4662e"
+    },
+    {
+      "episode_id": 4646,
+      "step": 24,
+      "row": 569159,
+      "jpeg_bytes": 5826,
+      "jpeg_sha256": "85855a7cbb628a6d42f10e2ef7910d0fb553154f849f7b1f23f9da526b72d7c1"
+    },
+    {
+      "episode_id": 4646,
+      "step": 25,
+      "row": 569160,
+      "jpeg_bytes": 5884,
+      "jpeg_sha256": "02d9bfe0578a1ca27e71885d06af2bebd0a38bf8696a857511542b8226b7322f"
+    },
+    {
+      "episode_id": 4747,
+      "step": 0,
+      "row": 585295,
+      "jpeg_bytes": 6600,
+      "jpeg_sha256": "5249720325eae8507e00fa66c4b8e498a32514b2e7805585f769d2083ee6c0d0"
+    },
+    {
+      "episode_id": 4747,
+      "step": 24,
+      "row": 585319,
+      "jpeg_bytes": 6613,
+      "jpeg_sha256": "211b77316dcda1df61e31651c2bcc84e4d01b1d342e0981bc83737d3b935540c"
+    },
+    {
+      "episode_id": 4747,
+      "step": 25,
+      "row": 585320,
+      "jpeg_bytes": 6612,
+      "jpeg_sha256": "2875e046a99f6e2660f5572f1c0357a6824f526842c902d9057c20a8c047a748"
+    },
+    {
+      "episode_id": 5151,
+      "step": 0,
+      "row": 650642,
+      "jpeg_bytes": 6392,
+      "jpeg_sha256": "f9ba86640ddedb9ae11d780aa2b6ded0a7928e65b14ae6552fecc287c52b71e7"
+    },
+    {
+      "episode_id": 5151,
+      "step": 24,
+      "row": 650666,
+      "jpeg_bytes": 6587,
+      "jpeg_sha256": "ed311b6133ee1fe70caa31a1e5fffad49ad94e6811349855e95eaa399a2a4b37"
+    },
+    {
+      "episode_id": 5151,
+      "step": 25,
+      "row": 650667,
+      "jpeg_bytes": 6580,
+      "jpeg_sha256": "3ee8ac67b43eb005beb12d7801c78e14fc9cc998ee9e8524c193cbf02be66aac"
+    },
+    {
+      "episode_id": 5252,
+      "step": 0,
+      "row": 665994,
+      "jpeg_bytes": 6504,
+      "jpeg_sha256": "0cb23b75c5ed09a9f1a5c87b157b110552a0a4918182acb276ce8c34634eb912"
+    },
+    {
+      "episode_id": 5252,
+      "step": 24,
+      "row": 666018,
+      "jpeg_bytes": 6400,
+      "jpeg_sha256": "6e0d5faaf957b1b403d9380a4a241f15a6e29022a3aa3fd372ea9bb231028cef"
+    },
+    {
+      "episode_id": 5252,
+      "step": 25,
+      "row": 666019,
+      "jpeg_bytes": 6509,
+      "jpeg_sha256": "df848d6de04e5c1b5dde381ee1883f646901b99588ce57994cf79c891dac71e4"
+    },
+    {
+      "episode_id": 5353,
+      "step": 0,
+      "row": 677104,
+      "jpeg_bytes": 6557,
+      "jpeg_sha256": "f323d03f79d3ee6b7ca69080a35e1ba715f8106c468a080afd4dd25f1b006fdf"
+    },
+    {
+      "episode_id": 5353,
+      "step": 24,
+      "row": 677128,
+      "jpeg_bytes": 6551,
+      "jpeg_sha256": "7a3d455638942cd1a111112e728e475d674705730e21dc245ab01bda48d9aa07"
+    },
+    {
+      "episode_id": 5353,
+      "step": 25,
+      "row": 677129,
+      "jpeg_bytes": 6518,
+      "jpeg_sha256": "90d789cb2a5cf6c14c4a34a00a1e593861faa08b035ec27b90ee706650c06c13"
+    },
+    {
+      "episode_id": 5858,
+      "step": 0,
+      "row": 729523,
+      "jpeg_bytes": 6280,
+      "jpeg_sha256": "ac032d8e25bdb5f247dea2313af57e8a07fd2e54f89e27c236ca7e74ed31dd76"
+    },
+    {
+      "episode_id": 5858,
+      "step": 24,
+      "row": 729547,
+      "jpeg_bytes": 6349,
+      "jpeg_sha256": "e398566df597c6caca5df3d1e5645fad05079b2cbd669a0322de868280da7959"
+    },
+    {
+      "episode_id": 5858,
+      "step": 25,
+      "row": 729548,
+      "jpeg_bytes": 6294,
+      "jpeg_sha256": "55354deec61681ce6214f3efd870104cb021530da0f68ade6e62a17d9e954ee0"
+    },
+    {
+      "episode_id": 5959,
+      "step": 0,
+      "row": 744471,
+      "jpeg_bytes": 6365,
+      "jpeg_sha256": "d8479ca8acb5f6a9bb7e1d7c9717613a540a61f6782af0a808b9bc052445d0a6"
+    },
+    {
+      "episode_id": 5959,
+      "step": 24,
+      "row": 744495,
+      "jpeg_bytes": 6208,
+      "jpeg_sha256": "fd3b653181e5cfdbddb34a07a4fdcc22b593434362f1b4de929e5ceedfeedc91"
+    },
+    {
+      "episode_id": 5959,
+      "step": 25,
+      "row": 744496,
+      "jpeg_bytes": 6093,
+      "jpeg_sha256": "47a896b08a23e80caabff2f0b3f437716dd50f19b4d0d08d9b918e9cfa26e1c1"
+    },
+    {
+      "episode_id": 6060,
+      "step": 0,
+      "row": 755278,
+      "jpeg_bytes": 6516,
+      "jpeg_sha256": "900eaaf488f23f735118de1292376cc667541e62e350ed60a423948df03523ad"
+    },
+    {
+      "episode_id": 6060,
+      "step": 24,
+      "row": 755302,
+      "jpeg_bytes": 6670,
+      "jpeg_sha256": "cf97d1c51bc14df8a9a0a2d7cccca0fac5b46bde933d1e72cbe06413ae626b12"
+    },
+    {
+      "episode_id": 6060,
+      "step": 25,
+      "row": 755303,
+      "jpeg_bytes": 6676,
+      "jpeg_sha256": "bc16fc2e444adca33660c6c2acd44d5600d8506ea264c43f0c1acf3195439fde"
+    },
+    {
+      "episode_id": 6161,
+      "step": 0,
+      "row": 772448,
+      "jpeg_bytes": 6333,
+      "jpeg_sha256": "4eb83d14921c7e30bf5bb820c684070972e89b9fcdb389d18ee36ff636f7c766"
+    },
+    {
+      "episode_id": 6161,
+      "step": 24,
+      "row": 772472,
+      "jpeg_bytes": 6502,
+      "jpeg_sha256": "861253888138faf717c17d1a38598f18170dc46d939652cf2b603026a8d7b87c"
+    },
+    {
+      "episode_id": 6161,
+      "step": 25,
+      "row": 772473,
+      "jpeg_bytes": 6423,
+      "jpeg_sha256": "5bbd29b022192fbc865da8b2d1b973c28a5926d526e3e77bc4ed80666b9e2da2"
+    },
+    {
+      "episode_id": 6666,
+      "step": 0,
+      "row": 830624,
+      "jpeg_bytes": 6289,
+      "jpeg_sha256": "ac996f42ca6770d38374e5eb53760ce38577f4d045089eb4f78a9feb4d56d101"
+    },
+    {
+      "episode_id": 6666,
+      "step": 24,
+      "row": 830648,
+      "jpeg_bytes": 6242,
+      "jpeg_sha256": "da30b947dea596dfd77edc2855bd934fac5db27e997b32c778c869d9b5d14917"
+    },
+    {
+      "episode_id": 6666,
+      "step": 25,
+      "row": 830649,
+      "jpeg_bytes": 6232,
+      "jpeg_sha256": "6a319b29fa342ad2cd719b72bbf1af95f15ab6a897cd40c98a2b7670abcb57b0"
+    },
+    {
+      "episode_id": 6767,
+      "step": 0,
+      "row": 839007,
+      "jpeg_bytes": 6705,
+      "jpeg_sha256": "10ce863ca698070b63e46729334a5dcadc2550c9f7bb96612c2fd468da44577a"
+    },
+    {
+      "episode_id": 6767,
+      "step": 24,
+      "row": 839031,
+      "jpeg_bytes": 6588,
+      "jpeg_sha256": "59db52ffc75a9e7b3df3a252c293fc2082085cc0ce41bca380de86c390dce657"
+    },
+    {
+      "episode_id": 6767,
+      "step": 25,
+      "row": 839032,
+      "jpeg_bytes": 6538,
+      "jpeg_sha256": "0dd8a2cbe519450d7c0cb4a2d97b3f8ec3f3c90b8e847c124d2f3953adb55961"
+    },
+    {
+      "episode_id": 6868,
+      "step": 0,
+      "row": 851228,
+      "jpeg_bytes": 6442,
+      "jpeg_sha256": "c64f7aa43400138028a2b7da85d3c3bf81e975ed29079e83a0628fef68fc80cb"
+    },
+    {
+      "episode_id": 6868,
+      "step": 24,
+      "row": 851252,
+      "jpeg_bytes": 6536,
+      "jpeg_sha256": "ffd9d28487cce3cbbaa48327678bb6a367feb9f871c9dd97c604806f7c5274a8"
+    },
+    {
+      "episode_id": 6868,
+      "step": 25,
+      "row": 851253,
+      "jpeg_bytes": 6668,
+      "jpeg_sha256": "b27aec8c1857f57ef51028956811a5ef6a626f121b594b1cec17c929e9a76be7"
+    },
+    {
+      "episode_id": 6969,
+      "step": 0,
+      "row": 866277,
+      "jpeg_bytes": 6630,
+      "jpeg_sha256": "62396c523fd8323b9d1f80a646520c180f871837a1ddef7a3b44dddd04eedd5e"
+    },
+    {
+      "episode_id": 6969,
+      "step": 24,
+      "row": 866301,
+      "jpeg_bytes": 6587,
+      "jpeg_sha256": "1daa8aba1dc0313c31fe15ca01245043844bf977f94727b428468a8662cb1606"
+    },
+    {
+      "episode_id": 6969,
+      "step": 25,
+      "row": 866302,
+      "jpeg_bytes": 6652,
+      "jpeg_sha256": "4f80c96d1272052b99f10598d23c08d8a80f140c4eade1b09826d216abeb1cab"
+    },
+    {
+      "episode_id": 7474,
+      "step": 0,
+      "row": 925362,
+      "jpeg_bytes": 6342,
+      "jpeg_sha256": "e52da84c880b2952c54eda41f50c188bc76073b081240cce9307bead83f8677d"
+    },
+    {
+      "episode_id": 7474,
+      "step": 24,
+      "row": 925386,
+      "jpeg_bytes": 6420,
+      "jpeg_sha256": "d0fdf0dcc5f64812ab892690d41fdc94c1b1c4f7e7a7a34fac2dcd82e91169e9"
+    },
+    {
+      "episode_id": 7474,
+      "step": 25,
+      "row": 925387,
+      "jpeg_bytes": 6408,
+      "jpeg_sha256": "24eaf83daaaee41e1c3c8e04fbee80eb84f8152a0f2e5ee4e1e195f66c1387f0"
+    },
+    {
+      "episode_id": 7575,
+      "step": 0,
+      "row": 942027,
+      "jpeg_bytes": 6638,
+      "jpeg_sha256": "bae8fd6456113b16fcd237d58ddffbbdb41379b25c18b110875cad7291d031db"
+    },
+    {
+      "episode_id": 7575,
+      "step": 24,
+      "row": 942051,
+      "jpeg_bytes": 6436,
+      "jpeg_sha256": "2b4f8ca33bab190586f652c6194d78758612dc6b2415252d95347bf4c62da824"
+    },
+    {
+      "episode_id": 7575,
+      "step": 25,
+      "row": 942052,
+      "jpeg_bytes": 6439,
+      "jpeg_sha256": "ac118f883db8f164ff0cec90a84104d17efb60fb81beccd9b4a1baa5e697f386"
+    },
+    {
+      "episode_id": 7676,
+      "step": 0,
+      "row": 953036,
+      "jpeg_bytes": 6146,
+      "jpeg_sha256": "256af105b085957d99bda810e5007cec97ef9b0d5ca4caec354fab59cf0d18fb"
+    },
+    {
+      "episode_id": 7676,
+      "step": 24,
+      "row": 953060,
+      "jpeg_bytes": 5764,
+      "jpeg_sha256": "90cfa0be5cc0e28267353cf65105990324451633ac060a2a32865219eac15b05"
+    },
+    {
+      "episode_id": 7676,
+      "step": 25,
+      "row": 953061,
+      "jpeg_bytes": 5808,
+      "jpeg_sha256": "4d6b545103d28088979655e6ced0ed48432fde106d8c52685654ca3dd7b2d1a7"
+    },
+    {
+      "episode_id": 7777,
+      "step": 0,
+      "row": 963641,
+      "jpeg_bytes": 6334,
+      "jpeg_sha256": "fb86ff64b0815accfa39bdbb555ff1d667142a3f81ebfb8638b9abffbc506119"
+    },
+    {
+      "episode_id": 7777,
+      "step": 24,
+      "row": 963665,
+      "jpeg_bytes": 5819,
+      "jpeg_sha256": "0fec713875b3d629a2a09b5f9829ca3d3356bf315fd2cecde5fe5e8dbbefd093"
+    },
+    {
+      "episode_id": 7777,
+      "step": 25,
+      "row": 963666,
+      "jpeg_bytes": 5759,
+      "jpeg_sha256": "60dbbe393c69d84150c1d6e903cccda2866b6cec41634edbb0e1abe8986827a9"
+    },
+    {
+      "episode_id": 8181,
+      "step": 0,
+      "row": 1006667,
+      "jpeg_bytes": 6386,
+      "jpeg_sha256": "373efcbf7aca88c62aa365b260e55b9db192883cdd6eaf8e262500b737a879e5"
+    },
+    {
+      "episode_id": 8181,
+      "step": 24,
+      "row": 1006691,
+      "jpeg_bytes": 6652,
+      "jpeg_sha256": "27265eac9f343ddcb383a50a6ff2e405a2ec5d49e70ef1f39a0e3ccfededc901"
+    },
+    {
+      "episode_id": 8181,
+      "step": 25,
+      "row": 1006692,
+      "jpeg_bytes": 6575,
+      "jpeg_sha256": "6d2e556cb6005ed5919ffef61ef8c897d187259b952dc53db3115245fd53cc93"
+    },
+    {
+      "episode_id": 8282,
+      "step": 0,
+      "row": 1023029,
+      "jpeg_bytes": 6577,
+      "jpeg_sha256": "cdfd95e73c21b1059f7d3ca90432e35e87bc50b662f38a3badf33134e8586398"
+    },
+    {
+      "episode_id": 8282,
+      "step": 24,
+      "row": 1023053,
+      "jpeg_bytes": 6685,
+      "jpeg_sha256": "56aeba31ccc44e7b2ea7ef0afa5821c3a24f8fd0c79f007f66d5e257302544fe"
+    },
+    {
+      "episode_id": 8282,
+      "step": 25,
+      "row": 1023054,
+      "jpeg_bytes": 6633,
+      "jpeg_sha256": "b7c61a79d7f0ae224068586d7fa120819b9e3c91489fe7f65b6189bf42a42467"
+    },
+    {
+      "episode_id": 8383,
+      "step": 0,
+      "row": 1039896,
+      "jpeg_bytes": 6227,
+      "jpeg_sha256": "d11870418e8753c8451e685306d75fd6b35dce42984031213485510fce346dbe"
+    },
+    {
+      "episode_id": 8383,
+      "step": 24,
+      "row": 1039920,
+      "jpeg_bytes": 6272,
+      "jpeg_sha256": "659a70677e61cf567e54a23bcb7951ad07e9d7ee6742d042f81b7b1ba9ae9620"
+    },
+    {
+      "episode_id": 8383,
+      "step": 25,
+      "row": 1039921,
+      "jpeg_bytes": 6189,
+      "jpeg_sha256": "908641e4409b1587925886058cc4c27cf67c8d5c7e6b34630cd165fdf99e6ed5"
+    },
+    {
+      "episode_id": 8484,
+      "step": 0,
+      "row": 1053935,
+      "jpeg_bytes": 5712,
+      "jpeg_sha256": "78b318e79b10de18a5938ca15353488755fab35a72a65d9acf823cdcfe7e0161"
+    },
+    {
+      "episode_id": 8484,
+      "step": 24,
+      "row": 1053959,
+      "jpeg_bytes": 6233,
+      "jpeg_sha256": "f1d02ffafd29cc5f7d8ebbb0197578524faf947c82782bcd8b468f913e272c99"
+    },
+    {
+      "episode_id": 8484,
+      "step": 25,
+      "row": 1053960,
+      "jpeg_bytes": 6166,
+      "jpeg_sha256": "094ad99dc47f5e9580db9b813bb3729400ea3219ea160db0ed5424c86dfaa57c"
+    },
+    {
+      "episode_id": 8989,
+      "step": 0,
+      "row": 1115545,
+      "jpeg_bytes": 5773,
+      "jpeg_sha256": "3b22287235359ef542730255910878a2d1c0493c51d6bbac05400cb69290a832"
+    },
+    {
+      "episode_id": 8989,
+      "step": 24,
+      "row": 1115569,
+      "jpeg_bytes": 5832,
+      "jpeg_sha256": "9fdbf27fe5063802b3091c24ee0ec5dcd3feebc0f37aae1339836c24dc1c9795"
+    },
+    {
+      "episode_id": 8989,
+      "step": 25,
+      "row": 1115570,
+      "jpeg_bytes": 5911,
+      "jpeg_sha256": "635b40b3b72d22c85bc48af37a80df24bca96496cb42079c51afe83707c7b3ba"
+    },
+    {
+      "episode_id": 9090,
+      "step": 0,
+      "row": 1121605,
+      "jpeg_bytes": 6385,
+      "jpeg_sha256": "b9a6fa978bf4ad2db4cfcf5cda6d8825df4bc1f2d1e20da0fcfa5b434a638986"
+    },
+    {
+      "episode_id": 9090,
+      "step": 24,
+      "row": 1121629,
+      "jpeg_bytes": 6402,
+      "jpeg_sha256": "e7f3047075e3bb23044d7ff6f17c09d4ce9e585aa8a9c77025d887d4336a193a"
+    },
+    {
+      "episode_id": 9090,
+      "step": 25,
+      "row": 1121630,
+      "jpeg_bytes": 6413,
+      "jpeg_sha256": "422577d3e2a48a848a6c9e07f21cc66629dd4653fcc52cdc3cf8762825115635"
+    },
+    {
+      "episode_id": 9191,
+      "step": 0,
+      "row": 1132917,
+      "jpeg_bytes": 6508,
+      "jpeg_sha256": "bfccb642a0a8a5669adc03fc60aa8742cb4561ebf4e204b13cfcc3ac1fd2259f"
+    },
+    {
+      "episode_id": 9191,
+      "step": 24,
+      "row": 1132941,
+      "jpeg_bytes": 6492,
+      "jpeg_sha256": "06c30eca5c6f308827a1c864ffff0dc09f0b6f6d8ea3e2b53bc2398aaea7f094"
+    },
+    {
+      "episode_id": 9191,
+      "step": 25,
+      "row": 1132942,
+      "jpeg_bytes": 6527,
+      "jpeg_sha256": "dd8a66051e98ded9e9e274b28a0afbc08b60ef4ada7ca4a5b101e1b3e5d0b22c"
+    },
+    {
+      "episode_id": 9292,
+      "step": 0,
+      "row": 1144835,
+      "jpeg_bytes": 6259,
+      "jpeg_sha256": "9535da33c7049e946d91583f3f9486fd8acd19bc4909065441657b33f723229e"
+    },
+    {
+      "episode_id": 9292,
+      "step": 24,
+      "row": 1144859,
+      "jpeg_bytes": 6347,
+      "jpeg_sha256": "f939c2391c4d89405f09d4d6558d6f4f023fcfcba9de5ca179a97c158020b0cf"
+    },
+    {
+      "episode_id": 9292,
+      "step": 25,
+      "row": 1144860,
+      "jpeg_bytes": 6539,
+      "jpeg_sha256": "04d2c890cebc2f6d91b50308e685ab1af13f0799eb822821aaf3566b15d405f3"
+    },
+    {
+      "episode_id": 9393,
+      "step": 0,
+      "row": 1153016,
+      "jpeg_bytes": 5955,
+      "jpeg_sha256": "cdcc4a6f5391e7cf651e401cdd889a07b3def2b7d32209af68a02cba410e5d35"
+    },
+    {
+      "episode_id": 9393,
+      "step": 24,
+      "row": 1153040,
+      "jpeg_bytes": 5855,
+      "jpeg_sha256": "e24d4e84b43d0826be8cd56ca1b4c96a379ef7ba0bd9a72b984cbe2e04253d52"
+    },
+    {
+      "episode_id": 9393,
+      "step": 25,
+      "row": 1153041,
+      "jpeg_bytes": 5898,
+      "jpeg_sha256": "a3a26865e76bdbc66e0356205d9e01cf795197977b134e2fd5b881db39dfcfd4"
+    },
+    {
+      "episode_id": 9797,
+      "step": 0,
+      "row": 1197557,
+      "jpeg_bytes": 6472,
+      "jpeg_sha256": "ea22edbc496afcb77251a155147461fb79bc7906585985fbc84493d76c7e8aee"
+    },
+    {
+      "episode_id": 9797,
+      "step": 24,
+      "row": 1197581,
+      "jpeg_bytes": 6534,
+      "jpeg_sha256": "563c9dbd8580d5cd47a1869384bd70f24d7604df912b8a40663f696417c8be4e"
+    },
+    {
+      "episode_id": 9797,
+      "step": 25,
+      "row": 1197582,
+      "jpeg_bytes": 6634,
+      "jpeg_sha256": "f40ef85c4dbab500eaeb0f12f2a17229902292745259f2d51ff99f41037aa62d"
+    },
+    {
+      "episode_id": 9898,
+      "step": 0,
+      "row": 1210384,
+      "jpeg_bytes": 6560,
+      "jpeg_sha256": "80f01dc17dc305154f78466380f14b0bf216e82f215270905e98ae5ed0e4db72"
+    },
+    {
+      "episode_id": 9898,
+      "step": 24,
+      "row": 1210408,
+      "jpeg_bytes": 6529,
+      "jpeg_sha256": "6991bb1fb2fafccd409870aedbea2bcbb1a98bdd6f5d13edacf692f9dc783437"
+    },
+    {
+      "episode_id": 9898,
+      "step": 25,
+      "row": 1210409,
+      "jpeg_bytes": 6512,
+      "jpeg_sha256": "4680b82e63647503e5fe0d0c3e5fabeda4619e877ca95c9af9d19a76eb93d501"
+    },
+    {
+      "episode_id": 10100,
+      "step": 0,
+      "row": 1233917,
+      "jpeg_bytes": 6658,
+      "jpeg_sha256": "8e259860d640fce2504e36fdc8f3e22e7acc96ed9f6014e71d33094c42c18a40"
+    },
+    {
+      "episode_id": 10100,
+      "step": 24,
+      "row": 1233941,
+      "jpeg_bytes": 6365,
+      "jpeg_sha256": "ee145fb7a384c9df0620818bc9e537c961f10d258ed290771ce4f1e40dd4bdb9"
+    },
+    {
+      "episode_id": 10100,
+      "step": 25,
+      "row": 1233942,
+      "jpeg_bytes": 6418,
+      "jpeg_sha256": "72ab8f56e8af607cdec96a9841360d80dd24de5591abb56933a91ed92325d8c1"
+    },
+    {
+      "episode_id": 10201,
+      "step": 0,
+      "row": 1252703,
+      "jpeg_bytes": 6112,
+      "jpeg_sha256": "0f706b3691c98a4e5772acca80a159c04de8a815a54806d86370014e75accd6f"
+    },
+    {
+      "episode_id": 10201,
+      "step": 24,
+      "row": 1252727,
+      "jpeg_bytes": 6258,
+      "jpeg_sha256": "29249b4bb67d333d2a315d06a86d942c1becfc15f883d1cec0ec82bc34fe3a65"
+    },
+    {
+      "episode_id": 10201,
+      "step": 25,
+      "row": 1252728,
+      "jpeg_bytes": 6194,
+      "jpeg_sha256": "6b24584c478203496956b20f5a46ed437630dfc3e744251e1f602bcc7fe69e41"
+    },
+    {
+      "episode_id": 10605,
+      "step": 0,
+      "row": 1308758,
+      "jpeg_bytes": 6623,
+      "jpeg_sha256": "4b9c08fb7ecf3c1e734dd1c7202679f893c7ca2192cb67cc41661c77a810e822"
+    },
+    {
+      "episode_id": 10605,
+      "step": 24,
+      "row": 1308782,
+      "jpeg_bytes": 6648,
+      "jpeg_sha256": "33f132c46d5dc53fe6a634272fae4938009b5a1adef880804547b70dffe3353b"
+    },
+    {
+      "episode_id": 10605,
+      "step": 25,
+      "row": 1308783,
+      "jpeg_bytes": 6609,
+      "jpeg_sha256": "6cbacc96c1e607775ab30c2869340dd3b7553e5089fedf69f1672703f7247b45"
+    },
+    {
+      "episode_id": 10706,
+      "step": 0,
+      "row": 1323908,
+      "jpeg_bytes": 6325,
+      "jpeg_sha256": "467a2732439d1b780573ce54c329b128f000028eed1e72f83e09f6e089ef4d0b"
+    },
+    {
+      "episode_id": 10706,
+      "step": 24,
+      "row": 1323932,
+      "jpeg_bytes": 6200,
+      "jpeg_sha256": "7decde45783e13fcd2429a50406ba54904e299badae27b082d8c85f93ac25f1a"
+    },
+    {
+      "episode_id": 10706,
+      "step": 25,
+      "row": 1323933,
+      "jpeg_bytes": 6276,
+      "jpeg_sha256": "1ef6f4a4245bad10474d3879b261e77fc6e7fbb3843ac787c0bafd274482fc7b"
+    },
+    {
+      "episode_id": 10807,
+      "step": 0,
+      "row": 1333806,
+      "jpeg_bytes": 6667,
+      "jpeg_sha256": "7d71c0004bd69d428316b0f849cfbba91e03034829dface87ea338078f5bcfc2"
+    },
+    {
+      "episode_id": 10807,
+      "step": 24,
+      "row": 1333830,
+      "jpeg_bytes": 6689,
+      "jpeg_sha256": "dfd9e7da63add3703324cbecd52bd6b86935a477163883874d4b97bc6214f56c"
+    },
+    {
+      "episode_id": 10807,
+      "step": 25,
+      "row": 1333831,
+      "jpeg_bytes": 6692,
+      "jpeg_sha256": "c8be1198d99973479e0c328e6bd2d0d6794ad0e5843e5b85fb30977aaaddec2f"
+    },
+    {
+      "episode_id": 11312,
+      "step": 0,
+      "row": 1408748,
+      "jpeg_bytes": 6564,
+      "jpeg_sha256": "8fabb2f00375d99aa0bae4872ddd9512ca9101aefd4fbcf704914f2fca07fe31"
+    },
+    {
+      "episode_id": 11312,
+      "step": 24,
+      "row": 1408772,
+      "jpeg_bytes": 6413,
+      "jpeg_sha256": "0f9a332a5b3c2616bd3b45c9207697dbf4d19c76518875ac9db718016f35ccc8"
+    },
+    {
+      "episode_id": 11312,
+      "step": 25,
+      "row": 1408773,
+      "jpeg_bytes": 6297,
+      "jpeg_sha256": "da54a60fd946e6f8e84f6d9d8d708b882e8eda6a41dbb6da1e40592995160476"
+    },
+    {
+      "episode_id": 11413,
+      "step": 0,
+      "row": 1427534,
+      "jpeg_bytes": 6097,
+      "jpeg_sha256": "180ecb50b56c5154e11e09abe310380811a51649241d0c7797cf92cf9dda8e66"
+    },
+    {
+      "episode_id": 11413,
+      "step": 24,
+      "row": 1427558,
+      "jpeg_bytes": 6007,
+      "jpeg_sha256": "ce16f20ac43c4a85bc0be379b90dd8882ed1345fcdccd39df38d4e373c79527e"
+    },
+    {
+      "episode_id": 11413,
+      "step": 25,
+      "row": 1427559,
+      "jpeg_bytes": 6110,
+      "jpeg_sha256": "0e9defdefd1c7eede27e7f567cb594656f7b9ad07f3339f3687a36f2077deb5e"
+    },
+    {
+      "episode_id": 11514,
+      "step": 0,
+      "row": 1442583,
+      "jpeg_bytes": 5971,
+      "jpeg_sha256": "725a31130607a7cbcc5f4006a22c13bd95736f80b8f3d728565208675a46c393"
+    },
+    {
+      "episode_id": 11514,
+      "step": 24,
+      "row": 1442607,
+      "jpeg_bytes": 6113,
+      "jpeg_sha256": "4fc3b39eeb2368c27e177c0badc77d8f91bde13081773b23bed4caa92bad0397"
+    },
+    {
+      "episode_id": 11514,
+      "step": 25,
+      "row": 1442608,
+      "jpeg_bytes": 6182,
+      "jpeg_sha256": "6d233e2d293031f18dae27943c00c1a2c5d70d9cdca5d757fe7837de91a71d7d"
+    },
+    {
+      "episode_id": 11615,
+      "step": 0,
+      "row": 1458440,
+      "jpeg_bytes": 6725,
+      "jpeg_sha256": "77963005628dc53de86bff374f1e9838b81f28eed3952cd14dacda0ee850fe4e"
+    },
+    {
+      "episode_id": 11615,
+      "step": 24,
+      "row": 1458464,
+      "jpeg_bytes": 6307,
+      "jpeg_sha256": "69a4c0ac06b1e3c9b2b3c438c9894ba1f40fa82686553f9dbef526193f998f6b"
+    },
+    {
+      "episode_id": 11615,
+      "step": 25,
+      "row": 1458465,
+      "jpeg_bytes": 6281,
+      "jpeg_sha256": "8316381130622d58bc4be7d734b9691f3b18cfd0b028d6e28398f3561fe94a01"
+    },
+    {
+      "episode_id": 12120,
+      "step": 0,
+      "row": 1516010,
+      "jpeg_bytes": 6425,
+      "jpeg_sha256": "10b382a283021b99c1ff707908afcad5523c300d284ebb6876ca54f40550729c"
+    },
+    {
+      "episode_id": 12120,
+      "step": 24,
+      "row": 1516034,
+      "jpeg_bytes": 6608,
+      "jpeg_sha256": "57c7b0a0f968c268aab8c77235f8abf4b493eea8f4508fdeb116a2534759cb3d"
+    },
+    {
+      "episode_id": 12120,
+      "step": 25,
+      "row": 1516035,
+      "jpeg_bytes": 6601,
+      "jpeg_sha256": "4783131848a5aa0293c3955843d8bdb335599c0875f05371920fbefc4649d1fe"
+    },
+    {
+      "episode_id": 12221,
+      "step": 0,
+      "row": 1529241,
+      "jpeg_bytes": 6105,
+      "jpeg_sha256": "5f18dd1e9eec49b0b06c1239d90a25214561b003a52c0d0170dfb5137b6c7372"
+    },
+    {
+      "episode_id": 12221,
+      "step": 24,
+      "row": 1529265,
+      "jpeg_bytes": 6080,
+      "jpeg_sha256": "7d48eefd1780ebdc5da931c06b1089d02752ee8b143e512209a55a792401417b"
+    },
+    {
+      "episode_id": 12221,
+      "step": 25,
+      "row": 1529266,
+      "jpeg_bytes": 6122,
+      "jpeg_sha256": "29a2abd055f39dcbbf79c67e1e58720b29763c2ce10765882d0e5fe06f2be3e2"
+    },
+    {
+      "episode_id": 12322,
+      "step": 0,
+      "row": 1545300,
+      "jpeg_bytes": 5556,
+      "jpeg_sha256": "23258c8b242de6aa2e85ee514ac1b390c1f3d73487bab580ec57d2553b91101e"
+    },
+    {
+      "episode_id": 12322,
+      "step": 24,
+      "row": 1545324,
+      "jpeg_bytes": 5606,
+      "jpeg_sha256": "f383e504330eb4e8116f82735b4712c77f038362e67a6aae8fcd6e4ab2c08457"
+    },
+    {
+      "episode_id": 12322,
+      "step": 25,
+      "row": 1545325,
+      "jpeg_bytes": 5604,
+      "jpeg_sha256": "62a269d4643880fea64e134ceecd38c113a6b2cf814e9eb881f8dd21e4644552"
+    },
+    {
+      "episode_id": 12423,
+      "step": 0,
+      "row": 1559945,
+      "jpeg_bytes": 5959,
+      "jpeg_sha256": "90e2e09f4622a25952f5be0e20f320aec5c8e5982d78a71762334dc1804cd4a2"
+    },
+    {
+      "episode_id": 12423,
+      "step": 24,
+      "row": 1559969,
+      "jpeg_bytes": 6061,
+      "jpeg_sha256": "e0bdcfc5e5caa1a3d4771bc5b1f3312c27ae67f95bfb869f4eec3c3d12308461"
+    },
+    {
+      "episode_id": 12423,
+      "step": 25,
+      "row": 1559970,
+      "jpeg_bytes": 6118,
+      "jpeg_sha256": "7043c784ab648dd0244bc50aaef94f9bbac40c756c67bace79d116c318c36dd1"
+    },
+    {
+      "episode_id": 12928,
+      "step": 0,
+      "row": 1624080,
+      "jpeg_bytes": 6593,
+      "jpeg_sha256": "a7047c09cd829d8300fa5806f935d4583c3ade732725baf1dffe83866c4a1b8e"
+    },
+    {
+      "episode_id": 12928,
+      "step": 24,
+      "row": 1624104,
+      "jpeg_bytes": 6609,
+      "jpeg_sha256": "d5b1420587ab419fee23620c10a6f99dfd3799b6b47808f83e0e05fc7cd07864"
+    },
+    {
+      "episode_id": 12928,
+      "step": 25,
+      "row": 1624105,
+      "jpeg_bytes": 6575,
+      "jpeg_sha256": "43d709f05f2cb3ff1b7120821bbd5c97ed1752339531a1eba2a2b92436b3497a"
+    },
+    {
+      "episode_id": 13029,
+      "step": 0,
+      "row": 1635392,
+      "jpeg_bytes": 6532,
+      "jpeg_sha256": "43c0d20b891eb3203f359bdefd7d888edb9bb0fadc1e5c44a2848b7003372d5c"
+    },
+    {
+      "episode_id": 13029,
+      "step": 24,
+      "row": 1635416,
+      "jpeg_bytes": 6443,
+      "jpeg_sha256": "5b6a530fb3d7067410cfd37cda5fe1ba54338f28fde7dd03ccb3abbff8199a3a"
+    },
+    {
+      "episode_id": 13029,
+      "step": 25,
+      "row": 1635417,
+      "jpeg_bytes": 6483,
+      "jpeg_sha256": "f462ba92de7c29417c8864bb9a7521f120e880d20b00ab27f6760c711cd7047a"
+    },
+    {
+      "episode_id": 13130,
+      "step": 0,
+      "row": 1647512,
+      "jpeg_bytes": 6509,
+      "jpeg_sha256": "01c69ea76bf8b8e73ad4759accf3c18d7204db17a7dcc49b950d4920fef044f6"
+    },
+    {
+      "episode_id": 13130,
+      "step": 24,
+      "row": 1647536,
+      "jpeg_bytes": 6457,
+      "jpeg_sha256": "9badb525107b429c8c9459683a1aeb7f41d5d7ebf827555b12792694ebb621c8"
+    },
+    {
+      "episode_id": 13130,
+      "step": 25,
+      "row": 1647537,
+      "jpeg_bytes": 6375,
+      "jpeg_sha256": "f09fa821d5e2d881bc490e398bea9a413b16ed73c05886098646a0b4a2cb20cf"
+    },
+    {
+      "episode_id": 13231,
+      "step": 0,
+      "row": 1662864,
+      "jpeg_bytes": 6080,
+      "jpeg_sha256": "ece0ba67ba3fe80dbb26bdeff4f72dd29248c432d04fae9e13264f14c55582ae"
+    },
+    {
+      "episode_id": 13231,
+      "step": 24,
+      "row": 1662888,
+      "jpeg_bytes": 5929,
+      "jpeg_sha256": "2cf64b276708c6d4dc7a8ecd7f48537f11fb5deeea951d7df05c9d9241ffaafc"
+    },
+    {
+      "episode_id": 13231,
+      "step": 25,
+      "row": 1662889,
+      "jpeg_bytes": 5984,
+      "jpeg_sha256": "ea9ce14fe3db078634eb0b2aba7e2899cf13441f441b5f54bc0848745dd2ea1b"
+    },
+    {
+      "episode_id": 13635,
+      "step": 0,
+      "row": 1720939,
+      "jpeg_bytes": 5907,
+      "jpeg_sha256": "e60c130bce7c2ae43e76ba270484702da26febff7c2f8cbeac16f85c880aefb2"
+    },
+    {
+      "episode_id": 13635,
+      "step": 24,
+      "row": 1720963,
+      "jpeg_bytes": 5824,
+      "jpeg_sha256": "4db848011541cf1f9d06ca0c881e7b9788a9068c3e5cad83a6efecadd27d6ec2"
+    },
+    {
+      "episode_id": 13635,
+      "step": 25,
+      "row": 1720964,
+      "jpeg_bytes": 5815,
+      "jpeg_sha256": "0a74d5499981d7d4f0d2b13f0d2b431c19f21fee62796c205c9434999fe80137"
+    },
+    {
+      "episode_id": 13736,
+      "step": 0,
+      "row": 1733362,
+      "jpeg_bytes": 6065,
+      "jpeg_sha256": "318660fe7bec103d6d74b16e9fe5d4c0ca53b58cba0653c320906077877c2aa1"
+    },
+    {
+      "episode_id": 13736,
+      "step": 24,
+      "row": 1733386,
+      "jpeg_bytes": 6486,
+      "jpeg_sha256": "31dfb0e509a536ec5ce29f316d802ed10cc8f8dae984b92e47850690132183fd"
+    },
+    {
+      "episode_id": 13736,
+      "step": 25,
+      "row": 1733387,
+      "jpeg_bytes": 6497,
+      "jpeg_sha256": "b653058680562cfd7cf659e44e4e29529fa78037a457793ec296b20d1d9b61f6"
+    },
+    {
+      "episode_id": 13837,
+      "step": 0,
+      "row": 1739927,
+      "jpeg_bytes": 5830,
+      "jpeg_sha256": "f37dda74f303a03e2bbb648a5fbdba89ea0e5f12932dea801d66ebf48bcbcabb"
+    },
+    {
+      "episode_id": 13837,
+      "step": 24,
+      "row": 1739951,
+      "jpeg_bytes": 6038,
+      "jpeg_sha256": "5fe5a53f151a71501e23a49d93c57eeda7a9d3d7a8aa34ae8a77473ba3d19ffd"
+    },
+    {
+      "episode_id": 13837,
+      "step": 25,
+      "row": 1739952,
+      "jpeg_bytes": 6063,
+      "jpeg_sha256": "89c3dd204486289bf836cc7ad772caf024f47f69ddff812d2b343ba8947f12bc"
+    },
+    {
+      "episode_id": 13938,
+      "step": 0,
+      "row": 1751340,
+      "jpeg_bytes": 5905,
+      "jpeg_sha256": "921a793c6f97ccc2dfff8ebc4daa115aba9d861c0d77e79a676a611d1756c559"
+    },
+    {
+      "episode_id": 13938,
+      "step": 24,
+      "row": 1751364,
+      "jpeg_bytes": 5761,
+      "jpeg_sha256": "6f886face92813c382d13168a51d5c26afff8bbcb38997d875944b026d64e39c"
+    },
+    {
+      "episode_id": 13938,
+      "step": 25,
+      "row": 1751365,
+      "jpeg_bytes": 5739,
+      "jpeg_sha256": "99c41d9e01565081edb837a5cec605a46ca38ba4fe852879d184cfd19f495970"
+    },
+    {
+      "episode_id": 14443,
+      "step": 0,
+      "row": 1817192,
+      "jpeg_bytes": 6576,
+      "jpeg_sha256": "8bed8ebcefc09272277428c6a1eef76c588b7983281e42863ec8bbc2c22bf2e8"
+    },
+    {
+      "episode_id": 14443,
+      "step": 24,
+      "row": 1817216,
+      "jpeg_bytes": 6642,
+      "jpeg_sha256": "278ce0f25159f4e4ac9037e8655d8187a83ab9425d5c5cc94fdddb887ca01db0"
+    },
+    {
+      "episode_id": 14443,
+      "step": 25,
+      "row": 1817217,
+      "jpeg_bytes": 6625,
+      "jpeg_sha256": "e149819badaf4a23f949751ac7d1404a67dc93b290928ee94b489903a34f584f"
+    },
+    {
+      "episode_id": 14544,
+      "step": 0,
+      "row": 1835978,
+      "jpeg_bytes": 6436,
+      "jpeg_sha256": "f0e8d3032d99cc5f30cf6d90e7527a0a61a9f35fb2b93e2f40893dd4ce61b489"
+    },
+    {
+      "episode_id": 14544,
+      "step": 24,
+      "row": 1836002,
+      "jpeg_bytes": 6621,
+      "jpeg_sha256": "670dc34fb3106423802acb695098010bab6e335b378918ce34f103a1efdc6e4c"
+    },
+    {
+      "episode_id": 14544,
+      "step": 25,
+      "row": 1836003,
+      "jpeg_bytes": 6607,
+      "jpeg_sha256": "b438f1228ee9432ceaa0e23efa565d1f118d3cb56edd6dc691d32fddf0542811"
+    },
+    {
+      "episode_id": 14645,
+      "step": 0,
+      "row": 1848300,
+      "jpeg_bytes": 5839,
+      "jpeg_sha256": "bad688b347bb51601e794e309d9ca5e239d456b93c871f68f294904e63478778"
+    },
+    {
+      "episode_id": 14645,
+      "step": 24,
+      "row": 1848324,
+      "jpeg_bytes": 5976,
+      "jpeg_sha256": "1ab2fc19231113ab0cfaf4099032c2320443a9ff0ad5cfafe95d8476ca674ae5"
+    },
+    {
+      "episode_id": 14645,
+      "step": 25,
+      "row": 1848325,
+      "jpeg_bytes": 5849,
+      "jpeg_sha256": "65aea3910f90b9c9978efe89018c41764d4d384c4098ff26974771c8dd24f3d6"
+    },
+    {
+      "episode_id": 14746,
+      "step": 0,
+      "row": 1864056,
+      "jpeg_bytes": 6389,
+      "jpeg_sha256": "2dac0cb5d77a121793bbb312d316d01093e95d541bfb2bda3a2a3a103a10264c"
+    },
+    {
+      "episode_id": 14746,
+      "step": 24,
+      "row": 1864080,
+      "jpeg_bytes": 5760,
+      "jpeg_sha256": "45ff9d0b32641a3075dbe8d3a3baf26f082f041ccc4f765bc3db24e5274c7f8d"
+    },
+    {
+      "episode_id": 14746,
+      "step": 25,
+      "row": 1864081,
+      "jpeg_bytes": 5886,
+      "jpeg_sha256": "1d55dc69cb96440832916d4317a4e4079e79b2428ad11c54be607f808d92c002"
+    },
+    {
+      "episode_id": 15251,
+      "step": 0,
+      "row": 1917586,
+      "jpeg_bytes": 6590,
+      "jpeg_sha256": "a9a4d85ababe00df41af2371cb6662da6f5b3793c73b6e2637afab1e62d3985a"
+    },
+    {
+      "episode_id": 15251,
+      "step": 24,
+      "row": 1917610,
+      "jpeg_bytes": 6612,
+      "jpeg_sha256": "112c633f4ccbed11f8729a4089038667e132f28f4f863ea3435200ab1858e384"
+    },
+    {
+      "episode_id": 15251,
+      "step": 25,
+      "row": 1917611,
+      "jpeg_bytes": 6629,
+      "jpeg_sha256": "4f4807077eac4753021619a60891e5e43437526ae0ec2a8e1ffd32c40b874807"
+    },
+    {
+      "episode_id": 15352,
+      "step": 0,
+      "row": 1927383,
+      "jpeg_bytes": 5851,
+      "jpeg_sha256": "506ffb53538738ac0833443d1b2a87f3bfeda459176f161e0d7b88ab4acf253c"
+    },
+    {
+      "episode_id": 15352,
+      "step": 24,
+      "row": 1927407,
+      "jpeg_bytes": 5867,
+      "jpeg_sha256": "0eec82ac6c9aba8bdee8dbfce7f8d0a000b7100a410bdd91dcb84941281d3e1e"
+    },
+    {
+      "episode_id": 15352,
+      "step": 25,
+      "row": 1927408,
+      "jpeg_bytes": 5879,
+      "jpeg_sha256": "cb7282fa31a5037d2204dc77e579e17d400dfc64f8a282207fbf16bf7c4f7a6b"
+    },
+    {
+      "episode_id": 15453,
+      "step": 0,
+      "row": 1934453,
+      "jpeg_bytes": 6539,
+      "jpeg_sha256": "4a5bd3c747a1d9e28ae99e81d64e70f4c58bc2319b0158d91fb246ae5be0bf60"
+    },
+    {
+      "episode_id": 15453,
+      "step": 24,
+      "row": 1934477,
+      "jpeg_bytes": 6651,
+      "jpeg_sha256": "b15473568039537596705fda41958ada002f2fc1a33dccd30d080b113512d477"
+    },
+    {
+      "episode_id": 15453,
+      "step": 25,
+      "row": 1934478,
+      "jpeg_bytes": 6734,
+      "jpeg_sha256": "a4d89794c8ec6bf8d4f31beae47c9665b90a4e060901dc51845201b95221f0d5"
+    },
+    {
+      "episode_id": 15554,
+      "step": 0,
+      "row": 1941826,
+      "jpeg_bytes": 6607,
+      "jpeg_sha256": "5e363671bf8477884e256c884ac82b238f3ad0a3ee2820209fa1d27200735ee5"
+    },
+    {
+      "episode_id": 15554,
+      "step": 24,
+      "row": 1941850,
+      "jpeg_bytes": 6422,
+      "jpeg_sha256": "b7076d4c7f058c677e02de3b6c006b34515c0f43fa7b8dd2e1d400cb495b878b"
+    },
+    {
+      "episode_id": 15554,
+      "step": 25,
+      "row": 1941851,
+      "jpeg_bytes": 6497,
+      "jpeg_sha256": "4b6ab4715cf222fdca0fabc2fc99db86173bf2cff5836ac49d0712539187a272"
+    },
+    {
+      "episode_id": 15655,
+      "step": 0,
+      "row": 1953037,
+      "jpeg_bytes": 6307,
+      "jpeg_sha256": "59a2dc0ce4746172a47864da084a455e1c72810018c950a60db29effe0484a24"
+    },
+    {
+      "episode_id": 15655,
+      "step": 24,
+      "row": 1953061,
+      "jpeg_bytes": 6181,
+      "jpeg_sha256": "feaa1e0ebae05c2e5583879373cc17ba3da6b18ea69cc8c963e2f58550bf10a5"
+    },
+    {
+      "episode_id": 15655,
+      "step": 25,
+      "row": 1953062,
+      "jpeg_bytes": 6145,
+      "jpeg_sha256": "e9c463982657be6204779aed7331fd276447f0bdd0988515dd217c70d9c568ae"
+    },
+    {
+      "episode_id": 16059,
+      "step": 0,
+      "row": 2012728,
+      "jpeg_bytes": 6461,
+      "jpeg_sha256": "b863f8d8ba642b1f0e5f1785a6ac2b5e1ee86b5f4dfc49d8ed196e2b4128af36"
+    },
+    {
+      "episode_id": 16059,
+      "step": 24,
+      "row": 2012752,
+      "jpeg_bytes": 6267,
+      "jpeg_sha256": "d69005451e2fb32a32b66d473ebba76c2b749d8a4b02a9afcef8a292851dcf62"
+    },
+    {
+      "episode_id": 16059,
+      "step": 25,
+      "row": 2012753,
+      "jpeg_bytes": 6292,
+      "jpeg_sha256": "6b2aa67cc7bd4a63d4d4632e5ac4cb23700f8e3d3ecf6b64548948b9846df09b"
+    },
+    {
+      "episode_id": 16160,
+      "step": 0,
+      "row": 2032625,
+      "jpeg_bytes": 6367,
+      "jpeg_sha256": "1122605569401b749e10bf30da05cb3eca3070ff9081898fbf8ada6de3c0d00c"
+    },
+    {
+      "episode_id": 16160,
+      "step": 24,
+      "row": 2032649,
+      "jpeg_bytes": 6435,
+      "jpeg_sha256": "4704cd3e004e3bf9683d496f485dcf0c8ed81f6bb6fcc8861c425947530e82b9"
+    },
+    {
+      "episode_id": 16160,
+      "step": 25,
+      "row": 2032650,
+      "jpeg_bytes": 6323,
+      "jpeg_sha256": "6807befc84b015476e1ae0ccfabfab73caf1bc9819a5d976de64630258e06cb6"
+    },
+    {
+      "episode_id": 16261,
+      "step": 0,
+      "row": 2055754,
+      "jpeg_bytes": 6729,
+      "jpeg_sha256": "2c1f6f67e60238fbc0d62cd4fea04caab696f811a87ae4cd5976a2bb0c388724"
+    },
+    {
+      "episode_id": 16261,
+      "step": 24,
+      "row": 2055778,
+      "jpeg_bytes": 6685,
+      "jpeg_sha256": "9330044a511ee44fbf99445254fc5d612913c946f880a598b8a73987f26c47cf"
+    },
+    {
+      "episode_id": 16261,
+      "step": 25,
+      "row": 2055779,
+      "jpeg_bytes": 6596,
+      "jpeg_sha256": "29c732eae4f07238f9f271d1027eb47ab5b9641768a75d7507f19868acfd706b"
+    },
+    {
+      "episode_id": 16766,
+      "step": 0,
+      "row": 2113324,
+      "jpeg_bytes": 6402,
+      "jpeg_sha256": "928128acb1355fde094eb51c70ec341aa76203f2967326455c2c0f35faa79f0d"
+    },
+    {
+      "episode_id": 16766,
+      "step": 24,
+      "row": 2113348,
+      "jpeg_bytes": 5739,
+      "jpeg_sha256": "995cc718f4b615a833445acc570c179a668b32b55b2694bb7609097253af7882"
+    },
+    {
+      "episode_id": 16766,
+      "step": 25,
+      "row": 2113349,
+      "jpeg_bytes": 5709,
+      "jpeg_sha256": "af4fed4ffb786487965b668000ec3ebee91c0b91705602e54cd7d4742b2ef2da"
+    },
+    {
+      "episode_id": 16867,
+      "step": 0,
+      "row": 2118273,
+      "jpeg_bytes": 6028,
+      "jpeg_sha256": "2f17f81023e369e70c2cb988c48e51bbfc6d7c7c69d02fde693294dfec73a61d"
+    },
+    {
+      "episode_id": 16867,
+      "step": 24,
+      "row": 2118297,
+      "jpeg_bytes": 5940,
+      "jpeg_sha256": "16efaf780d2c0ba927ac678a9194f230345e83821477308c6b67ee726f7abef0"
+    },
+    {
+      "episode_id": 16867,
+      "step": 25,
+      "row": 2118298,
+      "jpeg_bytes": 5902,
+      "jpeg_sha256": "30d71eea2adaf6a1f64789901ae09a9f17811d686a76c46e1f461718b641bdee"
+    },
+    {
+      "episode_id": 16968,
+      "step": 0,
+      "row": 2129585,
+      "jpeg_bytes": 5978,
+      "jpeg_sha256": "ef03d42d7d0f11b606514f7641a95868be8ebcd44ac19a810c87d382f42a1811"
+    },
+    {
+      "episode_id": 16968,
+      "step": 24,
+      "row": 2129609,
+      "jpeg_bytes": 6002,
+      "jpeg_sha256": "e88afba226bb1518e8618f6ecc3c430448a8eaf6641c40c70fb130aab39cd024"
+    },
+    {
+      "episode_id": 16968,
+      "step": 25,
+      "row": 2129610,
+      "jpeg_bytes": 5996,
+      "jpeg_sha256": "612223357d434b4b0d96d610405a3f6d64efae4fac0c0233df7ce84d0cb2fb0a"
+    },
+    {
+      "episode_id": 17069,
+      "step": 0,
+      "row": 2136352,
+      "jpeg_bytes": 6475,
+      "jpeg_sha256": "6f033a809e0d610753820bf6df6572e771a5bfd77650e28c2586712e050cac8f"
+    },
+    {
+      "episode_id": 17069,
+      "step": 24,
+      "row": 2136376,
+      "jpeg_bytes": 6336,
+      "jpeg_sha256": "cfdd7009d89c97d3e5f48a27bda034d0429ed1896b251bb1f93e94350a9aacfe"
+    },
+    {
+      "episode_id": 17069,
+      "step": 25,
+      "row": 2136377,
+      "jpeg_bytes": 6166,
+      "jpeg_sha256": "c26bf03e673e64844bac09e9b4249a7c367c6b1099dde68ccfd1720e72a287ab"
+    },
+    {
+      "episode_id": 17574,
+      "step": 0,
+      "row": 2206547,
+      "jpeg_bytes": 6137,
+      "jpeg_sha256": "abe0c17ab1fb6df7d894a585f98018f125e2df65b7c13c2b08195d79540cb60b"
+    },
+    {
+      "episode_id": 17574,
+      "step": 24,
+      "row": 2206571,
+      "jpeg_bytes": 6580,
+      "jpeg_sha256": "8114516a5a5b659f64c822a29e58446e7ca94403519ce3482ad722ad7178f666"
+    },
+    {
+      "episode_id": 17574,
+      "step": 25,
+      "row": 2206572,
+      "jpeg_bytes": 6547,
+      "jpeg_sha256": "8320e69895749119ca599f5b27f030953da51d52f5d4d6c254b9b92c55a4bed9"
+    },
+    {
+      "episode_id": 17675,
+      "step": 0,
+      "row": 2221293,
+      "jpeg_bytes": 5779,
+      "jpeg_sha256": "b8938e4a5ea75fd0d411c51b6adc0ef25f7eef870013e33b622cf57ff644e4a1"
+    },
+    {
+      "episode_id": 17675,
+      "step": 24,
+      "row": 2221317,
+      "jpeg_bytes": 5765,
+      "jpeg_sha256": "8e86a4b5e2831d389d505c8f566a3a73eaa3c3ba1ec21d437b125b1e80c2866c"
+    },
+    {
+      "episode_id": 17675,
+      "step": 25,
+      "row": 2221318,
+      "jpeg_bytes": 5691,
+      "jpeg_sha256": "71575c95c47bc88e503f726bf1a1dbe1b9a0436520085ec3f4e3433d70ea9e3a"
+    },
+    {
+      "episode_id": 17776,
+      "step": 0,
+      "row": 2235332,
+      "jpeg_bytes": 5495,
+      "jpeg_sha256": "3b1c5644bfe212d7aeb8024b943425b6084169922d4d3cf4a3c9a54e57c131b8"
+    },
+    {
+      "episode_id": 17776,
+      "step": 24,
+      "row": 2235356,
+      "jpeg_bytes": 5345,
+      "jpeg_sha256": "442f07368495e397e0d32a67afee9a6b195ffa460a4b16d3c05a8520fb06e921"
+    },
+    {
+      "episode_id": 17776,
+      "step": 25,
+      "row": 2235357,
+      "jpeg_bytes": 5388,
+      "jpeg_sha256": "3b2dd4be682b2f3c48c5ed664fd35fdceb0b3d75f6888fa3eee6d64836dd993b"
+    },
+    {
+      "episode_id": 17877,
+      "step": 0,
+      "row": 2254825,
+      "jpeg_bytes": 6116,
+      "jpeg_sha256": "8021f6afecdaae26edadc70ae7baedc348762a67f4a0875c3d1944cb43ac26a5"
+    },
+    {
+      "episode_id": 17877,
+      "step": 24,
+      "row": 2254849,
+      "jpeg_bytes": 6325,
+      "jpeg_sha256": "9c1b52466affd6d9863fa40ca7be344aec331f5f5ebe612eeb4ee286c2277042"
+    },
+    {
+      "episode_id": 17877,
+      "step": 25,
+      "row": 2254850,
+      "jpeg_bytes": 6375,
+      "jpeg_sha256": "f73e1adac8559e32776f4d8b5253285b33191ff29765cc886718f6e8a5c51483"
+    },
+    {
+      "episode_id": 17978,
+      "step": 0,
+      "row": 2268561,
+      "jpeg_bytes": 6742,
+      "jpeg_sha256": "799599f8f6e0673abe55b185fc8fd32b7cdc9af0048ee41ed3275846daae4105"
+    },
+    {
+      "episode_id": 17978,
+      "step": 24,
+      "row": 2268585,
+      "jpeg_bytes": 6680,
+      "jpeg_sha256": "f75ee26416fb82ff8dca8930b1b8077d6f45a5825c87b628429e07b8777917c7"
+    },
+    {
+      "episode_id": 17978,
+      "step": 25,
+      "row": 2268586,
+      "jpeg_bytes": 6630,
+      "jpeg_sha256": "099e28806407a6822b27840f9687d1971a9389eaa5fcae3109190f999fd4a1b8"
+    },
+    {
+      "episode_id": 18382,
+      "step": 0,
+      "row": 2305022,
+      "jpeg_bytes": 6116,
+      "jpeg_sha256": "81997a46136485c10e89c51d6ccbd951177cba4c1351f6f9b78ecb2c95928fe8"
+    },
+    {
+      "episode_id": 18382,
+      "step": 24,
+      "row": 2305046,
+      "jpeg_bytes": 5776,
+      "jpeg_sha256": "c9c6be00b520ff8dcd44144938cf9b92e3c91ba007cd012b8a445d82e144a49c"
+    },
+    {
+      "episode_id": 18382,
+      "step": 25,
+      "row": 2305047,
+      "jpeg_bytes": 5703,
+      "jpeg_sha256": "6af1b7413c2ca1cb4670c021594339fede79f0458f8189b67df55c814c57c89e"
+    },
+    {
+      "episode_id": 18483,
+      "step": 0,
+      "row": 2314718,
+      "jpeg_bytes": 6468,
+      "jpeg_sha256": "bfdd0a4662e55ec368ca97e8a534df4126759ad29b9b1ddec8fc12adaffcbe1a"
+    },
+    {
+      "episode_id": 18483,
+      "step": 24,
+      "row": 2314742,
+      "jpeg_bytes": 6111,
+      "jpeg_sha256": "6b8740cab7cb8c1128dbe2da140e36ef12e110160ba706745616212b9c66649f"
+    },
+    {
+      "episode_id": 18483,
+      "step": 25,
+      "row": 2314743,
+      "jpeg_bytes": 6181,
+      "jpeg_sha256": "9baf33518289668787bda5fee7139f39836d5f8381d96457aabb8ae0ed4ab8ec"
+    },
+    {
+      "episode_id": 18584,
+      "step": 0,
+      "row": 2325323,
+      "jpeg_bytes": 6025,
+      "jpeg_sha256": "ac19073f13d053af281ad1fa6acff8e8239a2676f873161c34702049aa7a8769"
+    },
+    {
+      "episode_id": 18584,
+      "step": 24,
+      "row": 2325347,
+      "jpeg_bytes": 6159,
+      "jpeg_sha256": "65c47b8cdee71de92087a5f7ba9961026f245ba3ccb99af2b305dbd04ed60540"
+    },
+    {
+      "episode_id": 18584,
+      "step": 25,
+      "row": 2325348,
+      "jpeg_bytes": 6075,
+      "jpeg_sha256": "2e4832431c508fe1c9eb2eb53f0c20c498bd4e6e1cdcdbba1ca5cbcb2534318f"
+    }
+  ],
+  "source_repo": "galilai-group/lewm-pusht",
+  "source_revision": "ea321e392348e3c65a18ab0d685f00e57be2c3e0",
+  "source_dataset_path": "pusht_expert_train.lance",
+  "source_dataset_version": 1,
+  "pinned_files": [
+    {
+      "path": "pusht_expert_train.lance/_versions/18446744073709551614.manifest",
+      "size": 1388,
+      "id_kind": "git_oid",
+      "id": "db3d8c3cf593f74d0ac979868972a9c5631b68e5"
+    },
+    {
+      "path": "pusht_expert_train.lance/_transactions/0-fec700d6-07f6-4898-a633-d47c60baf92f.txn",
+      "size": 652,
+      "id_kind": "git_oid",
+      "id": "61e429391abff56724063b593336f86fdf6d810b"
+    },
+    {
+      "path": "pusht_expert_train.lance/data/10011001001010101001100098485843b0a8c4cb5b64d0806c.lance",
+      "size": 6438539739,
+      "id_kind": "lfs_sha256",
+      "id": "9e813b5589454d9d7df2d3d4ca8e564a8e8a9a83038aaa181ecdf48c8e927e3f"
+    },
+    {
+      "path": "pusht_expert_train.lance/data/1111110011111000010111101759ac4e43a40c21ae09df5d96.lance",
+      "size": 6380006717,
+      "id_kind": "lfs_sha256",
+      "id": "245e1ec041558aa27696951aad1e9e7a737b57067d840877408cb0b6cdbd2955"
+    },
+    {
+      "path": "pusht_expert_train.lance/data/011001101000011110010111ae839845129e8ea7a258f34f11.lance",
+      "size": 1476533575,
+      "id_kind": "lfs_sha256",
+      "id": "141d8ad91dc474ea009916e5d1d1fde82ecf33e869f20fb7a9d8b351e4e75f51"
+    }
+  ],
+  "receipts": {
+    "run_id": "20261110T202554059847Z",
+    "journal": "hf_ranges_20261110T202554059847Z.jsonl",
+    "requests_this_run": 7461,
+    "failed_requests_this_run": 0,
+    "network_bytes_this_run": 8454602,
+    "reserved_bytes_this_run": 8454602,
+    "cache_hits_this_run": 2128,
+    "totals_all_receipts": {
+      "drive_journals": {
+        "files": 5,
+        "requests": 20,
+        "failed_requests": 5,
+        "reserved_bytes": 59069,
+        "received_bytes": 26229
+      },
+      "probe_receipts": {
+        "files": 2,
+        "requests": 210,
+        "failed_requests": 0,
+        "reserved_bytes": 357184,
+        "received_bytes": 357184
+      },
+      "hf_journals": {
+        "files": 3,
+        "requests": 9741,
+        "failed_requests": 0,
+        "reserved_bytes": 27994894,
+        "received_bytes": 27994894
+      },
+      "counted_bytes": 28411147
+    },
+    "cap_bytes": 300000000
+  },
+  "package_versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.3",
+    "pylance": "14.0.2",
+    "pyarrow": "26.0.1",
+    "pillow": "12.3.0",
+    "libjpeg_turbo": "3.1.4.1"
+  },
+  "retrieval_env": "scratch venv outside the repository; retrieval-only packages, not in requirements-*.txt",
+  "retrieval_script": "experiments/gpu_baseline_2026_11/cohort/retrieve_from_hf_mirror.py",
+  "retrieval_script_sha256": "8b0635c2901e10e01a4f49c46d78968640a4e2b41fe114d8353c5e9a6e2f2c85",
+  "rule_module": "experiments/gpu_baseline_2026_11/cohort/retrieve_evaluation_cohort.py",
+  "rule_module_sha256": "4e87ff586058ad874adbbda79c6f81e5ede9d811fba0ea2e286b7e787f11e160",
+  "retrieved_utc": "2026-11-10T20:51:54.209051+00:00",
+  "mirror_validation_file": "mirror_validation.json",
+  "mirror_validation_sha256": "df05944d64ce54628df7a8dfbbcf62ce63a032101cdbef81d456f5bb75216b8f",
+  "source_mirror_file": "source_mirror.json",
+  "source_mirror_sha256": "b3245da043fc044cf00654f3854ea062052d7febc23d2fa60346809f0c2f05c7",
+  "selection_manifest_file": "selection_manifest.json",
+  "selection_manifest_sha256": "53f7eb636b7f68dd2236cbc4d097ebd46c64ba03ec3d4f3636a60e5fd1fca7d4"
+}
