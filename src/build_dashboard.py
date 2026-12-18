@@ -21,6 +21,9 @@ ROOT_LINK = '../../'  # from results/dashboard/ to the repository root
 I45 = 'optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27'
 T29 = 'optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_all3_wc4_cut_slot_skl_sn_t17_as_wa_p27r1_cd4g2'
 BF16 = 'optimized_tree_bf16_safe'
+# Raw nvidia-smi samples of the batch-of-8 runs, and the legend names for the two series.
+SMI_RUN = 'results/aws_tuning/2026-12-02_step_T29_final_throughput'
+SERIES_LABEL = {'baseline': 'Compiled baseline, batch', 'optimized': 'Final, batch'}
 BF16_OPT = BF16 + '_hoist_merge'
 
 # Plain names for the configurations, and the short name to use on the command line.
@@ -258,7 +261,57 @@ def scatter_chart(points, title, x_label, y_label, x_range, y_range, log_y=False
     return '\n'.join(out)
 
 
+def smi_samples(config):
+    """nvidia-smi samples of one sustained batch-of-8 run: (seconds, GPU utilization in %, board power in W)."""
+    from datetime import datetime
+    rows = []
+    with (REPO / SMI_RUN / f'throughput_final_smi_{config}_r8.csv').open(encoding='utf-8', newline='') as source:
+        for row in csv.reader(source):
+            rows.append((datetime.strptime(row[0], '%Y/%m/%d %H:%M:%S.%f'), float(row[1]), float(row[5])))
+    start = rows[0][0]
+    return [((when - start).total_seconds(), util, power) for when, util, power in rows]
+
+
+def line_chart(panels, x_max, x_label, title):
+    """Stacked panels that share the x axis. Each panel is (y label, y ticks, {series: [(x, y), ...]})."""
+    left, width, height, gap, top = 70, 620, 130, 46, 56
+    total = top + len(panels) * (height + gap) + 18
+    keys = list(COLORS)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 {total}" role="img" '
+           f'aria-label="{html.escape(title)}" font-family="system-ui, sans-serif" font-size="13">',
+           # Inline SVG styles apply to the whole page, so these class names differ from the bar chart's.
+           '<style>text{fill:#191919}.muted{fill:#666}.grid{stroke:#e3e3e3}'
+           + ''.join(f'.ln{i}{{fill:none;stroke-linejoin:round;stroke:{c[0]}}}.lg{i}{{fill:{c[0]}}}' for i, c in enumerate(COLORS.values()))
+           + '@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.grid{stroke:#333}'
+           + ''.join(f'.ln{i}{{stroke:{c[1]}}}.lg{i}{{fill:{c[1]}}}' for i, c in enumerate(COLORS.values())) + '}</style>']
+    x = left
+    for series in panels[0][2]:
+        out.append(f'<rect x="{x}" y="8" width="18" height="4" rx="2" class="lg{keys.index(series)}"/>'
+                   f'<text x="{x + 24}" y="15">{html.escape(SERIES_LABEL[series])}</text>')
+        x += 54 + 7.5 * len(SERIES_LABEL[series])
+    for i, (y_label, ticks, lines) in enumerate(panels):
+        y0 = top + i * (height + gap)
+        def sy(v):
+            return y0 + height * (1 - v / ticks[-1])
+        for tick in ticks:
+            out.append(f'<line class="grid" x1="{left}" x2="{left + width}" y1="{sy(tick):.1f}" y2="{sy(tick):.1f}"/>'
+                       f'<text class="muted" x="{left - 8}" y="{sy(tick) + 4:.1f}" text-anchor="end">{tick:g}</text>')
+        out.append(f'<text x="{left}" y="{y0 - 12}">{html.escape(y_label)}</text>')
+        # The baseline line is wider, so it stays visible where the two lines overlap.
+        for series, points in lines.items():
+            path = ' '.join(f'{left + width * px / x_max:.1f},{sy(py):.1f}' for px, py in points)
+            out.append(f'<polyline class="ln{keys.index(series)}" stroke-width="{5 if series == "baseline" else 2}" '
+                       f'points="{path}"><title>{html.escape(SERIES_LABEL[series])}</title></polyline>')
+    bottom = top + len(panels) * (height + gap) - gap
+    for second in range(0, x_max + 1, 5):
+        out.append(f'<text class="muted" x="{left + width * second / x_max:.1f}" y="{bottom + 18}" '
+                   f'text-anchor="middle">{second}</text>')
+    out.append(f'<text x="{left + width / 2}" y="{bottom + 40}" text-anchor="middle">{html.escape(x_label)}</text></svg>')
+    return '\n'.join(out)
+
+
 def charts(d):
+    smi = {'baseline': smi_samples('baseline_compiled_batched'), 'optimized': smi_samples(T29)}
     tag = {'baseline_compiled': 'baseline'}
     latency = [('Compiled baseline', [('baseline', float(d['single'][0]['reference_median_ms']))])]
     latency += [(name(r['candidate_config']), [('optimized', float(r['candidate_median_ms']))]) for r in d['single']]
@@ -277,6 +330,9 @@ def charts(d):
                                   'Roofline of one search-tree round', 'FLOPs per byte read from DRAM (log scale)',
                                   'TFLOP/s (log scale)', (0.1, 1000), (0.01, 100), log_y=True,
                                   roof=(d['roofline']['peak_tflops'], d['roofline']['peak_gbps'] / 1000)),
+        'system': line_chart([('GPU utilization (%)', [0, 25, 50, 75, 100], {k: [(s, u) for s, u, _ in v] for k, v in smi.items()}),
+                              ('Board power (W)', [0, 20, 40, 60, 80], {k: [(s, w) for s, _, w in v] for k, v in smi.items()})],
+                             15, 'Seconds since sampling started', 'GPU utilization and power over time'),
         'tradeoff': scatter_chart(tradeoff_points(d), 'Latency and task success', 'Median latency per call in ms (log scale)',
                                   'Task successes out of 288', (10, 1000), (180, 205)),
     }
@@ -400,8 +456,10 @@ def sections(d):
         ('Energy per call', f"{base_sus['energy_j_per_request']:.1f} J", f"{opt_sus['energy_j_per_request']:.1f} J"),
     ]
     add('GPU system metrics', 'Measured with nvidia-smi about ten times a second while each version ran '
-        'nonstop with batches of 8. The GPU is busy in both cases. The optimized version does about '
-        '12 times more work in the same time and power, so energy per call drops.', None,
+        'nonstop with batches of 8. The chart shows GPU utilization and board power over time in the '
+        f"December 2 run ({link(SMI_RUN, 'raw samples')}). The GPU is fully busy at about the same power in "
+        'both cases. The optimized version does about 12 times more work in that time, so energy per call '
+        'drops. The table has the averages from the December 11 run.', 'system',
         ['Metric', 'Compiled baseline, batch', 'Final, batch'], system)
 
     prof_rows = [(p['label'], f"{p['total']:.1f} ms", f"{p['kernels']:,.0f}", f"{p['mean_us']:.1f} µs",

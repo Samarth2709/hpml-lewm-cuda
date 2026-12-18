@@ -124,7 +124,9 @@ Higher is better. We ran batches of 8 and 16 planning calls at once. Batch size 
 
 ## 10. GPU system metrics
 
-Measured with nvidia-smi about ten times a second while each version ran nonstop with batches of 8. The GPU is busy in both cases. The optimized version does about 12 times more work in the same time and power, so energy per call drops.
+Measured with nvidia-smi about ten times a second while each version ran nonstop with batches of 8. The chart shows GPU utilization and board power over time in the December 2 run (<a href="../../results/aws_tuning/2026-12-02_step_T29_final_throughput">raw samples</a>). The GPU is fully busy at about the same power in both cases. The optimized version does about 12 times more work in that time, so energy per call drops. The table has the averages from the December 11 run.
+
+![GPU system metrics](system.svg)
 
 | Metric | Compiled baseline, batch | Final, batch |
 | --- | --- | --- |
