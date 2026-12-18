@@ -1,175 +1,160 @@
-# TreeCEM results dashboard
+# TreeCEM results
 
-Open [`index.html`](index.html) in a browser for the full page. The same numbers are below.
-Rebuild it with `python src/build_dashboard.py` from the repository root.
+HPML Fall 2026, Team 25. Faster robot planning with a learned world model on one NVIDIA L4. [Open the live page](https://samarth2709.github.io/treecem/).
 
-| Result | Detail |
-| --- | --- |
-| 9.7× faster | One call: 901 ms to 93 ms |
-| 12.1× more calls/s | Batch of 8: 1.12 to 13.55 calls per second |
-| 12× less energy | 62.9 J to 5.2 J per call |
-| 196 vs 198 | Task successes out of 288, final vs baseline |
+## Results
 
-## 1. Run setup
+|  | Baseline | TreeCEM | Change |
+| --- | --- | --- | --- |
+| Latency, one call | 901 ms | 93 ms | 9.7× faster |
+| Throughput, batch of 8 | 1.12 calls/s | 13.55 calls/s | 12.1× more |
+| Energy per call, batch of 8 | 62.9 J | 5.2 J | 12× less |
+| Episodes solved, of 288 | 198 | 196 | -0.7 points |
 
-Every run uses these settings.
+## Setup
 
 | Setting | Value |
 | --- | --- |
-| Model | Pretrained LeWorldModel for PushT (quentinll/lewm-pusht), weights unchanged |
-| Task | Plan robot pushing actions from two images (current view and goal) |
-| Search | Cross-entropy method, 300 plans per round, 30 rounds, 5 steps ahead, keep best 30 |
-| Test set | 96 fixed start states, 3 seeds each, 288 episodes |
-| GPU | NVIDIA L4 24 GB, 72 W power limit |
-| Software | PyTorch 2.8.0, CUDA 12.8, Python 3.11 |
-| Precision | FP32 with TF32 off, unless a row says BF16 |
-| Baseline | Original planner compiled with torch.compile, FP32, 901 ms per call. All speedups use it. The eager (not compiled) planner, about 925 ms, is the reference only in the precision tests. |
-| Timing | Whole call: images to GPU, full search, plan back to CPU. Warm-up calls first, then the median. |
+| Model | Pretrained LeWorldModel for PushT. We did not change the weights. |
+| Search | CEM: 300 plans, 5 steps, 30 rounds. Keep the best 30 plans. |
+| Hardware | One NVIDIA L4, 24 GB |
+| Software | PyTorch 2.8, CUDA 12.8 |
+| Baseline | Original planner with `torch.compile`, FP32 |
+| Timing | Median of the timed calls, after 2 or 3 warm-up calls |
 
-## 2. Runs
+## Runs
 
-Each row is one configuration measured on the same L4. The tag column marks baseline and optimized runs. Speedup compares each row with the baseline of the same kind. Timed calls are in shuffled order after the warm-up calls. The search tree changes which plans the planner tries, so the task success section checks those versions.
+The speedup compares each run with the first run of its group: one call, batch of 8, or BF16.
 
-| Run | Tag | Precision | Workload | Scenes | Warm-up calls | Timed calls | Result (median) | Speedup | 95% interval of speedup | Same plans as baseline | Name in code | Data |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Compiled baseline | baseline | FP32 | One call | 12, 20 | 2 | 20 | 901.1 ms | 1.0× |  | yes | `baseline_compiled` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Cached + CUDA Graph | optimized | FP32 | One call | 12, 20 | 2 | 20 | 354.1 ms | 2.5× | 2.52× to 2.56× | yes | `optimized_cuda` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Search tree | optimized | FP32 | One call | 12, 20 | 2 | 20 | 154.8 ms | 5.8× | 5.78× to 5.85× | no | `optimized_tree_cuda` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Final, one call | optimized | FP32 | One call | 12, 20 | 2 | 20 | 93.1 ms | 9.7× | 9.34× to 9.78× | no | `fp32_best_latency` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Compiled baseline, batch | baseline | FP32 | Batch of 8 | 12 | 2 | 8 | 1.12 calls/s | 1.0× |  | yes | `baseline_compiled_batched` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Final, batch | optimized | FP32 | Batch of 8 | 12 | 2 | 8 | 13.55 calls/s | 12.1× | 12.07× to 12.15× | no | `fp32_best_throughput` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| BF16 search tree | baseline | BF16 | One call | 12 | 3 | 25 | 65.9 ms | 1.0× |  | no | `optimized_tree_bf16_safe` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| BF16 search tree, optimized | optimized | BF16 | One call | 12 | 3 | 25 | 56.7 ms | 1.16× | 1.16× to 1.17× | no | `optimized_tree_bf16_safe_hoist_merge` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Run | Name in code | Precision | Workload | Timed calls | Median | Speedup | 95% interval | Same plans as baseline | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Baseline | `baseline_compiled` | FP32 | 1 call | 20 | 901.1 ms | 1.0× |  | yes | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Attention fixes + CUDA Graph | `optimized_cuda` | FP32 | 1 call | 20 | 354.1 ms | 2.5× | 2.52 to 2.56 | yes | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Search tree | `optimized_tree_cuda` | FP32 | 1 call | 20 | 154.8 ms | 5.8× | 5.78 to 5.85 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Final | `fp32_best_latency` | FP32 | 1 call | 20 | 93.1 ms | 9.7× | 9.34 to 9.78 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Baseline | `baseline_compiled_batched` | FP32 | Batch of 8 | 8 | 1.12 calls/s | 1.0× |  | yes | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Final | `fp32_best_throughput` | FP32 | Batch of 8 | 8 | 13.55 calls/s | 12.1× | 12.07 to 12.15 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Search tree | `optimized_tree_bf16_safe` | BF16 | 1 call | 25 | 65.9 ms | 1.0× |  | no | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Final BF16 | `optimized_tree_bf16_safe_hoist_merge` | BF16 | 1 call | 25 | 56.7 ms | 1.16× | 1.16 to 1.17 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
 
-## 3. All planners in one run
+## Latency
 
-One process timed these planners together on one L4 on December 16 (scene 12, 30 shuffled sets). It uses the short planner in the repository root. The <a href="matched_l4.md">notes</a> have the commands, the other two scenes and the task results.
+Each bar includes the changes before it. The shared work and custom kernel bars come from a separate run on the same type of GPU.
 
-| Planner | Median | 95th percentile | Against compiled baseline | Against search tree | First call | Name in code |
-| --- | --- | --- | --- | --- | --- | --- |
-| Eager baseline | 911.8 ms | 929.1 ms | 0.96× | 0.16× | 1 s | `baseline` |
-| Compiled baseline | 877.8 ms | 891.3 ms | 1.00× | 0.17× | 88 s | `baseline_compiled` |
-| Search tree | 149.7 ms | 152.5 ms | 5.86× | 1.00× | 136 s | `optimized_tree_cuda` |
-| Search tree with shared work, FP32 | 115.3 ms | 117.1 ms | 7.61× | 1.30× | 206 s | `optimized_tree_fp32_replay` |
-| BF16 search tree, optimized | 56.3 ms | 58.4 ms | 15.58× | 2.66× | 213 s | `optimized_tree_bf16_safe_hoist_merge` |
+![Latency chart](latency.svg)
 
-## 4. Latency of one planning call
+## Profile
 
-Lower is better. The final version is 9.7× faster than the compiled baseline.
+We used Nsight Systems. One attention kernel took 60% of the baseline GPU time. In the final planner, matrix multiplies take 87%.
 
-![Latency of one planning call](latency.svg)
+![Profile chart](profile.svg)
 
-## 5. Latency after each change
-
-This project only speeds up inference, so there are no training or validation curves. This chart shows the same idea for our work: latency after each change we kept, measured again on one L4. Each row includes the changes above it.
-
-![Latency after each change](steps.svg)
-
-| Step | Median | 95th percentile |
-| --- | --- | --- |
-| Search tree | 153.2 ms | 154.6 ms |
-| + shared conditioning | 135.7 ms | 137.4 ms |
-| + graphed image encoder | 127.6 ms | 129.2 ms |
-| + merged window products | 118.0 ms | 119.1 ms |
-| + tuned matrix kernels | 97.8 ms | 100.2 ms |
-| + 27 MB of weights pinned in L2 | 93.0 ms | 94.6 ms |
-
-## 6. Where the GPU time goes
-
-From Nsight Systems traces of one planning call. In the baseline, one attention kernel took 60% of the time because every round recomputed the same early steps for all 300 plans. The search tree removed that repeated work. The rest is thousands of small matrix multiplies, which became the target of the later changes.
-
-![Where the GPU time goes](profile.svg)
-
-| Version | GPU time per call | Kernels per call | Average kernel | GPU idle | Data |
-| --- | --- | --- | --- | --- | --- |
-| Compiled baseline | 846.4 ms | 6,047 | 67.3 µs | 0.4% | [raw data](../../results/profiles/before_baseline_and_tree/bottleneck_table.json) |
-| Search tree | 132.7 ms | 5,480 | 7.6 µs | 2.3% | [raw data](../../results/profiles/before_baseline_and_tree/bottleneck_table.json) |
-| Final, one call | 83.3 ms | 3,706 | 10.9 µs | 1.3% | [raw data](../../results/profiles/after_final_latency/bottleneck_table.json) |
-
-## 7. Top five kernels
-
-The five kernels with the most GPU time in one planning call, before and after, from the Nsight Systems kernel summary. Before, one attention kernel (fmha) took 60% of the time. After, the time is spread over many small matrix multiplies, including our own narrow kernels.
-
-| Version | Kernel | Runs per planning call | Average time | Total per call | Share of GPU time |
-| --- | --- | --- | --- | --- | --- |
-| Compiled baseline | `fmha_cutlassF_f32_aligned_64x64_rf_sm80` | 924 | 549.4 µs | 507.6 ms | 60% |
-| Compiled baseline | `ampere_sgemm_128x32_tn` | 2,072 | 59.1 µs | 122.5 ms | 14% |
-| Compiled baseline | `ampere_sgemm_64x64_tn` | 1,650 | 53.8 µs | 88.7 ms | 10% |
-| Compiled baseline | `ampere_sgemm_128x64_tn` | 750 | 93.5 µs | 70.1 ms | 8% |
-| Compiled baseline | `ampere_sgemm_32x128_tn` | 390 | 23.5 µs | 9.2 ms | 1% |
-| Final, one call | `ampere_sgemm_128x64_tn` | 522 | 36.3 µs | 19.0 ms | 23% |
-| Final, one call | `ampere_sgemm_64x64_tn` | 390 | 28.9 µs | 11.3 ms | 14% |
-| Final, one call | `narrow_linear_async_kernel (our kernel)` | 660 | 11.2 µs | 7.4 ms | 9% |
-| Final, one call | `ampere_sgemm_128x128_tn` | 90 | 62.2 µs | 5.6 ms | 7% |
-| Final, one call | `narrow_linear_kernel (our kernel)` | 540 | 9.3 µs | 5.0 ms | 6% |
-
-## 8. Roofline
-
-From Nsight Compute on one round of the search tree (548 kernels). The line shows the most the L4 can do: 300 GB/s from memory and 30.3 TFLOP/s in FP32. Every kernel type reaches only about half of the memory limit and a small part of the compute limit. The kernels are short (about 9 µs) and fill only about a quarter of the GPU, so fixed costs per kernel hold them back. This is why the later changes tuned each small matrix multiply and kept weights in L2. Nsight Compute times each kernel alone, so treat the rates as approximate. We have no such counters for the final version.
-
-![Roofline](roofline.svg)
-
-| Kernel type | Kernels | TFLOP/s | DRAM GB/s | FLOPs per byte | SM busy | Occupancy |
-| --- | --- | --- | --- | --- | --- | --- |
-| Norm | 113 | 0.17 | 139 | 1.2 | 8% | 24% |
-| Elementwise | 151 | 0.41 | 155 | 2.6 | 9% | 30% |
-| Matrix multiply | 282 | 4.78 | 134 | 35.7 | 32% | 27% |
-| Whole round | 548 | 3.60 | 137 | 26.2 | 25% | 27% |
-
-## 9. Throughput by batch size
-
-Higher is better. We ran batches of 8 and 16 planning calls at once. Batch size is in brackets.
-
-![Throughput by batch size](sweep.svg)
-
-## 10. GPU system metrics
-
-Measured with nvidia-smi about ten times a second while each version ran nonstop with batches of 8. The chart shows GPU utilization and board power over time in the December 2 run (<a href="../../results/aws_tuning/2026-12-02_step_T29_final_throughput">raw samples</a>). The GPU is fully busy at about the same power in both cases. The optimized version does about 12 times more work in that time, so energy per call drops. The table has the averages from the December 11 run.
-
-![GPU system metrics](system.svg)
-
-| Metric | Compiled baseline, batch | Final, batch |
-| --- | --- | --- |
-| Calls per second | 1.11 | 13.60 |
-| GPU utilization (mean) | 96% | 99% |
-| GPU memory, peak allocated | 531 MiB | 505 MiB |
-| Board power (mean) | 70 W | 71 W |
-| Energy per call | 62.9 J | 5.2 J |
-
-## 11. Task success
-
-Speed only counts if the robot still solves the task. Each version ran the same 288 PushT episodes. We set the rule before testing: the 95% interval of the difference must stay above -7.5 points. Letters name separate L4 machines, as in the report.
-
-| Version | L4 | Baseline successes | Optimized successes | Difference (points) | 95% interval | Within margin |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cached + CUDA Graph | B | 198 (Eager baseline) | 198 | +0.0 | +0.0 to +0.0 | yes |
-| Final, one call | B | 198 (Eager baseline) | 196 | -0.7 | -5.9 to +4.2 | yes |
-| Final, one call | D | 198 (Eager baseline) | 196 | -0.7 | -5.9 to +4.2 | yes |
-| Final, batch of 16 | D | 198 (Eager baseline) | 196 | -0.7 | -5.9 to +4.2 | yes |
-| BF16 search tree, optimized | N | 198 (BF16 search tree) | 205 | +2.4 | -0.7 to +5.9 | yes |
-| BF16 search tree, optimized | I | 199 (BF16 search tree) | 200 | +0.3 | -2.8 to +3.5 | yes |
-
-## 12. Speed and task success together
-
-Lower precision and fewer search rounds make a call faster, but the robot may solve fewer episodes. Each point is one version. Further left is faster. Higher is better. Filled points kept task success within the margin (the 95% interval of the change stays above -7.5 points). Hollow points failed it. Points are from L4 E, except the final FP32 version, which is from L4 B. TF32, FP16 and 20 rounds lost too many episodes. BF16 with 30 rounds kept task success. The table timings come from a separate one-scene run, so they differ a little from the runs table.
-
-![Speed and task success together](tradeoff.svg)
-
-| Version | Rounds | Median latency | Successes on L4 A | Successes on L4 E |
+| Version | GPU time | Kernels per call | GPU idle | Source |
 | --- | --- | --- | --- | --- |
-| Eager baseline | 30 | 924.8 ms | 198/288 reference | 198/288 reference |
-| Search tree, FP32 | 30 | 143.9 ms | not tested | not tested |
-| Search tree, TF32 | 30 | 93.9 ms | not tested | 190/288 fail |
-| Search tree, FP16 | 30 | 65.5 ms | 193/288 fail | 192/288 fail |
-| BF16 search tree | 30 | 70.2 ms | not tested | 200/288 pass |
-| BF16 search tree, 20 rounds | 20 | 48.9 ms | 198/288 pass | 193/288 fail |
+| Baseline | 846 ms | 12,094 | 0.4% | [data](../../results/profiles/before_baseline_and_tree/bottleneck_table.json) |
+| Search tree | 133 ms | 16,441 | 2.3% | [data](../../results/profiles/before_baseline_and_tree/bottleneck_table.json) |
+| Final | 83 ms | 7,411 | 1.3% | [data](../../results/profiles/after_final_latency/bottleneck_table.json) |
 
-## 13. Other hardware
+| Version | Top five kernels | Runs per call | Average time | Total | Share of GPU time |
+| --- | --- | --- | --- | --- | --- |
+| Baseline | `fmha_cutlassF_f32_aligned_64x64_rf_sm80` | 924 | 549 µs | 507.6 ms | 60% |
+| Baseline | `ampere_sgemm_128x32_tn` | 2,072 | 59 µs | 122.5 ms | 14% |
+| Baseline | `ampere_sgemm_64x64_tn` | 1,650 | 54 µs | 88.7 ms | 10% |
+| Baseline | `ampere_sgemm_128x64_tn` | 750 | 93 µs | 70.1 ms | 8% |
+| Baseline | `ampere_sgemm_32x128_tn` | 390 | 23 µs | 9.2 ms | 1% |
+| Final | `ampere_sgemm_128x64_tn` | 522 | 36 µs | 19.0 ms | 23% |
+| Final | `ampere_sgemm_64x64_tn` | 390 | 29 µs | 11.3 ms | 14% |
+| Final | `narrow_linear_async_kernel` (our kernel) | 660 | 11 µs | 7.4 ms | 9% |
+| Final | `ampere_sgemm_128x128_tn` | 90 | 62 µs | 5.6 ms | 7% |
+| Final | `narrow_linear_kernel` (our kernel) | 540 | 9 µs | 5.0 ms | 6% |
 
-Smaller checks that the main ideas carry over to other GPUs. These use one scene and are not part of the headline results.
+## Roofline
 
-| GPU | Precision | Before | Time | After | Time | Speedup | Data |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| NVIDIA RTX 3060 | FP32 | Eager baseline | 1,687 ms | Search tree with CUDA Graph | 273 ms | 6.2× | [raw data](../../results/other_gpus/rtx3060/bench_rtx3060_cuda.json) |
-| Apple M3 Pro | FP32 | Eager baseline | 1,608 ms | Search tree | 500 ms | 3.2× | [raw data](../../results/other_gpus/m3_pro/bench_m3pro_mps.json) |
-| Intel Arc 140V | BF16 | BF16 search tree, optimized | 2,422 ms | Same, whole call replayed as one graph | 474 ms | 5.1× | [raw data](../../results/bf16_graph_2026_12_13/arc_summary.json) |
+We used Nsight Compute on the search tree. The kernels are too small to fill the GPU. Matrix multiplies reach 16% of peak compute.
+
+![Roofline chart](roofline.svg)
+
+## Throughput and energy
+
+GPU utilization and power are almost the same for the two planners. TreeCEM completes about 12 times more calls in that time.
+
+![Throughput and energy chart](throughput.svg)
+
+![Throughput and energy chart](system.svg)
+
+## Task success
+
+Each version ran the same 288 PushT episodes. To pass, the 95% interval of the difference must stay above -7.5 points. We set this limit before the test.
+
+| Version | Reference solved | Version solved | Difference (points) | 95% interval | Pass |
+| --- | --- | --- | --- | --- | --- |
+| Attention fixes + CUDA Graph | 198 | 198 | +0.0 | +0.0 to +0.0 | yes |
+| Final, one call | 198 | 196 | -0.7 | -5.9 to +4.2 | yes |
+| Final, batch of 16 | 198 | 196 | -0.7 | -5.9 to +4.2 | yes |
+| Final BF16, first L4 (against the BF16 search tree) | 198 | 205 | +2.4 | -0.7 to +5.9 | yes |
+| Final BF16, second L4 (against the BF16 search tree) | 199 | 200 | +0.3 | -2.8 to +3.5 | yes |
+
+## Lower precision
+
+Episodes solved, of 288, on two L4 machines. The FP32 baseline solved 198.
+
+| Version | Latency | First L4 | Second L4 |
+| --- | --- | --- | --- |
+| Search tree, TF32 | 94 ms | not tested | 190, fail |
+| Search tree, FP16 | 65 ms | 193, fail | 192, fail |
+| BF16 search tree | 70 ms | not tested | 200, pass |
+| BF16 search tree, 20 rounds | 49 ms | 198, pass | 193, fail |
+
+## Optimization history
+
+Result is the speed against the best version at that time. I steps are for one call. T steps are for batches. This page shows the changes we kept and 15 examples that we did not keep. The <a href="../../docs/optimization-history.md">full list</a> has every change.
+
+| Step | Kept | Result |
+| --- | --- | --- |
+| I01 | Compute action conditioning once per unique action block, as one matrix multiply per round | 1.12x |
+| I02 | Batch, compile and CUDA-graph the image encoder | 1.04x |
+| I04 | Merge parent and child rows into one matrix multiply per layer at depth 4 | 1.09x |
+| I08 | Pick the fastest cuBLASLt algorithm for each matrix shape | 1.01x |
+| I16 | Triton short attention that reads K and V in parts, with no concatenation | 1.05x |
+| I17 | Write the merged attention output in place and feed strided rows to cuBLASLt | 1.01x |
+| I18 | Search every cuBLASLt algorithm and setting, not only the default list | 1.01x |
+| I20 | Skip the Q projection and attention at depth 0 (one key, so the output equals V) | 1.01x |
+| I21 | One flat `index_select` per window step | 1.004x |
+| I26 | Tuned cuBLASLt partial sums over K slices, summed inside the next kernel | 1.03x |
+| I27 | Custom kernels for each small shape (64 rows or fewer), with fused exact GELU | 1.02x |
+| I28 | Per-side partial sums inside the depth-4 merged step, plus I24 and I25 | 1.02x |
+| I30 | Custom kernels up to 192 rows; tuned encoder linear layers | 1.01x |
+| I32 | One merged 420-row residual stream through depth 4 | 1.01x |
+| I35 | Pipelined versions of the custom kernels with `cp.async` (3-4 stages) | 1.01x |
+| I42 | Tune the slowest matrix multiplies inside a full round | 1.003x |
+| I45 | Pin the first-used depth-0 weights (27 MiB) in L2 | 1.04x |
+| T05+T02 | Use I16 and I17 in batched mode, with T02 groups | 1.13x at batch 8, 1.15x at batch 16 |
+| T08 | Save the cuBLASLt choices to a file and reuse them | Tooling |
+| T09 | Add CUTLASS kernels as candidates | 1.02-1.03x |
+| T11 | Share depth-3 slot rows across the batch | 1.02-1.03x |
+| T13 | Stack T09, T11 and I20-I22 | 1.03x at batch 8, 1.06x at batch 16 (13.2-13.3 calls/s) |
+| T14 | One config for every batch size, with the graphed encoder | 1.04x at batch 1, 1.00x at batch 4-16 |
+| T16 | Use I26 and I27 in batched mode | 1.06x at batch 1, 1.00x at batch 8 and 16 |
+| T17 | Add I24, I25, I28, I30 and I32 | 1.03x at batch 1, 1.00x at batch 8, 1.01x at batch 16 |
+| T19 | Add I35 pipelined kernels and I38 window-ahead | 1.04x at batch 1, 1.00x at batch 16 |
+| T24 | Pin the 27 MiB only for batch size 1 | 1.04x at batch 1, 1.00x at batch 8 and 16 |
+| T27 | Stop grouping depth 3; group only depth 4 | 1.01x at batch 8, 1.03x at batch 16 |
+| T29 | Run depth 4 in groups of 2 instead of 4 | 1.01x at batch 8 and 16 |
+
+| Step | Not kept | Result | Reason |
+| --- | --- | --- | --- |
+| I03 | Fused Triton MLP kernel in FP32 | 0.68x | Slower than cuBLAS |
+| I07 | One persistent CUDA kernel for depths 0 to 2 | 0.88x | Slower |
+| I11 | New tree shape `late3` (30/30/30/60/300 nodes per depth) | 1.07x | Failed the 288-episode task check (5.2 points fewer successes) |
+| I12 | Pin packed weights in L2 | 0.97x | L2 hit rate was already 93% |
+| I13 | Run the 450-row conditioning on a second stream, next to depth 0 | 0.99x | Slower |
+| I15 | Other tree shapes (l50b3, l60, l30x75, mix3) | 0.76-0.94x | All slower |
+| I23 | Batched FP32 matrix multiply over K slices with a fused sum | 0.79x | Slower |
+| I29 | Fuse attention into the output projection kernel | 1.00x | Each block repeated the attention work |
+| I31 | Custom kernels for every matrix multiply up to 480 rows | 0.97x | Wins in isolation did not hold in the full call |
+| I34 | Prefetch depth-0 weights into L2 on a side stream | 0.98x | The extra traffic cost more |
+| I50 | Compute conditioning in two groups | 0.98-0.99x | Slower |
+| T06 | Split the batch across two CUDA streams | 0.94-1.00x | Slower |
+| T07 | Pick cuBLASLt algorithms under sustained load | 0.96-0.98x | Slower |
+| T20 | Other group sizes at batch 32 | 0.85-0.98x | Slower |
+| T26 | Tell L2 to drop dead data instead of writing it back to DRAM | 0.95-0.99x; DRAM writes did not drop | Slower |

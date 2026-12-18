@@ -69,7 +69,7 @@ The report and presentation in `deliverables/` are the same files we uploaded to
   - The same baseline measured 878 ms to 914 ms in other runs on other L4 machines. Each speedup uses the baseline from its own run.
 - **Bottleneck:** we profiled one call with Nsight Systems and Nsight Compute. The chart below shows where the GPU time goes. The [dashboard](results/dashboard/README.md) also has the top kernels and a roofline.
   - One attention kernel used 60% of GPU time. Every round recomputed attention over the same early steps for all 300 plans.
-  - After we removed that repeated work, each call ran about 5,000 small kernels of about 8 µs each.
+  - After we removed that repeated work, each call ran about 16,000 small kernels of about 8 µs each.
   - In the final version, 87% of GPU time is small matrix multiplies.
 
 ![Where the GPU time goes](results/dashboard/profile.svg)
@@ -105,8 +105,6 @@ The report and presentation in `deliverables/` are the same files we uploaded to
 | Throughput, batch of 8, FP32 | 1.12 calls/s | 13.55 calls/s | 12.1× | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
 | Latency (p50), one call, BF16 | 65.9 ms | 56.7 ms | 1.16× faster | [`bf16_two_launches.json`](results/independent_2026_12_11/bf16_two_launches.json) |
 | Energy per call, batch of 8, FP32 | 62.9 J | 5.2 J | 12× less | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
-
-![Latency after each change](results/dashboard/steps.svg)
 
 **All planners in one run (December 16).** We also timed the planners together in one process on one L4. This run uses the short planner in the repository root, which does not have the tuned kernels. That is why its FP32 result is 115 ms and not 93 ms.
 
@@ -252,7 +250,7 @@ python scripts/verify_tuning_results.py
 - **Dashboard:** [results/dashboard](results/dashboard/README.md)
 - **Platform:** static export in `results/dashboard/`, rebuilt with `python src/build_dashboard.py`
 - **Run tags:** baseline runs are tagged `baseline`, optimized runs `optimized`.
-- **Report or saved view:** [dashboard page](results/dashboard/README.md) with charts and tables for every run. It shows latency, the GPU time breakdown, the top kernels and a roofline. It also shows throughput, GPU use, memory, power, energy and task success.
+- **Report or saved view:** [dashboard page](results/dashboard/README.md) with charts and tables for every run. It shows latency, the GPU time breakdown, the top kernels, a roofline, throughput, GPU use, power, energy, task success and the optimization history.
 
 ---
 

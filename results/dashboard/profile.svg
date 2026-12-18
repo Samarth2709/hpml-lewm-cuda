@@ -1,25 +1,295 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 148" role="img" aria-label="GPU time per call by kernel type" font-family="system-ui, sans-serif" font-size="13">
-<style>text{fill:#191919}.muted{fill:#666}.s0{fill:#257de0}.s1{fill:#f47230}.s2{fill:#257de0}.s3{fill:#f47230}.s4{fill:#00b894}.s5{fill:#f2a600}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.s0{fill:#338ced}.s1{fill:#e76624}.s2{fill:#338ced}.s3{fill:#e76624}.s4{fill:#00a888}.s5{fill:#d28e05}}</style>
-<rect x="230" y="6" width="12" height="12" rx="2" class="s2"/><text x="247" y="16">Matrix multiply</text>
-<rect x="372.5" y="6" width="12" height="12" rx="2" class="s3"/><text x="389.5" y="16">Attention</text>
-<rect x="470.0" y="6" width="12" height="12" rx="2" class="s4"/><text x="487.0" y="16">Norm and elementwise</text>
-<rect x="650.0" y="6" width="12" height="12" rx="2" class="s5"/><text x="667.0" y="16">Other</text>
-<text x="220" y="50" text-anchor="end">Compiled baseline</text>
-<rect x="230.0" y="34" width="159.0" height="22" rx="3" class="s2"><title>Compiled baseline, Matrix multiply: 309.7 ms</title></rect>
-<rect x="391.0" y="34" width="261.9" height="22" rx="3" class="s3"><title>Compiled baseline, Attention: 507.6 ms</title></rect>
-<rect x="654.9" y="34" width="12.5" height="22" rx="3" class="s4"><title>Compiled baseline, Norm and elementwise: 28.0 ms</title></rect>
-<rect x="669.4" y="34" width="1.0" height="22" rx="3" class="s5"><title>Compiled baseline, Other: 1.1 ms</title></rect>
-<text x="676.0" y="50" class="muted">846.4 ms</text>
-<text x="220" y="86" text-anchor="end">Search tree</text>
-<rect x="230.0" y="70" width="54.7" height="22" rx="3" class="s2"><title>Search tree, Matrix multiply: 109.0 ms</title></rect>
-<rect x="286.7" y="70" width="1.0" height="22" rx="3" class="s3"><title>Search tree, Attention: 1.1 ms</title></rect>
-<rect x="287.2" y="70" width="9.2" height="22" rx="3" class="s4"><title>Search tree, Norm and elementwise: 21.5 ms</title></rect>
-<rect x="298.4" y="70" width="1.0" height="22" rx="3" class="s5"><title>Search tree, Other: 1.2 ms</title></rect>
-<text x="305.0" y="86" class="muted">132.7 ms</text>
-<text x="220" y="122" text-anchor="end">Final, one call</text>
-<rect x="230.0" y="106" width="35.6" height="22" rx="3" class="s2"><title>Final, one call, Matrix multiply: 72.4 ms</title></rect>
-<rect x="267.6" y="106" width="1.0" height="22" rx="3" class="s3"><title>Final, one call, Attention: 2.6 ms</title></rect>
-<rect x="269.0" y="106" width="1.6" height="22" rx="3" class="s4"><title>Final, one call, Norm and elementwise: 7.0 ms</title></rect>
-<rect x="272.6" y="106" width="1.0" height="22" rx="3" class="s5"><title>Final, one call, Other: 1.3 ms</title></rect>
-<text x="279.3" y="122" class="muted">83.3 ms</text>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="580.459687pt" height="193.574281pt" viewBox="0 0 580.459687 193.574281" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 193.574281 
+L 580.459687 193.574281 
+L 580.459687 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 71.059687 154.991625 
+L 573.259688 154.991625 
+L 573.259688 21.935625 
+L 71.059687 21.935625 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 71.059687 27.983625 
+L 339.997457 27.983625 
+L 339.997457 54.073037 
+L 71.059687 54.073037 
+z
+" clip-path="url(#pa7fe834059)" style="fill: #e8710a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 71.059687 75.418919 
+L 71.653409 75.418919 
+L 71.653409 101.508331 
+L 71.059687 101.508331 
+z
+" clip-path="url(#pa7fe834059)" style="fill: #e8710a"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 71.059687 122.854213 
+L 72.462262 122.854213 
+L 72.462262 148.943625 
+L 71.059687 148.943625 
+z
+" clip-path="url(#pa7fe834059)" style="fill: #e8710a"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 339.997457 27.983625 
+L 504.052579 27.983625 
+L 504.052579 54.073037 
+L 339.997457 54.073037 
+z
+" clip-path="url(#pa7fe834059)" style="fill: #1a73e8"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 71.653409 75.418919 
+L 129.386981 75.418919 
+L 129.386981 101.508331 
+L 71.653409 101.508331 
+z
+" clip-path="url(#pa7fe834059)" style="fill: #1a73e8"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 72.462262 122.854213 
+L 110.803025 122.854213 
+L 110.803025 148.943625 
+L 72.462262 148.943625 
+z
+" clip-path="url(#pa7fe834059)" style="fill: #1a73e8"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 504.052579 27.983625 
+L 519.452545 27.983625 
+L 519.452545 54.073037 
+L 504.052579 54.073037 
+z
+" clip-path="url(#pa7fe834059)" style="fill: #9aa0a6"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 129.386981 75.418919 
+L 141.382256 75.418919 
+L 141.382256 101.508331 
+L 129.386981 101.508331 
+z
+" clip-path="url(#pa7fe834059)" style="fill: #9aa0a6"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 110.803025 122.854213 
+L 115.203938 122.854213 
+L 115.203938 148.943625 
+L 110.803025 148.943625 
+z
+" clip-path="url(#pa7fe834059)" style="fill: #9aa0a6"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m0650824914" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m0650824914" x="71.059687" y="154.991625" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="71.059687" y="169.865219" transform="rotate(-0 71.059687 169.865219)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m0650824914" x="177.016148" y="154.991625" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="177.016148" y="169.865219" transform="rotate(-0 177.016148 169.865219)">200</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m0650824914" x="282.972609" y="154.991625" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="282.972609" y="169.865219" transform="rotate(-0 282.972609 169.865219)">400</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m0650824914" x="388.92907" y="154.991625" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="388.92907" y="169.865219" transform="rotate(-0 388.92907 169.865219)">600</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m0650824914" x="494.88553" y="154.991625" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="494.88553" y="169.865219" transform="rotate(-0 494.88553 169.865219)">800</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="322.159688" y="184.059125" transform="rotate(-0 322.159688 184.059125)">GPU time (ms)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="m551a2c1724" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m551a2c1724" x="71.059687" y="41.028331" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: end" x="64.059687" y="44.965128" transform="rotate(-0 64.059687 44.965128)">Baseline</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m551a2c1724" x="71.059687" y="88.463625" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: end" x="64.059687" y="92.400422" transform="rotate(-0 64.059687 92.400422)">Search tree</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m551a2c1724" x="71.059687" y="135.898919" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: end" x="64.059687" y="139.835716" transform="rotate(-0 64.059687 139.835716)">Final</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 71.059687 154.991625 
+L 71.059687 21.935625 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 573.259688 154.991625 
+L 573.259688 21.935625 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 71.059687 154.991625 
+L 573.259688 154.991625 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 71.059687 21.935625 
+L 573.259688 21.935625 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: start" x="523.690803" y="43.872003" transform="rotate(-0 523.690803 43.872003)">846 ms</text>
+   </g>
+   <g id="text_11">
+    <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: start" x="145.620515" y="91.307297" transform="rotate(-0 145.620515 91.307297)">133 ms</text>
+   </g>
+   <g id="text_12">
+    <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: start" x="119.442196" y="138.742591" transform="rotate(-0 119.442196 138.742591)">83 ms</text>
+   </g>
+   <g id="text_13">
+    <text style="font: 12px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="322.159688" y="15.935625" transform="rotate(-0 322.159688 15.935625)">GPU time of one planning call</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_16">
+     <path d="M 460.076563 149.491625 
+L 565.559687 149.491625 
+Q 567.759688 149.491625 567.759688 147.291625 
+L 567.759688 101.583187 
+Q 567.759688 99.383187 565.559687 99.383187 
+L 460.076563 99.383187 
+Q 457.876563 99.383187 457.876563 101.583187 
+L 457.876563 147.291625 
+Q 457.876563 149.491625 460.076563 149.491625 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-linejoin: miter"/>
+    </g>
+    <g id="patch_17">
+     <path d="M 462.276563 111.656781 
+L 484.276563 111.656781 
+L 484.276563 103.956781 
+L 462.276563 103.956781 
+z
+" style="fill: #e8710a"/>
+    </g>
+    <g id="text_14">
+     <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: start" x="493.076563" y="111.656781" transform="rotate(-0 493.076563 111.656781)">Attention</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 462.276563 127.216625 
+L 484.276563 127.216625 
+L 484.276563 119.516625 
+L 462.276563 119.516625 
+z
+" style="fill: #1a73e8"/>
+    </g>
+    <g id="text_15">
+     <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: start" x="493.076563" y="127.216625" transform="rotate(-0 493.076563 127.216625)">Matrix multiply</text>
+    </g>
+    <g id="patch_19">
+     <path d="M 462.276563 142.905375 
+L 484.276563 142.905375 
+L 484.276563 135.205375 
+L 462.276563 135.205375 
+z
+" style="fill: #9aa0a6"/>
+    </g>
+    <g id="text_16">
+     <text style="font: 11px 'Arial', 'DejaVu Sans'; text-anchor: start" x="493.076563" y="142.905375" transform="rotate(-0 493.076563 142.905375)">Other</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa7fe834059">
+   <rect x="71.059687" y="21.935625" width="502.2" height="133.056"/>
+  </clipPath>
+ </defs>
 </svg>
