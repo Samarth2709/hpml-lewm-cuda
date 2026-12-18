@@ -6,6 +6,10 @@
 > **Semester:** Fall 2026
 > **Instructor:** Dr. Kaoutar El Maghraoui
 
+**Result:** TreeCEM plans a robot's next actions 9.7× faster than the original planner on one NVIDIA L4 (901 ms to 93 ms per call). Task success stays about the same.
+
+![Latency of one planning call](results/dashboard/latency.svg)
+
 ---
 
 ## Team Information
@@ -19,10 +23,10 @@
 
 ### Contribution Statements
 
-- **Sayem Kamal:** found that most plans share their first steps, and built the [search tree](../../commit/b159151) and the [shared sliding window](../../commit/eb16a40). Profiled the attention stages and tested the kernel and batching ideas that we rejected. Integrated the model into the [FP32 baseline](../../commit/bea403f) and prepared the final repository.
-- **Samarth Kumbla:** set up the L4 baseline and the fixed test settings, and profiled the GPU with Nsight. [Captured all 30 rounds in one CUDA Graph](../../commit/e3d1a1f). Ran the kernel tuning that took one call from 153 ms to 93 ms, and [batched requests](../../commit/104913c) for the 13.55 calls/s result.
-- **Jivin Yalamanchili:** built the optimized BF16 planner and the Intel Arc kernels. Repeated the main results on new L4 machines and checked that the GPU planners return correct plans. Added the shared-work planners to the short planner in [pull request 1](../../pull/1) and wrote the scripts that recompute the tables.
-- **Samay Lakhani:** built the lower-precision planners (TF32, FP16 and BF16) and the search with fewer rounds, and ran their 288-episode task checks. Measured the planners on an RTX 3060 and an Apple M3 Pro. Wrote the first version of the dashboard and co-authored the [pointwise fusion experiment](../../commit/42c3628).
+- **Sayem Kamal:** found that many plans start with the same steps, and built the search tree that shares that work. Profiled the planner to see where the time goes and tested ideas that did not work out. Put together the final repository and its documentation.
+- **Samarth Kumbla:** set up the baseline and the measurements on the L4 GPU. Led the GPU tuning, which made each matrix multiply faster. Added batching so that the GPU can serve several planning calls at once.
+- **Jivin Yalamanchili:** built the faster BF16 version of the planner and moved the work to an Intel GPU. Repeated the main results on new machines and made sure that the GPU planners give correct results. Wrote the tests and the scripts that check our numbers.
+- **Samay Lakhani:** explored lower precision and shorter searches to trade speed against task success. Benchmarked the planners on other hardware and ran the task-success tests for those versions. Built the first version of the results dashboard.
 
 ## Submission Links
 
@@ -43,7 +47,7 @@ The report and presentation in `deliverables/` are the same files we uploaded to
 - On the PushT task, one planning call scores 300 plans over 30 search rounds. That takes about 0.9 seconds on an NVIDIA L4, which is too slow for a robot.
 - Our planner, TreeCEM, runs the cross-entropy method (CEM) search as a tree so that plans with the same first steps share that work.
 - We sped up **inference** only, for single planning calls and for batches of calls.
-- The main bottleneck was repeated work. Every search round recomputed the same early steps for all 300 plans. After we removed that, thousands of small matrix multiplies were the limit.
+- The main bottleneck was repeated work. Every search round computed the same early steps again for all 300 plans. After we removed that, the limit was thousands of small matrix multiplies.
 
 ---
 
@@ -62,26 +66,28 @@ The report and presentation in `deliverables/` are the same files we uploaded to
 - **Baseline:** the original planner compiled with `torch.compile`, full FP32 precision. It takes 901 ms per planning call. All speedups in this README compare against it.
   - The same planner without `torch.compile` (eager) takes about 925 ms. We use it only as the reference in the precision tests.
   - The same baseline measured 878 ms to 914 ms in other runs on other L4 machines. Each speedup uses the baseline from its own run.
-- **Bottleneck:** we profiled one call with Nsight Systems and Nsight Compute. The [dashboard](results/dashboard/README.md) has the time breakdown, the top kernels and a roofline.
+- **Bottleneck:** we profiled one call with Nsight Systems and Nsight Compute. The chart below shows where the GPU time goes. The [dashboard](results/dashboard/README.md) also has the top kernels and a roofline.
   - One attention kernel used 60% of GPU time. Every round recomputed attention over the same early steps for all 300 plans.
   - After we removed that repeated work, each call ran about 5,000 small kernels of about 8 µs each.
   - In the final version, 87% of GPU time is small matrix multiplies.
 
-**How the planner works.** Each planning call tries 300 action plans, 5 steps ahead each. The predictor runs a transformer over every plan, step by step. It conditions each step on that step's actions. After each of the 30 rounds, the planner keeps the 30 best plans and samples new plans around them.
+![Where the GPU time goes](results/dashboard/profile.svg)
+
+**How the planner works.** Each planning call tries 300 action plans, 5 steps ahead each. The model predicts the result of every plan, step by step. After each of the 30 rounds, the planner keeps the 30 best plans and samples new plans around them.
 
 - **Search tree:** most of the 300 plans start with the same actions. The search tree runs each shared start once and branches only where plans differ.
-- **Shared window:** the predictor looks back over a short window of past steps. Plans in the tree share most of that window, so we compute it once.
+- **Shared window:** the model looks back over the last few steps. Plans in the tree share most of those steps, so we compute them once.
 - **Narrow kernels:** near the root of the tree there are only a few unique plans. Their matrix multiplies have few rows, so we wrote our own CUDA kernels for those shapes.
 
 | Hypothesis | Optimization | Predicted effect | Measured effect |
 | --- | --- | --- | --- |
-| Attention over the same early steps is recomputed every round | Cache those steps and run the whole call as one CUDA Graph. Plans stay the same as the baseline. | Up to 2.5×, since that attention was 60% of GPU time | 2.5× (901 → 354 ms) |
+| Every round computes attention over the same early steps again | Cache those steps and run the whole call as one CUDA Graph. Plans stay the same as the baseline. | Up to 2.5×, since that attention was 60% of GPU time | 2.5× (901 → 354 ms) |
 | Most of the 300 plans share their first steps | Compute shared steps once in a search tree | Large, since early steps need far fewer rows | 2.3× more (354 → 155 ms) |
-| The same conditioning rows and image encodings are computed many times | Compute conditioning once per action block, graph the image encoder, merge parent and child matrix multiplies | Up to 1.2× from conditioning (9% of a round) and encoding (6%), plus larger matrix multiplies | 1.30× more (153 → 118 ms) |
-| Matrix multiplies are 79% of GPU time and use generic kernels | Pick the fastest kernel for each matrix shape (cuBLASLt and our own narrow kernels) | Moderate, limited by that 79% share | 1.21× more (118 → 98 ms) |
-| Weights are read from GPU memory again every round | Keep 27 MB of weights pinned in the L2 cache | Small | 1.05× more (98 → 93 ms) |
+| The planner computes the same action inputs and image encodings many times | Compute each action input once per round, replay the image encoder as a CUDA Graph, and combine parent and child matrix multiplies | Up to 1.2× from action inputs (9% of a round) and encoding (6%), plus larger matrix multiplies | 1.30× more (153 → 118 ms) |
+| Matrix multiplies are 79% of GPU time and use generic kernels | Pick the fastest kernel for each matrix shape (library kernels and our own) | Moderate, limited by that 79% share | 1.21× more (118 → 98 ms) |
+| Every round reads the weights from GPU memory again | Keep 27 MB of weights in the GPU's L2 cache | Small | 1.05× more (98 → 93 ms) |
 | One call leaves the GPU underused | Batch 8 calls and run the last search step two calls at a time | Large gain in calls per second | 12.1× (1.12 → 13.55 calls/s) |
-| The same repeated work exists in the BF16 planner | Move the shared conditioning and merged matrix multiplies into the BF16 planner | Similar to FP32 | 1.16× (66 → 57 ms) |
+| The BF16 planner has the same repeated work | Add the shared action inputs and combined matrix multiplies to the BF16 planner | Similar to FP32 | 1.16× (66 → 57 ms) |
 
 - Rows 1 to 3 and row 7 are in both planners in this repo. Rows 4 to 6 are only in `lewm/`.
 - Rows 3 to 5 come from a separate run that adds one change at a time. In that run the search tree took 153 ms, not 155 ms, so the ratios start from 153 ms.
@@ -99,11 +105,9 @@ The report and presentation in `deliverables/` are the same files we uploaded to
 | Latency (p50), one call, BF16 | 65.9 ms | 56.7 ms | 1.16× faster | [`bf16_two_launches.json`](results/independent_2026_12_11/bf16_two_launches.json) |
 | Energy per call, batch of 8, FP32 | 62.9 J | 5.2 J | 12× less | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
 
-![Latency of one planning call](results/dashboard/latency.svg)
-
 ![Latency after each change](results/dashboard/steps.svg)
 
-**All planners in one run (December 16).** One process timed these planners together on one L4. It uses the short planner in the repository root, which does not have the tuned kernels. That is why its FP32 result is 115 ms and not 93 ms.
+**All planners in one run (December 16).** We also timed the planners together in one process on one L4. This run uses the short planner in the repository root, which does not have the tuned kernels. That is why its FP32 result is 115 ms and not 93 ms.
 
 | Planner | Latency (p50) | Against compiled baseline | Task success (of 288) |
 | --- | --- | --- | --- |
@@ -257,9 +261,9 @@ python scripts/verify_tuning_results.py
 
 - **Repeated work was the biggest cost:** caching the shared early steps gave 2.5×, and the search tree gave another 2.3×.
 - **Small kernels came next:** after that the GPU stayed busy but ran thousands of small matrix multiplies, so later changes made each one cheaper.
-- **Pinned weights:** only 5% faster for one call.
+- **Weights in the L2 cache:** only 5% faster for one call.
 - **Trade-offs:** the tree changes which plans get tried, so a few episodes flip (28 gained, 30 lost). The kernel tuning is specific to the L4. The BF16 planner is faster once warm but takes longer on its first call.
-- **What did not work:** Triton matrix kernels and a persistent kernel were slower than cuBLAS. FP16 failed the quality check, and 20 search rounds failed it on one of two L4s.
+- **What did not work:** matrix kernels written in Triton were slower than the library kernels. FP16 failed the quality check, and 20 search rounds failed it on one of two L4s.
 
 ---
 
