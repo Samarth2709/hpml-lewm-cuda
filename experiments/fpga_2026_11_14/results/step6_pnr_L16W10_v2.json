@@ -1,0 +1,52 @@
+{
+ "L": 16,
+ "W": 10,
+ "synth_flags": "-abc9 -nowidelut",
+ "freq_target": "70",
+ "part": "Lattice ECP5 LFE5UM5G-85F CABGA756",
+ "synth_seconds": 110,
+ "synth_ok": true,
+ "LUT4": 20856,
+ "TRELLIS_FF": 13188,
+ "DP16KD": 66,
+ "MULT18X18D": 54,
+ "CCU2C": 2598,
+ "TRELLIS_DPR16X4": 4,
+ "PFUMX": 0,
+ "L6MUX21": 0,
+ "pnr_seconds": 584,
+ "pnr_ok": true,
+ "fmax_mhz": {
+  "$glbnet$clk$TRELLIS_IO_IN": 63.93
+ },
+ "utilization": {
+  "DCCA": [
+   1,
+   56
+  ],
+  "DP16KD": [
+   66,
+   208
+  ],
+  "MULT18X18D": [
+   54,
+   156
+  ],
+  "TRELLIS_COMB": [
+   27006,
+   83640
+  ],
+  "TRELLIS_FF": [
+   13188,
+   83640
+  ],
+  "TRELLIS_IO": [
+   86,
+   365
+  ],
+  "TRELLIS_RAMW": [
+   4,
+   10455
+  ]
+ }
+}

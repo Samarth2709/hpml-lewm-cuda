@@ -1,0 +1,50 @@
+[
+  {
+    "config": "v1_W8A16_pow2",
+    "W": 8,
+    "mantissa_scale": false,
+    "a_mv_bits": 16,
+    "rel_l2_err_pct": 1.424,
+    "max_abs_err": 0.07931
+  },
+  {
+    "config": "v2_W8A16_mantissa",
+    "W": 8,
+    "mantissa_scale": true,
+    "a_mv_bits": 16,
+    "rel_l2_err_pct": 1.088,
+    "max_abs_err": 0.04297
+  },
+  {
+    "config": "v2_W10A16_mantissa",
+    "W": 10,
+    "mantissa_scale": true,
+    "a_mv_bits": 16,
+    "rel_l2_err_pct": 0.275,
+    "max_abs_err": 0.01142
+  },
+  {
+    "config": "v2_W8A9_mantissa_dualmac",
+    "W": 8,
+    "mantissa_scale": true,
+    "a_mv_bits": 9,
+    "rel_l2_err_pct": 3.992,
+    "max_abs_err": 0.16847
+  },
+  {
+    "config": "v2_W8A8_mantissa_dualmac",
+    "W": 8,
+    "mantissa_scale": true,
+    "a_mv_bits": 8,
+    "rel_l2_err_pct": 8.606,
+    "max_abs_err": 0.47617
+  },
+  {
+    "config": "v2_W6A16_mantissa",
+    "W": 6,
+    "mantissa_scale": true,
+    "a_mv_bits": 16,
+    "rel_l2_err_pct": 4.297,
+    "max_abs_err": 0.16482
+  }
+]

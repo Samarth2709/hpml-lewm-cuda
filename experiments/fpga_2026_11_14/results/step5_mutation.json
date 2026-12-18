@@ -1,0 +1,221 @@
+{
+ "mutants": 43,
+ "caught": 43,
+ "rows": [
+  {
+   "mutant": "ew_no_rounding",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "ew_overflow_flag_ignored",
+   "caught": true,
+   "caught_by": "random_elementwise_shifts"
+  },
+  {
+   "mutant": "ew_overflow_mask_off_by_one",
+   "caught": true,
+   "caught_by": "random_elementwise_shifts"
+  },
+  {
+   "mutant": "ew_shift_stage_dropped",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "ew_top_shift_no_sign_extension",
+   "caught": true,
+   "caught_by": "random_full_range_weights"
+  },
+  {
+   "mutant": "matvec_no_rounding",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "ew_no_positive_saturation",
+   "caught": true,
+   "caught_by": "random_full_range_weights"
+  },
+  {
+   "mutant": "matvec_no_positive_saturation",
+   "caught": true,
+   "caught_by": "random_full_range_weights"
+  },
+  {
+   "mutant": "matvec_no_negative_saturation",
+   "caught": true,
+   "caught_by": "random_full_range_weights"
+  },
+  {
+   "mutant": "bias_sign_extension",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "header_shift_field",
+   "caught": true,
+   "caught_by": "random_full_range_weights"
+  },
+  {
+   "mutant": "drop_presubtract",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "mean_rounding",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "sqrt_one_iteration_short",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "divide_one_iteration_short",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "layernorm_shift_off_by_one",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "softmax_max_ignores_third",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "softmax_remainder",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "softmax_clamp",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "activation_interp_rounding",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "activation_high_region",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "activation_low_region",
+   "caught": true,
+   "caught_by": "random_full_range_weights"
+  },
+  {
+   "mutant": "accumulator_first_word",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "drain_too_short_matvec",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "drain_too_short_elementwise",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "broadcast_row_ignored",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "dot_uses_own_row",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "c_operand_not_delayed",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "load_ignores_input_valid",
+   "caught": true,
+   "caught_by": "real_scenes_dev+stall"
+  },
+  {
+   "mutant": "packer_word_index",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "stall_ignores_weight_valid",
+   "caught": true,
+   "caught_by": "real_scenes_dev+stall"
+  },
+  {
+   "mutant": "stall_ignores_output_ready",
+   "caught": true,
+   "caught_by": "real_scenes_dev+stall"
+  },
+  {
+   "mutant": "weight_lane_sign",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "tree_drops_last_group",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "exp_table_offset",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "softmax_exp_sum",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "score_written_to_wrong_slot",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "mac_counter",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "mac_counter_ignores_candidates",
+   "caught": true,
+   "caught_by": "candidates_2"
+  },
+  {
+   "mutant": "load_ignores_candidate",
+   "caught": true,
+   "caught_by": "candidates_2"
+  },
+  {
+   "mutant": "store_always_first_candidate",
+   "caught": true,
+   "caught_by": "candidates_2"
+  },
+  {
+   "mutant": "store_candidate_not_delayed",
+   "caught": true,
+   "caught_by": "real_scenes_dev"
+  },
+  {
+   "mutant": "load_skips_last_candidate",
+   "caught": true,
+   "caught_by": "candidates_2"
+  }
+ ]
+}

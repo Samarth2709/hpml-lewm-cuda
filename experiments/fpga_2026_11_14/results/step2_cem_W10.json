@@ -1,0 +1,36 @@
+{
+ "W": 10,
+ "budget": "N300 K30 rounds30 horizon5",
+ "rows": [
+  {
+   "scene": 12,
+   "start_cost": 147.93872867204672,
+   "float_plan_cost": 0.6883631544168777,
+   "integer_plan_cost": 0.7003221924071217,
+   "integer_minus_float_as_fraction_of_start": 8.083777721758727e-05,
+   "plan_max_abs_diff": 0.7223502702894105,
+   "round0_elite_overlap": 1.0,
+   "seconds": 615
+  },
+  {
+   "scene": 17,
+   "start_cost": 330.6462580442312,
+   "float_plan_cost": 0.8198183975253861,
+   "integer_plan_cost": 0.8427384602083705,
+   "integer_minus_float_as_fraction_of_start": 6.931898403616092e-05,
+   "plan_max_abs_diff": 1.2732478462308567,
+   "round0_elite_overlap": 1.0,
+   "seconds": 602
+  },
+  {
+   "scene": 22,
+   "start_cost": 134.0944489853507,
+   "float_plan_cost": 1.2190302550133445,
+   "integer_plan_cost": 1.2705420070976983,
+   "integer_minus_float_as_fraction_of_start": 0.0003841452981396808,
+   "plan_max_abs_diff": 1.0776340542191114,
+   "round0_elite_overlap": 1.0,
+   "seconds": 597
+  }
+ ]
+}

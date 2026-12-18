@@ -1,0 +1,97 @@
+{
+  "mutants": 18,
+  "caught": 18,
+  "all_caught": true,
+  "rows": [
+    {
+      "mutant": "ew_no_rounding",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "ew_overflow_ignored",
+      "caught": true,
+      "caught_by": "random_ew"
+    },
+    {
+      "mutant": "ew_overflow_mask_off_by_one",
+      "caught": true,
+      "caught_by": "random_ew"
+    },
+    {
+      "mutant": "ew_shift_stage_dropped",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "ew_sub_index_wrong",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "matvec_no_rounding",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "matvec_mantissa_dropped",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "matvec_bias_unsigned",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "matvec_pos_sat_dropped",
+      "caught": true,
+      "caught_by": "random_ew"
+    },
+    {
+      "mutant": "matvec_neg_sat_dropped",
+      "caught": true,
+      "caught_by": "random_ew"
+    },
+    {
+      "mutant": "ln_presub_dropped",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "ln_mean_no_round",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "ln_sqrt_short",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "softmax_remainder_off",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "softmax_klen_ignored",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "stall_ignores_w_valid",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    },
+    {
+      "mutant": "dual_mac_borrow_dropped",
+      "caught": true,
+      "caught_by": "dual_mac_C2"
+    },
+    {
+      "mutant": "candidate_store_mixed",
+      "caught": true,
+      "caught_by": "k3_C2_stall"
+    }
+  ]
+}

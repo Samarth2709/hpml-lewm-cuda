@@ -1,0 +1,14 @@
+{
+  "kind": "Horowitz (ISSCC 2014, 45 nm) operation-count energy estimate only \u2014 not measured FPGA board power (excludes FPGA routing overhead & static power).",
+  "v1_flat_dram_search_joules": 120.6,
+  "v2_W8A16_onchip_uram_tree_joules": 0.584,
+  "v2_W8A9_dualmac_onchip_uram_tree_joules": 0.361,
+  "breakdown_w8a16_joules": {
+    "macs": 0.2726,
+    "onchip_uram_weights": 0.0021,
+    "onchip_activation_sram": 0.3098,
+    "external_dram_weights": 0.0
+  },
+  "energy_reduction_vs_v1_w8a16": 206.3,
+  "energy_reduction_vs_v1_w8a9": 333.7
+}

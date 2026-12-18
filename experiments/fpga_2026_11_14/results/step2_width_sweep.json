@@ -1,0 +1,151 @@
+{
+ "metric_fields": "(mean, min, max) over 12 held-out scenes (12-23), 300 candidates, 5-step rollouts; formats calibrated on scenes 0-11",
+ "incomplete": "run stopped at its time limit; W=10 per-tensor and W=12 rows were not produced",
+ "sweep": [
+  {
+   "W": 6,
+   "per_row_scale": true,
+   "rel_l2": [
+    0.06351,
+    0.05358,
+    0.08061
+   ],
+   "elite_overlap": [
+    0.94722,
+    0.9,
+    0.96667
+   ],
+   "top1_same": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cost_rel_err": [
+    0.05891,
+    0.01834,
+    0.23831
+   ],
+   "regret": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "W": 6,
+   "per_row_scale": false,
+   "rel_l2": [
+    0.11239,
+    0.08533,
+    0.14902
+   ],
+   "elite_overlap": [
+    0.93889,
+    0.86667,
+    1.0
+   ],
+   "top1_same": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cost_rel_err": [
+    0.08467,
+    0.02653,
+    0.17743
+   ],
+   "regret": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "W": 8,
+   "per_row_scale": true,
+   "rel_l2": [
+    0.0154,
+    0.0139,
+    0.0187
+   ],
+   "elite_overlap": [
+    0.98333,
+    0.96667,
+    1.0
+   ],
+   "top1_same": [
+    0.91667,
+    0.0,
+    1.0
+   ],
+   "cost_rel_err": [
+    0.01334,
+    0.00396,
+    0.03013
+   ],
+   "regret": [
+    0.00047,
+    0.0,
+    0.00568
+   ]
+  },
+  {
+   "W": 8,
+   "per_row_scale": false,
+   "rel_l2": [
+    0.02646,
+    0.02159,
+    0.02884
+   ],
+   "elite_overlap": [
+    0.97778,
+    0.93333,
+    1.0
+   ],
+   "top1_same": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cost_rel_err": [
+    0.02425,
+    0.00751,
+    0.04552
+   ],
+   "regret": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "W": 10,
+   "per_row_scale": true,
+   "rel_l2": [
+    0.00411,
+    0.00344,
+    0.00466
+   ],
+   "elite_overlap": [
+    0.99444,
+    0.96667,
+    1.0
+   ],
+   "top1_same": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "cost_rel_err": [
+    0.00407,
+    0.00135,
+    0.00935
+   ],
+   "regret": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

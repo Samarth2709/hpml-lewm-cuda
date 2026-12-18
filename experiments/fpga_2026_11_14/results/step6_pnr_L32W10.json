@@ -1,0 +1,33 @@
+{
+ "L": 32,
+ "W": 10,
+ "part": "Lattice ECP5 LFE5UM5G-85F CABGA756",
+ "synth_ok": true,
+ "LUT4": 43351,
+ "TRELLIS_FF": 24155,
+ "DP16KD": 66,
+ "MULT18X18D": 102,
+ "pnr_ok": false,
+ "status": "routing not finished: stopped at the 2 hour job limit with 55,234 of 242,099 arcs still unrouted (nextpnr router1, seed 1, 60 MHz target)",
+ "post_placement_estimate_mhz": 48.53,
+ "utilization": {
+  "TRELLIS_COMB": [
+   59605,
+   83640
+  ],
+  "TRELLIS_FF": [
+   24155,
+   83640
+  ],
+  "MULT18X18D": [
+   102,
+   156
+  ],
+  "DP16KD": [
+   66,
+   208
+  ]
+ },
+ "note": "48.53 MHz is nextpnr's estimate after placement, before routing. It is not a routed clock.",
+ "retry_router2": "also stopped at the 2 hour limit; congestion was growing, not shrinking: overused wires rose from 21,237 at iteration 13 to 58,255 at iteration 24"
+}
