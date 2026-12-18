@@ -23,6 +23,8 @@ T29 = 'optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_all3_wc4_cut_slot_skl
 BF16 = 'optimized_tree_bf16_safe'
 # Raw nvidia-smi samples of the batch-of-8 runs, and the legend names for the two series.
 SMI_RUN = 'results/aws_tuning/2026-12-02_step_T29_final_throughput'
+# Runs that try the same plans as the original planner. The search tree runs do not.
+SAME_PLANS = {'Compiled baseline', 'Cached + CUDA Graph', 'Compiled baseline, batch'}
 SERIES_LABEL = {'baseline': 'Compiled baseline, batch', 'optimized': 'Final, batch'}
 BF16_OPT = BF16 + '_hoist_merge'
 
@@ -413,14 +415,20 @@ def sections(d):
         warmups = 3 if row['precision'] == 'safe BF16' else 2
         return row['scenes'].replace(',', ', '), warmups, row['n_pairs']
 
+    def checks(run):
+        # 95% interval of the speedup, and whether the run tries the same plans as the original planner.
+        interval = '' if run[1] == 'baseline' else f"{float(run[7]['ci95_low']):.2f}× to {float(run[7]['ci95_high']):.2f}×"
+        return interval, 'yes' if run[0] in SAME_PLANS else 'no'
+
     add('Runs', 'Each row is one configuration measured on the same L4. The tag column marks baseline and '
         'optimized runs. Speedup compares each row with the baseline of the same kind. Timed calls are in '
-        'shuffled order after the warm-up calls.', None,
+        'shuffled order after the warm-up calls. The search tree changes which plans the planner tries, '
+        'so the task success section checks those versions.', None,
         ['Run', 'Tag', 'Precision', 'Workload', 'Scenes', 'Warm-up calls', 'Timed calls', 'Result (median)', 'Speedup',
-         'Name in code', 'Data'],
-        [(r[0], f'<span class="tag {r[1]}">{r[1]}</span>', *r[2:4], *protocol(r[7]), *r[4:6],
+         '95% interval of speedup', 'Same plans as baseline', 'Name in code', 'Data'],
+        [(r[0], f'<span class="tag {r[1]}">{r[1]}</span>', *r[2:4], *protocol(r[7]), *r[4:6], *checks(r),
           f'<code>{cli[r[0]]}</code>', link(r[6])) for r in runs],
-        [(*r[:4], *protocol(r[7]), *r[4:6], f'`{cli[r[0]]}`', md_link(r[6])) for r in runs])
+        [(*r[:4], *protocol(r[7]), *r[4:6], *checks(r), f'`{cli[r[0]]}`', md_link(r[6])) for r in runs])
 
     add('Latency of one planning call', 'Lower is better. The final version is '
         f"{float(final['speedup']):.1f}× faster than the compiled baseline.", 'latency', [], [])
