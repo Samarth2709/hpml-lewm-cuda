@@ -28,22 +28,22 @@ Every run uses these settings.
 
 ## 2. Runs
 
-Each row is one configuration measured on the same L4. The tag column marks baseline and optimized runs. Speedup compares each row with the baseline of the same kind.
+Each row is one configuration measured on the same L4. The tag column marks baseline and optimized runs. Speedup compares each row with the baseline of the same kind. Timed calls are in shuffled order after the warm-up calls.
 
-| Run | Tag | Precision | Workload | Result (median) | Speedup | Name in code | Data |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Compiled baseline | baseline | FP32 | One call | 901.1 ms | 1.0× | `baseline_compiled` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Cached + CUDA Graph | optimized | FP32 | One call | 354.1 ms | 2.5× | `optimized_cuda` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Search tree | optimized | FP32 | One call | 154.8 ms | 5.8× | `optimized_tree_cuda` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Final, one call | optimized | FP32 | One call | 93.1 ms | 9.7× | `fp32_best_latency` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Compiled baseline, batch | baseline | FP32 | Batch of 8 | 1.12 calls/s | 1.0× | `baseline_compiled_batched` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| Final, batch | optimized | FP32 | Batch of 8 | 13.55 calls/s | 12.1× | `fp32_best_throughput` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| BF16 search tree | baseline | BF16 | One call | 65.9 ms | 1.0× | `optimized_tree_bf16_safe` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
-| BF16 search tree, optimized | optimized | BF16 | One call | 56.7 ms | 1.16× | `optimized_tree_bf16_safe_hoist_merge` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Run | Tag | Precision | Workload | Scenes | Warm-up calls | Timed calls | Result (median) | Speedup | Name in code | Data |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Compiled baseline | baseline | FP32 | One call | 12, 20 | 2 | 20 | 901.1 ms | 1.0× | `baseline_compiled` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Cached + CUDA Graph | optimized | FP32 | One call | 12, 20 | 2 | 20 | 354.1 ms | 2.5× | `optimized_cuda` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Search tree | optimized | FP32 | One call | 12, 20 | 2 | 20 | 154.8 ms | 5.8× | `optimized_tree_cuda` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Final, one call | optimized | FP32 | One call | 12, 20 | 2 | 20 | 93.1 ms | 9.7× | `fp32_best_latency` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Compiled baseline, batch | baseline | FP32 | Batch of 8 | 12 | 2 | 8 | 1.12 calls/s | 1.0× | `baseline_compiled_batched` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| Final, batch | optimized | FP32 | Batch of 8 | 12 | 2 | 8 | 13.55 calls/s | 12.1× | `fp32_best_throughput` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| BF16 search tree | baseline | BF16 | One call | 12 | 3 | 25 | 65.9 ms | 1.0× | `optimized_tree_bf16_safe` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
+| BF16 search tree, optimized | optimized | BF16 | One call | 12 | 3 | 25 | 56.7 ms | 1.16× | `optimized_tree_bf16_safe_hoist_merge` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
 
-## 3. Report comparison on one L4
+## 3. All planners in one run
 
-The main comparison in the report. One process timed these planners together on one L4 on December 16 (scene 12, 30 shuffled sets). It uses the short planner in the repository root. The <a href="matched_l4.md">notes</a> have the commands, the other two scenes and the task results.
+One process timed these planners together on one L4 on December 16 (scene 12, 30 shuffled sets). It uses the short planner in the repository root. The <a href="matched_l4.md">notes</a> have the commands, the other two scenes and the task results.
 
 | Planner | Median | 95th percentile | Against compiled baseline | Against search tree | First call | Name in code |
 | --- | --- | --- | --- | --- | --- | --- |

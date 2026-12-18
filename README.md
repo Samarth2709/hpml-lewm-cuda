@@ -12,17 +12,17 @@
 
 - **Team ID:** 25
 - **Members:**
-  - Sayem Kamal (sk5336, [@sayemkamal](https://github.com/sayemkamal)) worked on the search tree and shared sliding window
-  - Samarth Kumbla (sk5335, [@Samarth2709](https://github.com/Samarth2709)) worked on the L4 baseline, latency and batching optimizations
-  - Jivin Yalamanchili (jy3375, [@jiviny](https://github.com/jiviny)) worked on the BF16 planner, repeat runs on new L4s, Intel Arc kernels
-  - Samay Lakhani (svl2111, [@BlockchainRev](https://github.com/BlockchainRev)) worked on the precision benchmarks
+  - Sayem Kamal (sk5336, [@sayemkamal](https://github.com/sayemkamal))
+  - Samarth Kumbla (sk5335, [@Samarth2709](https://github.com/Samarth2709))
+  - Jivin Yalamanchili (jy3375, [@jiviny](https://github.com/jiviny))
+  - Samay Lakhani (svl2111, [@BlockchainRev](https://github.com/BlockchainRev))
 
 ### Contribution Statements
 
-- **Sayem Kamal:** integrated the model into the [FP32 baseline](../../commit/bea403f) and helped the planner [share predictions for common moves](../../commit/b159151).
-- **Samarth Kumbla:** profiled the GPU, [captured all 30 rounds in one CUDA Graph](../../commit/e3d1a1f) and [batched requests](../../commit/104913c).
-- **Jivin Yalamanchili:** ported action reuse, merged projections and encoder replay to FP32 and BF16 in [pull request 1](../../pull/1). Added tests and compared latency and task success on L4 GPUs.
-- **Samay Lakhani:** tested mixed precision and simulated the FPGA predictor. Co-authored the [pointwise fusion experiment](../../commit/42c3628).
+- **Sayem Kamal:** built the [search tree](../../commit/b159151) and the shared sliding window, and integrated the model into the [FP32 baseline](../../commit/bea403f).
+- **Samarth Kumbla:** set up the L4 baseline and profiled the GPU. [Captured all 30 rounds in one CUDA Graph](../../commit/e3d1a1f) and [batched requests](../../commit/104913c).
+- **Jivin Yalamanchili:** built the BF16 planner and the Intel Arc kernels. Added the shared conditioning, merged matrix multiplies and graphed encoder to the short planner in [pull request 1](../../pull/1). Ran the repeat runs on new L4s.
+- **Samay Lakhani:** ran the precision benchmarks (TF32, FP16 and BF16) and co-authored the [pointwise fusion experiment](../../commit/42c3628).
 
 ## Submission Links
 
@@ -103,7 +103,7 @@ The report and presentation in `deliverables/` are the same files we uploaded to
 
 ![Latency after each change](results/dashboard/steps.svg)
 
-**Report comparison (December 16).** The report's main table times these planners together in one process on one L4. It uses the short planner in the repository root, which does not have the tuned kernels. That is why its FP32 result is 115 ms and not 93 ms.
+**All planners in one run (December 16).** One process timed these planners together on one L4. It uses the short planner in the repository root, which does not have the tuned kernels. That is why its FP32 result is 115 ms and not 93 ms.
 
 | Planner | Latency (p50) | Against compiled baseline | Task success (of 288) |
 | --- | --- | --- | --- |
@@ -128,7 +128,7 @@ Source: [`results/dashboard/measurements.zip`](results/dashboard/measurements.zi
 
 The repo has two versions of the planner.
 
-- **Short planner (repository root):** about 2,300 lines with the main optimizations. Read this one first. The report's December 16 comparison uses it.
+- **Short planner (repository root):** about 2,300 lines with the main optimizations. Read this one first. The December 16 comparison uses it.
 - **Full planner (`lewm/`):** every optimization, with the tuned CUDA kernels and batching. It gives the 93 ms and 13.55 calls/s results. [`lewm/README.md`](lewm/README.md) lists the files to read first.
 
 ```
@@ -144,7 +144,7 @@ The repo has two versions of the planner.
 ├── test_project.py         # tests for the short planner
 ├── assets/                 # test scenes and the 96 start positions
 ├── lewm/                   # full planner, CUDA kernels, benchmark, evaluation and tests
-├── configs/                # settings for the report comparison and the list of tuning runs
+├── configs/                # settings for the December 16 comparison and the list of tuning runs
 ├── scripts/                # run_baseline.sh, run_optimized.sh, run_eval.sh, profile.sh, verify_*.py
 ├── src/                    # statistics for the tables and the dashboard builder
 ├── tools/                  # AWS launcher, Nsight helpers, checks for the BF16 results
@@ -186,7 +186,7 @@ Nothing to download by hand. The model (about 73 MB) downloads on the first run 
 
 ### 6.3 Baseline and Optimized Runs
 
-Short planner, the report comparison.
+Short planner, the December 16 comparison.
 
 ```bash
 python experiments.py benchmark --device cuda --scenes 12 6 20 --seed 47 --warmups 3 --repeats 30 \
@@ -232,7 +232,7 @@ python lewm/benchmark.py --device cuda --seed 47 --scenes 12 20 --repeats 10 --w
     --configs baseline_compiled optimized_cuda fp32_best_latency --output runs/headline.json
 ```
 
-To check the saved numbers without a GPU, install NumPy and run these two scripts. The first checks the report comparison. The second checks the tuning tables on the dashboard.
+To check the saved numbers without a GPU, install NumPy and run these two scripts. The first checks the December 16 comparison. The second checks the other tables on the dashboard.
 
 ```bash
 python scripts/verify_report.py

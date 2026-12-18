@@ -1,4 +1,10 @@
-"""Single-request tree replay in strict FP32 or mixed BF16."""
+"""Search tree with shared work, for one planning call, in FP32 or BF16.
+
+It adds three changes to the search tree in optimizations.py:
+- ReplayTree.conditioning computes the action conditioning once per round for each distinct action.
+- merged_window runs the parent and child matrix multiplies of the last step together.
+- ReplayPlanner replays the image encoder and the whole search as CUDA graphs.
+"""
 from copy import deepcopy
 
 import torch
@@ -9,6 +15,8 @@ import optimizations as O
 
 
 class FP32(torch.nn.Module):
+    """Run a module in FP32 inside a BF16 autocast region."""
+
     def __init__(self, module):
         super().__init__()
         self.module = module
@@ -49,7 +57,11 @@ def merged_window(model, x, terms, parent):
 
 
 class ReplayTree:
-    """Use the same tree topology for both precisions and the BF16 control."""
+    """Predictor rollout over the search tree.
+
+    `bf16` runs the encoder and predictor in BF16. `hoist_merge=False` gives the plain BF16 tree,
+    which is the reference for the BF16 comparison.
+    """
 
     def __init__(self, model, *, bf16=False, hoist_merge=True):
         self.device = next(model.parameters()).device
@@ -98,6 +110,7 @@ class ReplayTree:
 
 
 def capture(device, operation):
+    """Warm up `operation` three times, then record it as one CUDA or XPU graph."""
     backend = torch.get_device_module(device)
     with backend.device(device):
         stream = backend.Stream(device=device)
@@ -114,7 +127,10 @@ def capture(device, operation):
 
 
 class ReplayPlanner:
-    """Capture image encoding and the fixed-budget search. Random draws stay outside capture."""
+    """Planner that replays two captured graphs, one for image encoding and one for the search.
+
+    Random numbers are drawn outside the graphs.
+    """
 
     def __init__(self, model, *, bf16=False, hoist_merge=True):
         self.device = next(model.parameters()).device
@@ -134,6 +150,7 @@ class ReplayPlanner:
         self.encoder = self.graph = None
 
     def encode(self):
+        """Encode the current image and the goal image."""
         with torch.autocast(self.device.type, dtype=torch.bfloat16, enabled=self.bf16, cache_enabled=False):
             if self.device.type == 'xpu':
                 # Match the original single-image arithmetic on Arc.
@@ -142,6 +159,7 @@ class ReplayPlanner:
             return self.tree.model.encode({'pixels': self.images})['emb'].float()
 
     def search(self):
+        """Run the captured CEM rounds and return the mean cost of the best plans."""
         mean, std = self.mean, self.std
         for noise in self.noise.unbind():
             mean, std, values = self.step(self.latents[:1], self.latents[1:, -1], mean, std, noise)
@@ -151,6 +169,7 @@ class ReplayPlanner:
 
     @torch.inference_mode()
     def request(self, pixels, goal, seed):
+        """One planning call. Copies the images in, replays both graphs and returns the plan on the CPU."""
         for dest, src in zip(self.images.split(1), (pixels, goal)):
             if src.shape != dest.shape or src.dtype != torch.float32:
                 raise ValueError('Expected one float32 image of shape [1,1,3,224,224]')

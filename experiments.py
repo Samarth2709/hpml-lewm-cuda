@@ -37,7 +37,7 @@ RESULTS = ROOT / 'results'
 
 
 # ---------------------------------------------------------------------------
-# Statistics (frozen protocol of 2026-11-10)
+# Statistics (settings fixed on 2026-11-10, before the final runs)
 # ---------------------------------------------------------------------------
 
 def bootstrap_median_ci(samples, resamples=10000, seed=20261109, confidence=0.95):
@@ -190,7 +190,7 @@ def quality_gate(records, reference_policy, variant_policy, margin=0.075,
 # Planner configurations
 # ---------------------------------------------------------------------------
 
-#   baseline                     - released rollout and native CEM, eager PyTorch
+#   baseline                     - original rollout and CEM search, eager PyTorch
 #   baseline_compiled            - unchanged baseline + torch.compile + one CUDA graph per CEM round (CUDA)
 #   optimized_cuda               - same search, compiled rounds, 30-round CUDA graph (CUDA)
 #   optimized_tree_noshared_cuda - optimized_tree_cuda without the shared sliding window (ablation)
@@ -198,8 +198,10 @@ def quality_gate(records, reference_policy, variant_policy, margin=0.075,
 CONFIGS = ['baseline', 'baseline_compiled', 'optimized_cuda', 'optimized_tree_noshared_cuda',
            'optimized_tree_cuda']
 CPU_CONFIGS = ['baseline']
+# Search tree with shared work (tree_replay.py), in FP32.
 FP32_REPLAY = 'optimized_tree_fp32_replay'
-# These change the arithmetic. Keep the default FP32 benchmark unchanged.
+# BF16 search tree, and the same tree with shared work. BF16 changes the arithmetic, so these
+# run only when asked for by name.
 BF16_CONFIGS = ['optimized_tree_bf16_safe', 'optimized_tree_bf16_safe_hoist_merge']
 # Same-search configurations must reproduce the baseline plan up to FP32 rounding.
 SAME_SEARCH = ['baseline_compiled', 'optimized_cuda']
@@ -510,7 +512,7 @@ def benchmark(args):
 # success region is reached at any command.
 
 #   dev24  - 24 development episodes x 2 seeds = 48 paired cases
-#   eval96 - 96 frozen evaluation episodes x 3 seeds = 288 paired cases (quality gate)
+#   eval96 - 96 frozen evaluation episodes x 3 seeds = 288 paired cases (quality check)
 SETS = {
     'dev24': ('development_scenes.npz', 24, (42, 43)),
     'eval96': ('pusht_96_episode_evaluation_cohort.npz', 96, (42, 43, 44)),
