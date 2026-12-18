@@ -20,8 +20,7 @@ optional BF16 comparison at the same budget.
   We use the provided data, with 24 development scenes and 96 evaluation starts.
   The evaluation starts are separate from our tuning/development starts but come
   from the model's training-data source.
-- **Hardware:** One NVIDIA L4 GPU on AWS EC2 `g6.xlarge`. The measurement settings
-  are listed under current progress.
+- **Hardware:** One NVIDIA L4 per comparison. The [December dashboard](results/dashboard/) covers the replay measurements. The November runs used AWS EC2 `g6.xlarge`.
 
 ## Optimization / technical methodology
 
@@ -63,15 +62,18 @@ paths and changes the proposals, so its task success is checked separately.
   10,000 resamples. Task-quality intervals resample whole episodes, keeping each
   episode's solver seeds together.
 
-The saved results do not include a completed Nsight Systems capture.
+The [report, Section IV](deliverables/Team25_HPML_Final_Report.pdf) summarizes the November 28 Nsight Systems trace. Search averaged 846.4 of 861.0 ms per compiled FP32 request over two requests (98.3%). The raw trace is separate from this repository.
 
 ## Project links
 
 - **GitHub:** [Samarth2709/hpml-lewm-cuda](https://github.com/Samarth2709/hpml-lewm-cuda).
-- **Experiment tracking:** [Public experiment record](https://github.com/Samarth2709/hpml-lewm-cuda#experiment-record).
-  We use this record and its linked JSON artifacts for tracking.
+- **Experiment tracking:** [December dashboard and rerun commands](results/dashboard/) · [November experiment record](#experiment-record).
 
-## Current progress
+## December 16 results
+
+On scene 12, the median warm request took 877.76 ms with compiled FP32, 149.69 ms with the public tree, 115.32 ms with FP32 replay and 56.34 ms with BF16 replay. We used 30 shuffled measurements per planner. Both FP32 trees solved the same 196 of 288 trials. BF16 solved 200.
+
+## November experiments
 
 ### Baseline & experimental setup
 
@@ -81,7 +83,7 @@ replays one CUDA graph per round. Compilation uses
 `mode='max-autotune-no-cudagraphs'`; graph capture is explicit. The compiled
 baseline is the speedup reference below.
 
-| Setting | Current FP32 experiments |
+| Setting | November FP32 experiments |
 | --- | --- |
 | Hardware | One NVIDIA L4, 24 GB nominal GPU memory, AWS `g6.xlarge` |
 | Recorded GPU/runtime | 23,661,248,512 bytes GPU memory; driver `595.112.07`; Linux `6.8.0-1069-aws`; Python `3.12.16`; PyTorch `2.8.0+cu128`; CUDA `12.8`; cuDNN `9.23.02` |
@@ -252,9 +254,9 @@ Raw results: [planning time](results/20261122T182400Z-g6_xlarge-cuda/benchmark.j
 
 ## Team
 
-Sayem Kamal, Samarth Kumbla, Samay Lakhani and Jivin Yalamanchili.
-Sayem contributed model integration and computation reuse. Samarth contributed
-NVIDIA benchmarking, compilation, CUDA graphs, the Triton attempt, and batching.
-Jivin ported conditioning reuse, merged projections and encoder replay to the FP32
-and BF16 planners. He added replay tests and compared speed and task success on L4 GPUs.
+- **Sayem Kamal** integrated the model into the [FP32 baseline](https://github.com/Samarth2709/hpml-lewm-cuda/commit/bea403f). He helped the planner [share predictions for common moves](https://github.com/Samarth2709/hpml-lewm-cuda/commit/b159151).
+- **Samarth Kumbla** profiled the GPU. He [captured all 30 rounds](https://github.com/Samarth2709/hpml-lewm-cuda/commit/e3d1a1f) and [batched requests](https://github.com/Samarth2709/hpml-lewm-cuda/commit/104913c).
+- **Samay Lakhani** tested mixed precision and simulated the FPGA predictor. He co-authored the [pointwise fusion experiment](https://github.com/Samarth2709/hpml-lewm-cuda/commit/42c3628).
+- **Jivin Yalamanchili** ported action reuse, merged projections and encoder replay to FP32 and BF16 in [PR #1](https://github.com/Samarth2709/hpml-lewm-cuda/pull/1). He added tests and compared latency and task success on L4 GPUs.
+
 AI coding assistance was used.
