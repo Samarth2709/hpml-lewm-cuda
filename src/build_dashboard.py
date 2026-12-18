@@ -302,9 +302,15 @@ def sections(d):
         ('Timing', 'Median of the timed calls, after 2 or 3 warm-up calls'),
     ]
 
+    system = [
+        ('GPU utilization (mean)', *(f"{r['mean_gpu_util_pct']:.0f}%" for r in (base_sus, opt_sus))),
+        ('GPU memory (peak)', *(f"{r['memory']['peak_allocated_mib']:.0f} MiB" for r in (base_sus, opt_sus))),
+        ('Board power (mean)', *(f"{r['mean_power_w']:.0f} W" for r in (base_sus, opt_sus))),
+    ]
+
     def run(label, config, precision, workload, row, side, result, same):
         base = side == 'reference'
-        return (label, f'`{NAMES[config][1]}`', precision, workload, row['n_pairs'], result,
+        return (label, 'baseline' if base else 'optimized', f'`{NAMES[config][1]}`', precision, workload, row['n_pairs'], result,
                 '1.0×' if base else f"{float(row['speedup']):.{2 if precision == 'BF16' else 1}f}×",
                 '' if base else f"{float(row['ci95_low']):.2f} to {float(row['ci95_high']):.2f}", same, ('data', row['source']))
     n12 = next(r for r in d['bf16'] if r['launch'] == 'N' and r['scenes'] == '12')
@@ -336,7 +342,7 @@ def sections(d):
         ('Results', '', [], [(['', 'Baseline', 'TreeCEM', 'Change'], results)]),
         ('Setup', '', [], [(['Setting', 'Value'], setup)]),
         ('Runs', 'The speedup compares each run with the first run of its group: one call, batch of 8, or BF16.', [],
-         [(['Run', 'Name in code', 'Precision', 'Workload', 'Timed calls', 'Median', 'Speedup', '95% interval',
+         [(['Run', 'Tag', 'Name in code', 'Precision', 'Workload', 'Timed calls', 'Median', 'Speedup', '95% interval',
             'Same plans as baseline', 'Source'], runs)]),
         ('Latency', 'Each bar includes the changes before it. The shared work and custom kernel bars come from a '
          'separate run on the same type of GPU.', ['latency'], []),
@@ -350,7 +356,8 @@ def sections(d):
         ('Roofline', 'We used Nsight Compute on the search tree. The kernels are too small to fill the GPU. '
          'Matrix multiplies reach 16% of peak compute.', ['roofline'], []),
         ('Throughput and energy', 'GPU utilization and power are almost the same for the two planners. '
-         'TreeCEM completes about 12 times more calls in that time.', ['throughput', 'system'], []),
+         'TreeCEM completes about 12 times more calls in that time.', ['throughput', 'system'],
+         [(['Batch of 8', 'Baseline', 'TreeCEM'], system)]),
         ('Task success', 'Each version ran the same 288 PushT episodes. To pass, the 95% interval of the difference must stay '
          'above -7.5 points. We set this limit before the test.', [],
          [(['Version', 'Reference solved', 'Version solved', 'Difference (points)', '95% interval', 'Pass'], solves)]),

@@ -26,16 +26,16 @@ HPML Fall 2026, Team 25. Faster robot planning with a learned world model on one
 
 The speedup compares each run with the first run of its group: one call, batch of 8, or BF16.
 
-| Run | Name in code | Precision | Workload | Timed calls | Median | Speedup | 95% interval | Same plans as baseline | Source |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Baseline | `baseline_compiled` | FP32 | 1 call | 20 | 901.1 ms | 1.0× |  | yes | [data](../../results/independent_2026_12_11/measurements.zip) |
-| Attention fixes + CUDA Graph | `optimized_cuda` | FP32 | 1 call | 20 | 354.1 ms | 2.5× | 2.52 to 2.56 | yes | [data](../../results/independent_2026_12_11/measurements.zip) |
-| Search tree | `optimized_tree_cuda` | FP32 | 1 call | 20 | 154.8 ms | 5.8× | 5.78 to 5.85 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
-| Final | `fp32_best_latency` | FP32 | 1 call | 20 | 93.1 ms | 9.7× | 9.34 to 9.78 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
-| Baseline | `baseline_compiled_batched` | FP32 | Batch of 8 | 8 | 1.12 calls/s | 1.0× |  | yes | [data](../../results/independent_2026_12_11/measurements.zip) |
-| Final | `fp32_best_throughput` | FP32 | Batch of 8 | 8 | 13.55 calls/s | 12.1× | 12.07 to 12.15 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
-| Search tree | `optimized_tree_bf16_safe` | BF16 | 1 call | 25 | 65.9 ms | 1.0× |  | no | [data](../../results/independent_2026_12_11/measurements.zip) |
-| Final BF16 | `optimized_tree_bf16_safe_hoist_merge` | BF16 | 1 call | 25 | 56.7 ms | 1.16× | 1.16 to 1.17 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Run | Tag | Name in code | Precision | Workload | Timed calls | Median | Speedup | 95% interval | Same plans as baseline | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Baseline | baseline | `baseline_compiled` | FP32 | 1 call | 20 | 901.1 ms | 1.0× |  | yes | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Attention fixes + CUDA Graph | optimized | `optimized_cuda` | FP32 | 1 call | 20 | 354.1 ms | 2.5× | 2.52 to 2.56 | yes | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Search tree | optimized | `optimized_tree_cuda` | FP32 | 1 call | 20 | 154.8 ms | 5.8× | 5.78 to 5.85 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Final | optimized | `fp32_best_latency` | FP32 | 1 call | 20 | 93.1 ms | 9.7× | 9.34 to 9.78 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Baseline | baseline | `baseline_compiled_batched` | FP32 | Batch of 8 | 8 | 1.12 calls/s | 1.0× |  | yes | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Final | optimized | `fp32_best_throughput` | FP32 | Batch of 8 | 8 | 13.55 calls/s | 12.1× | 12.07 to 12.15 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Search tree | baseline | `optimized_tree_bf16_safe` | BF16 | 1 call | 25 | 65.9 ms | 1.0× |  | no | [data](../../results/independent_2026_12_11/measurements.zip) |
+| Final BF16 | optimized | `optimized_tree_bf16_safe_hoist_merge` | BF16 | 1 call | 25 | 56.7 ms | 1.16× | 1.16 to 1.17 | no | [data](../../results/independent_2026_12_11/measurements.zip) |
 
 ## Latency
 
@@ -81,6 +81,12 @@ GPU utilization and power are almost the same for the two planners. TreeCEM comp
 ![Throughput and energy chart](throughput.svg)
 
 ![Throughput and energy chart](system.svg)
+
+| Batch of 8 | Baseline | TreeCEM |
+| --- | --- | --- |
+| GPU utilization (mean) | 96% | 99% |
+| GPU memory (peak) | 531 MiB | 505 MiB |
+| Board power (mean) | 70 W | 71 W |
 
 ## Task success
 
