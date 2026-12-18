@@ -1,5 +1,6 @@
 # Downloaded checkpoint, upstream sources and simulator wheel
 .cache/
+/runs/
 *.pt
 *.pth
 *.ckpt
