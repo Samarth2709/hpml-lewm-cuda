@@ -152,7 +152,7 @@ def roofline():
 
 GRAY, BLUE, ORANGE = '#9AA0A6', '#1A73E8', '#E8710A'
 plt.rcParams.update({'font.family': ['Arial', 'DejaVu Sans'], 'font.size': 11, 'axes.titlesize': 12,
-                     'svg.fonttype': 'none', 'svg.hashsalt': 'treecem', 'savefig.facecolor': 'white'})
+                     'svg.fonttype': 'none', 'svg.hashsalt': 'treecem', 'savefig.facecolor': '#f5f5f5'})
 
 
 def save(fig, filename):
@@ -367,11 +367,12 @@ def sections(d):
 
 CSS = """
 body{margin:0;background:#fff;color:#000;font:15px/1.5 Arial,sans-serif}
-main{max-width:940px;margin:0 auto;padding:32px 20px 64px}
+main{max-width:1060px;margin:0 auto;padding:32px 20px 64px}
 h1{font-size:26px;font-weight:400;margin:0 0 4px}h2{font-size:20px;font-weight:400;margin:40px 0 6px}
-p{margin:4px 0 12px}a{color:#1155cc}img{display:block;max-width:100%;height:auto;margin:12px 0}
-.scroll{overflow-x:auto}table{border-collapse:collapse;margin:8px 0 16px;font-size:14px}
-th,td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid #ddd;vertical-align:top}code{font-size:13px}
+p{margin:4px 0 12px}a{color:#1155cc}img{display:block;box-sizing:border-box;width:100%;height:auto;margin:12px 0;
+padding:16px;background:#f5f5f5;border:1px solid #d5d5d5}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:14px;background:#f5f5f5}
+th,td{text-align:left;padding:7px 10px;border:1px solid #d5d5d5;vertical-align:top}th{background:#e6e6e6}code{font-size:13px;overflow-wrap:anywhere}
 """
 
 
