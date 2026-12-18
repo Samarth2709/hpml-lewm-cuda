@@ -1,0 +1,4374 @@
+{
+  "choices": {
+    "burst|11520x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 3830.8095932006836,
+      "default_us": 4836.275100708008,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T170350Z_3234.json"
+    },
+    "burst|1200x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4913793206214905,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 47.61599898338318,
+      "default_us": 56.9599986076355,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|1200x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4913793206214905,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 45.61919867992401,
+      "default_us": 53.44720184803009,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|1200x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4913793206214905,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 87.2191995382309,
+      "default_us": 110.28479933738708,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|1200x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4913793206214905,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 84.63360071182251,
+      "default_us": 94.05440092086792,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|1200x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.3103448152542114,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 97.79199957847595,
+      "default_us": 101.7087996006012,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|1200x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 93.08159947395325,
+      "default_us": 93.08159947395325,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|1200x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "epilogue": "gelu_bias",
+        "index": 2,
+        "name": "simt_sgemm_128x128_8x4_gelu",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          128,
+          8
+        ],
+        "warp": [
+          32,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 115.09760022163391,
+      "default_us": 124.41600561141968,
+      "index": 1002,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|1200x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 153.01119685173035,
+      "default_us": 153.01119685173035,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T182353Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T184233Z_3234.json"
+    },
+    "burst|120x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 10.13759970664978,
+      "default_us": 10.13759970664978,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|120x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 16,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 14,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 1474560
+      },
+      "chosen_us": 9.984000027179718,
+      "default_us": 10.08640006184578,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|120x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 5,
+        "reduction": 2,
+        "splitk": 32,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 2949120
+      },
+      "chosen_us": 14.921600371599197,
+      "default_us": 16.383999586105347,
+      "index": 5,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|120x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 5,
+        "reduction": 2,
+        "splitk": 32,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 2949120
+      },
+      "chosen_us": 14.641600102186203,
+      "default_us": 15.974399447441101,
+      "index": 5,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|120x2048x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 14,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 16.230399906635284,
+      "default_us": 16.61119982600212,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T163321Z_3234.json"
+    },
+    "burst|120x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 14,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 16.61200001835823,
+      "default_us": 17.45840013027191,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|120x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 3,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 16,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 16.58879965543747,
+      "default_us": 16.971999406814575,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|120x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 17.27600023150444,
+      "default_us": 18.07360053062439,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|120x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 17.100800573825836,
+      "default_us": 17.791999876499176,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|1440x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 1,
+        "splitk": 3,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4461206793785095,
+        "workspace_bytes": 276
+      },
+      "chosen_us": 64.46080207824707,
+      "default_us": 74.23999905586243,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|1440x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 1,
+        "splitk": 3,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4461206793785095,
+        "workspace_bytes": 276
+      },
+      "chosen_us": 61.030399799346924,
+      "default_us": 69.04399991035461,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|1440x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 1,
+        "splitk": 3,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4461206793785095,
+        "workspace_bytes": 276
+      },
+      "chosen_us": 141.64479970932007,
+      "default_us": 144.2304015159607,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|1440x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 133.6575984954834,
+      "default_us": 133.6575984954834,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|1440x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 125.08080005645752,
+      "default_us": 125.08080005645752,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|1440x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.5862069129943848,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 119.11680102348328,
+      "default_us": 123.72480034828186,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|1440x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 2.379310369491577,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 187.05919981002808,
+      "default_us": 198.19519519805908,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|1440x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 179.60959672927856,
+      "default_us": 179.60959672927856,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|150x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 12.646399438381195,
+      "default_us": 12.646399438381195,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T120258Z_15612.json"
+    },
+    "burst|150x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 12.441600114107132,
+      "default_us": 12.441600114107132,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T133247Z_3236.json"
+    },
+    "burst|150x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 18.636000156402588,
+      "default_us": 18.636000156402588,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T120258Z_15612.json"
+    },
+    "burst|150x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 18.636800348758698,
+      "default_us": 18.636800348758698,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T133247Z_3236.json"
+    },
+    "burst|150x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 17.30560064315796,
+      "default_us": 17.30560064315796,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T120258Z_15612.json"
+    },
+    "burst|150x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 17.35519990324974,
+      "default_us": 17.35519990324974,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T133247Z_3236.json"
+    },
+    "burst|150x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 3,
+        "reduction": 1,
+        "splitk": 2,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 0.6206896305084229,
+        "workspace_bytes": 288
+      },
+      "chosen_us": 24.114400148391724,
+      "default_us": 26.06079876422882,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T120258Z_15612.json"
+    },
+    "burst|150x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.3103448152542114,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 24.166400730609894,
+      "default_us": 25.779199600219727,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T133247Z_3236.json"
+    },
+    "burst|15360x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 5087.385559082031,
+      "default_us": 6450.04768371582,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T172244Z_3234.json"
+    },
+    "burst|1680x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.6982758641242981,
+        "workspace_bytes": 5160960
+      },
+      "chosen_us": 73.24159741401672,
+      "default_us": 75.9552001953125,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|1680x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.6982758641242981,
+        "workspace_bytes": 5160960
+      },
+      "chosen_us": 66.30399823188782,
+      "default_us": 75.34080147743225,
+      "index": 0,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "burst|1680x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.6982758641242981,
+        "workspace_bytes": 5160960
+      },
+      "chosen_us": 161.35680079460144,
+      "default_us": 175.872004032135,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|1680x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.6982758641242981,
+        "workspace_bytes": 5160960
+      },
+      "chosen_us": 152.90879607200623,
+      "default_us": 163.9952003955841,
+      "index": 0,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "burst|1680x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.862069010734558,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 148.60799908638,
+      "default_us": 162.76479959487915,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|1680x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 131.14879727363586,
+      "default_us": 138.41919898986816,
+      "index": 1001,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "burst|1680x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "epilogue": "gelu_bias",
+        "index": 0,
+        "name": "simt_sgemm_256x128_8x4_gelu",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          256,
+          128,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 147.81280159950256,
+      "default_us": 175.20639896392822,
+      "index": 1000,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|1680x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 2.7931034564971924,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 219.0335988998413,
+      "default_us": 226.73920392990112,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|1680x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 0,
+        "name": "simt_sgemm_256x128_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          256,
+          128,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 207.6416015625,
+      "default_us": 219.54559087753296,
+      "index": 1000,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "burst|1680x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 20,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 26,
+        "swizzle": 0,
+        "tile": 24,
+        "waves": 6.517241477966309,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 545.0752019882202,
+      "default_us": 599.3984222412109,
+      "index": 4,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "burst|16x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 8.294399827718735,
+      "default_us": 8.294399827718735,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074650Z_3450.json"
+    },
+    "burst|16x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 8.294399827718735,
+      "default_us": 8.294399827718735,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074308Z_3450.json"
+    },
+    "burst|16x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 7.168000191450119,
+      "default_us": 7.168000191450119,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074650Z_3450.json"
+    },
+    "burst|16x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 7.21919983625412,
+      "default_us": 7.21919983625412,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074308Z_3450.json"
+    },
+    "burst|180x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 12.595200538635254,
+      "default_us": 12.595200538635254,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|180x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 12.595200538635254,
+      "default_us": 12.595200538635254,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|180x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 3,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 13,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 414720
+      },
+      "chosen_us": 20.531199872493744,
+      "default_us": 21.196800470352173,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|180x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 3,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 13,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 414720
+      },
+      "chosen_us": 19.814400374889374,
+      "default_us": 20.27279958128929,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|180x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 18.17599982023239,
+      "default_us": 19.763199985027313,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|180x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 17.91360005736351,
+      "default_us": 18.558400124311447,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|180x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 20.505599677562714,
+      "default_us": 20.505599677562714,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T120047Z_15612.json"
+    },
+    "burst|180x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.3103448152542114,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 25.139200687408447,
+      "default_us": 28.36480140686035,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|180x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.3103448152542114,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 24.879200011491776,
+      "default_us": 26.931199431419373,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|1920x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 80.02560138702393,
+      "default_us": 80.02560138702393,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T172244Z_3234.json"
+    },
+    "burst|1920x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 185.77919602394104,
+      "default_us": 185.77919602394104,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T172244Z_3234.json"
+    },
+    "burst|1920x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 2.068965435028076,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 164.60639834403992,
+      "default_us": 167.8592026233673,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T172244Z_3234.json"
+    },
+    "burst|1920x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 3.1034483909606934,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 259.5072031021118,
+      "default_us": 263.7312054634094,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T172244Z_3234.json"
+    },
+    "burst|1920x6912x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 20,
+        "waves": 6.982758522033691,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 606.3103914260864,
+      "default_us": 679.7823905944824,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|1920x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 20,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 26,
+        "swizzle": 0,
+        "tile": 24,
+        "waves": 6.982758522033691,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 625.766396522522,
+      "default_us": 772.4031925201416,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T163321Z_3234.json"
+    },
+    "burst|2400x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 91.92880094051361,
+      "default_us": 91.92880094051361,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|2400x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 94.51600015163422,
+      "default_us": 94.51600015163422,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|2400x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 217.54800081253052,
+      "default_us": 217.54800081253052,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|2400x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 205.84959983825684,
+      "default_us": 205.84959983825684,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|2400x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 2.620689630508423,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 215.75679779052734,
+      "default_us": 258.50878953933716,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|2400x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 2.620689630508423,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 201.21599435806274,
+      "default_us": 207.82079696655273,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|2400x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 307.9408049583435,
+      "default_us": 366.156804561615,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T182353Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T190139Z_3234.json"
+    },
+    "burst|240x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 3,
+        "reduction": 2,
+        "splitk": 16,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 2949120
+      },
+      "chosen_us": 15.104000270366669,
+      "default_us": 15.974399447441101,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|240x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 3,
+        "reduction": 2,
+        "splitk": 16,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 2949120
+      },
+      "chosen_us": 14.822399616241455,
+      "default_us": 15.92320054769516,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|240x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 19,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4913793206214905,
+        "workspace_bytes": 3502080
+      },
+      "chosen_us": 24.369599670171738,
+      "default_us": 26.316800713539124,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|240x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 19,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4913793206214905,
+        "workspace_bytes": 3502080
+      },
+      "chosen_us": 23.394399881362915,
+      "default_us": 25.446400046348572,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|240x2048x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 4,
+        "reduction": 1,
+        "splitk": 2,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 256
+      },
+      "chosen_us": 23.500800132751465,
+      "default_us": 25.29279887676239,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T020909Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T024158Z_3695.json"
+    },
+    "burst|240x2048x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 4,
+        "reduction": 1,
+        "splitk": 2,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 256
+      },
+      "chosen_us": 23.91040027141571,
+      "default_us": 25.29119998216629,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T135944Z_5789.json"
+    },
+    "burst|240x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 24.62960034608841,
+      "default_us": 24.62960034608841,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|240x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 24.320000410079956,
+      "default_us": 24.320000410079956,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|240x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 27.568000555038452,
+      "default_us": 27.568000555038452,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|240x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 27.955201268196106,
+      "default_us": 27.955201268196106,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|240x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 26.955999433994293,
+      "default_us": 26.955999433994293,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|2880x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 151.8335998058319,
+      "default_us": 151.8335998058319,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|2880x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 285.4655981063843,
+      "default_us": 285.4655981063843,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|2880x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 270.89918851852417,
+      "default_us": 270.89918851852417,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|2880x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 20,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 26,
+        "swizzle": 0,
+        "tile": 24,
+        "waves": 4.758620738983154,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 407.3215961456299,
+      "default_us": 457.42080211639404,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|2x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 9,
+        "reduction": 4,
+        "splitk": 16,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 11,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 24576
+      },
+      "chosen_us": 7.1167998015880585,
+      "default_us": 7.680000364780426,
+      "index": 9,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073607Z_3450.json"
+    },
+    "burst|2x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 9,
+        "reduction": 4,
+        "splitk": 16,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 11,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 24576
+      },
+      "chosen_us": 7.168000191450119,
+      "default_us": 7.782399654388428,
+      "index": 9,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073107Z_3450.json"
+    },
+    "burst|2x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 2.969600073993206,
+      "default_us": 2.969600073993206,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073607Z_3450.json"
+    },
+    "burst|2x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 11,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 0,
+        "waves": 0.36781609058380127,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 2.969600073993206,
+      "default_us": 3.0192000791430473,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073107Z_3450.json"
+    },
+    "burst|300x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 15,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3456000
+      },
+      "chosen_us": 18.79040002822876,
+      "default_us": 20.91439962387085,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|300x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 15,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3456000
+      },
+      "chosen_us": 17.97119975090027,
+      "default_us": 21.299199759960175,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|300x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 15,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3456000
+      },
+      "chosen_us": 30.771198868751526,
+      "default_us": 34.303998947143555,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|300x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 15,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3456000
+      },
+      "chosen_us": 28.92799973487854,
+      "default_us": 32.63840079307556,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|300x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 3,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.3448275923728943,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 27.44240015745163,
+      "default_us": 31.12959861755371,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|300x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 3,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.3448275923728943,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 26.338399946689606,
+      "default_us": 28.92799973487854,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|300x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 29.281601309776306,
+      "default_us": 29.281601309776306,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T120047Z_15612.json"
+    },
+    "burst|300x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.517241358757019,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 39.472800493240356,
+      "default_us": 44.87680047750473,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|30x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 16,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 13,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 368640
+      },
+      "chosen_us": 6.50240033864975,
+      "default_us": 7.833600044250488,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|30x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 16,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 13,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 368640
+      },
+      "chosen_us": 6.6047996282577515,
+      "default_us": 7.833600044250488,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|30x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 2,
+        "reduction": 2,
+        "splitk": 8,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 11,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 184320
+      },
+      "chosen_us": 8.70399996638298,
+      "default_us": 8.831999823451042,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|30x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 2,
+        "reduction": 2,
+        "splitk": 8,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 11,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 184320
+      },
+      "chosen_us": 8.755200356245041,
+      "default_us": 8.983199670910835,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|30x2048x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 13,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 6.911999732255936,
+      "default_us": 7.524000108242035,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T020909Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T023300Z_3695.json"
+    },
+    "burst|30x2048x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 13,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 6.963200122117996,
+      "default_us": 7.624000310897827,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T140152Z_5789.json"
+    },
+    "burst|30x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 7.014399766921997,
+      "default_us": 7.014399766921997,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|30x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 7.168000191450119,
+      "default_us": 7.168000191450119,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|30x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 8.345600217580795,
+      "default_us": 8.345600217580795,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T120047Z_15612.json"
+    },
+    "burst|30x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 13,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 7.065600156784058,
+      "default_us": 7.677600160241127,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|30x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 13,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 7.321599870920181,
+      "default_us": 7.93600007891655,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|32x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 2,
+        "reduction": 2,
+        "splitk": 8,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 11,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 196608
+      },
+      "chosen_us": 8.806400001049042,
+      "default_us": 8.908800035715103,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080633Z_3450.json"
+    },
+    "burst|32x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 8.883199840784073,
+      "default_us": 8.883199840784073,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080053Z_3450.json"
+    },
+    "burst|32x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 7.014399766921997,
+      "default_us": 7.014399766921997,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080633Z_3450.json"
+    },
+    "burst|32x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 7.014399766921997,
+      "default_us": 7.014399766921997,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080053Z_3450.json"
+    },
+    "burst|3360x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 179.68639731407166,
+      "default_us": 179.68639731407166,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|3360x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 9,
+        "name": "simt_sgemm_128x64_8x5_splitk2",
+        "split_k": 2,
+        "stages": 5,
+        "tile": [
+          128,
+          64,
+          8
+        ],
+        "warp": [
+          64,
+          32,
+          8
+        ]
+      },
+      "chosen_us": 137.08799481391907,
+      "default_us": 163.50720524787903,
+      "index": 1009,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|3360x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 338.7903928756714,
+      "default_us": 338.7903928756714,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|3360x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 1,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 1.7133620977401733,
+        "workspace_bytes": 636
+      },
+      "chosen_us": 312.03839778900146,
+      "default_us": 320.741605758667,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|3360x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 357.4527978897095,
+      "default_us": 357.4527978897095,
+      "index": -1,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "burst|3360x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 299.4175910949707,
+      "default_us": 326.7840027809143,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|3360x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 20,
+        "waves": 5.586206912994385,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 485.93921661376953,
+      "default_us": 536.8319988250732,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031148Z_7966.json"
+    },
+    "burst|3360x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 20,
+        "waves": 5.586206912994385,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 457.93280601501465,
+      "default_us": 510.15682220458984,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|3360x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 20,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 26,
+        "swizzle": 0,
+        "tile": 24,
+        "waves": 12.568965911865234,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 1059.3791961669922,
+      "default_us": 1231.2064170837402,
+      "index": 4,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "burst|360x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 2,
+        "splitk": 12,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 20.37760019302368,
+      "default_us": 20.787200331687927,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T164341Z_3234.json"
+    },
+    "burst|360x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 12,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 33.535999059677124,
+      "default_us": 36.06719970703125,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T164341Z_3234.json"
+    },
+    "burst|360x2048x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 27.4944007396698,
+      "default_us": 27.4944007396698,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T164341Z_3234.json"
+    },
+    "burst|360x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 29.59359884262085,
+      "default_us": 36.09600067138672,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T164341Z_3234.json"
+    },
+    "burst|360x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.6206896305084229,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 43.59600096940994,
+      "default_us": 50.995200872421265,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T164341Z_3234.json"
+    },
+    "burst|3840x6912x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 20,
+        "waves": 13.965517044067383,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 1224.7039794921875,
+      "default_us": 1415.014362335205,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030027Z_2874.json"
+    },
+    "burst|3840x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 20,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 26,
+        "swizzle": 0,
+        "tile": 24,
+        "waves": 13.965517044067383,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 1181.5167903900146,
+      "default_us": 1367.628812789917,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|4112x192x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 42.08639860153198,
+      "default_us": 42.08639860153198,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074650Z_3450.json"
+    },
+    "burst|4112x192x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 37.887999415397644,
+      "default_us": 37.887999415397644,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074308Z_3450.json"
+    },
+    "burst|4112x192x768|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 1,
+        "splitk": 3,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 1.2607758045196533,
+        "workspace_bytes": 780
+      },
+      "chosen_us": 156.05759620666504,
+      "default_us": 175.25759935379028,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074650Z_3450.json"
+    },
+    "burst|4112x192x768|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 1,
+        "splitk": 3,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 1.2607758045196533,
+        "workspace_bytes": 780
+      },
+      "chosen_us": 158.38559865951538,
+      "default_us": 162.1504008769989,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074308Z_3450.json"
+    },
+    "burst|4112x768x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 1.6810344457626343,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 120.60160040855408,
+      "default_us": 131.6856026649475,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074650Z_3450.json"
+    },
+    "burst|4112x768x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 1.6810344457626343,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 120.47119736671448,
+      "default_us": 125.59360265731812,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T074308Z_3450.json"
+    },
+    "burst|420x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 11,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4978448152542114,
+        "workspace_bytes": 3548160
+      },
+      "chosen_us": 23.398399353027344,
+      "default_us": 25.29279887676239,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|420x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 11,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4978448152542114,
+        "workspace_bytes": 3548160
+      },
+      "chosen_us": 22.627199441194534,
+      "default_us": 25.011199712753296,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|420x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 11,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4978448152542114,
+        "workspace_bytes": 3548160
+      },
+      "chosen_us": 39.70480114221573,
+      "default_us": 45.769600570201874,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|420x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 11,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4978448152542114,
+        "workspace_bytes": 3548160
+      },
+      "chosen_us": 37.06879913806915,
+      "default_us": 42.44160056114197,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|420x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.48275861144065857,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 34.66000109910965,
+      "default_us": 42.235998809337616,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|420x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.48275861144065857,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 31.641599535942078,
+      "default_us": 39.09119963645935,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|420x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 36.14720106124878,
+      "default_us": 36.14720106124878,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T120047Z_15612.json"
+    },
+    "burst|420x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 49.12640005350113,
+      "default_us": 49.12640005350113,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|420x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 46.38559967279434,
+      "default_us": 46.38559967279434,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|4800x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 230.8608055114746,
+      "default_us": 230.8608055114746,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|4800x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 217.16480255126953,
+      "default_us": 217.16480255126953,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T182353Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T190458Z_3234.json"
+    },
+    "burst|4800x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 431.9231986999512,
+      "default_us": 431.9231986999512,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|4800x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 406.2975883483887,
+      "default_us": 406.2975883483887,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T182353Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T190458Z_3234.json"
+    },
+    "burst|4800x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 20,
+        "waves": 5.241379261016846,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 464.0255928039551,
+      "default_us": 532.096004486084,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|4800x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 20,
+        "waves": 5.241379261016846,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 443.5199975967407,
+      "default_us": 503.50000858306885,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T182353Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T190458Z_3234.json"
+    },
+    "burst|480x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 3,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 13,
+        "waves": 0.38793104887008667,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 25.446400046348572,
+      "default_us": 25.907200574874878,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030027Z_2874.json"
+    },
+    "burst|480x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 3,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 13,
+        "waves": 0.38793104887008667,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 24.012799561023712,
+      "default_us": 25.190401077270508,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|480x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 9,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 43.4688001871109,
+      "default_us": 51.148802042007446,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030027Z_2874.json"
+    },
+    "burst|480x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 9,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 40.140798687934875,
+      "default_us": 49.32720065116882,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|480x2048x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 39.52639997005463,
+      "default_us": 43.52000057697296,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T020909Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T024955Z_3695.json"
+    },
+    "burst|480x2048x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 39.03999924659729,
+      "default_us": 44.15999948978424,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T140928Z_5789.json"
+    },
+    "burst|480x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 43.41759979724884,
+      "default_us": 50.969600677490234,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030027Z_2874.json"
+    },
+    "burst|480x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 41.574400663375854,
+      "default_us": 44.18559968471527,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|480x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 46.76960110664368,
+      "default_us": 46.76960110664368,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|480x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 60.15999913215637,
+      "default_us": 60.15999913215637,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030027Z_2874.json"
+    },
+    "burst|480x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 0,
+        "name": "simt_sgemm_256x128_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          256,
+          128,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 52.019202709198,
+      "default_us": 57.75359869003296,
+      "index": 1000,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T113747Z_2861.json"
+    },
+    "burst|480x6912x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.862069010734558,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 147.9423999786377,
+      "default_us": 178.5856008529663,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|480x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 125.33760070800781,
+      "default_us": 168.44799518585205,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|514x192x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 8.060799911618233,
+      "default_us": 8.060799911618233,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073607Z_3450.json"
+    },
+    "burst|514x192x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 8.089599758386612,
+      "default_us": 8.089599758386612,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073107Z_3450.json"
+    },
+    "burst|514x192x768|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 8,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3158016
+      },
+      "chosen_us": 20.32639980316162,
+      "default_us": 20.608799904584885,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073607Z_3450.json"
+    },
+    "burst|514x192x768|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 8,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3158016
+      },
+      "chosen_us": 20.27519941329956,
+      "default_us": 20.604800432920456,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073107Z_3450.json"
+    },
+    "burst|514x768x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.23275862634181976,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 18.12479943037033,
+      "default_us": 18.988800048828125,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073607Z_3450.json"
+    },
+    "burst|514x768x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.23275862634181976,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 18.17599982023239,
+      "default_us": 18.943999707698822,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T073107Z_3450.json"
+    },
+    "burst|5760x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 1879.2192459106445,
+      "default_us": 2377.292823791504,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T164341Z_3234.json"
+    },
+    "burst|600x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 26.956799626350403,
+      "default_us": 26.956799626350403,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114843Z_2861.json"
+    },
+    "burst|600x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 27.212800085544586,
+      "default_us": 27.212800085544586,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T133025Z_3236.json"
+    },
+    "burst|600x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 52.35520005226135,
+      "default_us": 52.35520005226135,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114843Z_2861.json"
+    },
+    "burst|600x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 49.71520006656647,
+      "default_us": 49.71520006656647,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T133025Z_3236.json"
+    },
+    "burst|600x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.6896551847457886,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 46.617600321769714,
+      "default_us": 56.780797243118286,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114843Z_2861.json"
+    },
+    "burst|600x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.6896551847457886,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 47.05280065536499,
+      "default_us": 56.62720203399658,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T133025Z_3236.json"
+    },
+    "burst|600x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.034482717514038,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 76.13440155982971,
+      "default_us": 102.70719528198242,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114843Z_2861.json"
+    },
+    "burst|600x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.034482717514038,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 72.03840017318726,
+      "default_us": 90.06080031394958,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T131649Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T133025Z_3236.json"
+    },
+    "burst|60x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 7.93600007891655,
+      "default_us": 7.93600007891655,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|60x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 8.089599758386612,
+      "default_us": 8.089599758386612,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|60x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 5,
+        "reduction": 2,
+        "splitk": 32,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 1474560
+      },
+      "chosen_us": 10.85439994931221,
+      "default_us": 11.594400182366371,
+      "index": 5,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|60x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 5,
+        "reduction": 2,
+        "splitk": 32,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 1474560
+      },
+      "chosen_us": 10.878400132060051,
+      "default_us": 11.724799871444702,
+      "index": 5,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|60x2048x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 9.728000313043594,
+      "default_us": 9.728000313043594,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|60x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 9.87440012395382,
+      "default_us": 9.87440012395382,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|60x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 10.08640006184578,
+      "default_us": 10.08640006184578,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|60x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 11.57120019197464,
+      "default_us": 11.57120019197464,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T120047Z_15612.json"
+    },
+    "burst|60x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 16,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 11.878400295972824,
+      "default_us": 13.107199966907501,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T031343Z_7966.json"
+    },
+    "burst|60x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 16,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 12.056799978017807,
+      "default_us": 13.101600110530853,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T115509Z_15612.json"
+    },
+    "burst|6720x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 338.4320020675659,
+      "default_us": 338.4320020675659,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|6720x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 295.6544041633606,
+      "default_us": 301.64480209350586,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T182353Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T190458Z_3234.json"
+    },
+    "burst|6720x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 1,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 3.3943965435028076,
+        "workspace_bytes": 1260
+      },
+      "chosen_us": 821.6575622558594,
+      "default_us": 843.6992168426514,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|6720x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 673.0239868164062,
+      "default_us": 812.7488136291504,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T182353Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T190458Z_3234.json"
+    },
+    "burst|6720x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 20,
+        "waves": 7.310344696044922,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 648.7040042877197,
+      "default_us": 740.4032230377197,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|6720x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 20,
+        "waves": 7.310344696044922,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 620.0831890106201,
+      "default_us": 714.521598815918,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T182353Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T190458Z_3234.json"
+    },
+    "burst|6720x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 20,
+        "waves": 10.965517044067383,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 921.8048095703125,
+      "default_us": 1077.5807857513428,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|6720x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 20,
+        "waves": 10.965517044067383,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 908.3623886108398,
+      "default_us": 1043.0463790893555,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T182353Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T190458Z_3234.json"
+    },
+    "burst|720x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 6,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 35.48159897327423,
+      "default_us": 39.04000073671341,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|720x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 6,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 33.94559919834137,
+      "default_us": 37.50399947166443,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|720x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 6,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 61.64479851722717,
+      "default_us": 81.53600096702576,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|720x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 6,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 61.004799604415894,
+      "default_us": 75.46319961547852,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|720x2048x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 0,
+        "name": "simt_sgemm_256x128_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          256,
+          128,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 51.91680192947388,
+      "default_us": 56.11519813537598,
+      "index": 1000,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T170350Z_3234.json"
+    },
+    "burst|720x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.8275862336158752,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 57.93280005455017,
+      "default_us": 60.62080264091492,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|720x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 0,
+        "name": "simt_sgemm_256x128_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          256,
+          128,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 52.7864009141922,
+      "default_us": 56.93439841270447,
+      "index": 1000,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|720x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "epilogue": "gelu_bias",
+        "index": 0,
+        "name": "simt_sgemm_256x128_8x4_gelu",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          256,
+          128,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 59.28959846496582,
+      "default_us": 61.132800579071045,
+      "index": 1000,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|720x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.2413792610168457,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 79.76800203323364,
+      "default_us": 82.45760202407837,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T025823Z_2874.json"
+    },
+    "burst|720x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 81.56079947948456,
+      "default_us": 81.56079947948456,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T114514Z_2861.json"
+    },
+    "burst|7680x6912x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 20,
+        "custom": 0,
+        "index": 4,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 26,
+        "swizzle": 0,
+        "tile": 24,
+        "waves": 27.931034088134766,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 2586.7520332336426,
+      "default_us": 3057.1264266967773,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|7680x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 2414.566421508789,
+      "default_us": 2867.020797729492,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T121016Z_15612.json"
+    },
+    "burst|8224x192x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 66.76480174064636,
+      "default_us": 66.76480174064636,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080633Z_3450.json"
+    },
+    "burst|8224x192x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 8,
+        "name": "simt_sgemm_128x128_8x4_splitk2",
+        "split_k": 2,
+        "stages": 4,
+        "tile": [
+          128,
+          128,
+          8
+        ],
+        "warp": [
+          32,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 87.7568006515503,
+      "default_us": 92.59040057659149,
+      "index": 1008,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080053Z_3450.json"
+    },
+    "burst|8224x192x768|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 1,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 3.3362069129943848,
+        "workspace_bytes": 1548
+      },
+      "chosen_us": 284.3135952949524,
+      "default_us": 318.77119541168213,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080633Z_3450.json"
+    },
+    "burst|8224x192x768|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.8340517282485962,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 290.9696102142334,
+      "default_us": 328.47440242767334,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080053Z_3450.json"
+    },
+    "burst|8224x768x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 3.3362069129943848,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 289.5872116088867,
+      "default_us": 330.3936004638672,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080633Z_3450.json"
+    },
+    "burst|8224x768x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 0,
+        "name": "simt_sgemm_256x128_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          256,
+          128,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 284.9280118942261,
+      "default_us": 330.4447889328003,
+      "index": 1000,
+      "source": "/home/ubuntu/HPML-final-project/results/20261130T071437Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261130T080053Z_3450.json"
+    },
+    "burst|840x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.45258620381355286,
+        "workspace_bytes": 3225600
+      },
+      "chosen_us": 38.09279948472977,
+      "default_us": 41.31839871406555,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|840x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.45258620381355286,
+        "workspace_bytes": 3225600
+      },
+      "chosen_us": 69.55519914627075,
+      "default_us": 75.00799894332886,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|840x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 1,
+        "name": "simt_sgemm_128x256_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          128,
+          256,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 55.319198966026306,
+      "default_us": 61.69599890708923,
+      "index": 1001,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|840x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.4482758045196533,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 85.14559864997864,
+      "default_us": 90.29120206832886,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "burst|960x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 42.59839951992035,
+      "default_us": 49.71440136432648,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|960x192x1024|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 40.061600506305695,
+      "default_us": 46.84160053730011,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T121016Z_15612.json"
+    },
+    "burst|960x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 75.9552001953125,
+      "default_us": 98.7392008304596,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|960x192x2048|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 73.26639890670776,
+      "default_us": 75.54560005664825,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T121016Z_15612.json"
+    },
+    "burst|960x2048x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cublaslt",
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.034482717514038,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 69.9392020702362,
+      "default_us": 82.79039859771729,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T172244Z_3234.json"
+    },
+    "burst|960x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 85.83679795265198,
+      "default_us": 85.83679795265198,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|960x2048x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 73.2120007276535,
+      "default_us": 73.2120007276535,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T121016Z_15612.json"
+    },
+    "burst|960x2048x192|bias=1|gelu=1|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 78.4879982471466,
+      "default_us": 78.4879982471466,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T121447Z_15612.json"
+    },
+    "burst|960x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 1.5517241954803467,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 122.13760018348694,
+      "default_us": 126.71999931335449,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T034353Z_7966.json"
+    },
+    "burst|960x3072x192|bias=0|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "torch",
+      "candidate": null,
+      "chosen_us": 120.49919962882996,
+      "default_us": 120.49919962882996,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T112534Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T121016Z_15612.json"
+    },
+    "burst|960x6912x192|bias=1|gelu=0|backends=cublaslt+cutlass": {
+      "backend": "cutlass",
+      "candidate": {
+        "cutlass_version": "3.5.1",
+        "index": 0,
+        "name": "simt_sgemm_256x128_8x4",
+        "split_k": 1,
+        "stages": 4,
+        "tile": [
+          256,
+          128,
+          8
+        ],
+        "warp": [
+          64,
+          64,
+          8
+        ]
+      },
+      "chosen_us": 304.4095993041992,
+      "default_us": 340.2240037918091,
+      "index": 1000,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T161033Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T162630Z_3234.json"
+    },
+    "sustained|1200x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4913793206214905,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 61.333737283382774,
+      "default_us": 76.99608295521837,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|1200x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4913793206214905,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 108.63382774486877,
+      "default_us": 124.54115549723308,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|1200x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 112.3737621307373,
+      "default_us": 112.3737621307373,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|1440x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 1,
+        "splitk": 3,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4461206793785095,
+        "workspace_bytes": 276
+      },
+      "chosen_us": 86.65254309370711,
+      "default_us": 90.21109919394216,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|1440x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 145.9190564997056,
+      "default_us": 145.9190564997056,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|1440x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 131.55199587345123,
+      "default_us": 131.55199587345123,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|1440x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 184.67446473928598,
+      "default_us": 184.67446473928598,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|1680x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.6982758641242981,
+        "workspace_bytes": 5160960
+      },
+      "chosen_us": 89.67842182642977,
+      "default_us": 98.94616725081104,
+      "index": 0,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "sustained|1680x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 4,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.6982758641242981,
+        "workspace_bytes": 5160960
+      },
+      "chosen_us": 161.4506721496582,
+      "default_us": 172.91475164479223,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|1680x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 148.1788298662971,
+      "default_us": 148.1788298662971,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|1680x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 220.415997505188,
+      "default_us": 220.415997505188,
+      "index": -1,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "sustained|180x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 19.860957071222646,
+      "default_us": 19.860957071222646,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|180x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 25,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3456000
+      },
+      "chosen_us": 30.074233407372827,
+      "default_us": 31.262632109161117,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|180x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 27.389056837878464,
+      "default_us": 27.389056837878464,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|180x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 1,
+        "splitk": 2,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 0.6206896305084229,
+        "workspace_bytes": 288
+      },
+      "chosen_us": 37.42018326890045,
+      "default_us": 39.94175289454085,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|2400x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 113.30258612539254,
+      "default_us": 113.30258612539254,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|2400x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 207.74400234222412,
+      "default_us": 207.74400234222412,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|2400x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 205.26080131530762,
+      "default_us": 205.26080131530762,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|240x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 3,
+        "reduction": 2,
+        "splitk": 16,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 2949120
+      },
+      "chosen_us": 21.44603759237805,
+      "default_us": 25.130666219271145,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|240x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 19,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4913793206214905,
+        "workspace_bytes": 3502080
+      },
+      "chosen_us": 33.36207236650694,
+      "default_us": 39.85933569025866,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|240x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 4,
+        "reduction": 1,
+        "splitk": 2,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 256
+      },
+      "chosen_us": 36.30869661397602,
+      "default_us": 38.76425852229939,
+      "index": 4,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|240x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 39.88945484161377,
+      "default_us": 39.88945484161377,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|2880x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 146.12168976754853,
+      "default_us": 146.12168976754853,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|2880x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 260.5056047439575,
+      "default_us": 260.5056047439575,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|2880x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 244.94080543518066,
+      "default_us": 244.94080543518066,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|2880x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 333.20960998535156,
+      "default_us": 333.20960998535156,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|300x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 15,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3456000
+      },
+      "chosen_us": 25.49721849009007,
+      "default_us": 33.971198399861656,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|300x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 15,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3456000
+      },
+      "chosen_us": 38.599751750874965,
+      "default_us": 50.32942393054701,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|300x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 2,
+        "reduction": 1,
+        "splitk": 2,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 0.6896551847457886,
+        "workspace_bytes": 320
+      },
+      "chosen_us": 39.10620733239185,
+      "default_us": 39.71746200468482,
+      "index": 2,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|30x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 3,
+        "reduction": 2,
+        "splitk": 8,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 11,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 184320
+      },
+      "chosen_us": 8.897181865722334,
+      "default_us": 12.45679136722391,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|30x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 3,
+        "reduction": 2,
+        "splitk": 32,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 13,
+        "waves": 0.8275862336158752,
+        "workspace_bytes": 737280
+      },
+      "chosen_us": 12.531927776680957,
+      "default_us": 13.69803859069284,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|30x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 13,
+        "waves": 0.27586206793785095,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 10.73898299265716,
+      "default_us": 11.292926335738876,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|30x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 13,
+        "waves": 0.4137931168079376,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 10.71728824895654,
+      "default_us": 12.309804195311012,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|3360x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 170.6057105745588,
+      "default_us": 170.6057105745588,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|3360x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 304.7424077987671,
+      "default_us": 304.7424077987671,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|3360x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 3.655172348022461,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 272.8447914123535,
+      "default_us": 275.711989402771,
+      "index": 0,
+      "source": "direct lt_autotune / gelu_autotune call"
+    },
+    "sustained|3360x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 384.716796875,
+      "default_us": 384.716796875,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032036Z_7966.json"
+    },
+    "sustained|3840x6912x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 1021.235179901123,
+      "default_us": 1021.235179901123,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|420x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 11,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4978448152542114,
+        "workspace_bytes": 3548160
+      },
+      "chosen_us": 32.7153651513786,
+      "default_us": 40.290894819863475,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|420x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 11,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4978448152542114,
+        "workspace_bytes": 3548160
+      },
+      "chosen_us": 49.01273727416992,
+      "default_us": 62.11640419216331,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|420x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 18,
+        "waves": 0.48275861144065857,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 42.72745080190162,
+      "default_us": 51.814401149749756,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|420x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 58.221712566557386,
+      "default_us": 58.221712566557386,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|4800x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 211.269812150435,
+      "default_us": 211.269812150435,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|4800x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 393.6255931854248,
+      "default_us": 393.6255931854248,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|4800x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 373.55520725250244,
+      "default_us": 373.55520725250244,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|480x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 9,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 36.11200054486593,
+      "default_us": 40.86449726875582,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|480x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 9,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 55.73614020096628,
+      "default_us": 72.58417251262259,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|480x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 3,
+        "reduction": 1,
+        "splitk": 2,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 18,
+        "waves": 1.1034482717514038,
+        "workspace_bytes": 512
+      },
+      "chosen_us": 58.0174428922636,
+      "default_us": 62.94646171423105,
+      "index": 3,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|480x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 76.73976561602424,
+      "default_us": 76.73976561602424,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|480x6912x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 149.68054870079303,
+      "default_us": 149.68054870079303,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|60x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 8,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 11,
+        "waves": 0.5517241358757019,
+        "workspace_bytes": 368640
+      },
+      "chosen_us": 11.918176617323875,
+      "default_us": 12.534669008572392,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|60x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 5,
+        "reduction": 2,
+        "splitk": 32,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 1474560
+      },
+      "chosen_us": 14.862438086056658,
+      "default_us": 18.484758828227918,
+      "index": 5,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|60x2048x192|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 1,
+        "custom": 0,
+        "index": 0,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 11,
+        "waves": 0.7356321811676025,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 15.6657633657207,
+      "default_us": 15.836655505780403,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|60x3072x192|bias=0|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 0,
+        "splitk": 1,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 16,
+        "waves": 0.2068965584039688,
+        "workspace_bytes": 0
+      },
+      "chosen_us": 18.35850665443822,
+      "default_us": 20.698273809332598,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T032412Z_7966.json"
+    },
+    "sustained|6720x192x1024|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 311.8079900741577,
+      "default_us": 311.8079900741577,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|6720x192x2048|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 606.6688060760498,
+      "default_us": 606.6688060760498,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|6720x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 511.64159774780273,
+      "default_us": 511.64159774780273,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|6720x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 762.2655868530273,
+      "default_us": 762.2655868530273,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|720x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 1,
+        "reduction": 2,
+        "splitk": 6,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 47.20639841897147,
+      "default_us": 55.054108927569054,
+      "index": 1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|720x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 6,
+        "stages": 0,
+        "swizzle": 0,
+        "tile": 15,
+        "waves": 0.4655172526836395,
+        "workspace_bytes": 3317760
+      },
+      "chosen_us": 78.32968087843906,
+      "default_us": 95.81006726910991,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|720x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 78.86183584058607,
+      "default_us": 78.86183584058607,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|720x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 93.93067161242168,
+      "default_us": 93.93067161242168,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T030409Z_2874.json"
+    },
+    "sustained|7680x6912x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 2426.419258117676,
+      "default_us": 2426.419258117676,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|960x192x1024|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 53.79063451392019,
+      "default_us": 68.80683343387345,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|960x192x2048|bias=1|gelu=0": {
+      "candidate": {
+        "algo_id": 0,
+        "custom": 0,
+        "index": 0,
+        "reduction": 2,
+        "splitk": 5,
+        "stages": 0,
+        "swizzle": 1,
+        "tile": 15,
+        "waves": 0.48491379618644714,
+        "workspace_bytes": 3686400
+      },
+      "chosen_us": 92.5573733315539,
+      "default_us": 109.40736882826862,
+      "index": 0,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|960x2048x192|bias=1|gelu=0": {
+      "candidate": null,
+      "chosen_us": 99.31174535599966,
+      "default_us": 99.31174535599966,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    },
+    "sustained|960x3072x192|bias=0|gelu=0": {
+      "candidate": null,
+      "chosen_us": 131.01511531405978,
+      "default_us": 131.01511531405978,
+      "index": -1,
+      "source": "/home/ubuntu/HPML-final-project/results/20261129T024753Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T035035Z_7966.json"
+    }
+  },
+  "format": 1,
+  "versions": {
+    "cublaslt_version": 120804,
+    "cuda_runtime": "12.8",
+    "device_name": "NVIDIA L4",
+    "driver": "595.112.07",
+    "torch": "2.8.0+cu128"
+  }
+}

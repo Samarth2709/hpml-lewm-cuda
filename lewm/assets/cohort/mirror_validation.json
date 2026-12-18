@@ -1,0 +1,2185 @@
+{
+  "schema_version": 1,
+  "purpose": "Check the Hugging Face Lance copy against the episodes we hold from the original HDF5 file, before any other episode is read.",
+  "source_repo": "galilai-group/lewm-pusht",
+  "source_repo_type": "dataset",
+  "source_revision": "ea321e392348e3c65a18ab0d685f00e57be2c3e0",
+  "source_dataset_path": "pusht_expert_train.lance",
+  "source_dataset_version": 1,
+  "pinned_files": [
+    {
+      "path": "pusht_expert_train.lance/_versions/18446744073709551614.manifest",
+      "size": 1388,
+      "id_kind": "git_oid",
+      "id": "db3d8c3cf593f74d0ac979868972a9c5631b68e5"
+    },
+    {
+      "path": "pusht_expert_train.lance/_transactions/0-fec700d6-07f6-4898-a633-d47c60baf92f.txn",
+      "size": 652,
+      "id_kind": "git_oid",
+      "id": "61e429391abff56724063b593336f86fdf6d810b"
+    },
+    {
+      "path": "pusht_expert_train.lance/data/10011001001010101001100098485843b0a8c4cb5b64d0806c.lance",
+      "size": 6438539739,
+      "id_kind": "lfs_sha256",
+      "id": "9e813b5589454d9d7df2d3d4ca8e564a8e8a9a83038aaa181ecdf48c8e927e3f"
+    },
+    {
+      "path": "pusht_expert_train.lance/data/1111110011111000010111101759ac4e43a40c21ae09df5d96.lance",
+      "size": 6380006717,
+      "id_kind": "lfs_sha256",
+      "id": "245e1ec041558aa27696951aad1e9e7a737b57067d840877408cb0b6cdbd2955"
+    },
+    {
+      "path": "pusht_expert_train.lance/data/011001101000011110010111ae839845129e8ea7a258f34f11.lance",
+      "size": 1476533575,
+      "id_kind": "lfs_sha256",
+      "id": "141d8ad91dc474ea009916e5d1d1fde82ecf33e869f20fb7a9d8b351e4e75f51"
+    }
+  ],
+  "expected_fragments": [
+    {
+      "fragment_id": 0,
+      "data_file": "10011001001010101001100098485843b0a8c4cb5b64d0806c.lance",
+      "rows": 1048576
+    },
+    {
+      "fragment_id": 1,
+      "data_file": "1111110011111000010111101759ac4e43a40c21ae09df5d96.lance",
+      "rows": 1048576
+    },
+    {
+      "fragment_id": 2,
+      "data_file": "011001101000011110010111ae839845129e8ea7a258f34f11.lance",
+      "rows": 239584
+    }
+  ],
+  "expected_row_count": 2336736,
+  "expected_episode_count": 18685,
+  "reference_files": {
+    "development": {
+      "file": "experiments/frontier_2026_09_26/round37/data_sources/pusht_24_episode_validation_sample.npz",
+      "sha256": "36f82e755bd1e6bb018a0ca3b244f60ca3ac32320ed334af5216ff5cd81e6235"
+    },
+    "tuning": {
+      "file": "experiments/frontier_2026_09_26/round35/data_sources/pusht_four_episode_original_sample.npz",
+      "sha256": "de4a2a1856255e0b5cad57d0ffe5e2d31885a2ee415e38dfcfa68627430192ea"
+    }
+  },
+  "pixel_decoder": {
+    "pillow": "12.3.0",
+    "libjpeg_turbo": "3.1.4.1",
+    "method": "PIL.Image.open(JPEG bytes).convert('RGB'), then numpy uint8"
+  },
+  "versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.3",
+    "pylance": "14.0.2",
+    "pyarrow": "26.0.1",
+    "pillow": "12.3.0",
+    "libjpeg_turbo": "3.1.4.1"
+  },
+  "stop_rule": "If states or actions are not bitwise equal, or the episode mapping disagrees, nothing else is retrieved.",
+  "passed": true,
+  "failures": [],
+  "structure": {
+    "dataset_version": 1,
+    "data_storage_version": "2.0",
+    "row_count": 2336736,
+    "fragments": [
+      {
+        "fragment_id": 0,
+        "rows": 1048576,
+        "has_deletion_file": false,
+        "data_files": [
+          {
+            "path": "10011001001010101001100098485843b0a8c4cb5b64d0806c.lance",
+            "file_version": "2.0",
+            "size": 6438539739
+          }
+        ]
+      },
+      {
+        "fragment_id": 1,
+        "rows": 1048576,
+        "has_deletion_file": false,
+        "data_files": [
+          {
+            "path": "1111110011111000010111101759ac4e43a40c21ae09df5d96.lance",
+            "file_version": "2.0",
+            "size": 6380006717
+          }
+        ]
+      },
+      {
+        "fragment_id": 2,
+        "rows": 239584,
+        "has_deletion_file": false,
+        "data_files": [
+          {
+            "path": "011001101000011110010111ae839845129e8ea7a258f34f11.lance",
+            "file_version": "2.0",
+            "size": 1476533575
+          }
+        ]
+      }
+    ],
+    "schema": [
+      {
+        "name": "episode_idx",
+        "type": "int32"
+      },
+      {
+        "name": "step_idx",
+        "type": "int32"
+      },
+      {
+        "name": "action",
+        "type": "fixed_size_list<float>[2]"
+      },
+      {
+        "name": "pixels",
+        "type": "binary"
+      },
+      {
+        "name": "proprio",
+        "type": "fixed_size_list<float>[4]"
+      },
+      {
+        "name": "state",
+        "type": "fixed_size_list<float>[7]"
+      }
+    ]
+  },
+  "structure_checks": {
+    "passed": true,
+    "failures": []
+  },
+  "index_columns": {
+    "rows": 2336736,
+    "error": null
+  },
+  "episode_index": {
+    "episode_count": 18685,
+    "row_count": 2336736,
+    "episode_offsets_sha256": "786c0dbea2cd84ad557372d3c7c19d217246c7cee3df25f9a140c803fe9b4ec7",
+    "episode_lengths_sha256": "b8f6ba13c16648480cde7f820de6c7ab0a6170b8014867d8f6e494e001294d22",
+    "digest_layout": "SHA-256 of little-endian int64 offsets and int32 lengths, in episode ID order",
+    "min_length": 49,
+    "max_length": 246,
+    "episodes_with_length_at_least_26": 18685
+  },
+  "reference_samples": {
+    "development": {
+      "file": "experiments/frontier_2026_09_26/round37/data_sources/pusht_24_episode_validation_sample.npz",
+      "sha256": "36f82e755bd1e6bb018a0ca3b244f60ca3ac32320ed334af5216ff5cd81e6235",
+      "episode_ids": [
+        388,
+        1167,
+        1945,
+        2724,
+        3502,
+        4281,
+        5059,
+        5838,
+        6616,
+        7395,
+        8173,
+        8952,
+        9731,
+        10509,
+        11288,
+        12066,
+        12845,
+        13623,
+        14402,
+        15180,
+        15959,
+        16737,
+        17516,
+        18295
+      ],
+      "expected_episode_ids": [
+        388,
+        1167,
+        1945,
+        2724,
+        3502,
+        4281,
+        5059,
+        5838,
+        6616,
+        7395,
+        8173,
+        8952,
+        9731,
+        10509,
+        11288,
+        12066,
+        12845,
+        13623,
+        14402,
+        15180,
+        15959,
+        16737,
+        17516,
+        18295
+      ],
+      "counts": {
+        "episodes": 24,
+        "passed": 24,
+        "states_bitwise_equal": 24,
+        "raw_actions_bitwise_equal": 24,
+        "proprio_bitwise_equal": 24,
+        "mapping_agrees": 24,
+        "frame_decode_errors": 0
+      },
+      "pixel_summary": {
+        "0": {
+          "frames": 24,
+          "bitwise_equal_frames": 0,
+          "mean_of_mean_abs_difference": 0.12241327194940477,
+          "max_of_max_abs_difference": 25
+        },
+        "24": {
+          "frames": 24,
+          "bitwise_equal_frames": 0,
+          "mean_of_mean_abs_difference": 0.1226117400085034,
+          "max_of_max_abs_difference": 19
+        },
+        "25": {
+          "frames": 24,
+          "bitwise_equal_frames": 0,
+          "mean_of_mean_abs_difference": 0.12156431583049887,
+          "max_of_max_abs_difference": 20
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 388,
+          "sample_row": 0,
+          "npz_first_row": 44114,
+          "npz_length": 134,
+          "mirror_offset": 44114,
+          "mirror_length": 134,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 44114,
+              "jpeg_bytes": 6204,
+              "jpeg_sha256": "1981894c2b9c2c8c29320f10db6b817e43d1840c1c3bf46e967b751c732356fa",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11994446215986394,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 24,
+              "row": 44138,
+              "jpeg_bytes": 6185,
+              "jpeg_sha256": "0ab145012a8744092927953601fdf7242ccd68725bca88ba9d8bcf130ad01c78",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12875345450680273,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 25,
+              "row": 44139,
+              "jpeg_bytes": 6210,
+              "jpeg_sha256": "c67410bdfeab8607c75f504d34c512f086a504f2c3ecc832f30d95adbe7ebd2e",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1286936649659864,
+              "max_abs_difference": 14
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 44114,
+            "jpeg_bytes": 6204,
+            "jpeg_sha256": "1981894c2b9c2c8c29320f10db6b817e43d1840c1c3bf46e967b751c732356fa",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.11994446215986394,
+            "max_abs_difference": 16
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 1167,
+          "sample_row": 1,
+          "npz_first_row": 142960,
+          "npz_length": 100,
+          "mirror_offset": 142960,
+          "mirror_length": 100,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 142960,
+              "jpeg_bytes": 6551,
+              "jpeg_sha256": "b1772ccf27daf4bbf1c5ee5c2b458bc26e17ce8ca788578f35c6fab4dbdb7c18",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12300037202380952,
+              "max_abs_difference": 17
+            },
+            {
+              "step": 24,
+              "row": 142984,
+              "jpeg_bytes": 6531,
+              "jpeg_sha256": "48acc2c3a1f3c3a2fd4143282037cc809b3c3f5ceff51522f499c103cc88a044",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13156356292517007,
+              "max_abs_difference": 19
+            },
+            {
+              "step": 25,
+              "row": 142985,
+              "jpeg_bytes": 6522,
+              "jpeg_sha256": "b70c45e45af455ffba0e8291162715ec27e0560a2d66784cdf034b084cc0248b",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13070657950680273,
+              "max_abs_difference": 18
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 142960,
+            "jpeg_bytes": 6551,
+            "jpeg_sha256": "b1772ccf27daf4bbf1c5ee5c2b458bc26e17ce8ca788578f35c6fab4dbdb7c18",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12300037202380952,
+            "max_abs_difference": 17
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 1945,
+          "sample_row": 2,
+          "npz_first_row": 233025,
+          "npz_length": 125,
+          "mirror_offset": 233025,
+          "mirror_length": 125,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 233025,
+              "jpeg_bytes": 6597,
+              "jpeg_sha256": "a2c2782902fa797b3f44705e872d33073621baff52ba08362f080a8b51fb0cd8",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12928491709183673,
+              "max_abs_difference": 22
+            },
+            {
+              "step": 24,
+              "row": 233049,
+              "jpeg_bytes": 6473,
+              "jpeg_sha256": "df69e0eaf42cf1dada1cd6d1aebaf62465f832318ed5a9b30a62de0b391f9e10",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1267139668367347,
+              "max_abs_difference": 13
+            },
+            {
+              "step": 25,
+              "row": 233050,
+              "jpeg_bytes": 6521,
+              "jpeg_sha256": "c708c2e1b3d94d268468278a0990500cff0d93a189422d98f4404f17b3464eec",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12543181335034015,
+              "max_abs_difference": 14
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 233025,
+            "jpeg_bytes": 6597,
+            "jpeg_sha256": "a2c2782902fa797b3f44705e872d33073621baff52ba08362f080a8b51fb0cd8",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12928491709183673,
+            "max_abs_difference": 22
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 2724,
+          "sample_row": 3,
+          "npz_first_row": 317828,
+          "npz_length": 141,
+          "mirror_offset": 317828,
+          "mirror_length": 141,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 317828,
+              "jpeg_bytes": 6392,
+              "jpeg_sha256": "5ba5391b313ef32427a69b29cd2a90c03e87ff57501f5d6899d552b505cbeeff",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12422273596938775,
+              "max_abs_difference": 15
+            },
+            {
+              "step": 24,
+              "row": 317852,
+              "jpeg_bytes": 6438,
+              "jpeg_sha256": "28842b44cfb93ba1593602ea7e56f637a8aa52df4b3ebfd4665f157640f1d81d",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12599649234693877,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 25,
+              "row": 317853,
+              "jpeg_bytes": 6282,
+              "jpeg_sha256": "0fa5805c547ba92949fc0a43024a36a1527130ccf072b83a115cdb63b1cfe7ed",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11978502338435375,
+              "max_abs_difference": 16
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 317828,
+            "jpeg_bytes": 6392,
+            "jpeg_sha256": "5ba5391b313ef32427a69b29cd2a90c03e87ff57501f5d6899d552b505cbeeff",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12422273596938775,
+            "max_abs_difference": 15
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 3502,
+          "sample_row": 4,
+          "npz_first_row": 427669,
+          "npz_length": 103,
+          "mirror_offset": 427669,
+          "mirror_length": 103,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 427669,
+              "jpeg_bytes": 6156,
+              "jpeg_sha256": "cf9726e720163066d6e696abf7b83e3c83edcdf220e8031814f2b2b4a0d27dbf",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11476270195578231,
+              "max_abs_difference": 23
+            },
+            {
+              "step": 24,
+              "row": 427693,
+              "jpeg_bytes": 6391,
+              "jpeg_sha256": "f894a3647c0e2ae5e8466c64b4c61cf9115ebb3fd3f421536a76cf4b9b02ad70",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12033641581632654,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 25,
+              "row": 427694,
+              "jpeg_bytes": 6277,
+              "jpeg_sha256": "c0702d2ad9e61a733ff7913090cda847d345288186b492a7144f19ebd7eb7d80",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11829028486394558,
+              "max_abs_difference": 18
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 427669,
+            "jpeg_bytes": 6156,
+            "jpeg_sha256": "cf9726e720163066d6e696abf7b83e3c83edcdf220e8031814f2b2b4a0d27dbf",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.11476270195578231,
+            "max_abs_difference": 23
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 4281,
+          "sample_row": 5,
+          "npz_first_row": 530822,
+          "npz_length": 82,
+          "mirror_offset": 530822,
+          "mirror_length": 82,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 530822,
+              "jpeg_bytes": 5975,
+              "jpeg_sha256": "c84952965a3a824ee6f509f256ecff8911b728435285b32e51cd0f07fbf6688c",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11931335034013606,
+              "max_abs_difference": 17
+            },
+            {
+              "step": 24,
+              "row": 530846,
+              "jpeg_bytes": 6057,
+              "jpeg_sha256": "7ffff6e4799ce59662514b83d1f5c363dba2ddc94fa5c14d46add1af54bef26e",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.10979352678571429,
+              "max_abs_difference": 13
+            },
+            {
+              "step": 25,
+              "row": 530847,
+              "jpeg_bytes": 5980,
+              "jpeg_sha256": "4abc0c81606ddca50c5a3a53dde32c0c21b666efb58c9c47d41b75d10ef4fc43",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.10976031037414966,
+              "max_abs_difference": 14
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 530822,
+            "jpeg_bytes": 5975,
+            "jpeg_sha256": "c84952965a3a824ee6f509f256ecff8911b728435285b32e51cd0f07fbf6688c",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.11931335034013606,
+            "max_abs_difference": 17
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 5059,
+          "sample_row": 6,
+          "npz_first_row": 633346,
+          "npz_length": 188,
+          "mirror_offset": 633346,
+          "mirror_length": 188,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 633346,
+              "jpeg_bytes": 6497,
+              "jpeg_sha256": "11738a8849e300ebcca45f8f01b47e66f9ee1334054aeb2ffe88c36edab175e8",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12409651360544217,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 24,
+              "row": 633370,
+              "jpeg_bytes": 6456,
+              "jpeg_sha256": "4e94ced56596477fdebd2cc9dd712eb178b8433be4b9554b3be09937c4512384",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12203045280612244,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 25,
+              "row": 633371,
+              "jpeg_bytes": 6452,
+              "jpeg_sha256": "02fd648dc5f6de084d94783c2cb3a01d088ffe4675c8911eb020265ce960eb7a",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12232275722789115,
+              "max_abs_difference": 19
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 633346,
+            "jpeg_bytes": 6497,
+            "jpeg_sha256": "11738a8849e300ebcca45f8f01b47e66f9ee1334054aeb2ffe88c36edab175e8",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12409651360544217,
+            "max_abs_difference": 16
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 5838,
+          "sample_row": 7,
+          "npz_first_row": 727463,
+          "npz_length": 103,
+          "mirror_offset": 727463,
+          "mirror_length": 103,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 727463,
+              "jpeg_bytes": 5774,
+              "jpeg_sha256": "0ccae40f23cb8e91f8e8d2d90463324318dd0cb0bfa152634fc1ffa7f12f5b4b",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11700813137755102,
+              "max_abs_difference": 19
+            },
+            {
+              "step": 24,
+              "row": 727487,
+              "jpeg_bytes": 6085,
+              "jpeg_sha256": "50df98000c7fd4816ab6f30becda04576d29e1db8f6dd44df2981665d7651129",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12093431122448979,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 25,
+              "row": 727488,
+              "jpeg_bytes": 6114,
+              "jpeg_sha256": "d7887dcd9ef409839ca518dffbf2aeffe9ee8a37a8e4256ea907fca3353471db",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12385735544217687,
+              "max_abs_difference": 14
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 727463,
+            "jpeg_bytes": 5774,
+            "jpeg_sha256": "0ccae40f23cb8e91f8e8d2d90463324318dd0cb0bfa152634fc1ffa7f12f5b4b",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.11700813137755102,
+            "max_abs_difference": 19
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 6616,
+          "sample_row": 8,
+          "npz_first_row": 825374,
+          "npz_length": 105,
+          "mirror_offset": 825374,
+          "mirror_length": 105,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 825374,
+              "jpeg_bytes": 5826,
+              "jpeg_sha256": "3ba114735f01ca9486a281debff51408047eb0e9ea03f95755fbc3419c64060e",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.10786697491496598,
+              "max_abs_difference": 14
+            },
+            {
+              "step": 24,
+              "row": 825398,
+              "jpeg_bytes": 5746,
+              "jpeg_sha256": "cb20631d7e269cfaa7d482eb98684556afee47c1346de8414d6e3a1ab725017b",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.10697677508503402,
+              "max_abs_difference": 19
+            },
+            {
+              "step": 25,
+              "row": 825399,
+              "jpeg_bytes": 5763,
+              "jpeg_sha256": "13b51ac2b614eec8c7ee85bdd5f1691556cebac218a7a631bd7b53ca53a2c6bf",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.10639880952380952,
+              "max_abs_difference": 15
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 825374,
+            "jpeg_bytes": 5826,
+            "jpeg_sha256": "3ba114735f01ca9486a281debff51408047eb0e9ea03f95755fbc3419c64060e",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.10786697491496598,
+            "max_abs_difference": 14
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 7395,
+          "sample_row": 9,
+          "npz_first_row": 916277,
+          "npz_length": 115,
+          "mirror_offset": 916277,
+          "mirror_length": 115,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 916277,
+              "jpeg_bytes": 6600,
+              "jpeg_sha256": "ebdc66bbca565f9b42789b30a4dde6f81d0ee3722d99629d197b52159a16af23",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1333904655612245,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 24,
+              "row": 916301,
+              "jpeg_bytes": 6606,
+              "jpeg_sha256": "60f4ba48ae1df80dab3a6eefe9b08b3d61648dd76a0b90c64ec03920ad98f4e8",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12549160289115646,
+              "max_abs_difference": 15
+            },
+            {
+              "step": 25,
+              "row": 916302,
+              "jpeg_bytes": 6717,
+              "jpeg_sha256": "1585f0d096c1154df405948696d6e3e14f618fbaeceb7f2b554df0658af97188",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13274606717687074,
+              "max_abs_difference": 16
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 916277,
+            "jpeg_bytes": 6600,
+            "jpeg_sha256": "ebdc66bbca565f9b42789b30a4dde6f81d0ee3722d99629d197b52159a16af23",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.1333904655612245,
+            "max_abs_difference": 16
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 8173,
+          "sample_row": 10,
+          "npz_first_row": 1005715,
+          "npz_length": 119,
+          "mirror_offset": 1005715,
+          "mirror_length": 119,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1005715,
+              "jpeg_bytes": 6544,
+              "jpeg_sha256": "8cf4c0cd1b46732f140c40c5915ce2746eff5210ad2c1ab11df49662643c75b3",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12580383715986396,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 24,
+              "row": 1005739,
+              "jpeg_bytes": 6282,
+              "jpeg_sha256": "100c075b862f4992b2b9996f42472a74ad4f743405976f920180540559584903",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13139748086734693,
+              "max_abs_difference": 17
+            },
+            {
+              "step": 25,
+              "row": 1005740,
+              "jpeg_bytes": 6315,
+              "jpeg_sha256": "670a44f07f7bf83b32872693fef2c67ae2debc08c35f1143791081d07e3b2c2a",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12513950892857142,
+              "max_abs_difference": 16
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1005715,
+            "jpeg_bytes": 6544,
+            "jpeg_sha256": "8cf4c0cd1b46732f140c40c5915ce2746eff5210ad2c1ab11df49662643c75b3",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12580383715986396,
+            "max_abs_difference": 16
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 8952,
+          "sample_row": 11,
+          "npz_first_row": 1109995,
+          "npz_length": 150,
+          "mirror_offset": 1109995,
+          "mirror_length": 150,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1109995,
+              "jpeg_bytes": 6711,
+              "jpeg_sha256": "49eac49302947368482366092aa0d16cb79a4ea1aa7e47ae8db6c9461bd4b2a5",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1307862988945578,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 24,
+              "row": 1110019,
+              "jpeg_bytes": 6339,
+              "jpeg_sha256": "bc14d22132fa0f12134c2213db549a10ded333edc16a4107c6a8472c6ebb8f58",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1260496386054422,
+              "max_abs_difference": 17
+            },
+            {
+              "step": 25,
+              "row": 1110020,
+              "jpeg_bytes": 6276,
+              "jpeg_sha256": "bdf14d142f287cedd1eb856c8a0d587f9c21e5587c99828f14d06ab23445a974",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12229618409863946,
+              "max_abs_difference": 16
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1109995,
+            "jpeg_bytes": 6711,
+            "jpeg_sha256": "49eac49302947368482366092aa0d16cb79a4ea1aa7e47ae8db6c9461bd4b2a5",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.1307862988945578,
+            "max_abs_difference": 16
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 9731,
+          "sample_row": 12,
+          "npz_first_row": 1190495,
+          "npz_length": 107,
+          "mirror_offset": 1190495,
+          "mirror_length": 107,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1190495,
+              "jpeg_bytes": 6542,
+              "jpeg_sha256": "1135b78e268e39d9929adece9c54f211fbd1484ce5f82962a13292caafe0fd68",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12458147321428571,
+              "max_abs_difference": 14
+            },
+            {
+              "step": 24,
+              "row": 1190519,
+              "jpeg_bytes": 6616,
+              "jpeg_sha256": "f1de4f54df4a876be70aa6c88c1ea4dc2d178d38863371389e9171478142119c",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1305205676020408,
+              "max_abs_difference": 13
+            },
+            {
+              "step": 25,
+              "row": 1190520,
+              "jpeg_bytes": 6630,
+              "jpeg_sha256": "ea197266ab2c3c22d6ad1769d3ccb197fd845527e2c3aa9a304a24f34245beb3",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13296529549319727,
+              "max_abs_difference": 15
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1190495,
+            "jpeg_bytes": 6542,
+            "jpeg_sha256": "1135b78e268e39d9929adece9c54f211fbd1484ce5f82962a13292caafe0fd68",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12458147321428571,
+            "max_abs_difference": 14
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 10509,
+          "sample_row": 13,
+          "npz_first_row": 1302230,
+          "npz_length": 68,
+          "mirror_offset": 1302230,
+          "mirror_length": 68,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1302230,
+              "jpeg_bytes": 6097,
+              "jpeg_sha256": "5e5e9732e2242b713623290c3a2f4fc58f49cffea046edf8cb4f30ac88048f52",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11494207057823129,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 24,
+              "row": 1302254,
+              "jpeg_bytes": 6053,
+              "jpeg_sha256": "c32962ee3326cbe4fb2aaa0d684ef444d66e8a49557d8a167c62a70686579e36",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11477598852040816,
+              "max_abs_difference": 13
+            },
+            {
+              "step": 25,
+              "row": 1302255,
+              "jpeg_bytes": 6096,
+              "jpeg_sha256": "1b53efcb0779001b057f110eadb82c1726e36d4a1a5be38cacff6fb601d3b3f5",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11085645195578231,
+              "max_abs_difference": 20
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1302230,
+            "jpeg_bytes": 6097,
+            "jpeg_sha256": "5e5e9732e2242b713623290c3a2f4fc58f49cffea046edf8cb4f30ac88048f52",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.11494207057823129,
+            "max_abs_difference": 16
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 11288,
+          "sample_row": 14,
+          "npz_first_row": 1404596,
+          "npz_length": 173,
+          "mirror_offset": 1404596,
+          "mirror_length": 173,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1404596,
+              "jpeg_bytes": 6610,
+              "jpeg_sha256": "1e8081609cec26663c937e91ef3092475459db612ac474f1887c5608df9b846d",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1292517006802721,
+              "max_abs_difference": 18
+            },
+            {
+              "step": 24,
+              "row": 1404620,
+              "jpeg_bytes": 6494,
+              "jpeg_sha256": "101ba3248444f02cd1986bae1e77ec6910e38497e91294304be22dae1567ce75",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13129783163265307,
+              "max_abs_difference": 15
+            },
+            {
+              "step": 25,
+              "row": 1404621,
+              "jpeg_bytes": 6477,
+              "jpeg_sha256": "ce503de68d1f53ea54b5569234ad2ee1e07de0dc838b1aeeb3e547ea1b639510",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12737165178571427,
+              "max_abs_difference": 15
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1404596,
+            "jpeg_bytes": 6610,
+            "jpeg_sha256": "1e8081609cec26663c937e91ef3092475459db612ac474f1887c5608df9b846d",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.1292517006802721,
+            "max_abs_difference": 18
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 12066,
+          "sample_row": 15,
+          "npz_first_row": 1507748,
+          "npz_length": 153,
+          "mirror_offset": 1507748,
+          "mirror_length": 153,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1507748,
+              "jpeg_bytes": 5999,
+              "jpeg_sha256": "0e26e0f45611b907215a4d0dc54fa13127d22f8f958807f7d0c7d42722eba78e",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11456340348639456,
+              "max_abs_difference": 14
+            },
+            {
+              "step": 24,
+              "row": 1507772,
+              "jpeg_bytes": 5781,
+              "jpeg_sha256": "ae8e74ba5d2e85641e07f5c6d5e408bb4ceff9a371a96847f5e9934cd36c10c8",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.09741709183673469,
+              "max_abs_difference": 14
+            },
+            {
+              "step": 25,
+              "row": 1507773,
+              "jpeg_bytes": 5830,
+              "jpeg_sha256": "a79a582b43d838455a737eeca46406d25d8ea59a9c06296f6df0d16fdb1c4fd7",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1014562074829932,
+              "max_abs_difference": 16
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1507748,
+            "jpeg_bytes": 5999,
+            "jpeg_sha256": "0e26e0f45611b907215a4d0dc54fa13127d22f8f958807f7d0c7d42722eba78e",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.11456340348639456,
+            "max_abs_difference": 14
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 12845,
+          "sample_row": 16,
+          "npz_first_row": 1612543,
+          "npz_length": 139,
+          "mirror_offset": 1612543,
+          "mirror_length": 139,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1612543,
+              "jpeg_bytes": 6452,
+              "jpeg_sha256": "b4fc493bc7bba8731c2fc2e6cc1a66ff91e548f7c209eae80a10eeda8b2fceea",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12723878613945577,
+              "max_abs_difference": 15
+            },
+            {
+              "step": 24,
+              "row": 1612567,
+              "jpeg_bytes": 6437,
+              "jpeg_sha256": "0480c14d01ea8aa0779f81072a4edf1aaf1a8e2b061968200cc426827e156dbd",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12269478103741496,
+              "max_abs_difference": 15
+            },
+            {
+              "step": 25,
+              "row": 1612568,
+              "jpeg_bytes": 6448,
+              "jpeg_sha256": "e13326940bf6374772afc5df3530a3f5e9601c0b947079d962a6828141850730",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12280771683673469,
+              "max_abs_difference": 16
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1612543,
+            "jpeg_bytes": 6452,
+            "jpeg_sha256": "b4fc493bc7bba8731c2fc2e6cc1a66ff91e548f7c209eae80a10eeda8b2fceea",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12723878613945577,
+            "max_abs_difference": 15
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 13623,
+          "sample_row": 17,
+          "npz_first_row": 1719523,
+          "npz_length": 118,
+          "mirror_offset": 1719523,
+          "mirror_length": 118,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1719523,
+              "jpeg_bytes": 6606,
+              "jpeg_sha256": "2614e15f0d36fde539e8636c215552485a25470e0bb8e35453641b37f30fcef6",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12950414540816327,
+              "max_abs_difference": 18
+            },
+            {
+              "step": 24,
+              "row": 1719547,
+              "jpeg_bytes": 6586,
+              "jpeg_sha256": "40eb4b8129d2a24272e1a49d33c1630d50f356590c924d24998f55fb02c8e212",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12698634141156462,
+              "max_abs_difference": 13
+            },
+            {
+              "step": 25,
+              "row": 1719548,
+              "jpeg_bytes": 6463,
+              "jpeg_sha256": "b1b929f4588865cc3e2179fd287e0b94180355ac9328a851f7359a83f247e8b3",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12143255739795919,
+              "max_abs_difference": 17
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1719523,
+            "jpeg_bytes": 6606,
+            "jpeg_sha256": "2614e15f0d36fde539e8636c215552485a25470e0bb8e35453641b37f30fcef6",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12950414540816327,
+            "max_abs_difference": 18
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 14402,
+          "sample_row": 18,
+          "npz_first_row": 1812846,
+          "npz_length": 106,
+          "mirror_offset": 1812846,
+          "mirror_length": 106,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1812846,
+              "jpeg_bytes": 6089,
+              "jpeg_sha256": "4cb0cc84c57ef0c7af9eb5941d02e847a7170f69bacc57b0816f23c73fee0790",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.10583413052721088,
+              "max_abs_difference": 17
+            },
+            {
+              "step": 24,
+              "row": 1812870,
+              "jpeg_bytes": 6366,
+              "jpeg_sha256": "148fe0cdcbb53632a1d5c68402627e66fe040e18772b76aefde8a9fb1e7d2e09",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12436224489795919,
+              "max_abs_difference": 18
+            },
+            {
+              "step": 25,
+              "row": 1812871,
+              "jpeg_bytes": 6288,
+              "jpeg_sha256": "9b67fac12e4b135eed6bf36d3c44ad0095c3aeab075a775989a7bdd59f5e5f20",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11962558460884354,
+              "max_abs_difference": 18
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1812846,
+            "jpeg_bytes": 6089,
+            "jpeg_sha256": "4cb0cc84c57ef0c7af9eb5941d02e847a7170f69bacc57b0816f23c73fee0790",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.10583413052721088,
+            "max_abs_difference": 17
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 15180,
+          "sample_row": 19,
+          "npz_first_row": 1906652,
+          "npz_length": 154,
+          "mirror_offset": 1906652,
+          "mirror_length": 154,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1906652,
+              "jpeg_bytes": 5947,
+              "jpeg_sha256": "4c7eb0f9e6afb30a6b34ffea76d5e4fa3c58da20582c2a58d1c81cbd993f61e6",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11397215136054421,
+              "max_abs_difference": 19
+            },
+            {
+              "step": 24,
+              "row": 1906676,
+              "jpeg_bytes": 6128,
+              "jpeg_sha256": "c9a5c112e9fc71583e1dafa5609e23e7392ac47ca839b6804396e47a69facf87",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11818399234693877,
+              "max_abs_difference": 17
+            },
+            {
+              "step": 25,
+              "row": 1906677,
+              "jpeg_bytes": 6063,
+              "jpeg_sha256": "5b96239c5839d318cb06c7d3ff8fbccc9edd03cf63140cdd2c436e135309564e",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11397215136054421,
+              "max_abs_difference": 16
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1906652,
+            "jpeg_bytes": 5947,
+            "jpeg_sha256": "4c7eb0f9e6afb30a6b34ffea76d5e4fa3c58da20582c2a58d1c81cbd993f61e6",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.11397215136054421,
+            "max_abs_difference": 19
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 15959,
+          "sample_row": 20,
+          "npz_first_row": 1994928,
+          "npz_length": 178,
+          "mirror_offset": 1994928,
+          "mirror_length": 178,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1994928,
+              "jpeg_bytes": 6315,
+              "jpeg_sha256": "51eb100b8eebf895d4f67090bc7691a15db714ae18dd2e27ced8b81047dc4090",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12662760416666666,
+              "max_abs_difference": 25
+            },
+            {
+              "step": 24,
+              "row": 1994952,
+              "jpeg_bytes": 6305,
+              "jpeg_sha256": "1794dd1aad5de74007ccc8a961042caf17be7993d8aacf49827a4ad6dc5d5438",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12230282738095238,
+              "max_abs_difference": 17
+            },
+            {
+              "step": 25,
+              "row": 1994953,
+              "jpeg_bytes": 6241,
+              "jpeg_sha256": "4cedffe10d8114434425efe16d0420e865bae4a343272bcc852b1cd62edb2b1f",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.11712771045918367,
+              "max_abs_difference": 17
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1994928,
+            "jpeg_bytes": 6315,
+            "jpeg_sha256": "51eb100b8eebf895d4f67090bc7691a15db714ae18dd2e27ced8b81047dc4090",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12662760416666666,
+            "max_abs_difference": 25
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 16737,
+          "sample_row": 21,
+          "npz_first_row": 2109032,
+          "npz_length": 148,
+          "mirror_offset": 2109032,
+          "mirror_length": 148,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 2109032,
+              "jpeg_bytes": 6448,
+              "jpeg_sha256": "2af29f88c6cf9660cb0bdc190bcd465781d9e4214b8d9c9524fed38f4a3c8a71",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12339896896258504,
+              "max_abs_difference": 25
+            },
+            {
+              "step": 24,
+              "row": 2109056,
+              "jpeg_bytes": 6730,
+              "jpeg_sha256": "1e32b0dcaa19942eaca89f5ee7974ebdb17cce212519c508bdf7e90a45526140",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12236926020408163,
+              "max_abs_difference": 14
+            },
+            {
+              "step": 25,
+              "row": 2109057,
+              "jpeg_bytes": 6785,
+              "jpeg_sha256": "d030919d7c006bf7f5f6cc587f26505f438fca322a55598ac92df8ad21bd5ef7",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12770381590136054,
+              "max_abs_difference": 14
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 2109032,
+            "jpeg_bytes": 6448,
+            "jpeg_sha256": "2af29f88c6cf9660cb0bdc190bcd465781d9e4214b8d9c9524fed38f4a3c8a71",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12339896896258504,
+            "max_abs_difference": 25
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 17516,
+          "sample_row": 22,
+          "npz_first_row": 2200515,
+          "npz_length": 104,
+          "mirror_offset": 2200515,
+          "mirror_length": 104,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 2200515,
+              "jpeg_bytes": 6737,
+              "jpeg_sha256": "62b5dc27488b481b732bb950d3e1df535f90aa648b78066ea4c21fbea5a4080b",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13105203018707484,
+              "max_abs_difference": 12
+            },
+            {
+              "step": 24,
+              "row": 2200539,
+              "jpeg_bytes": 6448,
+              "jpeg_sha256": "60fa23e7bae31a78b88c6036408f32bc23ae9d9eff8d72f8f071438d95ee31fb",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12509300595238096,
+              "max_abs_difference": 14
+            },
+            {
+              "step": 25,
+              "row": 2200540,
+              "jpeg_bytes": 6333,
+              "jpeg_sha256": "a482a03bd7ea2514862116ad2bb2013159f41fbb5ec5082777153a102b8e9a03",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12466119260204081,
+              "max_abs_difference": 17
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 2200515,
+            "jpeg_bytes": 6737,
+            "jpeg_sha256": "62b5dc27488b481b732bb950d3e1df535f90aa648b78066ea4c21fbea5a4080b",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.13105203018707484,
+            "max_abs_difference": 12
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 18295,
+          "sample_row": 23,
+          "npz_first_row": 2298497,
+          "npz_length": 75,
+          "mirror_offset": 2298497,
+          "mirror_length": 75,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 2298497,
+              "jpeg_bytes": 6737,
+              "jpeg_sha256": "d956d9362ea98a08af852bdc13208330ffc260e73e173351df2809e8824166ee",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12747130102040816,
+              "max_abs_difference": 18
+            },
+            {
+              "step": 24,
+              "row": 2298521,
+              "jpeg_bytes": 6774,
+              "jpeg_sha256": "3239718a70e964d2dcc9fb15024203ec4a91a937e7f237a5aa781a24e56e3cfa",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13064014668367346,
+              "max_abs_difference": 16
+            },
+            {
+              "step": 25,
+              "row": 2298522,
+              "jpeg_bytes": 6845,
+              "jpeg_sha256": "799ee19f2e58dd1df391fd7c25f87a294f0698d27a1aa718b37b0fab567f6007",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13213488520408162,
+              "max_abs_difference": 16
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 2298497,
+            "jpeg_bytes": 6737,
+            "jpeg_sha256": "d956d9362ea98a08af852bdc13208330ffc260e73e173351df2809e8824166ee",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12747130102040816,
+            "max_abs_difference": 18
+          },
+          "failures": [],
+          "passed": true
+        }
+      ],
+      "failures": [],
+      "passed": true
+    },
+    "tuning": {
+      "file": "experiments/frontier_2026_09_26/round35/data_sources/pusht_four_episode_original_sample.npz",
+      "sha256": "de4a2a1856255e0b5cad57d0ffe5e2d31885a2ee415e38dfcfa68627430192ea",
+      "episode_ids": [
+        0,
+        1000,
+        5000,
+        10000
+      ],
+      "expected_episode_ids": [
+        0,
+        1000,
+        5000,
+        10000
+      ],
+      "counts": {
+        "episodes": 4,
+        "passed": 4,
+        "states_bitwise_equal": 4,
+        "raw_actions_bitwise_equal": 4,
+        "proprio_bitwise_equal": 4,
+        "mapping_agrees": 4,
+        "frame_decode_errors": 0
+      },
+      "pixel_summary": {
+        "0": {
+          "frames": 4,
+          "bitwise_equal_frames": 0,
+          "mean_of_mean_abs_difference": 0.11753128985969388,
+          "max_of_max_abs_difference": 19
+        },
+        "24": {
+          "frames": 4,
+          "bitwise_equal_frames": 0,
+          "mean_of_mean_abs_difference": 0.11509984853316327,
+          "max_of_max_abs_difference": 19
+        },
+        "25": {
+          "frames": 4,
+          "bitwise_equal_frames": 0,
+          "mean_of_mean_abs_difference": 0.11733531303146258,
+          "max_of_max_abs_difference": 18
+        }
+      },
+      "episodes": [
+        {
+          "episode_id": 0,
+          "sample_row": 0,
+          "npz_first_row": 0,
+          "npz_length": 109,
+          "mirror_offset": 0,
+          "mirror_length": 109,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 0,
+              "jpeg_bytes": 5789,
+              "jpeg_sha256": "a0a94ee44532c32b34822ce85a915fbe25b560c02f7d42544e34de96f4233f5c",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.0997156675170068,
+              "max_abs_difference": 19
+            },
+            {
+              "step": 24,
+              "row": 24,
+              "jpeg_bytes": 5931,
+              "jpeg_sha256": "9255a3604c71dfdd5515f3a6683721c057024a759b746f31d25632565b424104",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.10519637542517007,
+              "max_abs_difference": 17
+            },
+            {
+              "step": 25,
+              "row": 25,
+              "jpeg_bytes": 6082,
+              "jpeg_sha256": "0762c372ded1b774f6f4f20e41f6189522cd303519e089faa887947a1ef5030e",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.10677747661564625,
+              "max_abs_difference": 16
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 0,
+            "jpeg_bytes": 5789,
+            "jpeg_sha256": "a0a94ee44532c32b34822ce85a915fbe25b560c02f7d42544e34de96f4233f5c",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.0997156675170068,
+            "max_abs_difference": 19
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 1000,
+          "sample_row": 1,
+          "npz_first_row": 124323,
+          "npz_length": 122,
+          "mirror_offset": 124323,
+          "mirror_length": 122,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 124323,
+              "jpeg_bytes": 6252,
+              "jpeg_sha256": "cdbd21f8ed83de4e85e18929632471979d2527ff82d8383970f1e0cbbc5f4d9b",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1252391581632653,
+              "max_abs_difference": 19
+            },
+            {
+              "step": 24,
+              "row": 124347,
+              "jpeg_bytes": 6201,
+              "jpeg_sha256": "d2a8d97418b1ff21d097c26892a15544b3d766176f0405d25e387779182d14c6",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1190874787414966,
+              "max_abs_difference": 14
+            },
+            {
+              "step": 25,
+              "row": 124348,
+              "jpeg_bytes": 6291,
+              "jpeg_sha256": "09f3131eb4b7f42ab6b66c08d47eb9e5b30b0e43b531c97521ea946a246c59c1",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12252869897959184,
+              "max_abs_difference": 18
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 124323,
+            "jpeg_bytes": 6252,
+            "jpeg_sha256": "cdbd21f8ed83de4e85e18929632471979d2527ff82d8383970f1e0cbbc5f4d9b",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.1252391581632653,
+            "max_abs_difference": 19
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 5000,
+          "sample_row": 2,
+          "npz_first_row": 623354,
+          "npz_length": 166,
+          "mirror_offset": 623354,
+          "mirror_length": 166,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 623354,
+              "jpeg_bytes": 6379,
+              "jpeg_sha256": "1e0e316c8459b3a393add1e529a6ae98a1310cb068bacd488a49dcb500e51931",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12419616284013606,
+              "max_abs_difference": 19
+            },
+            {
+              "step": 24,
+              "row": 623378,
+              "jpeg_bytes": 6539,
+              "jpeg_sha256": "1a34a564a71ddefd99500e133d761b048212c907f71491f918cd313ce2ad3366",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1259499893707483,
+              "max_abs_difference": 19
+            },
+            {
+              "step": 25,
+              "row": 623379,
+              "jpeg_bytes": 6641,
+              "jpeg_sha256": "08675afc13feacb41d17827580deb16f36274b544a202617c5238af8449e3c4b",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.13104538690476192,
+              "max_abs_difference": 17
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 623354,
+            "jpeg_bytes": 6379,
+            "jpeg_sha256": "1e0e316c8459b3a393add1e529a6ae98a1310cb068bacd488a49dcb500e51931",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12419616284013606,
+            "max_abs_difference": 19
+          },
+          "failures": [],
+          "passed": true
+        },
+        {
+          "episode_id": 10000,
+          "sample_row": 3,
+          "npz_first_row": 1224717,
+          "npz_length": 92,
+          "mirror_offset": 1224717,
+          "mirror_length": 92,
+          "mapping": {
+            "offset_equal": true,
+            "rows_are_offset_plus_steps": true,
+            "length_equal": true,
+            "frame_rows_are_offset_plus_steps": true
+          },
+          "rows": {
+            "episode_idx_equal_id": true,
+            "step_idx_0_to_25": true,
+            "frame_rows_episode_and_step": true
+          },
+          "states_bitwise_equal": true,
+          "states_difference": "no difference",
+          "raw_actions_bitwise_equal": true,
+          "raw_actions_difference": "no difference",
+          "proprio_bitwise_equal": true,
+          "proprio_difference": "no difference",
+          "frames": [
+            {
+              "step": 0,
+              "row": 1224717,
+              "jpeg_bytes": 6291,
+              "jpeg_sha256": "a3216c97758e06f305957c725a0363afe7b60abad114d17c752daef3fc58552e",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.12097417091836735,
+              "max_abs_difference": 13
+            },
+            {
+              "step": 24,
+              "row": 1224741,
+              "jpeg_bytes": 6136,
+              "jpeg_sha256": "8825b94427a138d1ddb6106a7c02a83fbf643df437054932c4b7bb1d20dcd5cc",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.1101655505952381,
+              "max_abs_difference": 14
+            },
+            {
+              "step": 25,
+              "row": 1224742,
+              "jpeg_bytes": 6135,
+              "jpeg_sha256": "554ddb9fb2391fedeaf5908e8d4a8f647d3f1fd5c9326f9f1dacd3ad48ce3f15",
+              "bitwise_equal": false,
+              "mean_abs_difference": 0.10898968962585034,
+              "max_abs_difference": 13
+            }
+          ],
+          "step0_pixels": {
+            "step": 0,
+            "row": 1224717,
+            "jpeg_bytes": 6291,
+            "jpeg_sha256": "a3216c97758e06f305957c725a0363afe7b60abad114d17c752daef3fc58552e",
+            "bitwise_equal": false,
+            "mean_abs_difference": 0.12097417091836735,
+            "max_abs_difference": 13
+          },
+          "failures": [],
+          "passed": true
+        }
+      ],
+      "failures": [],
+      "passed": true
+    }
+  },
+  "pixel_summary": {
+    "development": {
+      "0": {
+        "frames": 24,
+        "bitwise_equal_frames": 0,
+        "mean_of_mean_abs_difference": 0.12241327194940477,
+        "max_of_max_abs_difference": 25
+      },
+      "24": {
+        "frames": 24,
+        "bitwise_equal_frames": 0,
+        "mean_of_mean_abs_difference": 0.1226117400085034,
+        "max_of_max_abs_difference": 19
+      },
+      "25": {
+        "frames": 24,
+        "bitwise_equal_frames": 0,
+        "mean_of_mean_abs_difference": 0.12156431583049887,
+        "max_of_max_abs_difference": 20
+      }
+    },
+    "tuning": {
+      "0": {
+        "frames": 4,
+        "bitwise_equal_frames": 0,
+        "mean_of_mean_abs_difference": 0.11753128985969388,
+        "max_of_max_abs_difference": 19
+      },
+      "24": {
+        "frames": 4,
+        "bitwise_equal_frames": 0,
+        "mean_of_mean_abs_difference": 0.11509984853316327,
+        "max_of_max_abs_difference": 19
+      },
+      "25": {
+        "frames": 4,
+        "bitwise_equal_frames": 0,
+        "mean_of_mean_abs_difference": 0.11733531303146258,
+        "max_of_max_abs_difference": 18
+      }
+    }
+  },
+  "run_id": "20261110T201443793055Z",
+  "utc": "2026-11-10T20:14:57.642581+00:00",
+  "network": {
+    "proxy_requests": 290,
+    "cache_hits": 56,
+    "upstream_requests": 233,
+    "failed_upstream_requests": 0,
+    "network_bytes": 19482976,
+    "reserved_bytes": 19482976
+  }
+}

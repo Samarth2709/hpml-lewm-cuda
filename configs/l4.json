@@ -1,0 +1,13 @@
+{
+  "scenes": [12, 6, 20],
+  "seed": 47,
+  "warmups": 3,
+  "repeats": 30,
+  "configs": [
+    "baseline", "baseline_compiled", "optimized_tree_cuda",
+    "optimized_tree_fp32_replay", "optimized_tree_bf16_safe_hoist_merge"
+  ],
+  "quality_seeds": [42, 43, 44],
+  "episodes": 96,
+  "margin": 0.075
+}

@@ -1,0 +1,92 @@
+{
+  "amendment": "The source of the frozen selection rule changes from the Google Drive HDF5 file to the Hugging Face Lance copy of the same dataset. selection_rule.json is not changed.",
+  "amendment_date": "2026-11-10",
+  "episode_identity": "Row r of the Lance dataset (fragments in manifest order) is row r of the original HDF5 file, with the same episode IDs. Shown for the 28 reference episodes (24 development and 4 tuning: first row, length and every stored row) and for the total row count 2336736. Episode offsets come from the full episode_idx and step_idx columns of the mirror.",
+  "equivalence_evidence_file": "mirror_validation.json",
+  "equivalence_evidence_sha256": "df05944d64ce54628df7a8dfbbcf62ce63a032101cdbef81d456f5bb75216b8f",
+  "equivalence_rule": "If states or actions are not bitwise equal, or the episode mapping disagrees, nothing else is retrieved.",
+  "mirror_whole_file_hash_verified": false,
+  "new_source": {
+    "dataset_path": "pusht_expert_train.lance",
+    "dataset_version": 1,
+    "file_format_version": "2.0",
+    "fragments": [
+      {
+        "data_file": "10011001001010101001100098485843b0a8c4cb5b64d0806c.lance",
+        "fragment_id": 0,
+        "rows": 1048576
+      },
+      {
+        "data_file": "1111110011111000010111101759ac4e43a40c21ae09df5d96.lance",
+        "fragment_id": 1,
+        "rows": 1048576
+      },
+      {
+        "data_file": "011001101000011110010111ae839845129e8ea7a258f34f11.lance",
+        "fragment_id": 2,
+        "rows": 239584
+      }
+    ],
+    "kind": "Hugging Face dataset repository, Lance dataset",
+    "pinned_files": [
+      {
+        "id": "db3d8c3cf593f74d0ac979868972a9c5631b68e5",
+        "id_kind": "git_oid",
+        "path": "pusht_expert_train.lance/_versions/18446744073709551614.manifest",
+        "size": 1388
+      },
+      {
+        "id": "61e429391abff56724063b593336f86fdf6d810b",
+        "id_kind": "git_oid",
+        "path": "pusht_expert_train.lance/_transactions/0-fec700d6-07f6-4898-a633-d47c60baf92f.txn",
+        "size": 652
+      },
+      {
+        "id": "9e813b5589454d9d7df2d3d4ca8e564a8e8a9a83038aaa181ecdf48c8e927e3f",
+        "id_kind": "lfs_sha256",
+        "path": "pusht_expert_train.lance/data/10011001001010101001100098485843b0a8c4cb5b64d0806c.lance",
+        "size": 6438539739
+      },
+      {
+        "id": "245e1ec041558aa27696951aad1e9e7a737b57067d840877408cb0b6cdbd2955",
+        "id_kind": "lfs_sha256",
+        "path": "pusht_expert_train.lance/data/1111110011111000010111101759ac4e43a40c21ae09df5d96.lance",
+        "size": 6380006717
+      },
+      {
+        "id": "141d8ad91dc474ea009916e5d1d1fde82ecf33e869f20fb7a9d8b351e4e75f51",
+        "id_kind": "lfs_sha256",
+        "path": "pusht_expert_train.lance/data/011001101000011110010111ae839845129e8ea7a258f34f11.lance",
+        "size": 1476533575
+      }
+    ],
+    "read_method": "pylance through the local logging proxy of retrieve_from_hf_mirror.py on 127.0.0.1: pinned files only, every upstream range journaled with its SHA-256, exact ranges cached, the network cap counted over every receipt in cohort/.",
+    "repo": "galilai-group/lewm-pusht",
+    "repo_type": "dataset",
+    "resolve_url_prefix": "https://huggingface.co/datasets/galilai-group/lewm-pusht/resolve/ea321e392348e3c65a18ab0d685f00e57be2c3e0",
+    "revision": "ea321e392348e3c65a18ab0d685f00e57be2c3e0",
+    "row_count": 2336736
+  },
+  "original_source": {
+    "kind": "Google Drive HDF5 file pusht_expert_train.h5",
+    "source_episode_count": 18685,
+    "source_size_bytes": 46300921856,
+    "source_url": "https://drive.usercontent.google.com/download?id=1JwsNso_ZWBh2FyVKObR4Km2XmjCN1-HM&export=download&confirm=t"
+  },
+  "pixels": "The mirror stores each frame as a JPEG file. Cohort pixels are these JPEGs decoded with Pillow (versions in the evidence file), not the original lossless HDF5 frames. The evidence file reports their difference from the original frames of the reference episodes.",
+  "reason": "On 2026-11-10 Google Drive answered range requests for the HDF5 file with its \"Quota exceeded\" page, after 15 served requests of HDF5 metadata. No episode had been selected or read.",
+  "rule_file": "selection_rule.json",
+  "rule_sha256": "117ea22893226437fd91b2d149c636e953b11ab5f7537b490764e919c703d111",
+  "schema_version": 1,
+  "unchanged_rule_parts": [
+    "strata",
+    "candidate order",
+    "eligibility",
+    "4 episodes per stratum",
+    "geometry tolerances",
+    "excluded tuning and development episode IDs",
+    "action normalization file",
+    "state, action and frame steps",
+    "network cap of the rule, counted over the Drive journals, the probe receipts and the Hugging Face journals"
+  ]
+}

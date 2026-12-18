@@ -1,0 +1,156 @@
+{
+  "parent": "optimized_tree_bf16_safe",
+  "candidate": "optimized_tree_bf16_safe_hoist_merge",
+  "arithmetic": "safe BF16",
+  "rounds": 30,
+  "launches": {
+    "n": {
+      "scenes": {
+        "12": {
+          "n": 25,
+          "baseline_ms": 65.87096700013717,
+          "median_ms": 56.743450000112716,
+          "p95_ms": 58.30427559999407,
+          "speedup": 1.1608558697084215,
+          "speedup_ci": [
+            1.1560356898587212,
+            1.1730261279120082
+          ],
+          "parent_p95_ms": 66.90829980007038
+        },
+        "6": {
+          "n": 25,
+          "baseline_ms": 66.30491600003552,
+          "median_ms": 56.85657200001515,
+          "p95_ms": 57.827975200052606,
+          "speedup": 1.1661785729892027,
+          "speedup_ci": [
+            1.161915681144894,
+            1.1761718033638162
+          ],
+          "parent_p95_ms": 67.77280320002319
+        },
+        "20": {
+          "n": 25,
+          "baseline_ms": 66.41998899999635,
+          "median_ms": 57.7254360000552,
+          "p95_ms": 59.32758500002819,
+          "speedup": 1.1506190962322542,
+          "speedup_ci": [
+            1.1395399967352682,
+            1.1616421987896492
+          ],
+          "parent_p95_ms": 69.09738560002552
+        }
+      },
+      "quality": {
+        "vs_parent": {
+          "reference_wins": 198,
+          "wins": 205,
+          "n": 288,
+          "clusters": 96,
+          "change_pp": 2.430555555555556,
+          "ci_pp": [
+            -0.6944444444444445,
+            5.902777777777777
+          ],
+          "gained": 14,
+          "lost": 7,
+          "passes": true
+        },
+        "vs_strict": {
+          "reference_wins": 198,
+          "wins": 205,
+          "n": 288,
+          "clusters": 96,
+          "change_pp": 2.430555555555556,
+          "ci_pp": [
+            -2.777777777777778,
+            7.638888888888888
+          ],
+          "gained": 32,
+          "lost": 25,
+          "passes": true
+        }
+      },
+      "strict_reference": "archived",
+      "timing_passed": true,
+      "quality_passed": true
+    },
+    "i": {
+      "scenes": {
+        "12": {
+          "n": 25,
+          "baseline_ms": 65.23956199998793,
+          "median_ms": 56.3514049999867,
+          "p95_ms": 57.29082180005207,
+          "speedup": 1.1577273361685183,
+          "speedup_ci": [
+            1.1523909610956442,
+            1.1611678811148138
+          ],
+          "parent_p95_ms": 66.26163579994682
+        },
+        "6": {
+          "n": 25,
+          "baseline_ms": 66.22930100002122,
+          "median_ms": 57.419443000071624,
+          "p95_ms": 58.171992400184536,
+          "speedup": 1.1534298756596892,
+          "speedup_ci": [
+            1.1464394910250015,
+            1.1596859564128739
+          ],
+          "parent_p95_ms": 66.98963079961686
+        },
+        "20": {
+          "n": 25,
+          "baseline_ms": 65.7426369998575,
+          "median_ms": 56.30115999974805,
+          "p95_ms": 57.816219799951796,
+          "speedup": 1.1676959586650026,
+          "speedup_ci": [
+            1.159421023058883,
+            1.170172467137916
+          ],
+          "parent_p95_ms": 66.88474800012045
+        }
+      },
+      "quality": {
+        "vs_parent": {
+          "reference_wins": 199,
+          "wins": 200,
+          "n": 288,
+          "clusters": 96,
+          "change_pp": 0.3472222222222222,
+          "ci_pp": [
+            -2.7777777777777777,
+            3.472222222222222
+          ],
+          "gained": 10,
+          "lost": 9,
+          "passes": true
+        },
+        "vs_strict": {
+          "reference_wins": 198,
+          "wins": 200,
+          "n": 288,
+          "clusters": 96,
+          "change_pp": 0.6944444444444444,
+          "ci_pp": [
+            -4.513888888888888,
+            5.5642361111109855
+          ],
+          "gained": 31,
+          "lost": 29,
+          "passes": true
+        }
+      },
+      "strict_reference": "fresh",
+      "timing_passed": true,
+      "quality_passed": true
+    }
+  },
+  "cross_launch_candidate_outcome_changes": 15,
+  "passes_both_launches": true
+}

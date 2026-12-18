@@ -1,0 +1,9 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+33.4,173029827,2,86514913.5,86514913.5,83159066,89870761,4745885.0,PushPop,:total
+31.8,164912304,2,82456152.0,82456152.0,78656951,86255353,5372881.6,PushPop,:search_replay
+17.4,90001283,1,90001283.0,90001283.0,90001283,90001283,0.0,PushPop,:request_1_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27
+16.1,83489014,1,83489014.0,83489014.0,83489014,83489014,0.0,PushPop,:request_0_optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27
+0.8,4382994,2,2191497.0,2191497.0,2002873,2380121,266754.6,PushPop,:encode_both
+0.2,1247027,2,623513.5,623513.5,599003,648024,34663.1,PushPop,:noise
+0.2,784337,2,392168.5,392168.5,313597,470740,111116.9,PushPop,:h2d
+0.1,496412,2,248206.0,248206.0,207375,289037,57743.8,PushPop,:d2h

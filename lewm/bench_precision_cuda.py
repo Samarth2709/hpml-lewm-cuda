@@ -1,11 +1,9 @@
-"""CUDA PRECISION_TRACK latency benchmark and 288-episode PushT eval96 quality gate.
+"""Latency benchmark and eval96 quality gate for the reduced-precision planners on CUDA.
 
-Auto-selects the highest-capability Ampere/Ada/Hopper CUDA GPU (preferring RTX 3060 / SM >= 8.0)
-when multiple GPUs are installed (e.g., GTX 1070 + RTX 3060 on `cheese`).
+--mode bench runs a paired, interleaved latency benchmark. --mode eval96 runs the 288-episode PushT
+quality gate against the FP32 baseline. With --device auto it picks the newest GPU (SM >= 8.0) if several exist.
 
-Modes:
-  --mode bench   Paired interleaved latency benchmark (default 5 warmups, 50 repeats, scene 12, seed 47).
-  --mode eval96  Full 96-episode x 3-seed (288 episodes) PushT quality gate paired vs frozen L4 baseline.
+Example: python lewm/bench_precision_cuda.py --mode bench --configs optimized_tree_bf16 --out bench.json
 """
 import os
 for _flag in ('PYTORCH_MPS_FAST_MATH', 'TORCHINDUCTOR_USE_FAST_MATH', 'PYTORCH_ENABLE_MPS_FALLBACK'):
@@ -30,6 +28,7 @@ if '--mode' in sys.argv and 'eval96' in sys.argv:
 import torch  # noqa: E402
 import benchmark as B  # noqa: E402
 import model as M  # noqa: E402
+import precision_track as PT  # noqa: E402
 import stats as S  # noqa: E402
 
 
@@ -103,6 +102,11 @@ def gpu_metadata(device_str):
 
 
 def run_bench(args, device_str):
+    with PT.benchmark_reference_precision(device_str) as reference_precision:
+        _run_bench(args, device_str, reference_precision)
+
+
+def _run_bench(args, device_str, reference_precision):
     torch.cuda.set_device(device_str)
     meta = gpu_metadata(device_str)
     print(f"[bench] Selected {device_str}: {meta['gpu_name']} (SM {meta['compute_capability']}, "
@@ -172,6 +176,10 @@ def run_bench(args, device_str):
                                             if ref_fp32_graph else None),
             'rounds_mean': round(sum(rounds_seen[cfg]) / len(rounds_seen[cfg]), 2),
             'plan_max_abs_diff_vs_fp32_tree': diff_fp32,
+            'max_abs_diff_vs_reference': {
+                field: float((first_outputs[cfg][field] - first_outputs[ref_base][field]).abs().max())
+                for field in ('actions', 'std', 'cost')
+            },
         }
         ci_s = f"[{summary[cfg]['ci_95'][0]:.1f}, {summary[cfg]['ci_95'][1]:.1f}]"
         spg_s = f"{summary[cfg]['speedup_vs_fp32_graph']:.2f}x" if ref_fp32_graph else 'n/a'
@@ -187,6 +195,7 @@ def run_bench(args, device_str):
         'warmups': args.warmups,
         'repeats': args.repeats,
         'reference_config': ref_base,
+        'reference_precision': reference_precision,
         'fp32_graph_reference': ref_fp32_graph,
         'results': summary,
         'raw_ms': samples,
@@ -198,6 +207,11 @@ def run_bench(args, device_str):
 
 
 def run_eval96(args, device_str):
+    with PT.benchmark_reference_precision(device_str) as reference_precision:
+        _run_eval96(args, device_str, reference_precision)
+
+
+def _run_eval96(args, device_str, reference_precision):
     import numpy as np
     import evaluate as E
 
@@ -205,7 +219,7 @@ def run_eval96(args, device_str):
     meta = gpu_metadata(device_str)
     print(f"[eval96] Selected {device_str}: {meta['gpu_name']} (SM {meta['compute_capability']})", flush=True)
 
-    frozen_path = ROOT / 'results' / '20261202T055956Z-g6_xlarge-cuda' / 'eval96_final.json'
+    frozen_path = ROOT / 'results' / 'aws_tuning/2026-12-02_quality_288_episodes' / 'eval96_final.json'
     frozen = json.loads(frozen_path.read_text())
     ref_records = [r for r in frozen['records'] if r['policy'] == 'baseline']
     assert len(ref_records) == 288, f'Expected 288 frozen baseline records, got {len(ref_records)}'
@@ -239,7 +253,7 @@ def run_eval96(args, device_str):
 
     for cfg in args.configs:
         t0 = time.perf_counter()
-        # Warm up runner once before timed cohort
+        # Warm up the runner once before the timed episodes.
         B.run(model, M.image_pair(12), 47, cfg)
         torch.cuda.synchronize(device_str)
         recs = []
@@ -280,14 +294,15 @@ def run_eval96(args, device_str):
               f"diff={gate['difference']*100:+.2f} pp  CI=[{gate['ci_95'][0]*100:+.2f}, {gate['ci_95'][1]*100:+.2f}] pp  "
               f"McNemar p={gate['mcnemar_p']:.4f}  {status}  ({wall_s:.1f}s)", flush=True)
 
-        # Save incremental checkpoint after each config
+        # Save results after each config so a crash keeps finished configs.
         payload = {
             'mode': 'eval96',
             'set': 'eval96',
             'episodes': 96,
             'seeds': list(seeds),
             'hardware': meta,
-            'reference_policy': 'baseline (frozen L4 artifact results/20261202T055956Z-g6_xlarge-cuda/eval96_final.json)',
+            'local_reference_precision': reference_precision,
+            'reference_policy': 'baseline (frozen L4 artifact results/aws_tuning/2026-12-02_quality_288_episodes/eval96_final.json)',
             'margin': 0.075,
             'summary': summary,
             'records': all_records,

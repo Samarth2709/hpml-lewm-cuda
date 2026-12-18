@@ -1,0 +1,73 @@
+{
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.14.0+xpu",
+    "torchvision": "0.29.0+xpu",
+    "numpy": "2.2.6",
+    "pymunk": "7.2.0",
+    "gymnasium": "1.3.0",
+    "shapely": "2.1.2",
+    "pillow": "11.3.0",
+    "pygame": "2.6.1",
+    "opencv-python-headless": "5.0.0.93",
+    "scipy": "1.15.3",
+    "einops": "0.8.2",
+    "pytest": "9.2.0",
+    "loguru": "0.7.3",
+    "packaging": "26.3",
+    "Farama-Notifications": "0.0.6"
+  },
+  "device": "Intel(R) Arc(TM) 140V GPU (8GB)",
+  "source_sha256": {
+    "lewm/benchmark.py": "5f3ef1f26ee9fdee577b179731809af4747ddfe845760da70d0e3e0646e25499",
+    "lewm/precision_track.py": "8f79521e3891047d6871e3fe2c9db82f7e8d793c581ee3c3008f250beb6e8e5b",
+    "lewm/bf16_replay.py": "9f135869735d03fa440a0ad1e5e899cc94905e082a764179e17dffd68a96369d",
+    "lewm/evaluate.py": "bebb6bb5a53bb5a19adb638342b6d90625f817f1221ba6a6fd5837ce2f938ff7",
+    "lewm/fast_rollout.py": "67f49d40daa9aabe541103e194265e98170e0c626bc80c36bdb924287b71d2c3"
+  },
+  "asset_sha256": {
+    "lewm/assets/weights.pt": "48938400ae3464c9680731287f583a9cb516f55a8ec64ea13a91be47fb15b607",
+    "lewm/assets/cohort/pusht_96_episode_evaluation_cohort.npz": "0a7e80f12cdbd06c87367b7f3e184271d903e916ff3b95be47a8186486dc488a",
+    "lewm/assets/development_scenes.npz": "36f82e755bd1e6bb018a0ca3b244f60ca3ac32320ed334af5216ff5cd81e6235",
+    "lewm/assets/normalization.json": "ed03d6188d6f4edb2a71403e65ce5f5f7e3720421f1190bcb356deacd2376a53",
+    "lewm/simulator/source_hashes.json": "238defbbad023abe94880264c298791092003641cf1c86b69ea821c799c476f3"
+  },
+  "parent_spot_check": {
+    "revision": "07d8442587e04ab938a3081e0a5173f255fbcbc6",
+    "scenes": [
+      {
+        "scene": 12,
+        "seed": 47,
+        "sha256": "829b72700e185770dfbe1b3a838ce3be810ee62c591d8a0eea6ef96a26356510"
+      },
+      {
+        "scene": 6,
+        "seed": 42,
+        "sha256": "2d329ad066c7efc3cd548631f6f51d1783e5a2f55c63d0a7b5093fc3e9078c7d"
+      },
+      {
+        "scene": 20,
+        "seed": 44,
+        "sha256": "3a02852d5be948979446bac23cc002adf71b165eee5dd103d5d7eef48a2b4efb"
+      }
+    ],
+    "episodes": [
+      {
+        "row": 59,
+        "seed": 42,
+        "sha256": "3fc2563fc0b02800bcb1e58476265371880356d4b764a809fa9f9d45bfc23c21"
+      },
+      {
+        "row": 87,
+        "seed": 43,
+        "sha256": "3a3e51a92a8bf779cae2b0dba6fa4c0919c5b0d16ab93d0c8ce1fc358487bf84"
+      },
+      {
+        "row": 33,
+        "seed": 44,
+        "sha256": "a5855cd8e3549a9c0de096d4564fb6e64544c8438e96e75acee0e48bcd833f18"
+      }
+    ]
+  }
+}

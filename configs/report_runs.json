@@ -1,0 +1,30 @@
+{
+  "strict_latency": "b/strict_latency",
+  "serving_at_eight": {
+    "B": "b/throughput",
+    "C": "c/throughput_r8"
+  },
+  "strict_quality": {
+    "B": "b/quality",
+    "D": "d/strict_quality"
+  },
+  "bf16": {
+    "N": {
+      "latency": {
+        "6": "n/hoist_holdout_6",
+        "12": "n/hoist_development",
+        "20": "n/hoist_holdout_20"
+      },
+      "quality": "n/hoist_eval96"
+    },
+    "I": {
+      "latency": {
+        "6": "i/hoist_confirmation_latency_6",
+        "12": "i/hoist_confirmation_latency_12",
+        "20": "i/hoist_confirmation_latency_20"
+      },
+      "quality": "i/hoist_confirmation_quality"
+    }
+  },
+  "archived_flat_quality": "results/aws_tuning/2026-12-02_quality_288_episodes/eval96_final.json"
+}

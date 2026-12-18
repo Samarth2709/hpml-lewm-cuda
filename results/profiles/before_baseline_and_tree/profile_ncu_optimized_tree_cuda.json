@@ -1,0 +1,73 @@
+{
+  "mode": "ncu",
+  "argv": [
+    "profile_request.py",
+    "--device",
+    "cuda",
+    "--mode",
+    "ncu",
+    "--configs",
+    "optimized_tree_cuda",
+    "--kernels-per-round",
+    "548",
+    "--ncu-round",
+    "1",
+    "--output-dir",
+    "/home/ubuntu/HPML-final-project/results/20261128T081044Z-g6_xlarge-cuda"
+  ],
+  "environment": {
+    "utc": "2026-11-28T08:25:59.722209+00:00",
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "platform": "Linux-6.8.0-1069-aws-x86_64-with-glibc2.35",
+    "python": "3.12.16",
+    "git_commit": "20c81ebcac07f9eecfeb1d983ce4ad218b924d22",
+    "git_dirty": true,
+    "strict_fp32": {
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false
+    },
+    "cuda": {
+      "version": "12.8",
+      "cudnn": 91002,
+      "name": "NVIDIA L4",
+      "capability": [
+        8,
+        9
+      ],
+      "sm_count": 58,
+      "total_memory_bytes": 23661248512
+    },
+    "gpu_before": {
+      "utc": "2026-11-28T08:25:59.928253+00:00",
+      "csv": [
+        "name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], power.limit [W], utilization.gpu [%]",
+        "NVIDIA L4, 595.112.07, 47, 2040 MHz, 6251 MHz, 28.17 W, 72.00 W, 0 %"
+      ]
+    }
+  },
+  "device": "cuda",
+  "config_names": [
+    "optimized_tree_cuda"
+  ],
+  "scene": 12,
+  "seed": 47,
+  "repeats": 30,
+  "warmups": 3,
+  "bootstrap_resamples": 2000,
+  "configs": {
+    "optimized_tree_cuda": {
+      "kind": "cuda_whole_graph",
+      "cold_start_ms": 205961.32070999988,
+      "replay_scope": "one 30-round whole-search graph replay",
+      "replay_wall_ms": 608999.864728,
+      "kernels_per_round": 548,
+      "ncu_round": 1,
+      "suggested_launch_skip": 548,
+      "suggested_launch_count": 548,
+      "note": "Kernel selection is done by ncu --launch-skip/--launch-count (kernels counted from cudaProfilerStart)."
+    }
+  },
+  "config": "optimized_tree_cuda"
+}

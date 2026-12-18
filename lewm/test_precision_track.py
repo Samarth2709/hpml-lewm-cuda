@@ -1,4 +1,7 @@
-"""Unit tests for PRECISION_TRACK, config aliases, tighter tree layouts, and adaptive CEM."""
+"""Unit tests for PRECISION_TRACK, config aliases, tighter tree layouts, and adaptive CEM.
+
+Run: cd lewm && python -m pytest test_precision_track.py -q
+"""
 import sys
 from pathlib import Path
 import unittest
@@ -12,6 +15,32 @@ import precision_track as PT
 
 
 class PrecisionTrackUnitTests(unittest.TestCase):
+    @torch.inference_mode()
+    def test_safe_bf16_hoist_merge_uses_one_action_encoding_per_rollout(self):
+        spec = PT.PRECISION_CONFIGS['optimized_tree_bf16_safe_hoist_merge']
+        self.assertEqual({k: v for k, v in spec.items() if k != 'hoist_merge'},
+                         PT.PRECISION_CONFIGS['optimized_tree_bf16_safe'])
+        model = PT.get_cast_model(M.load_model('cpu'), 'bf16', keep_head_fp32=True)
+        plan = O.tree_plan('late', 'cpu')
+        generator = torch.Generator().manual_seed(47)
+        actions = plan.materialize(torch.randn(300, 5, 10, generator=generator))
+        z = torch.randn(1, 1, 192, generator=generator)
+        rows = []
+        hook = model.action_encoder.register_forward_pre_hook(lambda _, args: rows.append(args[0].shape))
+        try:
+            with PT.precision_context('cpu', 'bf16'):
+                ref = O.rollout(model, z, actions, layout='late', raw_ops=True, plan=plan)
+                self.assertEqual(len(rows), 5)
+                rows.clear()
+                got = PT.prepare_hoist_merge_rollout(model, 'late', plan)(z, actions)
+        finally:
+            hook.remove()
+        self.assertEqual(rows, [(sum(plan.counts), 1, 10)])
+        self.assertEqual(got.shape, ref.shape)
+        # Re-batching the BF16 GEMMs can change rounding. Check the operator at BF16 precision.
+        self.assertLess(float((got.float() - ref.float()).norm() / ref.float().norm()),
+                        torch.finfo(torch.bfloat16).eps)
+
     def test_config_aliases_resolve_to_valid_configs(self):
         for alias, target in B.CONFIG_ALIASES.items():
             self.assertEqual(B.resolve_config(alias), target)

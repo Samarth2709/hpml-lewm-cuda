@@ -1,0 +1,47 @@
+{
+  "overrides": [
+    {
+      "family": "partials",
+      "key": {
+        "m": 420,
+        "n": 192,
+        "k": 2048
+      },
+      "choice": {
+        "splits": 16,
+        "config": {
+          "algo_id": 0,
+          "tile": 15,
+          "stages": 0,
+          "splitk": 1,
+          "reduction": 0,
+          "swizzle": 0,
+          "custom": 0
+        }
+      }
+    },
+    {
+      "family": "lt",
+      "key": {
+        "m": 300,
+        "n": 2048,
+        "k": 192,
+        "has_bias": true
+      },
+      "choice": {
+        "backend": "cublaslt",
+        "config": {
+          "algo_id": 0,
+          "tile": 18,
+          "stages": 0,
+          "splitk": 1,
+          "reduction": 0,
+          "swizzle": 0,
+          "custom": 0
+        },
+        "index": 109
+      }
+    }
+  ],
+  "note": "I60 (L55): choice_overrides_rt1.json verbatim (its note: round_tuner.py optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as 2026-11-30T21:56:25.971808+00:00) plus one lt override, M300_N2048_K192_bias -> cuBLASLt [algo 0 tile 18 stages 0 splitK 1 red 0 swizzle 0 custom 0] #109 (a 64-row tile: 320 computed rows for M = 300 instead of 384), copied verbatim from overrides[0] of log row 6 of results/20261201T213932Z-g6_xlarge-cuda/round_tuner.json (the I56 round tuner on optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_skl_sn_fp_ln2_d2a_nr_ef_ms_as_rt1_p27, 2026-12-01T21:48:33.520287+00:00; paired round speedup 1.0059x, CI [0.9949, 1.0115], not kept alone)"
+}

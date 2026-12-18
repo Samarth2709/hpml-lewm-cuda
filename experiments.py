@@ -2,6 +2,7 @@
 
   python experiments.py benchmark --output results/<run>/benchmark.json
   python experiments.py evaluate --set eval96 --output results/<run>/eval96.json
+  python experiments.py summarize   # recompute every recorded result from the raw JSON
 
 A request = CPU current/goal images -> encode both -> 30 CEM rounds x 300 candidates x 5 steps
 -> CPU plan. Cold start (first call) is recorded separately from warm repetitions, and the
@@ -11,7 +12,9 @@ import os
 os.environ.setdefault('TORCHINDUCTOR_USE_FAST_MATH', '0')  # strict FP32: no fast-math
 
 import argparse
+import csv
 import datetime
+import io
 import json
 import math
 import platform
@@ -26,13 +29,15 @@ import numpy as np
 import torch
 
 import model as M
+import optimizations as O
 import upstream
 
 ROOT = Path(__file__).resolve().parent
+RESULTS = ROOT / 'results'
 
 
 # ---------------------------------------------------------------------------
-# Statistics (frozen protocol of 2026-11-10)
+# Statistics (settings fixed on 2026-11-10, before the final runs)
 # ---------------------------------------------------------------------------
 
 def bootstrap_median_ci(samples, resamples=10000, seed=20261109, confidence=0.95):
@@ -134,10 +139,16 @@ def quality_gate(records, reference_policy, variant_policy, margin=0.075,
     for record in records:
         key = (record['row'], record['seed'])
         if record['policy'] == reference_policy:
+            if key in reference_map:
+                raise ValueError(f'Duplicate reference episode {key}')
             reference_map[key] = bool(record['success'])
         if record['policy'] == variant_policy:
+            if key in variant_map:
+                raise ValueError(f'Duplicate variant episode {key}')
             variant_map[key] = bool(record['success'])
-    keys = sorted(set(reference_map) & set(variant_map))
+    if reference_map.keys() != variant_map.keys():
+        raise ValueError('Expected identical episode and seed pairs for both policies')
+    keys = sorted(reference_map)
     if not keys:
         raise ValueError(f'No paired episodes found between {reference_policy!r} and {variant_policy!r}')
     reference = [reference_map[key] for key in keys]
@@ -179,8 +190,57 @@ def quality_gate(records, reference_policy, variant_policy, margin=0.075,
 # Planner configurations
 # ---------------------------------------------------------------------------
 
-#   baseline  - released rollout and native CEM, eager PyTorch
-CONFIGS = ['baseline']
+#   baseline                     - original rollout and CEM search, eager PyTorch
+#   baseline_compiled            - unchanged baseline + torch.compile + one CUDA graph per CEM round (CUDA)
+#   optimized_cuda               - same search, compiled rounds, 30-round CUDA graph (CUDA)
+#   optimized_tree_noshared_cuda - optimized_tree_cuda without the shared sliding window (ablation)
+#   optimized_tree_cuda          - tree search, compiled rounds, 30-round CUDA graph (CUDA)
+CONFIGS = ['baseline', 'baseline_compiled', 'optimized_cuda', 'optimized_tree_noshared_cuda',
+           'optimized_tree_cuda']
+CPU_CONFIGS = ['baseline']
+# Search tree with shared work (tree_replay.py), in FP32.
+FP32_REPLAY = 'optimized_tree_fp32_replay'
+# BF16 search tree, and the same tree with shared work. BF16 changes the arithmetic, so these
+# run only when asked for by name.
+BF16_CONFIGS = ['optimized_tree_bf16_safe', 'optimized_tree_bf16_safe_hoist_merge']
+# Same-search configurations must reproduce the baseline plan up to FP32 rounding.
+SAME_SEARCH = ['baseline_compiled', 'optimized_cuda']
+# Tree configurations change the proposals; they are compared with the same tree search
+# evaluated leaf by leaf (the 'independent' rollout on tree-shaped candidates).
+TREE_SEARCH = ['optimized_tree_noshared_cuda', 'optimized_tree_cuda', FP32_REPLAY]
+# Whole-search CUDA graph planners can serve R requests together (multi-request batching).
+GRAPH_CONFIGS = ['optimized_cuda', 'optimized_tree_noshared_cuda', 'optimized_tree_cuda']
+
+PLANNERS = {}
+
+
+def cuda_planner(model, name, batch_size=1):
+    """Build each CUDA planner once and reuse it; compilation and capture are cold-start cost."""
+    key = (id(model), name, batch_size)
+    if key in PLANNERS:
+        return PLANNERS[key]
+    device = str(next(model.parameters()).device)
+    if name == FP32_REPLAY or name in BF16_CONFIGS:
+        from tree_replay import ReplayPlanner
+        if batch_size != 1:
+            raise ValueError('Tree replay supports one request at a time')
+        planner = ReplayPlanner(model, bf16=name in BF16_CONFIGS, hoist_merge=name != BF16_CONFIGS[0])
+    elif not device.startswith('cuda'):
+        raise ValueError(f'{name} requires --device cuda')
+    elif name == 'baseline_compiled':
+        if batch_size != 1:
+            raise ValueError('baseline_compiled serves one request at a time')
+        planner = O.CompiledGraphBaseline(model)
+    elif name == 'optimized_cuda':
+        planner = O.WholeSearchCUDAGraph(model, 'independent', batch_size=batch_size)
+    elif name == 'optimized_tree_noshared_cuda':
+        planner = O.WholeSearchCUDAGraph(model, 'late', batch_size=batch_size, use_shared_window=False)
+    elif name == 'optimized_tree_cuda':
+        planner = O.WholeSearchCUDAGraph(model, 'late', batch_size=batch_size)
+    else:
+        raise ValueError(f'Unknown configuration {name!r}')
+    PLANNERS[key] = planner
+    return planner
 
 
 def run(model, pair, seed, name):
@@ -188,7 +248,8 @@ def run(model, pair, seed, name):
     pixels, goal = pair
     if name == 'baseline':
         return M.request(model, pixels, goal, seed)
-    raise ValueError(f'Unknown configuration {name!r}')
+    planner = cuda_planner(model, name)
+    return planner.request(pixels, goal, seed)
 
 
 def max_difference(first, second):
@@ -200,7 +261,21 @@ def max_difference(first, second):
 
 def output_checks(model, pair, seed, outputs):
     """Largest absolute plan differences against the matching reference search."""
-    return {}
+    checks = {}
+    if 'baseline' in outputs:
+        for name in SAME_SEARCH:
+            if name in outputs:
+                checks[f'{name}_vs_baseline_max_abs'] = max_difference(outputs['baseline'], outputs[name])
+    if all(name in outputs for name in BF16_CONFIGS):
+        checks['hoist_merge_vs_bf16_max_abs'] = max_difference(*(outputs[name] for name in BF16_CONFIGS))
+    tree_names = [name for name in TREE_SEARCH if name in outputs]
+    if tree_names:
+        pixels, goal = pair
+        plan = O.tree_plan('late', str(next(model.parameters()).device))
+        reference = M.request(model, pixels, goal, seed, rollout=O.rollout, plan=plan)
+        for name in tree_names:
+            checks[f'{name}_vs_tree_independent_max_abs'] = max_difference(reference, outputs[name])
+    return checks
 
 
 # ---------------------------------------------------------------------------
@@ -208,8 +283,8 @@ def output_checks(model, pair, seed, outputs):
 # ---------------------------------------------------------------------------
 
 def sync(device):
-    if device.startswith('cuda'):
-        torch.cuda.synchronize()
+    if device.startswith(('cuda', 'xpu')):
+        torch.get_device_module(torch.device(device)).synchronize(device)
 
 
 def run_command(command):
@@ -260,6 +335,8 @@ def environment_record(device):
             'total_memory_bytes': properties.total_memory,
         }
         record['gpu_before'] = gpu_snapshot()
+    if device.startswith('xpu'):
+        record['xpu'] = {'name': torch.xpu.get_device_name(device)}
     return record
 
 
@@ -287,8 +364,61 @@ def print_scene_table(scene, args, configs, summary, speedups_vs_baseline, speed
               f"| {stats['iqr_ms']:.1f} | {versus_baseline} | {versus_compiled} |")
 
 
+def measure_batch_sweep(model, args, configs):
+    """Throughput of R requests served together by one CUDA graph planner.
+
+    Request i of a batch uses development scene (scene + i) mod 24 and seed (seed + i).
+    """
+    graph_configs = [name for name in configs if name in GRAPH_CONFIGS]
+    if not args.device.startswith('cuda') or not graph_configs:
+        return {'skipped': True, 'reason': 'Requires CUDA and at least one whole-search CUDA graph config'}
+    scene = args.scenes[0]
+    results = {}
+    for name in graph_configs:
+        results[name] = {}
+        for batch_size in args.batch_sizes:
+            pairs = [M.image_pair((scene + index) % 24) for index in range(batch_size)]
+            pixels = torch.cat([pair[0] for pair in pairs], dim=0)
+            goals = torch.cat([pair[1] for pair in pairs], dim=0)
+            seeds = [args.seed + index for index in range(batch_size)]
+            planner = cuda_planner(model, name, batch_size)
+
+            sync(args.device)
+            start = time.perf_counter()
+            output = planner.request(pixels, goals, seeds)
+            sync(args.device)
+            cold_ms = (time.perf_counter() - start) * 1e3
+            # The batched plan of request 0 must match the single-request plan.
+            single = run(model, pairs[0], seeds[0], name)
+            difference = float((output['actions'][0:1] - single['actions']).abs().max())
+
+            for _ in range(args.warmups):
+                planner.request(pixels, goals, seeds)
+            samples = []
+            for _ in range(args.batch_repeats):
+                sync(args.device)
+                start = time.perf_counter_ns()
+                planner.request(pixels, goals, seeds)
+                sync(args.device)
+                samples.append((time.perf_counter_ns() - start) / 1e6)
+            stats = summarize_timings(samples, resamples=args.bootstrap_resamples)
+            stats['cold_start_ms'] = cold_ms
+            stats['throughput_req_s'] = batch_size / (stats['median_ms'] / 1e3)
+            stats['ms_per_request'] = stats['median_ms'] / batch_size
+            stats['req0_max_abs_diff'] = difference
+            results[name][str(batch_size)] = stats
+            print(f"[batch] {name} R={batch_size}: median={stats['median_ms']:.1f} ms "
+                  f"({stats['ms_per_request']:.1f} ms/req, {stats['throughput_req_s']:.2f} req/s, "
+                  f"diff={difference:.2e})")
+    return results
+
+
 def benchmark(args):
-    configs = args.configs or CONFIGS
+    configs = args.configs
+    if configs is None and args.device.startswith('cuda'):
+        configs = CONFIGS
+    if configs is None:
+        configs = CPU_CONFIGS
     model = M.load_model(args.device)
     report = {
         'environment': environment_record(args.device),
@@ -353,10 +483,20 @@ def benchmark(args):
             'speedups_vs_baseline': speedups_vs_baseline,
             'speedups_vs_baseline_compiled': speedups_vs_compiled,
         }
+        if all(name in samples for name in BF16_CONFIGS):
+            comparison = bootstrap_speedup_ci(*(samples[k] for k in BF16_CONFIGS), resamples=args.bootstrap_resamples)
+            report['scenes'][str(scene)]['hoist_merge_vs_bf16'] = comparison
+            print(f"Hoist + merge vs BF16: {comparison['ratio']:.3f}x (95% CI {comparison['ci'][0]:.3f}-{comparison['ci'][1]:.3f})")
         print_scene_table(scene, args, configs, summary, speedups_vs_baseline, speedups_vs_compiled)
         rounded = {name: round(value, 1) for name, value in cold_start_ms.items()}
         print('Cold start (ms):', rounded)
         print('Checks:', json.dumps(checks))
+        save_report(report, args.output)
+
+    if args.batch_sizes:
+        print('\nRunning multi-request throughput sweep...')
+        batch_configs = args.batch_configs or configs
+        report['batch_sweep'] = measure_batch_sweep(model, args, batch_configs)
         save_report(report, args.output)
 
     if args.device.startswith('cuda'):
@@ -372,7 +512,7 @@ def benchmark(args):
 # success region is reached at any command.
 
 #   dev24  - 24 development episodes x 2 seeds = 48 paired cases
-#   eval96 - 96 frozen evaluation episodes x 3 seeds = 288 paired cases (quality gate)
+#   eval96 - 96 frozen evaluation episodes x 3 seeds = 288 paired cases (quality check)
 SETS = {
     'dev24': ('development_scenes.npz', 24, (42, 43)),
     'eval96': ('pusht_96_episode_evaluation_cohort.npz', 96, (42, 43, 44)),
@@ -518,6 +658,149 @@ def evaluate(args):
 
 
 # ---------------------------------------------------------------------------
+# Recompute recorded results from the raw JSON files
+# ---------------------------------------------------------------------------
+
+CSV_FIELDS = [
+    'run_id', 'artifact', 'stage', 'config', 'batch', 'n', 'median_ms', 'median_ci_low_ms',
+    'median_ci_high_ms', 'p95_ms', 'speedup_vs_compiled', 'speedup_ci_low', 'speedup_ci_high',
+    'throughput_req_s', 'ms_per_request', 'successes', 'paired_cases', 'gained', 'lost',
+    'difference', 'ci_low', 'ci_high', 'mcnemar_p', 'gate_passed', 'git_commit',
+]
+
+
+def check_same(problems, label, recomputed, stored):
+    if recomputed != stored:
+        problems.append(f'{label}: recomputed {recomputed!r}, stored {stored!r}')
+
+
+def latency_rows(run_id, artifact, report, problems):
+    """Recompute timing summaries and speedups from the raw samples of each scene."""
+    rows = []
+    commit = report['environment'].get('git_commit')
+    for scene, result in report['scenes'].items():
+        samples = result['samples_ms']
+        if 'hoist_merge_vs_bf16' in result:
+            pair = result['hoist_merge_vs_bf16']
+            computed = bootstrap_speedup_ci(*(samples[k] for k in BF16_CONFIGS), resamples=pair['resamples'])
+            check_same(problems, f'{artifact} BF16 speedup', computed, pair)
+        for name, values in samples.items():
+            summary = summarize_timings(values)
+            check_same(problems, f'{artifact} {name} summary', summary, result['summary'][name])
+            row = {
+                'run_id': run_id,
+                'artifact': artifact,
+                'stage': 'latency',
+                'config': name,
+                'batch': 1,
+                'n': summary['n'],
+                'median_ms': summary['median_ms'],
+                'median_ci_low_ms': summary['median_ci_ms'][0],
+                'median_ci_high_ms': summary['median_ci_ms'][1],
+                'p95_ms': summary['p95_ms'],
+                'git_commit': commit,
+            }
+            if 'baseline_compiled' in samples:
+                speedup = bootstrap_speedup_ci(samples['baseline_compiled'], values)
+                stored = result['speedups_vs_baseline_compiled'][name]
+                check_same(problems, f'{artifact} {name} speedup', speedup, stored)
+                row['speedup_vs_compiled'] = speedup['ratio']
+                row['speedup_ci_low'] = speedup['ci'][0]
+                row['speedup_ci_high'] = speedup['ci'][1]
+            rows.append(row)
+    return rows
+
+
+def throughput_rows(run_id, artifact, report, problems):
+    """Recompute throughput and amortized cost from the stored batch medians (raw samples were not kept)."""
+    rows = []
+    commit = report['environment'].get('git_commit')
+    for name, by_size in report.get('batch_sweep', {}).items():
+        for size, stats in by_size.items():
+            batch = int(size)
+            throughput = batch / (stats['median_ms'] / 1e3)
+            per_request = stats['median_ms'] / batch
+            label = f'{artifact} {name} R={batch}'
+            check_same(problems, f'{label} throughput', throughput, stats['throughput_req_s'])
+            check_same(problems, f'{label} ms/request', per_request, stats['ms_per_request'])
+            rows.append({
+                'run_id': run_id,
+                'artifact': artifact,
+                'stage': 'throughput',
+                'config': name,
+                'batch': batch,
+                'n': stats['n'],
+                'median_ms': stats['median_ms'],
+                'median_ci_low_ms': stats['median_ci_ms'][0],
+                'median_ci_high_ms': stats['median_ci_ms'][1],
+                'p95_ms': stats['p95_ms'],
+                'throughput_req_s': throughput,
+                'ms_per_request': per_request,
+                'git_commit': commit,
+            })
+    return rows
+
+
+def quality_rows(run_id, artifact, report, problems):
+    """Recompute every policy's paired quality gate from the episode records."""
+    rows = []
+    reference = report['reference_policy']
+    for policy, stored in report['gates'].items():
+        gate = quality_gate(report['records'], reference, policy, margin=report['margin'])
+        check_same(problems, f'{artifact} {policy} gate', gate, stored)
+        rows.append({
+            'run_id': run_id,
+            'artifact': artifact,
+            'stage': 'closed_loop_quality',
+            'config': policy,
+            'batch': 1,
+            'successes': gate['variant_successes'],
+            'paired_cases': gate['paired_cases'],
+            'gained': gate['gained'],
+            'lost': gate['lost'],
+            'difference': gate['difference'],
+            'ci_low': gate['ci_95'][0],
+            'ci_high': gate['ci_95'][1],
+            'mcnemar_p': gate['mcnemar_p'],
+            'gate_passed': gate['passed'],
+        })
+    return rows
+
+
+def summarize_results(results_dir=RESULTS):
+    """CSV rows recomputed from every raw result file, plus a list of values that disagree."""
+    rows = []
+    problems = []
+    for path in sorted(results_dir.glob('*/*.json')):
+        report = json.loads(path.read_text())
+        run_id = path.parent.name
+        artifact = str(path.relative_to(results_dir.parent))
+        if 'records' in report:
+            rows += quality_rows(run_id, artifact, report, problems)
+        else:
+            rows += latency_rows(run_id, artifact, report, problems)
+            rows += throughput_rows(run_id, artifact, report, problems)
+    return rows, problems
+
+
+def summarize(args):
+    rows, problems = summarize_results(args.results)
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=CSV_FIELDS, lineterminator='\n')
+    writer.writeheader()
+    for row in rows:
+        writer.writerow(row)
+    if args.output:
+        args.output.write_text(buffer.getvalue())
+    else:
+        print(buffer.getvalue(), end='')
+    if problems:
+        for problem in problems:
+            print('MISMATCH', problem)
+        raise SystemExit(1)
+
+
+# ---------------------------------------------------------------------------
 # Command line
 # ---------------------------------------------------------------------------
 
@@ -528,18 +811,23 @@ def main():
 
     bench = commands.add_parser('benchmark', help='Full-request latency of each configuration.')
     bench.add_argument('--device', default=default_device)
-    bench.add_argument('--configs', nargs='+', choices=CONFIGS, default=None)
+    bench.add_argument('--configs', nargs='+', choices=CONFIGS + [FP32_REPLAY] + BF16_CONFIGS, default=None)
     bench.add_argument('--scenes', type=int, nargs='+', default=[12])
     bench.add_argument('--seed', type=int, default=47)
     bench.add_argument('--repeats', type=int, default=30)
     bench.add_argument('--warmups', type=int, default=3)
     bench.add_argument('--bootstrap-resamples', type=int, default=10000)
+    bench.add_argument('--batch-sizes', type=int, nargs='+', default=None,
+                       help='Optional multi-request throughput sweep, for example 1 2 4 8.')
+    bench.add_argument('--batch-configs', nargs='+', choices=GRAPH_CONFIGS, default=None,
+                       help='Configurations for the sweep (default: the CUDA graph configs being benchmarked).')
+    bench.add_argument('--batch-repeats', type=int, default=20)
     bench.add_argument('--output', type=Path)
 
     quality = commands.add_parser('evaluate', help='Closed-loop PushT task quality of each planner.')
     quality.add_argument('--device', default=default_device)
     quality.add_argument('--set', choices=SETS, default='eval96')
-    quality.add_argument('--policies', nargs='+', choices=CONFIGS, default=['baseline'])
+    quality.add_argument('--policies', nargs='+', choices=CONFIGS + [FP32_REPLAY] + BF16_CONFIGS, default=['baseline'])
     quality.add_argument('--max-rows', type=int, default=None, help='Optional cap on episodes (smoke tests).')
     quality.add_argument('--controls', action=argparse.BooleanOptionalAction, default=True,
                          help='Run the expert_25 and zero_50 simulator controls (default: on).')
@@ -547,7 +835,14 @@ def main():
     quality.add_argument('--bootstrap-resamples', type=int, default=10000)
     quality.add_argument('--output', type=Path, required=True)
 
+    recompute = commands.add_parser('summarize', help='Recompute recorded results from raw JSON as CSV.')
+    recompute.add_argument('--results', type=Path, default=RESULTS)
+    recompute.add_argument('--output', type=Path, help='Write the CSV here instead of standard output.')
+
     args = parser.parse_args()
+    if args.command == 'summarize':
+        summarize(args)
+        return
     if args.device.startswith('cuda'):
         torch.set_num_threads(4)
     else:
