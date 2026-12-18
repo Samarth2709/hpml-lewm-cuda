@@ -1,5 +1,4 @@
-# Publish the static dashboard in results/dashboard/ to GitHub Pages.
-# Rebuild it locally with `python3 src/build_dashboard.py` and commit the result first.
+# Publish results/dashboard/ to GitHub Pages, keeping the repo's exact dashboard page.
 name: Deploy dashboard to GitHub Pages
 
 on:
@@ -26,13 +25,50 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
+      - name: Stage results/dashboard for GitHub Pages
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import shutil
+          from pathlib import Path
+
+          repo = Path.cwd().resolve()
+          src_dir = repo / "results" / "dashboard"
+          out_dir = repo / "_site"
+          shutil.copytree(src_dir, out_dir)
+          (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+
+          repo_url = os.environ["REPO_URL"]
+          branch = os.environ["BRANCH"]
+          index_path = out_dir / "index.html"
+          html_text = index_path.read_text(encoding="utf-8")
+
+          def rewrite_href(match):
+              href = match.group(1)
+              if href.startswith(("http://", "https://", "mailto:", "#")):
+                  return match.group(0)
+              resolved = (src_dir / href).resolve()
+              if not resolved.exists() or not resolved.is_relative_to(repo):
+                  return match.group(0)
+              rel = resolved.relative_to(repo).as_posix()
+              kind = "tree" if resolved.is_dir() else "blob"
+              return f'href="{repo_url}/{kind}/{branch}/{rel}"'
+
+          updated = re.sub(r'href="([^"]+)"', rewrite_href, html_text)
+          index_path.write_text(updated, encoding="utf-8")
+          PY
+
       - name: Set up GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload the dashboard folder
         uses: actions/upload-pages-artifact@v3
         with:
-          path: results/dashboard
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment

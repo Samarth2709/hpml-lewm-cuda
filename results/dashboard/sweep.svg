@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-label="Throughput by batch size" font-family="system-ui, sans-serif" font-size="13">
 <style>text{fill:#191919}.muted{fill:#666}.s0{fill:#257de0}.s1{fill:#f47230}.s2{fill:#257de0}.s3{fill:#f47230}.s4{fill:#00b894}.s5{fill:#f2a600}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.s0{fill:#338ced}.s1{fill:#e76624}.s2{fill:#338ced}.s3{fill:#e76624}.s4{fill:#00a888}.s5{fill:#d28e05}}</style>
 <text x="220" y="24" text-anchor="end">Compiled baseline, batch (8)</text>
-<rect x="230.0" y="8" width="34.0" height="22" rx="3" class="s1"><title>Compiled baseline, batch (8): 1.1 calls/s</title></rect>
+<rect x="230.0" y="8" width="34.0" height="22" rx="3" class="s1"><title>Compiled baseline, batch (8), baseline: 1.1 calls/s</title></rect>
 <text x="272.0" y="24" class="muted">1.1 calls/s</text>
 <text x="220" y="60" text-anchor="end">Search tree, batch (8)</text>
-<rect x="230.0" y="44" width="363.7" height="22" rx="3" class="s0"><title>Search tree, batch (8): 11.3 calls/s</title></rect>
+<rect x="230.0" y="44" width="363.7" height="22" rx="3" class="s0"><title>Search tree, batch (8), optimized: 11.3 calls/s</title></rect>
 <text x="601.7" y="60" class="muted">11.3 calls/s</text>
 <text x="220" y="96" text-anchor="end">Final, batch (8)</text>
-<rect x="230.0" y="80" width="435.0" height="22" rx="3" class="s0"><title>Final, batch (8): 13.5 calls/s</title></rect>
+<rect x="230.0" y="80" width="435.0" height="22" rx="3" class="s0"><title>Final, batch (8), optimized: 13.5 calls/s</title></rect>
 <text x="673.0" y="96" class="muted">13.5 calls/s</text>
 <text x="220" y="132" text-anchor="end">Compiled baseline, batch (16)</text>
-<rect x="230.0" y="116" width="33.0" height="22" rx="3" class="s1"><title>Compiled baseline, batch (16): 1.1 calls/s</title></rect>
+<rect x="230.0" y="116" width="33.0" height="22" rx="3" class="s1"><title>Compiled baseline, batch (16), baseline: 1.1 calls/s</title></rect>
 <text x="271.0" y="132" class="muted">1.1 calls/s</text>
 <text x="220" y="168" text-anchor="end">Search tree, batch (16)</text>
-<rect x="230.0" y="152" width="347.8" height="22" rx="3" class="s0"><title>Search tree, batch (16): 10.8 calls/s</title></rect>
+<rect x="230.0" y="152" width="347.8" height="22" rx="3" class="s0"><title>Search tree, batch (16), optimized: 10.8 calls/s</title></rect>
 <text x="585.8" y="168" class="muted">10.8 calls/s</text>
 <text x="220" y="204" text-anchor="end">Final, batch (16)</text>
-<rect x="230.0" y="188" width="438.0" height="22" rx="3" class="s0"><title>Final, batch (16): 13.6 calls/s</title></rect>
+<rect x="230.0" y="188" width="438.0" height="22" rx="3" class="s0"><title>Final, batch (16), optimized: 13.6 calls/s</title></rect>
 <text x="676.0" y="204" class="muted">13.6 calls/s</text>
 </svg>
