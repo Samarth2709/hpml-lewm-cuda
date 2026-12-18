@@ -1,0 +1,174 @@
+{
+  "mode": "nsys",
+  "argv": [
+    "profile_request.py",
+    "--device",
+    "cuda",
+    "--mode",
+    "nsys",
+    "--configs",
+    "optimized_tree_cuda",
+    "--nsys-requests",
+    "3",
+    "--output-dir",
+    "/home/ubuntu/HPML-final-project/results/20261128T081044Z-g6_xlarge-cuda"
+  ],
+  "environment": {
+    "utc": "2026-11-28T08:22:00.539630+00:00",
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "platform": "Linux-6.8.0-1069-aws-x86_64-with-glibc2.35",
+    "python": "3.12.16",
+    "git_commit": "20c81ebcac07f9eecfeb1d983ce4ad218b924d22",
+    "git_dirty": true,
+    "strict_fp32": {
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false
+    },
+    "cuda": {
+      "version": "12.8",
+      "cudnn": 92302,
+      "name": "NVIDIA L4",
+      "capability": [
+        8,
+        9
+      ],
+      "sm_count": 58,
+      "total_memory_bytes": 23661248512
+    },
+    "gpu_before": {
+      "utc": "2026-11-28T08:22:01.420451+00:00",
+      "csv": [
+        "name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], power.limit [W], utilization.gpu [%]",
+        "NVIDIA L4, 595.112.07, 51, 2040 MHz, 6251 MHz, 28.55 W, 72.00 W, 0 %"
+      ]
+    }
+  },
+  "device": "cuda",
+  "config_names": [
+    "optimized_tree_cuda"
+  ],
+  "scene": 12,
+  "seed": 47,
+  "repeats": 30,
+  "warmups": 3,
+  "bootstrap_resamples": 2000,
+  "configs": {
+    "optimized_tree_cuda": {
+      "kind": "cuda_whole_graph",
+      "cold_start_ms": 102338.30134200002,
+      "request_wall_ms": [
+        148.80128,
+        150.179093,
+        148.817081
+      ],
+      "stages_per_request": [
+        {
+          "h2d": {
+            "gpu_ms": 0.3722879886627197,
+            "host_ms": 0.416369
+          },
+          "encode_obs": {
+            "gpu_ms": 8.15062427520752,
+            "host_ms": 8.181769
+          },
+          "encode_goal": {
+            "gpu_ms": 7.206528186798096,
+            "host_ms": 7.233255
+          },
+          "stage_inputs": {
+            "gpu_ms": 0.06332799792289734,
+            "host_ms": 0.077734
+          },
+          "noise": {
+            "gpu_ms": 0.6259199976921082,
+            "host_ms": 0.644079
+          },
+          "search_replay": {
+            "gpu_ms": 130.35897827148438,
+            "host_ms": 130.37618
+          },
+          "d2h": {
+            "gpu_ms": 0.19487999379634857,
+            "host_ms": 0.212829
+          },
+          "total": {
+            "gpu_ms": 147.52761840820312,
+            "host_ms": 147.531163
+          }
+        },
+        {
+          "h2d": {
+            "gpu_ms": 0.2566080093383789,
+            "host_ms": 0.272872
+          },
+          "encode_obs": {
+            "gpu_ms": 7.374879837036133,
+            "host_ms": 7.395783
+          },
+          "encode_goal": {
+            "gpu_ms": 6.568927764892578,
+            "host_ms": 6.589807
+          },
+          "stage_inputs": {
+            "gpu_ms": 0.05923200026154518,
+            "host_ms": 0.075013
+          },
+          "noise": {
+            "gpu_ms": 0.6136959791183472,
+            "host_ms": 0.632139
+          },
+          "search_replay": {
+            "gpu_ms": 134.53955078125,
+            "host_ms": 134.555109
+          },
+          "d2h": {
+            "gpu_ms": 0.16390399634838104,
+            "host_ms": 0.178288
+          },
+          "total": {
+            "gpu_ms": 149.98406982421875,
+            "host_ms": 149.995774
+          }
+        },
+        {
+          "h2d": {
+            "gpu_ms": 0.2492160052061081,
+            "host_ms": 0.267092
+          },
+          "encode_obs": {
+            "gpu_ms": 7.168000221252441,
+            "host_ms": 7.189134
+          },
+          "encode_goal": {
+            "gpu_ms": 6.647295951843262,
+            "host_ms": 6.66752
+          },
+          "stage_inputs": {
+            "gpu_ms": 0.05990400165319443,
+            "host_ms": 0.075713
+          },
+          "noise": {
+            "gpu_ms": 0.5752000212669373,
+            "host_ms": 0.593427
+          },
+          "search_replay": {
+            "gpu_ms": 133.3738555908203,
+            "host_ms": 133.390477
+          },
+          "d2h": {
+            "gpu_ms": 0.1361600011587143,
+            "host_ms": 0.153667
+          },
+          "total": {
+            "gpu_ms": 148.63433837890625,
+            "host_ms": 148.645353
+          }
+        }
+      ]
+    }
+  },
+  "config": "optimized_tree_cuda",
+  "requests": 3
+}

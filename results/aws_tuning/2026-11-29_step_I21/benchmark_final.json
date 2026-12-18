@@ -1,0 +1,5632 @@
+{
+  "environment": {
+    "utc": "2026-11-29T15:03:44.559143+00:00",
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "platform": "Linux-6.8.0-1069-aws-x86_64-with-glibc2.35",
+    "python": "3.12.16",
+    "git_commit": "55ab8befe53ff3f793d1fb233d6eabe89a7871f8",
+    "git_dirty": true,
+    "strict_fp32": {
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false
+    },
+    "cuda": {
+      "version": "12.8",
+      "cudnn": 92302,
+      "name": "NVIDIA L4",
+      "capability": [
+        8,
+        9
+      ],
+      "sm_count": 58,
+      "total_memory_bytes": 23661248512
+    },
+    "gpu_before": {
+      "utc": "2026-11-29T15:03:45.265184+00:00",
+      "csv": [
+        "name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], power.limit [W], utilization.gpu [%]",
+        "NVIDIA L4, 595.112.07, 37, 2040 MHz, 6251 MHz, 27.85 W, 72.00 W, 0 %"
+      ]
+    },
+    "inductor_triton_templates_configs": [],
+    "persist_variants": {},
+    "persist_variant_env": null,
+    "l2_policy": "run() applies l2_policy.apply_for_config before every request: persisting-L2 limit = device max for l2_persist configs, else 0 plus cudaCtxResetPersistingL2Cache",
+    "lt_gemm": {
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+        "path": "/home/ubuntu/HPML-final-project/results/20261129T145638Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T150703Z_3118.json",
+        "shapes": 20,
+        "weighted": {
+          "default_us": 2498.253580927849,
+          "chosen_us": 2201.1831924319267,
+          "speedup": 1.1349594116097674
+        },
+        "tune_seconds": 20.479637700000012,
+        "compute_type": "CUBLAS_COMPUTE_32F",
+        "chosen": {
+          "M480_N6912_K192_bias": {
+            "index": 97,
+            "calls": 1,
+            "default_us": 148.044,
+            "chosen_us": 139.802,
+            "candidates": 255,
+            "heuristic_count": 7,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 20,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 147.429,
+            "best_us": 139.802
+          },
+          "M30_N3072_K192_nobias": {
+            "index": 82,
+            "calls": 12,
+            "default_us": 7.731,
+            "chosen_us": 7.216,
+            "candidates": 400,
+            "heuristic_count": 7,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 7.219,
+            "best_us": 7.216
+          },
+          "M30_N192_K1024_bias": {
+            "index": 0,
+            "calls": 12,
+            "default_us": 7.829,
+            "chosen_us": 6.554,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 16,
+              "reduction": 2,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 6.554,
+            "best_us": 6.554
+          },
+          "M30_N2048_K192_bias": {
+            "index": -1,
+            "calls": 14,
+            "default_us": 7.066,
+            "chosen_us": 7.066,
+            "candidates": 400,
+            "heuristic_count": 7,
+            "from_cache": true,
+            "config": null,
+            "max_candidates": 400,
+            "heuristic_best_us": 7.066,
+            "best_us": 7.066
+          },
+          "M30_N192_K2048_bias": {
+            "index": 33,
+            "calls": 14,
+            "default_us": 8.858,
+            "chosen_us": 7.834,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 16,
+              "reduction": 4,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 8.748,
+            "best_us": 7.834
+          },
+          "M60_N3072_K192_nobias": {
+            "index": 232,
+            "calls": 6,
+            "default_us": 13.107,
+            "chosen_us": 10.803,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 16,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 11.776,
+            "best_us": 10.803
+          },
+          "M60_N192_K1024_bias": {
+            "index": 220,
+            "calls": 7,
+            "default_us": 7.985,
+            "chosen_us": 7.629,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 8,
+              "reduction": 2,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 8.038,
+            "best_us": 7.629
+          },
+          "M60_N2048_K192_bias": {
+            "index": -1,
+            "calls": 9,
+            "default_us": 9.933,
+            "chosen_us": 9.933,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": null,
+            "max_candidates": 400,
+            "heuristic_best_us": 10.086,
+            "best_us": 9.882
+          },
+          "M60_N192_K2048_bias": {
+            "index": 187,
+            "calls": 9,
+            "default_us": 11.674,
+            "chosen_us": 10.21,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 8,
+              "reduction": 4,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 10.854,
+            "best_us": 10.21
+          },
+          "M180_N3072_K192_nobias": {
+            "index": 4,
+            "calls": 6,
+            "default_us": 32.41,
+            "chosen_us": 25.879,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 18,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 25.879,
+            "best_us": 25.879
+          },
+          "M180_N192_K1024_bias": {
+            "index": -1,
+            "calls": 5,
+            "default_us": 12.595,
+            "chosen_us": 12.595,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": null,
+            "max_candidates": 400,
+            "heuristic_best_us": 12.544,
+            "best_us": 12.493
+          },
+          "M180_N2048_K192_bias": {
+            "index": 2,
+            "calls": 5,
+            "default_us": 19.763,
+            "chosen_us": 17.715,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 18,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 17.715,
+            "best_us": 17.715
+          },
+          "M180_N192_K2048_bias": {
+            "index": 117,
+            "calls": 5,
+            "default_us": 21.189,
+            "chosen_us": 20.144,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 3,
+              "reduction": 2,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 20.224,
+            "best_us": 20.144
+          },
+          "M420_N3072_K192_nobias": {
+            "index": -1,
+            "calls": 6,
+            "default_us": 52.94,
+            "chosen_us": 52.94,
+            "candidates": 398,
+            "heuristic_count": 7,
+            "from_cache": true,
+            "config": null,
+            "max_candidates": 400,
+            "heuristic_best_us": 56.883,
+            "best_us": 56.883
+          },
+          "M420_N192_K1024_bias": {
+            "index": 196,
+            "calls": 5,
+            "default_us": 27.57,
+            "chosen_us": 22.63,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 15,
+              "stages": 0,
+              "splitk": 8,
+              "reduction": 2,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 25.293,
+            "best_us": 22.63
+          },
+          "M420_N2048_K192_bias": {
+            "index": 105,
+            "calls": 5,
+            "default_us": 47.949,
+            "chosen_us": 38.349,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 18,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 39.373,
+            "best_us": 38.349
+          },
+          "M420_N192_K2048_bias": {
+            "index": 313,
+            "calls": 5,
+            "default_us": 55.987,
+            "chosen_us": 44.518,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 15,
+              "stages": 0,
+              "splitk": 16,
+              "reduction": 4,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 45.568,
+            "best_us": 44.518
+          },
+          "M300_N192_K1024_bias": {
+            "index": 1,
+            "calls": 1,
+            "default_us": 21.43,
+            "chosen_us": 18.176,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 15,
+              "stages": 0,
+              "splitk": 15,
+              "reduction": 2,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 18.176,
+            "best_us": 18.176
+          },
+          "M300_N2048_K192_bias": {
+            "index": 117,
+            "calls": 2,
+            "default_us": 35.43,
+            "chosen_us": 26.778,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 20,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 29.311,
+            "best_us": 26.778
+          },
+          "M300_N192_K2048_bias": {
+            "index": 0,
+            "calls": 2,
+            "default_us": 40.96,
+            "chosen_us": 31.821,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 15,
+              "stages": 0,
+              "splitk": 15,
+              "reduction": 2,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 31.821,
+            "best_us": 31.821
+          }
+        },
+        "search": "exhaustive",
+        "exhaustive_cache": "/home/ubuntu/HPML-final-project/results/20261129T145638Z-g6_xlarge-cuda/lt_gemm/lt_exhaustive_cache.json"
+      },
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+        "path": "/home/ubuntu/HPML-final-project/results/20261129T145638Z-g6_xlarge-cuda/lt_gemm/lt_tune_20261129T150902Z_3118.json",
+        "shapes": 21,
+        "weighted": {
+          "default_us": 2497.3319828510284,
+          "chosen_us": 2199.6663942933083,
+          "speedup": 1.1353230605013411
+        },
+        "tune_seconds": 0.009334620999993604,
+        "compute_type": "CUBLAS_COMPUTE_32F",
+        "chosen": {
+          "M480_N6912_K192_bias": {
+            "index": 97,
+            "calls": 1,
+            "default_us": 148.044,
+            "chosen_us": 139.802,
+            "candidates": 255,
+            "heuristic_count": 7,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 20,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 147.429,
+            "best_us": 139.802
+          },
+          "M30_N2048_K192_nobias": {
+            "index": 1,
+            "calls": 6,
+            "default_us": 7.578,
+            "chosen_us": 6.963,
+            "candidates": 400,
+            "heuristic_count": 7,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 6.963,
+            "best_us": 6.963
+          },
+          "M30_N192_K1024_bias": {
+            "index": 0,
+            "calls": 12,
+            "default_us": 7.829,
+            "chosen_us": 6.554,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 16,
+              "reduction": 2,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 6.554,
+            "best_us": 6.554
+          },
+          "M30_N2048_K192_bias": {
+            "index": -1,
+            "calls": 14,
+            "default_us": 7.066,
+            "chosen_us": 7.066,
+            "candidates": 400,
+            "heuristic_count": 7,
+            "from_cache": true,
+            "config": null,
+            "max_candidates": 400,
+            "heuristic_best_us": 7.066,
+            "best_us": 7.066
+          },
+          "M30_N192_K2048_bias": {
+            "index": 33,
+            "calls": 14,
+            "default_us": 8.858,
+            "chosen_us": 7.834,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 16,
+              "reduction": 4,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 8.748,
+            "best_us": 7.834
+          },
+          "M30_N3072_K192_nobias": {
+            "index": 82,
+            "calls": 6,
+            "default_us": 7.731,
+            "chosen_us": 7.216,
+            "candidates": 400,
+            "heuristic_count": 7,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 7.219,
+            "best_us": 7.216
+          },
+          "M60_N3072_K192_nobias": {
+            "index": 232,
+            "calls": 6,
+            "default_us": 13.107,
+            "chosen_us": 10.803,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 16,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 11.776,
+            "best_us": 10.803
+          },
+          "M60_N192_K1024_bias": {
+            "index": 220,
+            "calls": 7,
+            "default_us": 7.985,
+            "chosen_us": 7.629,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 8,
+              "reduction": 2,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 8.038,
+            "best_us": 7.629
+          },
+          "M60_N2048_K192_bias": {
+            "index": -1,
+            "calls": 9,
+            "default_us": 9.933,
+            "chosen_us": 9.933,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": null,
+            "max_candidates": 400,
+            "heuristic_best_us": 10.086,
+            "best_us": 9.882
+          },
+          "M60_N192_K2048_bias": {
+            "index": 187,
+            "calls": 9,
+            "default_us": 11.674,
+            "chosen_us": 10.21,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 8,
+              "reduction": 4,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 10.854,
+            "best_us": 10.21
+          },
+          "M180_N3072_K192_nobias": {
+            "index": 4,
+            "calls": 6,
+            "default_us": 32.41,
+            "chosen_us": 25.879,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 18,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 25.879,
+            "best_us": 25.879
+          },
+          "M180_N192_K1024_bias": {
+            "index": -1,
+            "calls": 5,
+            "default_us": 12.595,
+            "chosen_us": 12.595,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": null,
+            "max_candidates": 400,
+            "heuristic_best_us": 12.544,
+            "best_us": 12.493
+          },
+          "M180_N2048_K192_bias": {
+            "index": 2,
+            "calls": 5,
+            "default_us": 19.763,
+            "chosen_us": 17.715,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 18,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 17.715,
+            "best_us": 17.715
+          },
+          "M180_N192_K2048_bias": {
+            "index": 117,
+            "calls": 5,
+            "default_us": 21.189,
+            "chosen_us": 20.144,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 1,
+              "tile": 13,
+              "stages": 0,
+              "splitk": 3,
+              "reduction": 2,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 20.224,
+            "best_us": 20.144
+          },
+          "M420_N3072_K192_nobias": {
+            "index": -1,
+            "calls": 6,
+            "default_us": 52.94,
+            "chosen_us": 52.94,
+            "candidates": 398,
+            "heuristic_count": 7,
+            "from_cache": true,
+            "config": null,
+            "max_candidates": 400,
+            "heuristic_best_us": 56.883,
+            "best_us": 56.883
+          },
+          "M420_N192_K1024_bias": {
+            "index": 196,
+            "calls": 5,
+            "default_us": 27.57,
+            "chosen_us": 22.63,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 15,
+              "stages": 0,
+              "splitk": 8,
+              "reduction": 2,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 25.293,
+            "best_us": 22.63
+          },
+          "M420_N2048_K192_bias": {
+            "index": 105,
+            "calls": 5,
+            "default_us": 47.949,
+            "chosen_us": 38.349,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 18,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 39.373,
+            "best_us": 38.349
+          },
+          "M420_N192_K2048_bias": {
+            "index": 313,
+            "calls": 5,
+            "default_us": 55.987,
+            "chosen_us": 44.518,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 15,
+              "stages": 0,
+              "splitk": 16,
+              "reduction": 4,
+              "swizzle": 0,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 45.568,
+            "best_us": 44.518
+          },
+          "M300_N192_K1024_bias": {
+            "index": 1,
+            "calls": 1,
+            "default_us": 21.43,
+            "chosen_us": 18.176,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 15,
+              "stages": 0,
+              "splitk": 15,
+              "reduction": 2,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 18.176,
+            "best_us": 18.176
+          },
+          "M300_N2048_K192_bias": {
+            "index": 117,
+            "calls": 2,
+            "default_us": 35.43,
+            "chosen_us": 26.778,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 20,
+              "stages": 0,
+              "splitk": 1,
+              "reduction": 0,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 29.311,
+            "best_us": 26.778
+          },
+          "M300_N192_K2048_bias": {
+            "index": 0,
+            "calls": 2,
+            "default_us": 40.96,
+            "chosen_us": 31.821,
+            "candidates": 400,
+            "heuristic_count": 8,
+            "from_cache": true,
+            "config": {
+              "algo_id": 0,
+              "tile": 15,
+              "stages": 0,
+              "splitk": 15,
+              "reduction": 2,
+              "swizzle": 1,
+              "custom": 0
+            },
+            "max_candidates": 400,
+            "heuristic_best_us": 31.821,
+            "best_us": 31.821
+          }
+        },
+        "search": "exhaustive",
+        "exhaustive_cache": "/home/ubuntu/HPML-final-project/results/20261129T145638Z-g6_xlarge-cuda/lt_gemm/lt_exhaustive_cache.json"
+      }
+    },
+    "l2_persist": {},
+    "gpu_after": {
+      "utc": "2026-11-29T15:27:34.866830+00:00",
+      "csv": [
+        "name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], power.limit [W], utilization.gpu [%]",
+        "NVIDIA L4, 595.112.07, 79, 1995 MHz, 6251 MHz, 69.15 W, 72.00 W, 80 %"
+      ]
+    }
+  },
+  "configs": [
+    "baseline",
+    "baseline_compiled",
+    "optimized_tree_cuda",
+    "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+    "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+  ],
+  "seed": 47,
+  "repeats": 100,
+  "warmups": 3,
+  "scenes": {
+    "6": {
+      "checks": {
+        "baseline_compiled_vs_baseline_max_abs": {
+          "actions": 0.0,
+          "std": 0.0,
+          "cost": 0.0
+        },
+        "optimized_tree_cuda_vs_tree_independent_max_abs": {
+          "actions": 2.384185791015625e-06,
+          "std": 1.7136335372924805e-07,
+          "cost": 7.152557373046875e-07
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_vs_tree_independent_max_abs": {
+          "actions": 2.1457672119140625e-06,
+          "std": 2.086162567138672e-07,
+          "cost": 5.245208740234375e-06
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_vs_tree_independent_max_abs": {
+          "actions": 2.1457672119140625e-06,
+          "std": 2.086162567138672e-07,
+          "cost": 5.7220458984375e-06
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_vs_optimized_tree_cuda_max_abs": {
+          "actions": 1.0728836059570312e-06,
+          "std": 7.450580596923828e-08,
+          "cost": 5.9604644775390625e-06
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_vs_optimized_tree_cuda_max_abs": {
+          "actions": 1.0728836059570312e-06,
+          "std": 7.450580596923828e-08,
+          "cost": 6.4373016357421875e-06
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_encode_max_abs": {
+          "z": 2.0265579223632812e-06,
+          "target": 3.129243850708008e-06
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_encode_max_abs": {
+          "z": 2.0265579223632812e-06,
+          "target": 3.129243850708008e-06
+        }
+      },
+      "cold_start_ms": {
+        "baseline": 1253.37859199999,
+        "baseline_compiled": 67797.36045100003,
+        "optimized_tree_cuda": 106866.97483400002,
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": 141466.48231000005,
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": 84483.46863699998
+      },
+      "samples_ms": {
+        "baseline": [
+          879.410659,
+          882.501938,
+          882.911507,
+          884.949562,
+          886.195508,
+          884.412909,
+          884.91272,
+          887.315983,
+          885.177206,
+          887.685222,
+          890.505034,
+          892.007328,
+          890.988375,
+          891.911895,
+          891.430315,
+          892.5759,
+          891.341103,
+          892.329004,
+          890.229769,
+          892.13635,
+          892.793977,
+          891.604261,
+          895.843085,
+          896.705014,
+          894.115646,
+          894.095776,
+          895.977758,
+          896.874971,
+          896.097814,
+          898.529508,
+          901.099326,
+          900.013561,
+          900.911101,
+          900.180615,
+          901.553816,
+          897.606507,
+          901.437725,
+          898.943307,
+          901.790263,
+          900.977922,
+          904.140452,
+          901.895893,
+          901.282849,
+          905.853641,
+          903.362185,
+          900.637744,
+          904.272066,
+          902.339452,
+          903.610321,
+          903.063119,
+          903.821747,
+          904.250776,
+          901.228638,
+          903.337606,
+          907.457929,
+          908.447652,
+          906.422155,
+          906.995025,
+          908.859971,
+          909.379402,
+          908.8188,
+          907.425189,
+          908.070103,
+          908.199636,
+          906.833655,
+          909.554669,
+          911.991777,
+          910.915253,
+          911.979576,
+          912.14394,
+          911.030565,
+          910.434302,
+          913.611332,
+          913.677859,
+          913.604238,
+          911.857119,
+          912.065123,
+          913.400763,
+          913.400563,
+          911.238125,
+          911.805087,
+          911.510061,
+          911.590712,
+          913.113907,
+          913.555967,
+          914.58568,
+          916.821019,
+          918.209622,
+          916.140936,
+          917.328513,
+          915.472692,
+          917.844353,
+          917.929286,
+          918.485098,
+          915.899711,
+          917.948306,
+          916.558046,
+          918.035789,
+          917.019566,
+          917.686782
+        ],
+        "baseline_compiled": [
+          848.799353,
+          852.034004,
+          853.838874,
+          852.560155,
+          857.181433,
+          848.041103,
+          854.560157,
+          853.569264,
+          858.996675,
+          855.304493,
+          859.24767,
+          857.247166,
+          863.029404,
+          860.189921,
+          856.493419,
+          863.319912,
+          863.200179,
+          862.726378,
+          862.7988,
+          863.110917,
+          864.97596,
+          863.509107,
+          861.319779,
+          866.680518,
+          865.868639,
+          865.306587,
+          866.215488,
+          864.829167,
+          868.14083,
+          869.687305,
+          867.061537,
+          867.281771,
+          869.124662,
+          868.681903,
+          865.289127,
+          868.739687,
+          871.769453,
+          868.633761,
+          870.674327,
+          868.340144,
+          870.580707,
+          870.528606,
+          871.577191,
+          874.146111,
+          875.38074,
+          873.585119,
+          869.366485,
+          873.268962,
+          872.922674,
+          870.617433,
+          876.81247,
+          877.638814,
+          873.49912,
+          872.517928,
+          872.543089,
+          871.377293,
+          875.329862,
+          874.626176,
+          873.4583,
+          879.901244,
+          878.078154,
+          879.143417,
+          876.294963,
+          878.420141,
+          881.386037,
+          881.399325,
+          880.144546,
+          880.510384,
+          879.712506,
+          880.980475,
+          882.5525,
+          880.460973,
+          884.976845,
+          879.818882,
+          880.214311,
+          882.325378,
+          879.846362,
+          879.820403,
+          879.870423,
+          880.321454,
+          882.139873,
+          880.429883,
+          880.7047,
+          883.129874,
+          883.504433,
+          886.031999,
+          883.222047,
+          883.734967,
+          886.716507,
+          884.860206,
+          885.847478,
+          884.177351,
+          883.790372,
+          884.299793,
+          884.481768,
+          885.648409,
+          886.035113,
+          882.673798,
+          885.523901,
+          887.989057
+        ],
+        "optimized_tree_cuda": [
+          141.898759,
+          143.671587,
+          141.418208,
+          141.886849,
+          142.353398,
+          142.577763,
+          141.811025,
+          143.696407,
+          143.168416,
+          143.849771,
+          143.282809,
+          143.604975,
+          143.000372,
+          144.143407,
+          142.181044,
+          143.895442,
+          142.93975,
+          143.583454,
+          142.575202,
+          144.098447,
+          144.832034,
+          145.407246,
+          144.933625,
+          145.205762,
+          144.428204,
+          144.103827,
+          146.437059,
+          144.051442,
+          145.328351,
+          146.125839,
+          144.37443,
+          144.311268,
+          144.165965,
+          145.131226,
+          144.166915,
+          145.022096,
+          145.463597,
+          145.930007,
+          144.840982,
+          147.416665,
+          146.182898,
+          145.066812,
+          145.844232,
+          145.148546,
+          143.734464,
+          145.597307,
+          146.296423,
+          145.73946,
+          143.375206,
+          145.007713,
+          143.702162,
+          146.097206,
+          146.610629,
+          145.169606,
+          146.080157,
+          145.441932,
+          146.778152,
+          144.838375,
+          146.061963,
+          146.297179,
+          147.573746,
+          147.513955,
+          145.48367,
+          146.127174,
+          146.86422,
+          147.217643,
+          145.039914,
+          147.191053,
+          146.18151,
+          145.490275,
+          147.966579,
+          146.425335,
+          147.837813,
+          146.888954,
+          145.823821,
+          148.03645,
+          145.39036,
+          146.878193,
+          146.69733,
+          147.658762,
+          145.858963,
+          148.025272,
+          147.5203,
+          147.152751,
+          147.789755,
+          146.926077,
+          146.117348,
+          147.672183,
+          148.787309,
+          146.679462,
+          147.94956,
+          148.599694,
+          146.741073,
+          146.498418,
+          145.868853,
+          145.833785,
+          147.610994,
+          148.746079,
+          147.820959,
+          149.512476
+        ],
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": [
+          102.740803,
+          103.722064,
+          102.408515,
+          104.698405,
+          105.077421,
+          102.544015,
+          105.006339,
+          103.808023,
+          104.244393,
+          104.192261,
+          103.965656,
+          102.967735,
+          104.494918,
+          105.070281,
+          105.916519,
+          105.162183,
+          103.415265,
+          103.959376,
+          106.283378,
+          103.173049,
+          104.739604,
+          103.397554,
+          103.357753,
+          106.758469,
+          105.329597,
+          103.123198,
+          103.350083,
+          105.751066,
+          105.149325,
+          106.322691,
+          103.693783,
+          103.359145,
+          106.472864,
+          106.146067,
+          102.918455,
+          106.143541,
+          105.151739,
+          104.646097,
+          106.176432,
+          107.765688,
+          106.795082,
+          107.000937,
+          107.006193,
+          106.665386,
+          104.590229,
+          104.442476,
+          104.378444,
+          103.586997,
+          105.890159,
+          106.203295,
+          105.286633,
+          105.841195,
+          107.057833,
+          104.900734,
+          106.417039,
+          104.68378,
+          105.852447,
+          104.71547,
+          107.01668,
+          105.113988,
+          105.915066,
+          107.190125,
+          107.386359,
+          108.115155,
+          106.901448,
+          105.471002,
+          106.340782,
+          107.552198,
+          106.555966,
+          106.26267,
+          106.31076,
+          105.553334,
+          106.72229,
+          104.925036,
+          107.192147,
+          107.395522,
+          106.795868,
+          107.829351,
+          107.543255,
+          107.180197,
+          105.340034,
+          106.163552,
+          107.128034,
+          107.264217,
+          106.426157,
+          105.919577,
+          106.495519,
+          106.06833,
+          105.796087,
+          107.447874,
+          107.207018,
+          107.456164,
+          107.066166,
+          107.979065,
+          108.073658,
+          108.798255,
+          107.613428,
+          107.971227,
+          107.020326,
+          108.631481
+        ],
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": [
+          101.230899,
+          102.765692,
+          102.280961,
+          101.237979,
+          102.070334,
+          103.566488,
+          100.920748,
+          103.290341,
+          101.692716,
+          103.494896,
+          101.536372,
+          102.283389,
+          102.100995,
+          103.382453,
+          103.152288,
+          103.28362,
+          105.174903,
+          102.583016,
+          103.431134,
+          102.532444,
+          104.907758,
+          103.238911,
+          104.736873,
+          102.054395,
+          104.660182,
+          102.741129,
+          103.421414,
+          105.85207,
+          103.239832,
+          102.7187,
+          105.39111,
+          104.688104,
+          104.692895,
+          102.470865,
+          103.511889,
+          104.566986,
+          104.084324,
+          103.703596,
+          104.197537,
+          105.201776,
+          103.127871,
+          104.466041,
+          103.30583,
+          102.435931,
+          104.662961,
+          103.984666,
+          104.734522,
+          104.229532,
+          105.411338,
+          104.782204,
+          105.060398,
+          101.932387,
+          103.101453,
+          106.209064,
+          104.818232,
+          107.519744,
+          106.93567,
+          105.60526,
+          105.511856,
+          103.208625,
+          105.618979,
+          103.498412,
+          105.566368,
+          104.919454,
+          106.196943,
+          105.258342,
+          105.227336,
+          105.628595,
+          104.096742,
+          106.324911,
+          105.879171,
+          105.34945,
+          105.53635,
+          106.294666,
+          105.697043,
+          104.64333,
+          104.111418,
+          104.510387,
+          104.067787,
+          106.658925,
+          105.881236,
+          106.484349,
+          104.884883,
+          106.575721,
+          105.412185,
+          105.496517,
+          106.768816,
+          106.993231,
+          106.646726,
+          104.645321,
+          106.029392,
+          106.519333,
+          105.325957,
+          106.541984,
+          106.628635,
+          105.972853,
+          104.56635,
+          106.584596,
+          105.86383,
+          105.460661
+        ]
+      },
+      "orders": [
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ]
+      ],
+      "summary": {
+        "baseline": {
+          "n": 100,
+          "median_ms": 903.9810995,
+          "median_ci_ms": [
+            901.437725,
+            908.070103
+          ],
+          "p95_ms": 917.84859965,
+          "iqr_ms": 16.038536499999964,
+          "mean_ms": 903.4653258300002,
+          "min_ms": 879.410659,
+          "max_ms": 918.485098
+        },
+        "baseline_compiled": {
+          "n": 100,
+          "median_ms": 873.3636309999999,
+          "median_ci_ms": [
+            870.5730195,
+            877.638814
+          ],
+          "p95_ms": 885.65836245,
+          "iqr_ms": 15.256741000000034,
+          "mean_ms": 872.49276361,
+          "min_ms": 848.041103,
+          "max_ms": 887.989057
+        },
+        "optimized_tree_cuda": {
+          "n": 100,
+          "median_ms": 145.6683835,
+          "median_ci_ms": [
+            145.169606,
+            146.097206
+          ],
+          "p95_ms": 148.0258309,
+          "iqr_ms": 2.6393434999999954,
+          "mean_ms": 145.52382115,
+          "min_ms": 141.418208,
+          "max_ms": 149.512476
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "n": 100,
+          "median_ms": 105.918048,
+          "median_ci_ms": [
+            105.340034,
+            106.31076
+          ],
+          "p95_ms": 107.9716189,
+          "iqr_ms": 2.3344555000000042,
+          "mean_ms": 105.73053447000002,
+          "min_ms": 102.408515,
+          "max_ms": 108.798255
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "n": 100,
+          "median_ms": 104.6755325,
+          "median_ci_ms": [
+            104.197537,
+            105.060398
+          ],
+          "p95_ms": 106.64733595,
+          "iqr_ms": 2.3200290000000052,
+          "mean_ms": 104.47502783999998,
+          "min_ms": 100.920748,
+          "max_ms": 107.519744
+        }
+      },
+      "speedups_vs_baseline": {
+        "baseline": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "baseline_compiled": {
+          "ratio": 1.0350569538428604,
+          "ci": [
+            1.0331328838081546,
+            1.0378724543667552
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda": {
+          "ratio": 6.205746763847352,
+          "ci": [
+            6.189934189343239,
+            6.228487670288281
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "ratio": 8.534722047558883,
+          "ci": [
+            8.501944827236608,
+            8.5724109640949
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "ratio": 8.636030578588173,
+          "ci": [
+            8.61293695318047,
+            8.671549954261222
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "speedups_vs_baseline_compiled": {
+        "baseline": {
+          "ratio": 0.9661304107829966,
+          "ci": [
+            0.9635095293191381,
+            0.9679296977888318
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "baseline_compiled": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda": {
+          "ratio": 5.995560670171094,
+          "ci": [
+            5.977961154108014,
+            6.016417048533265
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "ratio": 8.245654517726761,
+          "ci": [
+            8.210121769665806,
+            8.281695380119741
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "ratio": 8.34353177042591,
+          "ci": [
+            8.315917073455655,
+            8.380489524223073
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "speedups_vs_reference": {
+        "optimized_tree_cuda": {
+          "baseline": {
+            "ratio": 0.1611409614432984,
+            "ci": [
+              0.1605526177364385,
+              0.16155260612005043
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "baseline_compiled": {
+            "ratio": 0.16679007269081028,
+            "ci": [
+              0.16621188191211675,
+              0.16728111378178295
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda": {
+            "ratio": 1.0,
+            "ci": [
+              1.0,
+              1.0
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+            "ratio": 1.3752933163949548,
+            "ci": [
+              1.3697039124080241,
+              1.3807584065118528
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+            "ratio": 1.3916182704874227,
+            "ci": [
+              1.3864063495938799,
+              1.3968916692010982
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        }
+      }
+    },
+    "12": {
+      "checks": {
+        "baseline_compiled_vs_baseline_max_abs": {
+          "actions": 0.0,
+          "std": 0.0,
+          "cost": 1.0728836059570312e-06
+        },
+        "optimized_tree_cuda_vs_tree_independent_max_abs": {
+          "actions": 1.1920928955078125e-06,
+          "std": 1.2665987014770508e-07,
+          "cost": 5.960464477539063e-08
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_vs_tree_independent_max_abs": {
+          "actions": 9.5367431640625e-07,
+          "std": 1.1175870895385742e-07,
+          "cost": 8.940696716308594e-07
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_vs_tree_independent_max_abs": {
+          "actions": 9.5367431640625e-07,
+          "std": 1.1175870895385742e-07,
+          "cost": 7.748603820800781e-07
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_vs_optimized_tree_cuda_max_abs": {
+          "actions": 9.5367431640625e-07,
+          "std": 9.685754776000977e-08,
+          "cost": 8.344650268554688e-07
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_vs_optimized_tree_cuda_max_abs": {
+          "actions": 9.5367431640625e-07,
+          "std": 9.685754776000977e-08,
+          "cost": 7.152557373046875e-07
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_encode_max_abs": {
+          "z": 2.3245811462402344e-06,
+          "target": 1.1920928955078125e-06
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_encode_max_abs": {
+          "z": 2.3245811462402344e-06,
+          "target": 1.1920928955078125e-06
+        }
+      },
+      "cold_start_ms": {
+        "baseline": 904.2690909998328,
+        "baseline_compiled": 882.8171120001116,
+        "optimized_tree_cuda": 147.68859599985262,
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": 108.61374099999921,
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": 106.83748099995682
+      },
+      "samples_ms": {
+        "baseline": [
+          920.166723,
+          919.721153,
+          923.549049,
+          922.420664,
+          921.506633,
+          922.806242,
+          926.257182,
+          924.903172,
+          923.398749,
+          923.032319,
+          925.278221,
+          922.174141,
+          921.847704,
+          921.445851,
+          920.938161,
+          922.64622,
+          923.348076,
+          921.727849,
+          923.052189,
+          920.793027,
+          920.395029,
+          921.67308,
+          921.616449,
+          922.302246,
+          919.584701,
+          919.044249,
+          919.397108,
+          917.063775,
+          917.659547,
+          918.242509,
+          915.992801,
+          916.459101,
+          914.514782,
+          915.995115,
+          916.850704,
+          913.975073,
+          915.660258,
+          914.894141,
+          916.700779,
+          915.805801,
+          916.305057,
+          916.681745,
+          915.004207,
+          915.633142,
+          918.077406,
+          915.54195,
+          914.966218,
+          916.152954,
+          915.687373,
+          915.182522,
+          917.597575,
+          915.460056,
+          917.167914,
+          916.401288,
+          919.983208,
+          915.475596,
+          915.831265,
+          917.86991,
+          916.993855,
+          916.629687,
+          917.899586,
+          915.460451,
+          916.666938,
+          917.939737,
+          916.135136,
+          917.61765,
+          916.8424,
+          917.660477,
+          917.704838,
+          918.22032,
+          919.10698,
+          919.419257,
+          917.968114,
+          918.716073,
+          916.570752,
+          919.19857,
+          918.891263,
+          918.222329,
+          916.976861,
+          917.759568,
+          917.454951,
+          920.031969,
+          919.793464,
+          919.376144,
+          919.786613,
+          921.055861,
+          920.691053,
+          921.8985,
+          922.103868,
+          919.286055,
+          920.425211,
+          922.010926,
+          920.335979,
+          921.29218,
+          921.516056,
+          920.825433,
+          922.170691,
+          922.54738,
+          921.460456,
+          921.107539
+        ],
+        "baseline_compiled": [
+          888.155854,
+          888.086872,
+          887.270344,
+          890.327342,
+          890.765082,
+          892.291158,
+          895.977981,
+          889.663468,
+          893.72376,
+          891.886629,
+          891.168002,
+          891.5266,
+          889.917234,
+          890.156642,
+          891.653305,
+          892.434052,
+          890.369886,
+          887.85787,
+          891.038291,
+          889.881265,
+          889.374632,
+          890.109115,
+          892.222338,
+          887.037514,
+          890.744246,
+          890.224844,
+          885.746354,
+          885.076588,
+          888.849638,
+          885.739876,
+          883.886046,
+          883.062115,
+          884.869986,
+          884.11554,
+          884.146831,
+          883.494845,
+          883.537162,
+          883.974451,
+          883.723186,
+          886.70403,
+          888.35964,
+          882.007788,
+          884.453583,
+          886.771785,
+          886.221083,
+          886.734465,
+          885.953488,
+          887.475832,
+          886.612263,
+          882.335737,
+          884.492455,
+          885.308548,
+          887.843655,
+          884.290425,
+          888.50511,
+          883.58947,
+          886.630798,
+          886.73925,
+          885.603673,
+          886.80549,
+          888.838026,
+          885.340206,
+          886.038613,
+          885.342597,
+          888.385915,
+          884.087742,
+          887.00867,
+          886.981269,
+          889.69477,
+          886.789714,
+          890.355115,
+          885.388043,
+          885.396843,
+          884.965257,
+          885.890558,
+          888.66237,
+          886.85621,
+          888.442945,
+          884.968197,
+          888.376673,
+          889.422177,
+          889.152229,
+          887.129294,
+          888.884413,
+          888.75379,
+          888.633977,
+          888.286931,
+          890.833857,
+          887.785083,
+          890.234387,
+          890.281268,
+          887.67832,
+          892.63232,
+          891.71652,
+          892.857555,
+          892.645321,
+          892.670741,
+          891.72215,
+          889.89282,
+          888.311125
+        ],
+        "optimized_tree_cuda": [
+          148.077108,
+          146.864781,
+          147.695809,
+          148.506538,
+          148.282453,
+          149.06364,
+          147.759688,
+          148.75474,
+          148.605637,
+          148.842172,
+          148.969765,
+          149.421946,
+          147.026431,
+          148.459314,
+          147.100227,
+          147.605169,
+          148.083189,
+          147.921155,
+          148.992089,
+          148.10917,
+          148.224472,
+          148.001778,
+          146.941022,
+          146.512253,
+          147.32671,
+          147.697898,
+          149.387236,
+          148.269262,
+          149.143861,
+          146.706081,
+          147.761424,
+          148.54654,
+          147.581272,
+          148.342539,
+          145.930794,
+          148.954193,
+          147.597354,
+          147.897121,
+          147.016132,
+          147.756698,
+          148.115096,
+          147.922092,
+          147.214166,
+          146.343787,
+          147.467142,
+          147.202667,
+          147.421761,
+          146.47685,
+          146.426939,
+          147.078253,
+          147.283049,
+          147.096746,
+          148.848656,
+          148.894266,
+          146.668447,
+          148.365925,
+          147.360432,
+          148.046537,
+          148.131579,
+          146.494859,
+          148.285829,
+          148.715299,
+          146.995431,
+          147.89546,
+          148.033233,
+          146.928829,
+          148.558547,
+          146.207764,
+          146.463259,
+          146.07341,
+          147.963122,
+          148.886064,
+          148.021605,
+          145.859641,
+          149.577524,
+          147.672892,
+          146.2428,
+          148.785767,
+          146.68944,
+          147.416876,
+          148.148382,
+          147.020254,
+          147.391022,
+          147.2719,
+          147.624457,
+          149.045819,
+          148.841104,
+          146.733317,
+          147.789958,
+          147.148124,
+          147.374799,
+          148.578325,
+          148.151536,
+          148.858722,
+          147.757237,
+          149.21496,
+          148.723879,
+          149.287462,
+          147.263257,
+          148.518335
+        ],
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": [
+          107.891555,
+          108.303545,
+          105.936352,
+          106.508514,
+          108.452068,
+          108.062759,
+          107.661315,
+          108.016633,
+          106.887478,
+          108.818311,
+          108.022283,
+          108.906513,
+          108.80002,
+          107.206673,
+          108.756418,
+          107.783956,
+          108.057742,
+          108.456381,
+          108.188425,
+          107.834267,
+          108.634427,
+          107.047237,
+          107.18159,
+          108.188914,
+          107.10322,
+          108.695255,
+          108.137963,
+          107.942309,
+          107.59636,
+          107.73622,
+          107.30363,
+          107.825001,
+          107.82606,
+          107.316208,
+          105.527618,
+          106.726095,
+          107.713371,
+          106.344881,
+          108.778024,
+          105.679047,
+          108.682093,
+          106.307571,
+          108.270514,
+          106.368292,
+          107.870546,
+          106.921595,
+          107.796014,
+          107.139739,
+          107.354204,
+          109.022392,
+          108.327206,
+          107.136468,
+          105.858719,
+          106.704308,
+          108.57905,
+          107.827134,
+          108.349475,
+          108.371966,
+          106.464933,
+          107.589638,
+          108.161862,
+          108.649702,
+          108.09233,
+          107.527647,
+          107.375313,
+          106.268149,
+          108.173879,
+          107.900054,
+          105.402647,
+          108.18516,
+          108.087317,
+          108.455795,
+          107.32436,
+          108.976989,
+          106.553125,
+          107.100858,
+          108.309555,
+          107.24206,
+          108.002948,
+          106.439233,
+          108.171571,
+          106.679112,
+          106.504268,
+          106.876507,
+          106.686592,
+          108.974924,
+          108.255298,
+          106.827236,
+          106.883805,
+          109.161106,
+          108.776618,
+          108.504141,
+          108.550673,
+          108.771428,
+          108.505561,
+          108.817919,
+          107.224284,
+          106.557149,
+          108.83074,
+          106.856566
+        ],
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": [
+          106.174747,
+          106.270728,
+          106.32859,
+          106.958215,
+          107.233241,
+          108.235928,
+          106.898937,
+          105.580838,
+          107.43266,
+          105.964677,
+          104.958304,
+          105.992667,
+          107.203215,
+          106.586559,
+          105.599837,
+          106.750813,
+          104.331388,
+          106.976997,
+          106.65531,
+          105.820191,
+          107.571221,
+          106.835831,
+          107.14902,
+          105.864202,
+          105.641187,
+          107.262983,
+          106.810673,
+          106.7184,
+          106.82921,
+          106.632616,
+          106.394241,
+          105.43943,
+          107.498522,
+          106.049449,
+          107.236316,
+          105.911787,
+          105.140615,
+          106.628518,
+          104.638534,
+          105.555815,
+          104.05091,
+          106.851453,
+          105.375889,
+          106.207278,
+          104.834547,
+          106.916584,
+          106.833092,
+          103.783314,
+          104.858888,
+          106.902014,
+          106.608537,
+          106.78132,
+          106.717488,
+          105.987662,
+          103.685411,
+          106.958174,
+          104.864097,
+          106.718568,
+          104.648233,
+          106.32131,
+          104.898018,
+          105.266137,
+          107.110108,
+          104.960579,
+          104.966759,
+          107.044426,
+          106.195385,
+          108.066416,
+          106.161314,
+          106.520442,
+          106.340748,
+          104.424516,
+          106.89015,
+          106.627485,
+          106.189718,
+          108.354996,
+          104.414748,
+          104.96498,
+          105.01331,
+          106.290369,
+          106.196357,
+          106.770335,
+          105.158409,
+          107.796037,
+          106.454378,
+          106.309015,
+          106.127031,
+          106.368246,
+          104.513743,
+          106.498686,
+          106.333513,
+          106.701431,
+          107.12873,
+          107.339566,
+          105.621037,
+          105.953445,
+          106.299983,
+          106.663502,
+          105.137988,
+          106.926218
+        ]
+      },
+      "orders": [
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ]
+      ],
+      "summary": {
+        "baseline": {
+          "n": 100,
+          "median_ms": 918.967756,
+          "median_ci_ms": [
+            917.829577,
+            919.786613
+          ],
+          "p95_ms": 923.35060965,
+          "iqr_ms": 4.77145900000005,
+          "mean_ms": 919.0363113000001,
+          "min_ms": 913.975073,
+          "max_ms": 926.257182
+        },
+        "baseline_compiled": {
+          "n": 100,
+          "median_ms": 887.9723710000001,
+          "median_ci_ms": [
+            886.93244,
+            888.633977
+          ],
+          "p95_ms": 892.63297005,
+          "iqr_ms": 4.46786725000004,
+          "mean_ms": 887.9485952299999,
+          "min_ms": 882.007788,
+          "max_ms": 895.977981
+        },
+        "optimized_tree_cuda": {
+          "n": 100,
+          "median_ms": 147.842709,
+          "median_ci_ms": [
+            147.605169,
+            148.077108
+          ],
+          "p95_ms": 149.14741594999998,
+          "iqr_ms": 1.3892365000000098,
+          "mean_ms": 147.80610551,
+          "min_ms": 145.859641,
+          "max_ms": 149.577524
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "n": 100,
+          "median_ms": 107.8307005,
+          "median_ci_ms": [
+            107.589638,
+            108.06300326249999
+          ],
+          "p95_ms": 108.83452865000001,
+          "iqr_ms": 1.339271249999996,
+          "mean_ms": 107.67440975999997,
+          "min_ms": 105.402647,
+          "max_ms": 109.161106
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "n": 100,
+          "median_ms": 106.3310515,
+          "median_ci_ms": [
+            106.1822325,
+            106.627485
+          ],
+          "p95_ms": 107.50215695,
+          "iqr_ms": 1.265154250000009,
+          "mean_ms": 106.18665435000001,
+          "min_ms": 103.685411,
+          "max_ms": 108.354996
+        }
+      },
+      "speedups_vs_baseline": {
+        "baseline": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "baseline_compiled": {
+          "ratio": 1.0349057988877448,
+          "ci": [
+            1.0336451850698194,
+            1.0357542453311308
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda": {
+          "ratio": 6.2158476546854935,
+          "ci": [
+            6.2023665204853105,
+            6.22622828000174
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "ratio": 8.522320190250456,
+          "ci": [
+            8.50089465315553,
+            8.542126658835494
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "ratio": 8.642515455609878,
+          "ci": [
+            8.61625794576333,
+            8.656498601512416
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "speedups_vs_baseline_compiled": {
+        "baseline": {
+          "ratio": 0.966271520629936,
+          "ci": [
+            0.9654799915208649,
+            0.9674499668205607
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "baseline_compiled": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda": {
+          "ratio": 6.006196565296974,
+          "ci": [
+            5.995679787164257,
+            6.016014789152618
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "ratio": 8.234875289528514,
+          "ci": [
+            8.215133878907666,
+            8.25541756669486
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "ratio": 8.351016551359882,
+          "ci": [
+            8.326429056885512,
+            8.364870402421774
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "speedups_vs_reference": {
+        "optimized_tree_cuda": {
+          "baseline": {
+            "ratio": 0.1608791037930606,
+            "ci": [
+              0.1606108794969776,
+              0.1612287820620046
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "baseline_compiled": {
+            "ratio": 0.16649471743530184,
+            "ci": [
+              0.1662229956287868,
+              0.16678675904954673
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda": {
+            "ratio": 1.0,
+            "ci": [
+              1.0,
+              1.0
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+            "ratio": 1.3710632344449993,
+            "ci": [
+              1.3672176025450689,
+              1.3747804620555288
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+            "ratio": 1.3904001410161924,
+            "ci": [
+              1.3859954188135393,
+              1.3935964101755294
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        }
+      }
+    },
+    "20": {
+      "checks": {
+        "baseline_compiled_vs_baseline_max_abs": {
+          "actions": 1.430511474609375e-06,
+          "std": 1.4901161193847656e-07,
+          "cost": 1.52587890625e-05
+        },
+        "optimized_tree_cuda_vs_tree_independent_max_abs": {
+          "actions": 4.291534423828125e-06,
+          "std": 6.407499313354492e-07,
+          "cost": 2.288818359375e-05
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_vs_tree_independent_max_abs": {
+          "actions": 3.814697265625e-06,
+          "std": 6.258487701416016e-07,
+          "cost": 1.52587890625e-05
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_vs_tree_independent_max_abs": {
+          "actions": 3.814697265625e-06,
+          "std": 6.258487701416016e-07,
+          "cost": 1.52587890625e-05
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_vs_optimized_tree_cuda_max_abs": {
+          "actions": 2.384185791015625e-06,
+          "std": 1.2665987014770508e-07,
+          "cost": 3.814697265625e-05
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_vs_optimized_tree_cuda_max_abs": {
+          "actions": 2.384185791015625e-06,
+          "std": 1.2665987014770508e-07,
+          "cost": 3.814697265625e-05
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_encode_max_abs": {
+          "z": 1.1920928955078125e-06,
+          "target": 1.5944242477416992e-06
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3_encode_max_abs": {
+          "z": 1.1920928955078125e-06,
+          "target": 1.5944242477416992e-06
+        }
+      },
+      "cold_start_ms": {
+        "baseline": 910.6997990002128,
+        "baseline_compiled": 888.6502929999551,
+        "optimized_tree_cuda": 149.9414560000787,
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": 108.80105900014314,
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": 106.58327000010104
+      },
+      "samples_ms": {
+        "baseline": [
+          923.99913,
+          922.736283,
+          923.214717,
+          922.787997,
+          924.818863,
+          920.737276,
+          921.966332,
+          919.863508,
+          921.756202,
+          918.651147,
+          922.097083,
+          919.158887,
+          919.132337,
+          920.113823,
+          919.069177,
+          920.694362,
+          920.399105,
+          920.484219,
+          920.328316,
+          922.101835,
+          920.909184,
+          920.314777,
+          920.301558,
+          921.051325,
+          921.055214,
+          922.084297,
+          922.488046,
+          922.639012,
+          922.539759,
+          921.119098,
+          922.504058,
+          923.510621,
+          923.705115,
+          922.745814,
+          923.256505,
+          923.741107,
+          920.336756,
+          922.973732,
+          919.661171,
+          920.813776,
+          917.580687,
+          920.0653,
+          917.880023,
+          917.236602,
+          916.794032,
+          919.406068,
+          916.733351,
+          919.306776,
+          917.473066,
+          919.263385,
+          919.409923,
+          917.104512,
+          920.582358,
+          920.68378,
+          919.375221,
+          919.266419,
+          920.598158,
+          923.871668,
+          920.756277,
+          920.590613,
+          923.051566,
+          922.351671,
+          923.072347,
+          921.188146,
+          921.230947,
+          921.189736,
+          921.666976,
+          921.616555,
+          923.952017,
+          924.025258,
+          924.017758,
+          923.770682,
+          922.361632,
+          923.035601,
+          922.768265,
+          922.323195,
+          919.630923,
+          920.422161,
+          918.092057,
+          918.652929,
+          916.709277,
+          917.009474,
+          917.481915,
+          918.074117,
+          914.890547,
+          915.225615,
+          914.352434,
+          917.948045,
+          917.19452,
+          917.067258,
+          916.969536,
+          917.501207,
+          916.005094,
+          919.643585,
+          918.588021,
+          920.069057,
+          918.807989,
+          920.268412,
+          918.933483,
+          921.613941
+        ],
+        "baseline_compiled": [
+          894.407062,
+          892.554742,
+          892.691504,
+          892.401542,
+          893.365943,
+          892.263579,
+          890.222005,
+          891.589753,
+          891.450499,
+          886.668509,
+          891.842673,
+          886.560246,
+          888.916998,
+          891.381975,
+          887.777199,
+          890.261602,
+          889.250247,
+          889.621972,
+          888.59571,
+          890.776168,
+          889.303916,
+          891.213209,
+          891.669209,
+          890.659606,
+          892.16127,
+          890.672237,
+          892.044247,
+          891.457236,
+          893.261386,
+          891.870645,
+          891.574769,
+          896.803945,
+          891.13262,
+          891.238092,
+          890.23586,
+          890.837663,
+          893.107052,
+          888.491093,
+          889.25215,
+          889.401433,
+          885.968489,
+          888.109375,
+          888.505273,
+          885.476503,
+          888.945187,
+          885.127306,
+          885.474692,
+          885.261508,
+          886.487445,
+          890.577602,
+          887.266841,
+          887.882582,
+          887.447442,
+          889.793513,
+          890.947308,
+          889.881765,
+          889.238171,
+          888.953125,
+          889.799322,
+          890.094938,
+          891.203803,
+          891.0852,
+          890.814914,
+          893.112035,
+          891.06381,
+          890.553678,
+          888.743119,
+          889.69119,
+          891.10292,
+          892.064202,
+          894.449434,
+          889.70952,
+          891.528488,
+          892.26915,
+          893.6047,
+          891.707016,
+          889.21531,
+          890.95947,
+          891.619025,
+          885.751869,
+          888.563802,
+          888.303323,
+          883.921876,
+          884.015398,
+          883.517037,
+          884.690183,
+          883.978346,
+          888.056646,
+          884.835465,
+          885.452969,
+          887.833871,
+          887.923924,
+          885.600493,
+          886.629525,
+          889.428091,
+          889.759563,
+          888.611319,
+          888.457955,
+          891.156434,
+          887.31934
+        ],
+        "optimized_tree_cuda": [
+          147.703465,
+          149.292209,
+          147.626513,
+          148.84518,
+          148.611944,
+          148.552028,
+          147.961406,
+          147.894505,
+          146.896074,
+          148.012428,
+          148.646243,
+          148.225143,
+          147.989458,
+          146.389486,
+          147.782625,
+          148.179234,
+          148.822598,
+          148.373344,
+          148.61251,
+          148.711272,
+          148.625575,
+          148.867781,
+          148.628915,
+          148.454981,
+          148.724388,
+          149.397002,
+          148.806399,
+          148.513633,
+          148.645106,
+          147.848357,
+          148.221005,
+          147.954469,
+          147.805115,
+          147.845506,
+          150.075216,
+          148.088742,
+          148.426571,
+          148.451582,
+          146.822357,
+          147.668344,
+          146.742285,
+          146.629533,
+          147.342788,
+          148.003642,
+          147.232406,
+          147.055802,
+          147.737987,
+          146.788927,
+          147.851359,
+          147.41317,
+          145.919488,
+          146.786708,
+          148.057885,
+          148.220699,
+          147.848241,
+          147.453252,
+          148.464534,
+          147.884143,
+          148.055175,
+          148.325871,
+          149.906716,
+          147.130294,
+          147.744108,
+          148.511635,
+          148.461784,
+          149.251921,
+          148.924474,
+          148.159318,
+          148.047795,
+          147.264358,
+          147.374691,
+          148.450703,
+          148.615077,
+          148.499345,
+          149.128369,
+          149.131889,
+          149.432517,
+          146.424177,
+          147.653045,
+          148.698289,
+          147.921078,
+          149.317732,
+          148.935154,
+          147.709606,
+          147.111933,
+          145.886236,
+          146.238833,
+          146.287827,
+          146.326815,
+          147.119913,
+          146.840867,
+          147.785208,
+          146.762025,
+          147.88831,
+          146.99594,
+          147.191123,
+          148.43923,
+          147.96378,
+          148.046722,
+          149.043964
+        ],
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": [
+          107.606634,
+          108.84201,
+          107.524217,
+          109.055325,
+          107.986811,
+          108.475321,
+          108.317408,
+          106.281266,
+          108.543742,
+          108.949033,
+          107.480721,
+          108.440381,
+          107.48228,
+          107.961765,
+          106.664898,
+          107.193079,
+          108.529298,
+          108.738695,
+          108.116291,
+          106.978126,
+          108.754716,
+          108.183534,
+          107.257833,
+          107.856446,
+          108.791137,
+          108.328947,
+          108.321696,
+          108.14301,
+          108.791811,
+          108.466502,
+          108.492173,
+          107.792947,
+          108.547614,
+          109.049304,
+          108.023272,
+          109.036354,
+          107.067495,
+          109.092288,
+          108.485915,
+          108.016735,
+          107.130607,
+          108.501736,
+          107.502744,
+          108.708833,
+          106.18898,
+          108.58628,
+          106.66735,
+          108.022328,
+          108.0858,
+          106.23816,
+          108.486849,
+          106.157571,
+          108.796488,
+          106.55237,
+          108.159954,
+          108.487201,
+          107.751156,
+          108.752517,
+          107.872029,
+          108.741019,
+          107.165044,
+          109.633008,
+          108.768579,
+          107.473891,
+          108.466173,
+          109.755991,
+          106.96248,
+          107.190675,
+          108.211357,
+          107.617905,
+          107.034492,
+          108.496264,
+          108.476463,
+          107.491536,
+          108.849578,
+          107.893076,
+          109.596155,
+          105.46026,
+          108.551951,
+          107.592068,
+          107.522479,
+          108.044291,
+          106.063197,
+          107.455468,
+          108.535012,
+          107.123361,
+          107.659842,
+          106.63097,
+          107.044287,
+          106.177877,
+          106.75626,
+          107.950596,
+          108.616751,
+          107.65932,
+          107.539818,
+          108.222539,
+          107.728248,
+          108.207199,
+          107.983154,
+          106.405501
+        ],
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": [
+          105.100091,
+          107.068592,
+          106.831777,
+          107.090441,
+          107.292916,
+          105.880638,
+          106.886858,
+          105.610043,
+          104.505205,
+          105.475296,
+          107.262016,
+          106.746924,
+          107.616453,
+          105.062547,
+          106.623897,
+          107.164738,
+          106.719001,
+          106.772272,
+          104.904611,
+          106.585388,
+          106.012834,
+          106.400953,
+          107.675331,
+          106.171489,
+          106.841963,
+          106.504245,
+          106.515146,
+          106.802197,
+          105.533498,
+          106.832546,
+          105.455236,
+          105.750522,
+          105.933217,
+          107.044781,
+          106.08214,
+          106.815635,
+          106.916881,
+          107.874152,
+          106.636306,
+          106.625615,
+          107.491594,
+          104.764655,
+          105.44362,
+          107.070093,
+          105.990625,
+          107.037467,
+          105.910843,
+          105.887092,
+          104.852091,
+          106.20741,
+          107.429607,
+          107.331006,
+          106.402386,
+          106.412477,
+          106.319655,
+          106.878087,
+          105.367334,
+          105.191851,
+          107.341858,
+          105.350075,
+          106.849498,
+          107.333338,
+          108.35128,
+          107.502071,
+          107.556253,
+          105.997719,
+          107.589994,
+          106.638263,
+          105.069299,
+          107.629824,
+          106.673284,
+          107.314368,
+          107.635064,
+          106.569405,
+          105.757797,
+          106.252248,
+          107.152049,
+          104.800134,
+          105.08159,
+          106.230297,
+          104.148664,
+          106.700291,
+          104.219056,
+          106.010645,
+          106.397904,
+          106.388874,
+          107.08162,
+          106.914916,
+          105.343809,
+          107.119079,
+          106.69946,
+          103.956869,
+          105.39057,
+          105.285278,
+          104.45728,
+          106.917032,
+          105.858558,
+          106.685436,
+          106.370379,
+          106.629315
+        ]
+      },
+      "orders": [
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+          "baseline",
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x"
+        ]
+      ],
+      "summary": {
+        "baseline": {
+          "n": 100,
+          "median_ms": 920.5332885,
+          "median_ci_ms": [
+            920.069057,
+            921.051325
+          ],
+          "p95_ms": 923.87568545,
+          "iqr_ms": 3.4520517500000096,
+          "mean_ms": 920.38613692,
+          "min_ms": 914.352434,
+          "max_ms": 924.818863
+        },
+        "baseline_compiled": {
+          "n": 100,
+          "median_ms": 889.7964175,
+          "median_ci_ms": [
+            889.244209,
+            890.717887
+          ],
+          "p95_ms": 893.26661385,
+          "iqr_ms": 3.428717749999919,
+          "mean_ms": 889.58530366,
+          "min_ms": 883.517037,
+          "max_ms": 896.803945
+        },
+        "optimized_tree_cuda": {
+          "n": 100,
+          "median_ms": 148.008035,
+          "median_ci_ms": [
+            147.851359,
+            148.22292099999999
+          ],
+          "p95_ms": 149.29348515,
+          "iqr_ms": 1.2085352499999544,
+          "mean_ms": 147.97435405,
+          "min_ms": 145.886236,
+          "max_ms": 150.075216
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "n": 100,
+          "median_ms": 108.0228,
+          "median_ci_ms": [
+            107.792947,
+            108.26438250000001
+          ],
+          "p95_ms": 109.04960505000001,
+          "iqr_ms": 1.0614412500000014,
+          "mean_ms": 107.91070117999998,
+          "min_ms": 105.46026,
+          "max_ms": 109.755991
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "n": 100,
+          "median_ms": 106.57739649999999,
+          "median_ci_ms": [
+            106.3113135,
+            106.7092305
+          ],
+          "p95_ms": 107.61712155000001,
+          "iqr_ms": 1.2833172500000103,
+          "mean_ms": 106.34863027000002,
+          "min_ms": 103.956869,
+          "max_ms": 108.35128
+        }
+      },
+      "speedups_vs_baseline": {
+        "baseline": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "baseline_compiled": {
+          "ratio": 1.0345437117923664,
+          "ci": [
+            1.0336008047276368,
+            1.0350526407089984
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda": {
+          "ratio": 6.219481857859947,
+          "ci": [
+            6.2107894905014005,
+            6.225242968514073
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "ratio": 8.52165735844655,
+          "ci": [
+            8.504032600009207,
+            8.539006822059546
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "ratio": 8.637228143399057,
+          "ci": [
+            8.625600058506382,
+            8.658205446584642
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "speedups_vs_baseline_compiled": {
+        "baseline": {
+          "ratio": 0.9666097126698313,
+          "ci": [
+            0.9661344367132981,
+            0.9674915068042241
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "baseline_compiled": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda": {
+          "ratio": 6.011811571581232,
+          "ci": [
+            6.002992196029547,
+            6.019681140797195
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "ratio": 8.237116770718773,
+          "ci": [
+            8.220086685855883,
+            8.255672977648677
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "ratio": 8.348828613954742,
+          "ci": [
+            8.337417643808902,
+            8.372110219546409
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "speedups_vs_reference": {
+        "optimized_tree_cuda": {
+          "baseline": {
+            "ratio": 0.16078509799594282,
+            "ci": [
+              0.16063630047177,
+              0.16101012625359074
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "baseline_compiled": {
+            "ratio": 0.16633921208162206,
+            "ci": [
+              0.16612175572269078,
+              0.16658359153980115
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda": {
+            "ratio": 1.0,
+            "ci": [
+              1.0,
+              1.0
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+            "ratio": 1.3701555134656758,
+            "ci": [
+              1.367022482917796,
+              1.3735432604249904
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+            "ratio": 1.3887375734497325,
+            "ci": [
+              1.3865680226851416,
+              1.3927821146872295
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        }
+      }
+    }
+  },
+  "argv": [
+    "benchmark.py",
+    "--device",
+    "cuda",
+    "--scenes",
+    "6",
+    "12",
+    "20",
+    "--seed",
+    "47",
+    "--configs",
+    "baseline",
+    "baseline_compiled",
+    "optimized_tree_cuda",
+    "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x",
+    "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3",
+    "--repeats",
+    "100",
+    "--warmups",
+    "3",
+    "--reference",
+    "optimized_tree_cuda",
+    "--energy",
+    "--output",
+    "/home/ubuntu/HPML-final-project/results/20261129T145638Z-g6_xlarge-cuda/benchmark_final.json"
+  ],
+  "references": [
+    "optimized_tree_cuda"
+  ],
+  "git_revision_short": "55ab8be",
+  "pooled": {
+    "scenes": [
+      "6",
+      "12",
+      "20"
+    ],
+    "n_per_config": 300,
+    "median_ms": {
+      "baseline": 917.732203,
+      "baseline_compiled": 886.7102685,
+      "optimized_tree_cuda": 147.547023,
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": 107.42169799999999,
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": 105.991646
+    },
+    "summary": {
+      "baseline": {
+        "n": 300,
+        "median_ms": 917.732203,
+        "median_ci_ms": [
+          917.0655165000001,
+          918.2314396125
+        ],
+        "p95_ms": 923.35060965,
+        "iqr_ms": 8.776737750000052,
+        "mean_ms": 914.2959246833333,
+        "min_ms": 879.410659,
+        "max_ms": 926.257182
+      },
+      "baseline_compiled": {
+        "n": 300,
+        "median_ms": 886.7102685,
+        "median_ci_ms": [
+          885.743115,
+          887.7277595
+        ],
+        "p95_ms": 892.5586209,
+        "iqr_ms": 9.305538999999953,
+        "mean_ms": 883.3422208333334,
+        "min_ms": 848.041103,
+        "max_ms": 896.803945
+      },
+      "optimized_tree_cuda": {
+        "n": 300,
+        "median_ms": 147.547023,
+        "median_ci_ms": [
+          147.263257,
+          147.737987
+        ],
+        "p95_ms": 149.128545,
+        "iqr_ms": 1.9755697500000053,
+        "mean_ms": 147.10142690333333,
+        "min_ms": 141.418208,
+        "max_ms": 150.075216
+      },
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+        "n": 300,
+        "median_ms": 107.42169799999999,
+        "median_ci_ms": [
+          107.1858575,
+          107.601497
+        ],
+        "p95_ms": 108.8313035,
+        "iqr_ms": 1.8719792499999954,
+        "mean_ms": 107.10521513666667,
+        "min_ms": 102.408515,
+        "max_ms": 109.755991
+      },
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+        "n": 300,
+        "median_ms": 105.991646,
+        "median_ci_ms": [
+          105.8049335,
+          106.208171
+        ],
+        "p95_ms": 107.49869944999999,
+        "iqr_ms": 1.8631869999999964,
+        "mean_ms": 105.67010415333333,
+        "min_ms": 100.920748,
+        "max_ms": 108.354996
+      }
+    },
+    "speedups_vs_baseline": {
+      "baseline": {
+        "ratio": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "baseline_compiled": {
+        "ratio": 1.0349854237647187,
+        "ci": [
+          1.0342829119153443,
+          1.0358378591818467
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "optimized_tree_cuda": {
+        "ratio": 6.219930326889754,
+        "ci": [
+          6.212918494510555,
+          6.23083934364217
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+        "ratio": 8.543266584745291,
+        "ci": [
+          8.530490730311538,
+          8.56153655271672
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+        "ratio": 8.658533362148184,
+        "ci": [
+          8.640645451253294,
+          8.672464691634369
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    "speedups_vs_baseline_compiled": {
+      "baseline": {
+        "ratio": 0.9661971821424686,
+        "ci": [
+          0.9654020570264505,
+          0.9668534483937392
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "baseline_compiled": {
+        "ratio": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "optimized_tree_cuda": {
+        "ratio": 6.009679154963364,
+        "ci": [
+          6.001965140668339,
+          6.019773269498904
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+        "ratio": 8.254480100472811,
+        "ci": [
+          8.240700243971538,
+          8.272214222665996
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      },
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+        "ratio": 8.365850535994129,
+        "ci": [
+          8.347756397499552,
+          8.379680043420377
+        ],
+        "confidence": 0.95,
+        "resamples": 10000
+      }
+    },
+    "speedups_vs_reference": {
+      "optimized_tree_cuda": {
+        "baseline": {
+          "ratio": 0.16077350507880128,
+          "ci": [
+            0.16049202119466727,
+            0.16095495231164894
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "baseline_compiled": {
+          "ratio": 0.16639823428412231,
+          "ci": [
+            0.16611921333762164,
+            0.1666120972986296
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+          "ratio": 1.3735309136521003,
+          "ci": [
+            1.3705552950726656,
+            1.3767423343388987
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+          "ratio": 1.3920627574743012,
+          "ci": [
+            1.3882140834538366,
+            1.3946149913919628
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      }
+    }
+  },
+  "energy": {
+    "idle": {
+      "samples": 251,
+      "mean_power_w": 33.220876494023905,
+      "mean_util_pct": 0.0,
+      "mean_temp_c": 71.52988047808765,
+      "mean_sm_mhz": 2040.0
+    },
+    "variants": {
+      "baseline": {
+        "requests": 66,
+        "duration_s": 60.79104230600001,
+        "j_per_request": 66.36774122828595,
+        "j_per_request_above_idle": 35.76877594964037,
+        "samples": 561,
+        "mean_power_w": 72.05454545454545,
+        "mean_util_pct": 99.37254901960785,
+        "mean_temp_c": 80.48663101604278,
+        "mean_sm_mhz": 1453.957219251337
+      },
+      "baseline_compiled": {
+        "requests": 68,
+        "duration_s": 60.61283254199998,
+        "j_per_request": 64.24934736316129,
+        "j_per_request_above_idle": 34.637414659768126,
+        "samples": 559,
+        "mean_power_w": 72.0797137745975,
+        "mean_util_pct": 99.40608228980322,
+        "mean_temp_c": 80.53846153846153,
+        "mean_sm_mhz": 1367.7101967799642
+      },
+      "optimized_tree_cuda": {
+        "requests": 406,
+        "duration_s": 60.14679885999999,
+        "j_per_request": 10.694681864519694,
+        "j_per_request_above_idle": 5.773180937330143,
+        "samples": 554,
+        "mean_power_w": 72.19072202166066,
+        "mean_util_pct": 96.57761732851985,
+        "mean_temp_c": 77.82490974729242,
+        "mean_sm_mhz": 1453.537906137184
+      },
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x": {
+        "requests": 553,
+        "duration_s": 60.097007632999976,
+        "j_per_request": 7.8506411775269855,
+        "j_per_request_above_idle": 4.240378486322095,
+        "samples": 553,
+        "mean_power_w": 72.23994575045208,
+        "mean_util_pct": 100.0,
+        "mean_temp_c": 82.87341772151899,
+        "mean_sm_mhz": 1399.746835443038
+      },
+      "optimized_tree_cuda_cond_enc_merge_lt_tattn2_nocopy_x_all3": {
+        "requests": 563,
+        "duration_s": 60.079466744,
+        "j_per_request": 7.712670868064692,
+        "j_per_request_above_idle": 4.167568657533182,
+        "samples": 554,
+        "mean_power_w": 72.27483754512636,
+        "mean_util_pct": 100.0,
+        "mean_temp_c": 81.90072202166066,
+        "mean_sm_mhz": 1410.1353790613719
+      }
+    },
+    "settings": {
+      "idle_s": 30.0,
+      "window_s": 60.0,
+      "settle_s": 5.0
+    }
+  }
+}

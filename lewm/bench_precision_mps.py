@@ -1,7 +1,9 @@
 """Paired interleaved latency benchmark for PRECISION_TRACK and search-changing configs (MPS / CUDA / CPU).
 
-Runs 3 warm-ups followed by N shuffled interleaved repeats on a fixed scene and computes exact
-median, p95, IQR, 95% bootstrap CIs, and paired bootstrap speedups via `lewm/stats.py`.
+Runs warm-ups, then shuffled interleaved repeats on a fixed scene, and reports the median, p95, IQR,
+bootstrap 95% CIs and paired speedups (see stats.py).
+
+Example: python lewm/bench_precision_mps.py --device mps --out bench_mps.json
 """
 import argparse
 import json
@@ -15,6 +17,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import benchmark as B
 import model as M
+import precision_track as PT
 import stats as S
 
 
@@ -41,6 +44,11 @@ def main():
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
 
+    with PT.benchmark_reference_precision(args.device) as reference_precision:
+        run_bench(args, reference_precision)
+
+
+def run_bench(args, reference_precision):
     model = M.load_model(args.device)
     pair = M.image_pair(args.scene)
     rng = random.Random(20261208)
@@ -97,6 +105,7 @@ def main():
         'warmups': args.warmups,
         'repeats': args.repeats,
         'reference_config': ref_cfg,
+        'reference_precision': reference_precision,
         'results': summary,
         'raw_ms': samples,
     }

@@ -1,0 +1,18 @@
+# Default I01 profiling queue (EVAL_MODE=profile). Run by tools/aws/run_queue.sh on the GPU instance.
+# One step per line, each run with `bash -c` inside lewm/. Lines starting with '#' are comments.
+# Variables: $OUT (results dir), $PY (venv python), $REPO (repo root), $NSYS / $NCU (empty if not found).
+# The nsys/ncu helper scripts print "SKIPPED: ..." and exit 0 when their tool is missing.
+
+# 1. Per-stage B3 request timing (CUDA events + host) with nvidia-smi and CPU samplers.
+$PY profile_request.py --device cuda --mode components --configs optimized_tree_cuda optimized_cuda baseline_compiled --repeats 30 --output-dir "$OUT"
+# 2. One CEM round split into sample / depth0-4 / score_refit CUDA graphs.
+$PY profile_request.py --device cuda --mode stages --configs optimized_tree_cuda --repeats 50 --output-dir "$OUT"
+# 3-4. Nsight Systems: kernel trace + NVTX ranges (CSV exports nsys_<config>_<report>.csv).
+bash "$REPO/tools/profiling/nsys_step.sh" optimized_tree_cuda 3
+bash "$REPO/tools/profiling/nsys_step.sh" baseline_compiled 2
+# 5. Nsight Compute: CEM round index 1 of one optimized_tree_cuda graph replay (needs step 3).
+bash "$REPO/tools/profiling/ncu_step.sh" optimized_tree_cuda
+# 6. Bottleneck table (bottleneck_table.md / .json).
+$PY "$REPO/tools/profiling/analyze_profile.py" "$OUT"
+# 7. Uninstrumented end-to-end latency with paired speedups vs optimized_tree_cuda.
+$PY benchmark.py --device cuda --scenes 12 --seed 47 --configs baseline baseline_compiled optimized_cuda optimized_tree_cuda --repeats 30 --warmups 3 --reference optimized_tree_cuda --output "$OUT/benchmark_stageA_reference.json"

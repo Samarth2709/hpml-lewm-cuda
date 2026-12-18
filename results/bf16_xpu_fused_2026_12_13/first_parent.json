@@ -1,0 +1,25 @@
+{
+  "mode": "first-parent",
+  "trial": 0,
+  "parent": "optimized_tree_bf16_safe_hoist_merge_xpu_graph",
+  "candidate": "optimized_tree_bf16_safe_hoist_merge_xpu_graph_fused",
+  "complete": true,
+  "torch": "2.14.0+xpu",
+  "triton": "3.8.0",
+  "device": "Intel(R) Arc(TM) 140V GPU (8GB)",
+  "source_sha256": {
+    "lewm/benchmark.py": "eed3b37208c274404ea837d2f8a9851bd2f4a724f36fcf27bd94cb31408c97a8",
+    "lewm/bf16_replay.py": "7155ac10c5047706da15e7347d9725151bca0fa312ee5297e5c30f222f9727fc",
+    "lewm/bf16_xpu_fused.py": "709436759cba5b92ed509080d5bfc9da0e6300c9d5cadc4c049eee1cfcd4c7a1",
+    "lewm/precision_track.py": "780a742d2b73eae649bf0b24c69f837a0a84159b4ed975a7b82576628eed2712",
+    "lewm/optimized.py": "e79d7f7df0242f9918e9397988dee49d006202464a5b8378914477049def0c85",
+    "lewm/fast_rollout.py": "e7253dd6a2e9c49af0d4128032fab0e994d6bf0fddc5f690d8150b65874c26f9",
+    "lewm/model.py": "a6710e09c233a3ba3c4154e91aec9af6d8d408f5a3984b5e80fb337cd897389e",
+    "lewm/evaluate.py": "bebb6bb5a53bb5a19adb638342b6d90625f817f1221ba6a6fd5837ce2f938ff7",
+    "tools/verify_bf16_graph.py": "6cf9c1cd0871b22f2570afe3e00c749ee9d0c6367711138eb832b312f8169dd1",
+    "tools/verify_bf16_fused.py": "7ae09b8a1c9df2eebe0ff6b8d500948a88f126a1000dff2b48419fed0b92e98e"
+  },
+  "policy": "optimized_tree_bf16_safe_hoist_merge_xpu_graph",
+  "first_call_ms": 2352.4429,
+  "plan_sha256": "829b72700e185770dfbe1b3a838ce3be810ee62c591d8a0eea6ef96a26356510"
+}

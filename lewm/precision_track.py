@@ -1,16 +1,15 @@
-"""PRECISION_TRACK (TF32 / BF16 / FP16) and eval96-gated search-changing planners for LeWorldModel.
+"""Reduced-precision (TF32 / BF16 / FP16) planners and planners that change the search, kept apart from strict FP32.
 
-Strictly separated from the strict-FP32 track (`docs/evaluation-protocol.md` and `docs/optimization-agent-prompt.md`):
-  - Every precision mode can be applied symmetrically to both baseline (`baseline_bf16`, `baseline_fp16`, `baseline_tf32`)
-    and optimized planners (`optimized_tree_bf16`, `optimized_tree_fp16`, `optimized_tree_tf32`).
-  - LayerNorm, BatchNorm, Softmax, and CEM sampling/cost/topk/elite updates remain in FP32 for numerical stability;
-    Linear/Conv/Attention GEMMs run in the target precision (Tensor Cores on NVIDIA CUDA, FP16/BF16 ALUs on Apple MPS).
-  - Search-changing algorithmic variants (tighter trees, convergence early-stop CEM, BF16 pre-score + FP32 re-score)
-    are explicitly labeled and must pass the 288-episode PushT `eval96` quality gate (ci_low > -7.5 pp vs FP32 baseline).
+Each precision can be applied to both the baseline (`baseline_bf16`, ...) and the optimized tree planner
+(`optimized_tree_bf16`, ...). Linear, conv and attention GEMMs run in the target precision. LayerNorm, BatchNorm,
+softmax and the CEM sampling, cost and elite updates stay in FP32. Variants that change the search (tighter trees,
+early-stop CEM, BF16 pre-score with FP32 re-score) can give different plans, so they must pass the eval96 quality gate.
 """
 import copy
 from contextlib import contextmanager
+from functools import partial
 import importlib.util
+import os
 import time
 import torch
 import model as M
@@ -110,6 +109,34 @@ def precision_context(device, precision):
     raise ValueError(f'Unknown precision mode: {precision!r}')
 
 
+@contextmanager
+def benchmark_reference_precision(device):
+    """Establish the standalone benchmark's reference before loading or warming a model."""
+    backend = torch.device(device).type
+    with precision_context(device, 'fp32'), torch.autocast(backend, enabled=False):
+        settings = {'device_type': backend, 'autocast_enabled': torch.is_autocast_enabled(backend)}
+        if backend == 'mps':
+            settings['PYTORCH_MPS_FAST_MATH'] = os.environ.get('PYTORCH_MPS_FAST_MATH')
+        if backend != 'cuda':
+            yield settings
+            return
+
+        force_tf32 = os.environ.get('TORCH_ALLOW_TF32_CUBLAS_OVERRIDE')
+        if force_tf32 == '1':
+            raise ValueError('Unset TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=1 for the strict FP32 reference')
+        previous_benchmark = torch.backends.cudnn.benchmark
+        try:
+            torch.backends.cudnn.benchmark = False
+            settings.update(cuda_matmul_allow_tf32=bool(torch.backends.cuda.matmul.allow_tf32),
+                            cudnn_allow_tf32=bool(torch.backends.cudnn.allow_tf32),
+                            cudnn_benchmark=bool(torch.backends.cudnn.benchmark),
+                            TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=force_tf32,
+                            NVIDIA_TF32_OVERRIDE=os.environ.get('NVIDIA_TF32_OVERRIDE'))
+            yield settings
+        finally:
+            torch.backends.cudnn.benchmark = previous_benchmark
+
+
 def solve_adaptive(cost, seed, device, plan=None, max_rounds=M.ROUNDS, min_rounds=M.ROUNDS,
                    std_tol=0.0, mean_tol=0.0, init_mean=None):
     """CEM solver with optional convergence early-stopping and receding-horizon warm-start.
@@ -149,18 +176,33 @@ def solve_adaptive(cost, seed, device, plan=None, max_rounds=M.ROUNDS, min_round
     }
 
 
+def prepare_hoist_merge_rollout(model, layout, plan):
+    """Prepare the per-layer conditioning weights and tree indices before compilation."""
+    import fast_rollout as FR
+    if plan is None:
+        raise ValueError('Hoisted conditioning and merged windows require a tree layout')
+    return partial(FR.rollout_fast, model, layout=layout, plan=plan,
+                   tables=FR.get_conditioning_tables(model, plan),
+                   hoist_conditioning=True, merge_shared_window=True)
+
+
 @torch.inference_mode()
 def request_precision(model, pixels, goal, seed, *, precision='bf16', layout='late',
                       use_baseline_rollout=False, max_rounds=M.ROUNDS, min_rounds=M.ROUNDS,
-                      std_tol=0.0, mean_tol=0.0, prescore_rescore_k=0, keep_head_fp32=False):
+                      std_tol=0.0, mean_tol=0.0, prescore_rescore_k=0, keep_head_fp32=False,
+                      hoist_merge=False, encoder=None):
     """Portable (CUDA + MPS + CPU) precision-track & search-changing planning request."""
     device = next(model.parameters()).device
     dev_str = str(device)
     m_exec = get_cast_model(model, precision, keep_head_fp32=keep_head_fp32)
     plan = None if (use_baseline_rollout or layout is None or layout == 'independent') else O.tree_plan(layout, dev_str)
-    with precision_context(device, precision):
-        z = m_exec.encode({'pixels': pixels.to(device)})['emb'].float()
-        target = m_exec.encode({'pixels': goal.to(device)})['emb'][:, -1].float()
+    fast = prepare_hoist_merge_rollout(m_exec, layout, plan) if hoist_merge else None
+    if encoder is None:
+        with precision_context(device, precision):
+            z = m_exec.encode({'pixels': pixels.to(device)})['emb'].float()
+            target = m_exec.encode({'pixels': goal.to(device)})['emb'][:, -1].float()
+    else:
+        z, target = encoder(pixels, goal)
 
     def cost(candidates):
         if use_baseline_rollout:
@@ -168,8 +210,11 @@ def request_precision(model, pixels, goal, seed, *, precision='bf16', layout='la
                 pred = M.baseline_rollout(m_exec, z, candidates).float()
             return (pred - target[:, None]).square().sum(-1)
         with precision_context(device, precision):
-            pred = O.rollout(m_exec, z, candidates, layout=layout or 'independent',
-                             raw_ops=(precision != 'fp32'), plan=plan).float()
+            if fast is None:
+                pred = O.rollout(m_exec, z, candidates, layout=layout or 'independent',
+                                 raw_ops=(precision != 'fp32'), plan=plan).float()
+            else:
+                pred = fast(z, candidates).float()
         costs = (pred - target[:, None]).square().sum(-1)
         if prescore_rescore_k > 0 and precision != 'fp32':
             _, top_idx = torch.topk(costs, k=prescore_rescore_k, dim=1, largest=False)
@@ -189,18 +234,23 @@ class CompiledPrecisionCUDARunner:
     """Whole-search CUDA-graphed Tensor Core runner for PRECISION_TRACK (bf16 / fp16 / tf32).
 
     Compiles one CEM round with `torch.compile(mode='max-autotune-no-cudagraphs')` and captures
-    ALL `max_rounds` CEM rounds (plus batched ViT encode) into a SINGLE CUDA Graph so every
-    planning request executes with zero Python loop overhead and 100% Tensor Core GEMMs.
+    all CEM rounds into a single CUDA Graph. The parent encodes the images eagerly.
+    The optional BF16 encoder graph calls request_latents on this same search runner.
     """
 
     def __init__(self, model, precision='bf16', layout='late', use_baseline_rollout=False,
-                 max_rounds=M.ROUNDS, keep_head_fp32=False):
+                 max_rounds=M.ROUNDS, keep_head_fp32=False, hoist_merge=False, batch_size=1, require_compile=False):
+        if batch_size < 1:
+            raise ValueError('batch_size must be positive')
+        self.batch_size = batch_size
+        self.require_compile = require_compile
         self.model = model
         self.precision = precision
         self.layout = layout
         self.use_baseline_rollout = use_baseline_rollout
         self.max_rounds = max_rounds
         self.keep_head_fp32 = keep_head_fp32
+        self.hoist_merge = hoist_merge
         self._m_exec = None
         self._compiled_round = None
         self._graph = None
@@ -213,22 +263,26 @@ class CompiledPrecisionCUDARunner:
         self.build_ms = None
         self.used_compile = False
 
-    def _build(self, z, target):
-        device = z.device
-        t0 = time.perf_counter()
+    def _make_round(self, device, *, prepare_rollout=prepare_hoist_merge_rollout):
+        """One independent CEM mean, variance, elite selection and cost per root."""
         self._m_exec = get_cast_model(self.model, self.precision, keep_head_fp32=self.keep_head_fp32)
         m_exec = self._m_exec
-        plan = None if (self.use_baseline_rollout or self.layout in (None, 'independent')) else O.tree_plan(self.layout, str(device))
-        batch_idx = torch.arange(1, device=device).unsqueeze(1).expand(-1, M.ELITES)
+        roots = self.batch_size
+        plan = None if (self.use_baseline_rollout or self.layout in (None, 'independent')) else O.tree_plan(
+            self.layout, str(device), batch_size=roots)
+        fast = prepare_rollout(m_exec, self.layout, plan) if self.hoist_merge else None
+        batch_idx = torch.arange(roots, device=device).unsqueeze(1).expand(-1, M.ELITES)
 
         def one_round(z_in, target_in, mean_in, std_in, noise_r):
             cands = noise_r * std_in.unsqueeze(1) + mean_in.unsqueeze(1)
             cands = torch.cat((mean_in.unsqueeze(1), cands[:, 1:]), dim=1)
             if plan is not None:
-                cands = plan.materialize(cands[0])
+                cands = plan.materialize(cands[0] if roots == 1 else cands)
             with precision_context(device, self.precision):
                 if self.use_baseline_rollout:
                     pred = M.baseline_rollout(m_exec, z_in, cands).float()
+                elif fast is not None:
+                    pred = fast(z_in, cands).float()
                 else:
                     pred = O.rollout(m_exec, z_in, cands, layout=self.layout, raw_ops=True, plan=plan).float()
             costs = (pred - target_in[:, None]).square().sum(-1)
@@ -236,32 +290,52 @@ class CompiledPrecisionCUDARunner:
             elites = cands[batch_idx, idx]
             return elites.mean(dim=1), elites.std(dim=1), vals.mean(dim=1)
 
+        return one_round
+
+    def _build(self, z, target, *, compiled_round=None, capture_stream=None):
+        device = z.device
+        t0 = time.perf_counter()
+        roots = self.batch_size
+        one_round = self._make_round(device) if compiled_round is None else None
         with precision_context(device, self.precision):
             self._z = z.clone()
             self._target = target.clone()
-            self._noise = torch.randn(self.max_rounds, 1, M.CANDIDATES, M.HORIZON, M.ACTION_DIM, device=device)
-            m0 = torch.zeros(1, M.HORIZON, M.ACTION_DIM, device=device)
+            self._noise = torch.randn(self.max_rounds, roots, M.CANDIDATES, M.HORIZON, M.ACTION_DIM, device=device)
+            m0 = torch.zeros(roots, M.HORIZON, M.ACTION_DIM, device=device)
             s0 = torch.ones_like(m0)
-            has_triton = importlib.util.find_spec('triton') is not None
-            if has_triton:
-                try:
-                    compiled = torch.compile(one_round, mode='max-autotune-no-cudagraphs', dynamic=False)
+            if compiled_round is None:
+                has_triton = importlib.util.find_spec('triton') is not None and not torch._dynamo.config.disable
+                if self.require_compile and torch._dynamo.config.disable:
+                    raise RuntimeError('The serving comparison requires torch.compile to be enabled')
+                if has_triton:
+                    try:
+                        compiled_round = torch.compile(one_round, mode='max-autotune-no-cudagraphs', dynamic=False)
+                        for _ in range(3):
+                            compiled_round(self._z, self._target, m0, s0, self._noise[0])
+                    except Exception:
+                        if self.require_compile:
+                            raise
+                        compiled_round = None
+                if compiled_round is None:
+                    if self.require_compile:
+                        raise RuntimeError('The serving comparison requires a compiled CUDA round with Triton')
                     for _ in range(3):
-                        compiled(self._z, self._target, m0, s0, self._noise[0])
-                    self._compiled_round = compiled
-                    self.used_compile = True
-                except Exception:
-                    has_triton = False
-            if not has_triton:
-                self._compiled_round = one_round
-                self.used_compile = False
-                for _ in range(3):
-                    one_round(self._z, self._target, m0, s0, self._noise[0])
+                        one_round(self._z, self._target, m0, s0, self._noise[0])
+                    self._compiled_round = one_round
+            if compiled_round is not None:
+                self._compiled_round = compiled_round
+                self.used_compile = True
+            if capture_stream is not None:
+                # Warm up on the capture stream so its library workspaces exist before capture.
+                # Graph tensors were allocated on the current stream, so wait for it first.
+                capture_stream.wait_stream(torch.cuda.current_stream(device))
+                with torch.cuda.stream(capture_stream):
+                    self._compiled_round(self._z, self._target, m0, s0, self._noise[0])
             torch.cuda.synchronize(device)
 
             self._graph = torch.cuda.CUDAGraph()
-            with torch.cuda.graph(self._graph):
-                mean = torch.zeros(1, M.HORIZON, M.ACTION_DIM, device=device)
+            with torch.cuda.graph(self._graph, stream=capture_stream):
+                mean = torch.zeros(roots, M.HORIZON, M.ACTION_DIM, device=device)
                 std = torch.ones_like(mean)
                 cost_v = None
                 for r in range(self.max_rounds):
@@ -274,21 +348,44 @@ class CompiledPrecisionCUDARunner:
 
     @torch.inference_mode()
     def request(self, pixels, goal, seed):
+        return self.request_latents(*self._encode(pixels, goal), seed)
+
+    def _encode(self, pixels, goal):
         device = next(self.model.parameters()).device
+        if self.batch_size > 1:
+            from cuda_planner import check_image_batch
+            check_image_batch('pixels', pixels, self.batch_size)
+            check_image_batch('goal', goal, self.batch_size)
         m_exec = self._m_exec or get_cast_model(self.model, self.precision, keep_head_fp32=self.keep_head_fp32)
         with precision_context(device, self.precision):
             both = torch.cat((pixels, goal), dim=0).to(device, non_blocking=True)
             embs = m_exec.encode({'pixels': both})['emb'].float()
-            z, target = embs[0:1], embs[1:2, -1]
+            roots = self.batch_size
+            z, target = embs[:roots], embs[roots:2*roots, -1]
+        return z, target
+
+    @torch.inference_mode()
+    def request_latents(self, z, target, seed):
+        """Plan from device-resident observations [R,1,192] and goals [R,192]."""
+        device = next(self.model.parameters()).device
+        if z.shape != (self.batch_size, 1, 192) or target.shape != (self.batch_size, 192):
+            raise ValueError(f'Expected {self.batch_size} observations and goals of width 192')
+        if any(t.device != device or t.dtype != torch.float32 for t in (z, target)):
+            raise ValueError("Latents must use float32 on the model device")
         if self._graph is None:
             self._build(z, target)
+        self._replay(z, target, seed)
+        return self.outputs()
+
+    def _replay(self, z, target, seed):
         self._z.copy_(z)
         self._target.copy_(target)
-        gen = torch.Generator(device=device).manual_seed(seed)
-        for r in range(self.max_rounds):
-            torch.randn(self._noise[r].shape, generator=gen, device=device, out=self._noise[r])
-        with precision_context(device, self.precision):
+        from cuda_planner import fill_request_noise
+        fill_request_noise(self, seed, z.device)
+        with precision_context(z.device, self.precision):
             self._graph.replay()
+
+    def outputs(self):
         return {
             'actions': self._out_mean.cpu().clone(),
             'std': self._out_std.cpu().clone(),
@@ -297,29 +394,59 @@ class CompiledPrecisionCUDARunner:
         }
 
 
-# Registry of precision-track and search-changing configurations
+class SinglePrecisionStream(CompiledPrecisionCUDARunner):
+    """A separate single-request CUDA graph that reuses another runner's compiled round (T06)."""
+
+    def __init__(self, source):
+        super().__init__(source.model, precision=source.precision, layout=source.layout,
+                         max_rounds=source.max_rounds, keep_head_fp32=source.keep_head_fp32,
+                         hoist_merge=source.hoist_merge, require_compile=True)
+        self.source = source
+        self._capture_stream = None
+
+    def ensure_built(self):
+        if self._graph is not None:
+            return
+        source = self.source
+        if source._graph is None:
+            device = next(self.model.parameters()).device
+            z = torch.zeros(1, 1, 192, device=device)
+            source._build(z, z[:, -1])
+        if not source.used_compile:
+            raise RuntimeError('The serial control must compile its R1 round before stream capture')
+        self._m_exec = source._m_exec
+        self._build(source._z, source._target, compiled_round=source._compiled_round,
+                    capture_stream=self._capture_stream)
+
+    def launch(self, pixels, goal, seed):
+        self._replay(*self._encode(pixels, goal), seed)
+
+
+# Precision-track and search-changing configurations.
 PRECISION_CONFIGS = {
-    # Symmetric precision baselines (same unmodified baseline_rollout, precision changed fairly)
+    # Baseline rollout with only the precision changed.
     'baseline_tf32': dict(precision='tf32', layout=None, use_baseline_rollout=True),
     'baseline_bf16': dict(precision='bf16', layout=None, use_baseline_rollout=True),
     'baseline_fp16': dict(precision='fp16', layout=None, use_baseline_rollout=True),
-    # Strict-FP32 whole-search CUDA Graph reference for PRECISION_TRACK comparisons
+    # Strict-FP32 whole-search CUDA graph, the reference for this track.
     'optimized_tree_fp32_graph': dict(precision='fp32', layout='late'),
-    # Precision-track optimized_tree (same 'late' 30->30->60->60->300 tree, 30 rounds)
+    # The 'late' tree (30/30/60/60/300 nodes), 30 rounds, at lower precision.
     'optimized_tree_tf32': dict(precision='tf32', layout='late'),
     'optimized_tree_bf16': dict(precision='bf16', layout='late'),
     'optimized_tree_fp16': dict(precision='fp16', layout='late'),
     'optimized_tree_bf16_safe': dict(precision='bf16', layout='late', keep_head_fp32=True),
+    'optimized_tree_bf16_safe_hoist_merge': dict(precision='bf16', layout='late', keep_head_fp32=True,
+                                                 hoist_merge=True),
     'optimized_tree_fp16_safe': dict(precision='fp16', layout='late', keep_head_fp32=True),
     'fast_search_bf16_safe': dict(precision='bf16', layout='late', max_rounds=20, min_rounds=20, keep_head_fp32=True),
-    # Mixed-precision pre-score + FP32 re-score (top-60)
+    # BF16 pre-score of all candidates, then FP32 re-score of the top 60.
     'bf16_prescore_fp32_rescore': dict(precision='bf16', layout='late', prescore_rescore_k=60),
-    # Tighter shared-prefix trees (search-changing, gated on eval96)
+    # Tighter shared-prefix trees (change the search; must pass eval96).
     'optimized_tree_l15x30_fp32': dict(precision='fp32', layout='l15x30'),
     'optimized_tree_l10x20_fp32': dict(precision='fp32', layout='l10x20'),
     'optimized_tree_l10x20_bf16': dict(precision='bf16', layout='l10x20'),
     'optimized_tree_l10x20_fp16': dict(precision='fp16', layout='l10x20'),
-    # Convergence early-stop / annealed CEM (search-changing, gated on eval96)
+    # CEM that stops early once it converges (changes the search; must pass eval96).
     'fast_search_fp32': dict(precision='fp32', layout='late', max_rounds=20, min_rounds=12, std_tol=0.12, mean_tol=0.03),
     'fast_search_bf16': dict(precision='bf16', layout='late', max_rounds=20, min_rounds=12, std_tol=0.12, mean_tol=0.03),
     'fast_search_fp16': dict(precision='fp16', layout='late', max_rounds=20, min_rounds=12, std_tol=0.12, mean_tol=0.03),

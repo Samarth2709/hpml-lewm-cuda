@@ -2,7 +2,7 @@
 
 No upstream source file is stored in this repository. Each file is downloaded once
 into .cache/, checked against a pinned SHA-256 and then loaded unchanged.
-Licenses and notices: THIRD_PARTY_LICENSES.
+Licenses and notices: THIRD_PARTY_NOTICES.txt.
 """
 import ast
 import collections
@@ -197,7 +197,7 @@ def preprocess(image_arrays):
 
 # ---------------------------------------------------------------------------
 # PushT simulator from the pinned stable-worldmodel wheel.
-# A declared default-variation reset with an explicit state, not original seeded replay.
+# We reset the simulator to a recorded state. We do not replay the original seeded episodes.
 # ---------------------------------------------------------------------------
 
 PUSHT = None

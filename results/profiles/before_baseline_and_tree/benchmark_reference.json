@@ -1,0 +1,585 @@
+{
+  "environment": {
+    "utc": "2026-11-28T08:39:58.760719+00:00",
+    "device": "cuda",
+    "torch": "2.8.0+cu128",
+    "platform": "Linux-6.8.0-1069-aws-x86_64-with-glibc2.35",
+    "python": "3.12.16",
+    "git_commit": "20c81ebcac07f9eecfeb1d983ce4ad218b924d22",
+    "git_dirty": true,
+    "strict_fp32": {
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false
+    },
+    "cuda": {
+      "version": "12.8",
+      "cudnn": 92302,
+      "name": "NVIDIA L4",
+      "capability": [
+        8,
+        9
+      ],
+      "sm_count": 58,
+      "total_memory_bytes": 23661248512
+    },
+    "gpu_before": {
+      "utc": "2026-11-28T08:39:58.934286+00:00",
+      "csv": [
+        "name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], power.limit [W], utilization.gpu [%]",
+        "NVIDIA L4, 595.112.07, 46, 2040 MHz, 6251 MHz, 28.93 W, 72.00 W, 0 %"
+      ]
+    },
+    "gpu_after": {
+      "utc": "2026-11-28T08:42:20.082459+00:00",
+      "csv": [
+        "name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], power.limit [W], utilization.gpu [%]",
+        "NVIDIA L4, 595.112.07, 64, 2025 MHz, 6251 MHz, 61.61 W, 72.00 W, 0 %"
+      ]
+    }
+  },
+  "configs": [
+    "baseline",
+    "baseline_compiled",
+    "optimized_cuda",
+    "optimized_tree_cuda"
+  ],
+  "seed": 47,
+  "repeats": 30,
+  "warmups": 3,
+  "scenes": {
+    "12": {
+      "checks": {
+        "baseline_compiled_vs_baseline_max_abs": {
+          "actions": 0.0,
+          "std": 0.0,
+          "cost": 5.960464477539062e-07
+        },
+        "optimized_cuda_vs_baseline_max_abs": {
+          "actions": 9.5367431640625e-07,
+          "std": 2.682209014892578e-07,
+          "cost": 8.344650268554688e-07
+        },
+        "optimized_tree_cuda_vs_tree_independent_max_abs": {
+          "actions": 9.5367431640625e-07,
+          "std": 9.685754776000977e-08,
+          "cost": 5.960464477539063e-08
+        }
+      },
+      "cold_start_ms": {
+        "baseline": 1279.6634240000913,
+        "baseline_compiled": 13437.872446000029,
+        "optimized_cuda": 21396.043654000096,
+        "optimized_tree_cuda": 18010.159094999835
+      },
+      "samples_ms": {
+        "baseline": [
+          914.218015,
+          909.472691,
+          910.891245,
+          913.131926,
+          911.929941,
+          910.405653,
+          912.901406,
+          911.331105,
+          916.294158,
+          914.120471,
+          914.708947,
+          912.316529,
+          917.466371,
+          921.369247,
+          919.354679,
+          913.499434,
+          914.629505,
+          913.534446,
+          915.929465,
+          915.571818,
+          917.37669,
+          915.214794,
+          922.201195,
+          920.786651,
+          922.566701,
+          922.272196,
+          919.343024,
+          924.621131,
+          922.576444,
+          923.273649
+        ],
+        "baseline_compiled": [
+          872.866404,
+          874.478067,
+          877.359606,
+          874.378262,
+          878.300619,
+          877.890701,
+          880.31384,
+          879.710072,
+          875.327836,
+          880.519959,
+          878.55474,
+          882.299879,
+          881.570196,
+          880.437568,
+          880.018729,
+          884.05585,
+          883.782028,
+          883.058375,
+          885.402891,
+          884.49798,
+          882.488027,
+          883.689678,
+          886.157308,
+          887.493048,
+          886.008051,
+          885.638131,
+          882.76867,
+          883.190073,
+          887.481842,
+          888.597323
+        ],
+        "optimized_cuda": [
+          344.221105,
+          344.740647,
+          343.760724,
+          345.003969,
+          344.608652,
+          345.990593,
+          343.168477,
+          343.291592,
+          345.108144,
+          345.332804,
+          342.879444,
+          345.6961,
+          342.651993,
+          346.451095,
+          345.056489,
+          346.987006,
+          345.672186,
+          346.361408,
+          346.037674,
+          345.553901,
+          341.74176,
+          348.071765,
+          344.961026,
+          347.207936,
+          348.933503,
+          346.264568,
+          347.995475,
+          348.827552,
+          350.094585,
+          345.340742
+        ],
+        "optimized_tree_cuda": [
+          146.197627,
+          147.881212,
+          146.562823,
+          146.454379,
+          149.460183,
+          145.942535,
+          148.793404,
+          148.102952,
+          146.269249,
+          149.548067,
+          148.04342,
+          149.967086,
+          146.582404,
+          147.973385,
+          147.886101,
+          150.462377,
+          145.983236,
+          151.177629,
+          146.238067,
+          149.058974,
+          151.467282,
+          147.540726,
+          150.724188,
+          146.809324,
+          146.853175,
+          148.995921,
+          147.128135,
+          147.560123,
+          150.488091,
+          147.277597
+        ]
+      },
+      "orders": [
+        [
+          "optimized_tree_cuda",
+          "optimized_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_cuda",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_cuda",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_cuda"
+        ],
+        [
+          "optimized_cuda",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "optimized_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_cuda",
+          "baseline_compiled",
+          "baseline"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_cuda",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_cuda",
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_cuda",
+          "baseline_compiled",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_cuda",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_cuda",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_cuda",
+          "optimized_tree_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_cuda",
+          "baseline_compiled",
+          "baseline",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "baseline",
+          "optimized_cuda",
+          "optimized_tree_cuda"
+        ],
+        [
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_cuda"
+        ],
+        [
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "baseline",
+          "optimized_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "optimized_cuda",
+          "baseline",
+          "baseline_compiled"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_cuda"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_cuda",
+          "baseline"
+        ],
+        [
+          "optimized_cuda",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ],
+        [
+          "optimized_tree_cuda",
+          "baseline_compiled",
+          "optimized_cuda",
+          "baseline"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_cuda"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_tree_cuda",
+          "optimized_cuda"
+        ],
+        [
+          "baseline",
+          "baseline_compiled",
+          "optimized_cuda",
+          "optimized_tree_cuda"
+        ],
+        [
+          "optimized_cuda",
+          "baseline",
+          "optimized_tree_cuda",
+          "baseline_compiled"
+        ]
+      ],
+      "summary": {
+        "baseline": {
+          "n": 30,
+          "median_ms": 915.3933059999999,
+          "median_ci_ms": [
+            913.8274584999999,
+            918.4046975
+          ],
+          "p95_ms": 922.95990675,
+          "iqr_ms": 7.204855000000066,
+          "mean_ms": 916.4436509000001,
+          "min_ms": 909.472691,
+          "max_ms": 924.621131
+        },
+        "baseline_compiled": {
+          "n": 30,
+          "median_ms": 882.393953,
+          "median_ci_ms": [
+            880.1662845000001,
+            883.7358529999999
+          ],
+          "p95_ms": 887.4880053,
+          "iqr_ms": 5.543874500000015,
+          "mean_ms": 881.6111917666669,
+          "min_ms": 872.866404,
+          "max_ms": 888.597323
+        },
+        "optimized_cuda": {
+          "n": 30,
+          "median_ms": 345.4473215,
+          "median_ci_ms": [
+            344.9824975,
+            346.151121
+          ],
+          "p95_ms": 348.88582505,
+          "iqr_ms": 1.7870224999999778,
+          "mean_ms": 345.6004305000001,
+          "min_ms": 341.74176,
+          "max_ms": 350.094585
+        },
+        "optimized_tree_cuda": {
+          "n": 30,
+          "median_ms": 147.8836565,
+          "median_ci_ms": [
+            146.990655,
+            148.8946625
+          ],
+          "p95_ms": 150.97358055,
+          "iqr_ms": 2.7207467499999893,
+          "mean_ms": 148.11432240000005,
+          "min_ms": 145.942535,
+          "max_ms": 151.467282
+        }
+      },
+      "speedups_vs_baseline": {
+        "baseline": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "baseline_compiled": {
+          "ratio": 1.0373975284937158,
+          "ci": [
+            1.0356258055691985,
+            1.0410121237938097
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_cuda": {
+          "ratio": 2.6498781406820084,
+          "ci": [
+            2.643784643297362,
+            2.6582304858209493
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda": {
+          "ratio": 6.1899558589829695,
+          "ci": [
+            6.1455933893413714,
+            6.234606899033678
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "speedups_vs_baseline_compiled": {
+        "baseline": {
+          "ratio": 0.9639506288895673,
+          "ci": [
+            0.9606036059941865,
+            0.9655997317007585
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "baseline_compiled": {
+          "ratio": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_cuda": {
+          "ratio": 2.5543517001911393,
+          "ci": [
+            2.5477046528193315,
+            2.5579068830944376
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        },
+        "optimized_tree_cuda": {
+          "ratio": 5.966811843065295,
+          "ci": [
+            5.926954060212962,
+            6.003072088839755
+          ],
+          "confidence": 0.95,
+          "resamples": 10000
+        }
+      },
+      "speedups_vs_reference": {
+        "optimized_tree_cuda": {
+          "baseline": {
+            "ratio": 0.1615520405608035,
+            "ci": [
+              0.1603950363181668,
+              0.16271821720817928
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "baseline_compiled": {
+            "ratio": 0.16759368760089408,
+            "ci": [
+              0.16658137453639596,
+              0.16872072734850763
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_cuda": {
+            "ratio": 0.4280932208646464,
+            "ci": [
+              0.4252413837693092,
+              0.43100260893889175
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          },
+          "optimized_tree_cuda": {
+            "ratio": 1.0,
+            "ci": [
+              1.0,
+              1.0
+            ],
+            "confidence": 0.95,
+            "resamples": 10000
+          }
+        }
+      }
+    }
+  },
+  "argv": [
+    "benchmark.py",
+    "--device",
+    "cuda",
+    "--scenes",
+    "12",
+    "--seed",
+    "47",
+    "--configs",
+    "baseline",
+    "baseline_compiled",
+    "optimized_cuda",
+    "optimized_tree_cuda",
+    "--repeats",
+    "30",
+    "--warmups",
+    "3",
+    "--reference",
+    "optimized_tree_cuda",
+    "--output",
+    "/home/ubuntu/HPML-final-project/results/20261128T081044Z-g6_xlarge-cuda/benchmark_stageA_reference.json"
+  ],
+  "references": [
+    "optimized_tree_cuda"
+  ],
+  "git_revision_short": "20c81eb"
+}

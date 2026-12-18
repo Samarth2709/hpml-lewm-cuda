@@ -4,6 +4,15 @@
 *.pth
 *.ckpt
 *.safetensors
+lewm/simulator/.sim-deps/
+
+# Run outputs and compiled kernels
+runs/
+.runs/
+*.o
+*.so
+.compile_cache/
+
 # Local environments and tool caches
 .venv/
 __pycache__/
@@ -12,3 +21,9 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+
+# Keys and large raw profiler files
+*.pem
+*.key
+results/**/*.ncu-rep
+results/**/*.sqlite

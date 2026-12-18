@@ -1,0 +1,23 @@
+{
+  "checkpoint_sha256": "7d2af06261610f0407283c5e812f2806d880448e2f680ede6ec62473393c0eca",
+  "export_sha256": "fdd1a79938ed1b0e325b23e5b7016b1a64b7e9f5a5627a05d2a6561335392842",
+  "config": {
+    "hidden_size": 192,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 3,
+    "intermediate_size": 768,
+    "hidden_act": "gelu",
+    "hidden_dropout_prob": 0.0,
+    "attention_probs_dropout_prob": 0.0,
+    "layer_norm_eps": 1e-12,
+    "image_size": 224,
+    "patch_size": 14,
+    "num_channels": 3,
+    "qkv_bias": true,
+    "chunk_size_feed_forward": 0,
+    "_attn_implementation_internal": "sdpa"
+  },
+  "tensors": 207,
+  "tensor_bytes": 25192968,
+  "extraction": "Inert metadata interpretation and raw ZIP storages; no checkpoint-defined class execution."
+}

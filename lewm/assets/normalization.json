@@ -1,0 +1,33 @@
+{
+  "source_url": "https://drive.usercontent.google.com/download?id=1JwsNso_ZWBh2FyVKObR4Km2XmjCN1-HM&export=download&confirm=t",
+  "source_size_bytes": 46300921856,
+  "source_dataset": "action",
+  "source_shape": [
+    2336736,
+    2
+  ],
+  "source_dtype": "float32",
+  "full_column_c_order_sha256": "db62c4b5317b53e1e256140146b512419a79f27f805f411637a18be8bcc18011",
+  "input_rows": 2336736,
+  "fit_rows": 2336736,
+  "nan_rows_removed": 0,
+  "infinite_rows_removed": 0,
+  "nonfinite_rows_removed": 0,
+  "mean": [
+    -0.007812564379916172,
+    0.006860687229453032
+  ],
+  "var": [
+    0.043458674726340484,
+    0.04274499450737964
+  ],
+  "scale": [
+    0.20846744284501714,
+    0.20674862637362224
+  ],
+  "ddof": 0,
+  "accumulator_dtype": "float64",
+  "algorithm": "corrected two-pass unweighted population moments; StandardScaler-compatible algebra",
+  "sklearn_runtime_bit_parity_verified": false,
+  "scope": "full original HDF5 action column, not sample-fitted"
+}
