@@ -1,7 +1,7 @@
-"""Pretrained LeWorldModel (PushT), the native CEM planner and the baseline predictor rollout.
+"""Pretrained LeWorldModel for PushT with the original CEM planner.
 
-Everything here is the unoptimized reference: released weights, strict FP32 and the
-native search budget.
+This file is the unoptimized baseline. It uses the released weights, FP32 math and the
+original search budget.
 """
 import json
 from pathlib import Path
@@ -18,7 +18,7 @@ ASSET_SHA256 = {
     'pusht_96_episode_evaluation_cohort.npz': '0a7e80f12cdbd06c87367b7f3e184271d903e916ff3b95be47a8186486dc488a',
 }
 
-# Native CEM budget: 300 candidates, 30 elites, 30 rounds, 5 predicted steps of 10-D action blocks.
+# Search budget: 300 plans per round, keep the best 30, 30 rounds, 5 steps ahead. Each step holds 10 action numbers.
 CANDIDATES = 300
 ELITES = 30
 ROUNDS = 30
@@ -86,7 +86,7 @@ def image_pair(scene):
 
 
 def baseline_rollout(model, z, actions):
-    """Released LeWM rollout: re-embed all actions and run the full 3-position window every step."""
+    """Original LeWM rollout. Every step embeds all actions again and runs the full 3-step window."""
     batch, samples, total_steps, _ = actions.shape
     history = z.shape[1]
     width = z.shape[2]
@@ -102,9 +102,10 @@ def baseline_rollout(model, z, actions):
 
 
 def solve(cost, seed, device, plan=None):
-    """Native CEM: sample around the mean, keep the 30 lowest-cost candidates, refit, repeat.
+    """Original CEM search. Each round samples plans around the mean, keeps the 30 with the
+    lowest cost, and refits the mean and the spread.
 
-    `plan` (an optimizations.TreePlan) only rewrites the sampled candidates into a shared-prefix tree.
+    `plan` (an optimizations.TreePlan) rewrites the sampled plans so that they share their first steps.
     """
     generator = torch.Generator(device=device).manual_seed(seed)
     mean = torch.zeros(1, HORIZON, ACTION_DIM, device=device)
@@ -129,7 +130,7 @@ def solve(cost, seed, device, plan=None):
 
 @torch.inference_mode()
 def request(model, pixels, goal, seed, rollout=baseline_rollout, plan=None):
-    """One planning request: CPU images in, CPU plan out (encode both images, then 30 CEM rounds)."""
+    """One planning call. Images come in on the CPU, and the plan goes back to the CPU."""
     device = next(model.parameters()).device
     z = model.encode({'pixels': pixels.to(device)})['emb']
     target = model.encode({'pixels': goal.to(device)})['emb'][:, -1]

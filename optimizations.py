@@ -1,6 +1,8 @@
-"""Optimized strict-FP32 planners for LeWorldModel PushT.
+"""Faster FP32 planners for LeWorldModel PushT.
 
-Same weights, FP32 math and 300/30/30/5 search budget as model.py; see README for each technique."""
+They use the same weights, FP32 math and search budget as model.py. The README table lists
+each optimization.
+"""
 import time
 from functools import lru_cache
 
@@ -11,7 +13,9 @@ import model as M
 
 
 class CompiledGraphBaseline:
-    """Strong CUDA reference: the unchanged baseline rollout and goal cost, compiled with
+    """Compiled baseline. All speedups compare against it.
+
+    It runs the original rollout and cost, compiled with
     torch.compile(mode='max-autotune-no-cudagraphs') and replayed as one CUDA graph per CEM round.
     """
 
@@ -62,6 +66,7 @@ class CompiledGraphBaseline:
 
 
 # Unique tree nodes at each of the 5 predicted steps. Every layout ends with 300 leaves.
+# 'independent' is the original search with no sharing. 'late' is the search tree.
 LAYOUTS = {
     'independent': (300, 300, 300, 300, 300),
     'late': (30, 30, 60, 60, 300),

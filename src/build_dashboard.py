@@ -341,21 +341,30 @@ def sections(d):
     add('Run setup', 'Every run uses these settings.', None, ['Setting', 'Value'], config)
 
     runs = [('Compiled baseline', 'baseline', 'FP32', 'One call', f"{float(s[0]['reference_median_ms']):.1f} ms",
-             '1.0×', s[0]['source'])]
+             '1.0×', s[0]['source'], s[0])]
     runs += [(name(r['candidate_config']), 'optimized', 'FP32', 'One call', f"{float(r['candidate_median_ms']):.1f} ms",
-              f"{float(r['speedup']):.1f}×", r['source']) for r in s]
-    runs += [('Compiled baseline, batch', 'baseline', 'FP32', 'Batch of 8', f'{eight[0]:.2f} calls/s', '1.0×', b['source']),
-             ('Final, batch', 'optimized', 'FP32', 'Batch of 8', f'{eight[1]:.2f} calls/s', f"{float(b['speedup']):.1f}×", b['source'])]
+              f"{float(r['speedup']):.1f}×", r['source'], r) for r in s]
+    runs += [('Compiled baseline, batch', 'baseline', 'FP32', 'Batch of 8', f'{eight[0]:.2f} calls/s', '1.0×', b['source'], b),
+             ('Final, batch', 'optimized', 'FP32', 'Batch of 8', f'{eight[1]:.2f} calls/s', f"{float(b['speedup']):.1f}×", b['source'], b)]
     n12 = next(r for r in d['bf16'] if r['launch'] == 'N' and r['scenes'] == '12')
-    runs += [('BF16 search tree', 'baseline', 'BF16', 'One call', f"{float(n12['reference_median_ms']):.1f} ms", '1.0×', n12['source']),
+    runs += [('BF16 search tree', 'baseline', 'BF16', 'One call', f"{float(n12['reference_median_ms']):.1f} ms", '1.0×', n12['source'], n12),
              ('BF16 search tree, optimized', 'optimized', 'BF16', 'One call', f"{float(n12['candidate_median_ms']):.1f} ms",
-              f"{float(n12['speedup']):.2f}×", n12['source'])]
+              f"{float(n12['speedup']):.2f}×", n12['source'], n12)]
     cli = {v[0]: v[1] for v in NAMES.values()}
+
+    def protocol(row):
+        # Scenes, warm-up calls (as recorded in the raw run files) and timed calls of one run.
+        warmups = 3 if row['precision'] == 'safe BF16' else 2
+        return row['scenes'].replace(',', ', '), warmups, row['n_pairs']
+
     add('Runs', 'Each row is one configuration measured on the same L4. The tag column marks baseline and '
-        'optimized runs. Speedup compares each row with the baseline of the same kind.', None,
-        ['Run', 'Tag', 'Precision', 'Workload', 'Result (median)', 'Speedup', 'Name in code', 'Data'],
-        [(r[0], f'<span class="tag {r[1]}">{r[1]}</span>', *r[2:6], f'<code>{cli[r[0]]}</code>', link(r[6])) for r in runs],
-        [(*r[:6], f'`{cli[r[0]]}`', md_link(r[6])) for r in runs])
+        'optimized runs. Speedup compares each row with the baseline of the same kind. Timed calls are in '
+        'shuffled order after the warm-up calls.', None,
+        ['Run', 'Tag', 'Precision', 'Workload', 'Scenes', 'Warm-up calls', 'Timed calls', 'Result (median)', 'Speedup',
+         'Name in code', 'Data'],
+        [(r[0], f'<span class="tag {r[1]}">{r[1]}</span>', *r[2:4], *protocol(r[7]), *r[4:6],
+          f'<code>{cli[r[0]]}</code>', link(r[6])) for r in runs],
+        [(*r[:4], *protocol(r[7]), *r[4:6], f'`{cli[r[0]]}`', md_link(r[6])) for r in runs])
 
     add('Latency of one planning call', 'Lower is better. The final version is '
         f"{float(final['speedup']):.1f}× faster than the compiled baseline.", 'latency', [], [])
@@ -447,7 +456,7 @@ def sections(d):
          'Within margin'], quality_rows)
 
     matched = [r for r in read_csv('matched_l4.csv') if r['scene'] == '12']
-    add('Report comparison on one L4', 'The main comparison in the report. One process timed these planners together '
+    add('All planners in one run', 'One process timed these planners together '
         'on one L4 on December 16 (scene 12, 30 shuffled sets). It uses the short planner in the repository root. '
         'The <a href="matched_l4.md">notes</a> have the commands, the other two scenes and the task results.',
         None, ['Planner', 'Median', '95th percentile', 'Against compiled baseline', 'Against search tree', 'First call',
@@ -457,7 +466,7 @@ def sections(d):
           f"{float(r['first_call_s']):.0f} s", f"<code>{r['planner']}</code>") for r in matched])
     out[-1] = (*out[-1][:5], [(*row[:6], f"`{m['planner']}`") for row, m in zip(out[-1][4], matched)])
 
-    order = ['Run setup', 'Runs', 'Report comparison on one L4', 'Latency of one planning call', 'Latency after each change',
+    order = ['Run setup', 'Runs', 'All planners in one run', 'Latency of one planning call', 'Latency after each change',
              'Where the GPU time goes', 'Top five kernels', 'Roofline', 'Throughput by batch size',
              'GPU system metrics', 'Task success', 'Speed and task success together']
     out.sort(key=lambda sec: order.index(sec[0]))

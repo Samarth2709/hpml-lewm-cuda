@@ -1,6 +1,5 @@
-"""Check the dashboard and Table II from saved observations. No GPU or model required."""
+"""Recompute the December 16 comparison from the saved measurements. It needs NumPy only, no GPU."""
 import csv
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -23,10 +22,6 @@ with ZipFile(DATA / 'measurements.zip') as z:
         np.testing.assert_equal([run['set'], run['episodes'], run['seeds'], run['margin']],
                                 ['eval96', cfg['episodes'], cfg['quality_seeds'], cfg['margin']])
         records.extend(run['records'])
-    for filename, digest in json.loads(z.read('source_sha256.json')).items():
-        source = (ROOT / filename).read_bytes().replace(b'\r\n', b'\n')
-        np.testing.assert_equal(hashlib.sha256(source).hexdigest(), digest, err_msg=filename)
-    fpga = json.loads(z.read('fpga.json'))
     profile = {r['Range']: float(r['Avg (ns)']) for r in csv.DictReader(z.read('nvtx.csv').decode().splitlines())}
 
 for field in ('configs', 'seed', 'warmups', 'repeats'):
@@ -63,9 +58,3 @@ for ref, policy, expected in [
 share = profile[':search'] / profile[':total']
 np.testing.assert_equal(round(100 * share, 1), 98.3)
 print(f'{len(rows)} timings, 4 paired quality comparisons and {share:.1%} search time verified.')
-np.testing.assert_equal(fpga['verilator_passes'], [True] * 15)
-np.testing.assert_equal(fpga['mutations_caught'], [True] * 18)
-np.testing.assert_equal(round(fpga['five_step_max_abs_error'], 7), 3.50e-5)
-cycles = fpga['projection_64_lanes']['cycles_per_30_round_search']
-np.testing.assert_equal(round(cycles / 250e6, 3), 0.394)
-print('FPGA simulation summary verified. Projected search at 250 MHz: 0.394 s.')

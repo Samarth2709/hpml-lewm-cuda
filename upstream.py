@@ -197,7 +197,7 @@ def preprocess(image_arrays):
 
 # ---------------------------------------------------------------------------
 # PushT simulator from the pinned stable-worldmodel wheel.
-# A declared default-variation reset with an explicit state, not original seeded replay.
+# We reset the simulator to a recorded state. We do not replay the original seeded episodes.
 # ---------------------------------------------------------------------------
 
 PUSHT = None
