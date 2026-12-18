@@ -1,5 +1,7 @@
 # TreeCEM results dashboard
 
+**Live dashboard:** [https://samarth2709.github.io/treecem/](https://samarth2709.github.io/treecem/)
+
 Open [`index.html`](index.html) in a browser for the full page. The same numbers are below.
 Rebuild it with `python src/build_dashboard.py` from the repository root.
 
@@ -41,7 +43,7 @@ Each row is one configuration measured on the same L4. The tag column marks base
 | BF16 search tree | baseline | BF16 | One call | 12 | 3 | 25 | 65.9 ms | 1.0× |  | no | `optimized_tree_bf16_safe` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
 | BF16 search tree, optimized | optimized | BF16 | One call | 12 | 3 | 25 | 56.7 ms | 1.16× | 1.16× to 1.17× | no | `optimized_tree_bf16_safe_hoist_merge` | [raw data](../../results/independent_2026_12_11/measurements.zip) |
 
-## 3. All planners in one run
+## 3. All planners in one run (Dec 16)
 
 One process timed these planners together on one L4 on December 16 (scene 12, 30 shuffled sets). It uses the short planner in the repository root. The <a href="matched_l4.md">notes</a> have the commands, the other two scenes and the task results.
 
@@ -173,3 +175,35 @@ Smaller checks that the main ideas carry over to other GPUs. These use one scene
 | NVIDIA RTX 3060 | FP32 | Eager baseline | 1,687 ms | Search tree with CUDA Graph | 273 ms | 6.2× | [raw data](../../results/other_gpus/rtx3060/bench_rtx3060_cuda.json) |
 | Apple M3 Pro | FP32 | Eager baseline | 1,608 ms | Search tree | 500 ms | 3.2× | [raw data](../../results/other_gpus/m3_pro/bench_m3pro_mps.json) |
 | Intel Arc 140V | BF16 | BF16 search tree, optimized | 2,422 ms | Same, whole call replayed as one graph | 474 ms | 5.1× | [raw data](../../results/bf16_graph_2026_12_13/arc_summary.json) |
+
+## 14. Optimization history
+
+Every change we tried on the NVIDIA L4, counted from [`docs/optimization-history.md`](../../docs/optimization-history.md), which has the full table. I steps speed up one planning call. T steps speed up batches of calls. Outcome comes from the first word of the Kept? column.
+
+| Track | Tried | Kept | Not kept | Other |
+| --- | --- | --- | --- | --- |
+| Latency (I steps) | 61 | 17 | 42 | 2 |
+| Throughput (T steps) | 31 | 12 | 18 | 1 |
+| All | 92 | 29 | 60 | 3 |
+
+## 15. FPGA predictor RTL study (simulated and synthesized)
+
+A side study: the LeWorldModel predictor written as Verilog for the AMD Virtex UltraScale+ HBM VU47P (AWS F2). Version 1 is a flat engine. Version 2 splits the multiply lanes from a small elementwise unit, uses the shared-prefix search tree, keeps 8-bit weights on chip and can pack two candidates into one DSP48E2. Even the fastest projection (0.328 s per search at 300 MHz) is 3.5× slower than one 94 ms FP32 planning call on the L4.
+
+> **Honest claim boundary.** Cycle counts and arithmetic were checked bit for bit and cycle for cycle against the reference model in Verilator simulation. LUT, DSP48E2, flip-flop and block RAM counts come from Yosys 0.71 `synth_xilinx -family xcup` synthesis for Xilinx UltraScale+ (the v1 column is from the earlier Yosys 0.33 run). There was no Vivado place and route, no timing analysis, no bitstream and no run on a physical FPGA board. The 250 and 300 MHz clocks are assumptions. The energy figures count operations with 45 nm per-operation costs (Horowitz, ISSCC 2014). They are not measurements and cannot be compared with the measured L4 energy.
+
+| Metric | v1 flat (L=16, W=10) | v2 W8A16 (L=16, EW=2) | v2 W8A9 dual MAC (L=16, EW=2) | v2 W8A9 dual MAC (L=64, EW=4) |
+| --- | --- | --- | --- | --- |
+| Marginal LUTs per candidate | 16,204 | 3,990 (4.06× fewer than v1) | 4,488.5 (3.61× fewer than v1) | 13,518.5 (at 4× the lanes of v1) |
+| Marginal DSP48E2 per candidate | 53 | 24 (2.21× fewer than v1) | 16 (3.31× fewer than v1) | 42 (at 4× the lanes of v1) |
+| Candidates per pass on the VU47P (88% shell) | 70 (LUTs allow 70, DSPs 149) | 287 (LUTs allow 287, DSPs 330, memory 324) | 254 (LUTs allow 255, DSPs 496, memory 324) | 84 (LUTs allow 84, DSPs 189, memory 324) |
+| MACs per 30-round search | 1.513 T (flat: 300 plans × 30 rounds × 5 steps) | 247.8 B (shared-prefix tree 30/30/60/60/300, 6.1× fewer) | 247.8 B (shared-prefix tree 30/30/60/60/300, 6.1× fewer) | 247.8 B (shared-prefix tree 30/30/60/60/300, 6.1× fewer) |
+| Weight storage | 117.1 Mbit (streamed from external memory) | 93.6 Mbit (on-chip UltraRAM) | 93.6 Mbit (on-chip UltraRAM) | 93.6 Mbit (on-chip UltraRAM) |
+| Projected search time at 250 MHz (assumed clock) | 2.45 s | 1.178 s (2.08× faster than v1) | 1.161 s (2.11× faster than v1) | 0.394 s (6.22× faster than v1) |
+| Projected search time at 300 MHz (assumed clock) | 2.04 s (21.6× slower than the 94 ms L4 FP32 call) | 0.982 s (10.4× slower than the 94 ms L4 FP32 call) | 0.968 s (10.3× slower than the 94 ms L4 FP32 call) | 0.328 s (3.5× slower than the 94 ms L4 FP32 call) |
+| Horowitz energy estimate per search | 120.6 J (92.6% from the weight stream in DRAM) | 0.584 J (206× less than v1) | 0.361 J (334× less than v1) | 0.361 J (334× less than v1) |
+| Simulation checks | 60 of 60 regression runs (43 of 43 mutants caught) | 15 of 15 regression cases (18 of 18 mutants caught, shared v2 suite) | 15 of 15 regression cases (18 of 18 mutants caught, shared v2 suite) | 15 of 15 regression cases (18 of 18 mutants caught, shared v2 suite) |
+
+The energy JSON records one value for the W8A9 dual-MAC design, so the table shows it for both lane counts, as the experiment README does.
+
+Details: [v1 README](../../experiments/fpga_2026_11_14/README.md) and [v2 README](../../experiments/fpga_2026_12_v2/README.md). Data: [step6_f2_synth_only_L16W10.json](../../experiments/fpga_2026_11_14/results/step6_f2_synth_only_L16W10.json), [step1_kernel.json](../../experiments/fpga_2026_11_14/results/step1_kernel.json), [step3_f2_budget_W10.json](../../experiments/fpga_2026_11_14/results/step3_f2_budget_W10.json), [step8_energy_L16W10.json](../../experiments/fpga_2026_11_14/results/step8_energy_L16W10.json), [step5_regression_W10.json](../../experiments/fpga_2026_11_14/results/step5_regression_W10.json), [step5_mutation.json](../../experiments/fpga_2026_11_14/results/step5_mutation.json), [step6_f2_synth_v2.json](../../experiments/fpga_2026_12_v2/results/step6_f2_synth_v2.json), [step1_kernel_v2.json](../../experiments/fpga_2026_12_v2/results/step1_kernel_v2.json), [step3_f2_budget_v2.json](../../experiments/fpga_2026_12_v2/results/step3_f2_budget_v2.json), [step8_energy_v2.json](../../experiments/fpga_2026_12_v2/results/step8_energy_v2.json), [step5_regression_v2.json](../../experiments/fpga_2026_12_v2/results/step5_regression_v2.json), [step5_mutation_v2.json](../../experiments/fpga_2026_12_v2/results/step5_mutation_v2.json).

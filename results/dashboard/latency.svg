@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 158" role="img" aria-label="Latency of one planning call" font-family="system-ui, sans-serif" font-size="13">
 <style>text{fill:#191919}.muted{fill:#666}.s0{fill:#257de0}.s1{fill:#f47230}.s2{fill:#257de0}.s3{fill:#f47230}.s4{fill:#00b894}.s5{fill:#f2a600}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.s0{fill:#338ced}.s1{fill:#e76624}.s2{fill:#338ced}.s3{fill:#e76624}.s4{fill:#00a888}.s5{fill:#d28e05}}</style>
 <text x="220" y="24" text-anchor="end">Compiled baseline</text>
-<rect x="230.0" y="8" width="438.0" height="22" rx="3" class="s1"><title>Compiled baseline, baseline: 901.1 ms</title></rect>
+<rect x="230.0" y="8" width="438.0" height="22" rx="3" class="s1"><title>Compiled baseline: 901.1 ms</title></rect>
 <text x="676.0" y="24" class="muted">901.1 ms</text>
 <text x="220" y="60" text-anchor="end">Cached + CUDA Graph</text>
-<rect x="230.0" y="44" width="170.9" height="22" rx="3" class="s0"><title>Cached + CUDA Graph, optimized: 354.1 ms</title></rect>
+<rect x="230.0" y="44" width="170.9" height="22" rx="3" class="s0"><title>Cached + CUDA Graph: 354.1 ms</title></rect>
 <text x="408.9" y="60" class="muted">354.1 ms</text>
 <text x="220" y="96" text-anchor="end">Search tree</text>
-<rect x="230.0" y="80" width="73.6" height="22" rx="3" class="s0"><title>Search tree, optimized: 154.8 ms</title></rect>
+<rect x="230.0" y="80" width="73.6" height="22" rx="3" class="s0"><title>Search tree: 154.8 ms</title></rect>
 <text x="311.6" y="96" class="muted">154.8 ms</text>
 <text x="220" y="132" text-anchor="end">Final, one call</text>
-<rect x="230.0" y="116" width="43.5" height="22" rx="3" class="s0"><title>Final, one call, optimized: 93.1 ms</title></rect>
+<rect x="230.0" y="116" width="43.5" height="22" rx="3" class="s0"><title>Final, one call: 93.1 ms</title></rect>
 <text x="281.5" y="132" class="muted">93.1 ms</text>
 </svg>

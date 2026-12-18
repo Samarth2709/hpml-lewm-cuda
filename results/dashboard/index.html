@@ -1,73 +1,187 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TreeCEM results dashboard</title>
-<style>
-:root{color-scheme:light;--bg:#fff;--text:#191919;--muted:#666;--line:#e3e3e3;--card:#f6f6f6;
---base:#f47230;--opt:#257de0}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--text:#efefef;--muted:#9c9c9c;
---line:#333;--card:#222;--base:#e76624;--opt:#338ced}}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
-main{max-width:980px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 6px}
-p{margin:4px 0 12px;max-width:760px}.muted{color:var(--muted)}a{color:var(--opt)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0}
-.tile{background:var(--card);border-radius:10px;padding:14px 16px}
-.tile b{display:block;font-size:28px;line-height:1.2}.tile span{color:var(--muted);font-size:13px}
-table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}.scroll{overflow-x:auto}
-th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600}
-.tag{border-radius:10px;padding:1px 8px;font-size:12px;color:#fff}.baseline{background:var(--base)}
-.optimized{background:var(--opt)}svg{width:100%;height:auto;max-width:760px}code{font-size:13px}
-</style></head><body><main>
-<h1>TreeCEM results</h1>
-<p class="muted">Tree-structured search for fast latent world-model planning. HPML Fall 2026, Team 25. Inference speedups for the PushT planner on an NVIDIA L4. <a href="https://github.com/Samarth2709/treecem">Code on GitHub</a></p>
-<div class="tiles"><div class="tile"><b>9.7× faster</b><span>One call: 901 ms to 93 ms</span></div><div class="tile"><b>12.1× more calls/s</b><span>Batch of 8: 1.12 to 13.55 calls per second</span></div><div class="tile"><b>12× less energy</b><span>62.9 J to 5.2 J per call</span></div><div class="tile"><b>196 vs 198</b><span>Task successes out of 288, final vs baseline</span></div></div>
-<h2>1. Run setup</h2><p>Every run uses these settings.</p>
-<div class="scroll"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Model</td><td>Pretrained LeWorldModel for PushT (quentinll/lewm-pusht), weights unchanged</td></tr><tr><td>Task</td><td>Plan robot pushing actions from two images (current view and goal)</td></tr><tr><td>Search</td><td>Cross-entropy method, 300 plans per round, 30 rounds, 5 steps ahead, keep best 30</td></tr><tr><td>Test set</td><td>96 fixed start states, 3 seeds each, 288 episodes</td></tr><tr><td>GPU</td><td>NVIDIA L4 24 GB, 72 W power limit</td></tr><tr><td>Software</td><td>PyTorch 2.8.0, CUDA 12.8, Python 3.11</td></tr><tr><td>Precision</td><td>FP32 with TF32 off, unless a row says BF16</td></tr><tr><td>Baseline</td><td>Original planner compiled with torch.compile, FP32, 901 ms per call. All speedups use it. The eager (not compiled) planner, about 925 ms, is the reference only in the precision tests.</td></tr><tr><td>Timing</td><td>Whole call: images to GPU, full search, plan back to CPU. Warm-up calls first, then the median.</td></tr></tbody></table></div>
-<h2>2. Runs</h2><p>Each row is one configuration measured on the same L4. The tag column marks baseline and optimized runs. Speedup compares each row with the baseline of the same kind. Timed calls are in shuffled order after the warm-up calls. The search tree changes which plans the planner tries, so the task success section checks those versions.</p>
-<div class="scroll"><table><thead><tr><th>Run</th><th>Tag</th><th>Precision</th><th>Workload</th><th>Scenes</th><th>Warm-up calls</th><th>Timed calls</th><th>Result (median)</th><th>Speedup</th><th>95% interval of speedup</th><th>Same plans as baseline</th><th>Name in code</th><th>Data</th></tr></thead><tbody><tr><td>Compiled baseline</td><td><span class="tag baseline">baseline</span></td><td>FP32</td><td>One call</td><td>12, 20</td><td>2</td><td>20</td><td>901.1 ms</td><td>1.0×</td><td></td><td>yes</td><td><code>baseline_compiled</code></td><td><a href="../../results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr><td>Cached + CUDA Graph</td><td><span class="tag optimized">optimized</span></td><td>FP32</td><td>One call</td><td>12, 20</td><td>2</td><td>20</td><td>354.1 ms</td><td>2.5×</td><td>2.52× to 2.56×</td><td>yes</td><td><code>optimized_cuda</code></td><td><a href="../../results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr><td>Search tree</td><td><span class="tag optimized">optimized</span></td><td>FP32</td><td>One call</td><td>12, 20</td><td>2</td><td>20</td><td>154.8 ms</td><td>5.8×</td><td>5.78× to 5.85×</td><td>no</td><td><code>optimized_tree_cuda</code></td><td><a href="../../results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr><td>Final, one call</td><td><span class="tag optimized">optimized</span></td><td>FP32</td><td>One call</td><td>12, 20</td><td>2</td><td>20</td><td>93.1 ms</td><td>9.7×</td><td>9.34× to 9.78×</td><td>no</td><td><code>fp32_best_latency</code></td><td><a href="../../results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr><td>Compiled baseline, batch</td><td><span class="tag baseline">baseline</span></td><td>FP32</td><td>Batch of 8</td><td>12</td><td>2</td><td>8</td><td>1.12 calls/s</td><td>1.0×</td><td></td><td>yes</td><td><code>baseline_compiled_batched</code></td><td><a href="../../results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr><td>Final, batch</td><td><span class="tag optimized">optimized</span></td><td>FP32</td><td>Batch of 8</td><td>12</td><td>2</td><td>8</td><td>13.55 calls/s</td><td>12.1×</td><td>12.07× to 12.15×</td><td>no</td><td><code>fp32_best_throughput</code></td><td><a href="../../results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr><td>BF16 search tree</td><td><span class="tag baseline">baseline</span></td><td>BF16</td><td>One call</td><td>12</td><td>3</td><td>25</td><td>65.9 ms</td><td>1.0×</td><td></td><td>no</td><td><code>optimized_tree_bf16_safe</code></td><td><a href="../../results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr><td>BF16 search tree, optimized</td><td><span class="tag optimized">optimized</span></td><td>BF16</td><td>One call</td><td>12</td><td>3</td><td>25</td><td>56.7 ms</td><td>1.16×</td><td>1.16× to 1.17×</td><td>no</td><td><code>optimized_tree_bf16_safe_hoist_merge</code></td><td><a href="../../results/independent_2026_12_11/measurements.zip">raw data</a></td></tr></tbody></table></div>
-<h2>3. All planners in one run</h2><p>One process timed these planners together on one L4 on December 16 (scene 12, 30 shuffled sets). It uses the short planner in the repository root. The <a href="matched_l4.md">notes</a> have the commands, the other two scenes and the task results.</p>
-<div class="scroll"><table><thead><tr><th>Planner</th><th>Median</th><th>95th percentile</th><th>Against compiled baseline</th><th>Against search tree</th><th>First call</th><th>Name in code</th></tr></thead><tbody><tr><td>Eager baseline</td><td>911.8 ms</td><td>929.1 ms</td><td>0.96×</td><td>0.16×</td><td>1 s</td><td><code>baseline</code></td></tr><tr><td>Compiled baseline</td><td>877.8 ms</td><td>891.3 ms</td><td>1.00×</td><td>0.17×</td><td>88 s</td><td><code>baseline_compiled</code></td></tr><tr><td>Search tree</td><td>149.7 ms</td><td>152.5 ms</td><td>5.86×</td><td>1.00×</td><td>136 s</td><td><code>optimized_tree_cuda</code></td></tr><tr><td>Search tree with shared work, FP32</td><td>115.3 ms</td><td>117.1 ms</td><td>7.61×</td><td>1.30×</td><td>206 s</td><td><code>optimized_tree_fp32_replay</code></td></tr><tr><td>BF16 search tree, optimized</td><td>56.3 ms</td><td>58.4 ms</td><td>15.58×</td><td>2.66×</td><td>213 s</td><td><code>optimized_tree_bf16_safe_hoist_merge</code></td></tr></tbody></table></div>
-<h2>4. Latency of one planning call</h2><p>Lower is better. The final version is 9.7× faster than the compiled baseline.</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 158" role="img" aria-label="Latency of one planning call" font-family="system-ui, sans-serif" font-size="13">
-<style>text{fill:#191919}.muted{fill:#666}.s0{fill:#257de0}.s1{fill:#f47230}.s2{fill:#257de0}.s3{fill:#f47230}.s4{fill:#00b894}.s5{fill:#f2a600}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.s0{fill:#338ced}.s1{fill:#e76624}.s2{fill:#338ced}.s3{fill:#e76624}.s4{fill:#00a888}.s5{fill:#d28e05}}</style>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TreeCEM experiment dashboard: latency, throughput, profiling, task success and the optimization history of a tree-structured CEM planner on an NVIDIA L4.">
+<title>TreeCEM Experimental Dashboard</title>
+<script>
+(function () {
+  var theme = null;
+  try { theme = localStorage.getItem('treecem-theme'); } catch (error) { theme = null; }
+  if (theme !== 'light' && theme !== 'dark') {
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    theme = dark ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+<style>:root{color-scheme:light;--page:#f5f5f6;--surface:#ffffff;--soft:#f2f2f3;--text:#191919;--muted:#666666;--line:#e3e3e3;--grid:#e3e3e3;--link:#1d64b8;--header:rgba(255,255,255,0.9);--good-bg:rgba(10,172,35,0.13);--bad-bg:rgba(220,60,61,0.13);--shadow:rgba(0,0,0,0.14);--s0:#257de0;--s1:#f47230;--s2:#257de0;--s3:#f47230;--s4:#00b894;--s5:#f2a600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#101010;--surface:#191919;--soft:#242424;--text:#efefef;--muted:#9c9c9c;--line:#333333;--grid:#333333;--link:#5aa2f0;--header:rgba(25,25,25,0.9);--good-bg:rgba(10,172,35,0.24);--bad-bg:rgba(220,60,61,0.26);--shadow:rgba(0,0,0,0.5);--s0:#338ced;--s1:#e76624;--s2:#338ced;--s3:#e76624;--s4:#00a888;--s5:#d28e05}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#101010;--surface:#191919;--soft:#242424;--text:#efefef;--muted:#9c9c9c;--line:#333333;--grid:#333333;--link:#5aa2f0;--header:rgba(25,25,25,0.9);--good-bg:rgba(10,172,35,0.24);--bad-bg:rgba(220,60,61,0.26);--shadow:rgba(0,0,0,0.5);--s0:#338ced;--s1:#e76624;--s2:#338ced;--s3:#e76624;--s4:#00a888;--s5:#d28e05}
+.chart .s0{fill:var(--s0)}.chart .ln0{fill:none;stroke-linejoin:round;stroke:var(--s0)}.chart .lg0{fill:var(--s0)}
+.chart .s1{fill:var(--s1)}.chart .ln1{fill:none;stroke-linejoin:round;stroke:var(--s1)}.chart .lg1{fill:var(--s1)}
+.chart .s2{fill:var(--s2)}.chart .ln2{fill:none;stroke-linejoin:round;stroke:var(--s2)}.chart .lg2{fill:var(--s2)}
+.chart .s3{fill:var(--s3)}.chart .ln3{fill:none;stroke-linejoin:round;stroke:var(--s3)}.chart .lg3{fill:var(--s3)}
+.chart .s4{fill:var(--s4)}.chart .ln4{fill:none;stroke-linejoin:round;stroke:var(--s4)}.chart .lg4{fill:var(--s4)}
+.chart .s5{fill:var(--s5)}.chart .ln5{fill:none;stroke-linejoin:round;stroke:var(--s5)}.chart .lg5{fill:var(--s5)}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--header-h,64px) + 64px)}
+body{margin:0;background:var(--page);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.top{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.01em}
+.subtitle{margin:2px 0 0;color:var(--muted);font-size:13px}
+.quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.quick a,.theme-toggle{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);text-decoration:none;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.quick a:hover,.theme-toggle:hover{border-color:var(--muted)}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 64px}
+.intro{color:var(--muted);margin:0 0 16px;max-width:860px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.kpi-value{font-size:28px;font-weight:700;line-height:1.2;margin:4px 0 2px;letter-spacing:-.02em}
+.kpi-detail{font-size:13px;color:var(--muted)}
+.tabs{position:sticky;top:var(--header-h,64px);z-index:20;display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;padding:10px 0;margin:0 0 18px;background:var(--page);border-bottom:1px solid var(--line)}
+.tab-button{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab-button:hover{border-color:var(--muted)}
+.tab-button.active{background:var(--text);border-color:var(--text);color:var(--surface)}
+.panel-title{font-size:22px;letter-spacing:-.01em;margin:6px 0 14px}
+.panel + .panel{margin-top:34px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 16px}
+.card h3{font-size:17px;margin:0 0 6px}
+.card p{margin:0 0 12px;max-width:860px}
+.chart{margin:10px 0 6px}
+.chart svg{display:block;width:100%;height:auto;max-width:760px}
+.chart svg text{fill:var(--text)}
+.chart svg .muted{fill:var(--muted)}
+.chart svg .grid{stroke:var(--grid)}
+.chart svg .roof{stroke:var(--muted)}
+.chart svg .dot{fill:var(--s0)}
+.chart svg .ring{fill:none;stroke:var(--s1);stroke-width:2.5}
+.chart rect[data-tip]:not(.slice).hovered{opacity:.75}
+.chart .slice.hovered{fill:var(--text);fill-opacity:.07}
+.chart .hit.hovered{fill:var(--text);fill-opacity:.1}
+.chart polyline.hovered{opacity:.8}
+.scroll{overflow-x:auto;margin-top:8px}
+table.data{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
+tbody tr:hover{background:var(--soft)}
+table.nowrap td{white-space:nowrap}
+.sort{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.sort::after{content:"\2195";opacity:.35;margin-left:4px}
+th[aria-sort="ascending"] .sort::after{content:"\25B2";opacity:.8}
+th[aria-sort="descending"] .sort::after{content:"\25BC";opacity:.8}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0}
+.filter-group{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.filter-label{font-size:12px;color:var(--muted);font-weight:600;margin-right:4px}
+.chip{padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--muted)}
+.chip.active{background:var(--text);border-color:var(--text);color:var(--surface)}
+.search{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;min-width:200px}
+.count{font-size:12.5px;color:var(--muted)}
+.empty{color:var(--muted);font-style:italic;margin:10px 0 0}
+.muted{color:var(--muted)}
+.note{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:1px 9px 1px 7px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%}
+.tag.baseline::before{background:var(--s1)}
+.tag.optimized::before{background:var(--s0)}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap;background:var(--soft)}
+.badge.pass,.badge.kept{background:var(--good-bg)}
+.badge.fail,.badge.not-kept{background:var(--bad-bg)}
+.badge-icon{font-weight:700}
+.badge.pass .badge-icon,.badge.kept .badge-icon{color:#0aac23}
+.badge.fail .badge-icon,.badge.not-kept .badge-icon{color:#dc3c3d}
+.callout{border:1px solid var(--line);border-left:4px solid #fbb315;background:var(--soft);border-radius:10px;padding:12px 14px;margin:8px 0 12px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0 14px}
+.stat{background:var(--soft);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:26px;line-height:1.2}
+.stat span{display:block;font-size:12.5px;color:var(--muted)}
+.stat .stat-label{color:var(--text);font-weight:600;font-size:13.5px}
+.sources{font-size:13px;color:var(--muted)}
+.foot{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.tooltip{position:fixed;z-index:50;pointer-events:none;max-width:320px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.45;box-shadow:0 6px 20px var(--shadow)}
+.tip-main{font-weight:700;font-size:13.5px}
+.tip-line{color:var(--muted)}
+@media (max-width:640px){.tabs{flex-wrap:nowrap}.top-inner{padding:10px 14px;gap:8px}.subtitle{font-size:12px}.quick{gap:6px}.quick a,.theme-toggle{padding:4px 10px;font-size:12px}.brand h1{font-size:17px}main{padding:16px 14px 48px}.card{padding:14px}.kpi-value{font-size:24px}}
+@media print{.top,.tabs,.filters{display:none!important}.panel[hidden]{display:block!important}.card{break-inside:avoid}}
+</style></head><body>
+<header class="top"><div class="top-inner">
+<div class="brand"><h1>TreeCEM Experimental Dashboard</h1>
+<p class="subtitle">Tree-Structured Search for Fast Latent World-Model Planning · HPML Fall 2026 · Team 25</p></div>
+<nav class="quick" aria-label="Project links">
+<a href="https://github.com/Samarth2709/treecem">GitHub Repo</a><a href="https://github.com/Samarth2709/treecem/blob/main/deliverables/Team25_HPML_Final_Report.pdf">Report PDF</a><a href="https://github.com/Samarth2709/treecem/blob/main/deliverables/Team25_HPML_Final_Presentation.pptx">Slides</a>
+<button type="button" id="theme-toggle" class="theme-toggle" hidden>Theme</button>
+</nav></div></header>
+<main>
+<p class="intro">Inference speedups for the PushT planner on an NVIDIA L4. All numbers on this page come from recorded files in the repository.</p>
+<section class="kpis" aria-label="Headline results">
+<div class="kpi"><div class="kpi-label">Latency</div><div class="kpi-value">9.7× faster</div><div class="kpi-detail">One call: 901 ms to 93 ms</div></div>
+<div class="kpi"><div class="kpi-label">Throughput</div><div class="kpi-value">12.1× more calls/s</div><div class="kpi-detail">Batch of 8: 1.12 to 13.55 calls per second</div></div>
+<div class="kpi"><div class="kpi-label">Energy</div><div class="kpi-value">12× less energy</div><div class="kpi-detail">62.9 J to 5.2 J per call</div></div>
+<div class="kpi"><div class="kpi-label">Task success</div><div class="kpi-value">196 vs 198</div><div class="kpi-detail">Task successes out of 288, final vs baseline</div></div>
+</section>
+<nav class="tabs" role="tablist" aria-label="Dashboard sections">
+<button type="button" role="tab" class="tab-button" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="false">Overview &amp; Runs</button>
+<button type="button" role="tab" class="tab-button" id="tab-latency" data-tab="latency" aria-controls="panel-latency" aria-selected="false">Latency &amp; Ablation</button>
+<button type="button" role="tab" class="tab-button" id="tab-profiling" data-tab="profiling" aria-controls="panel-profiling" aria-selected="false">Profiling &amp; Roofline</button>
+<button type="button" role="tab" class="tab-button" id="tab-batching" data-tab="batching" aria-controls="panel-batching" aria-selected="false">Batching &amp; System</button>
+<button type="button" role="tab" class="tab-button" id="tab-quality" data-tab="quality" aria-controls="panel-quality" aria-selected="false">Quality &amp; Precision</button>
+<button type="button" role="tab" class="tab-button" id="tab-history" data-tab="history" aria-controls="panel-history" aria-selected="false">Optimization History</button>
+<button type="button" role="tab" class="tab-button" id="tab-hardware" data-tab="hardware" aria-controls="panel-hardware" aria-selected="false">Other Hardware &amp; FPGA</button>
+<button type="button" role="tab" class="tab-button" id="tab-all" data-tab="all" aria-selected="false">All Sections</button>
+</nav>
+<div id="panels">
+<section class="panel" id="panel-overview" data-tab="overview" role="tabpanel" aria-labelledby="tab-overview"><h2 class="panel-title">Overview &amp; Runs</h2>
+<article class="card" id="sec-runs"><h3>Runs</h3><p>Each row is one configuration measured on the same L4. The tag column marks baseline and optimized runs. Speedup compares each row with the baseline of the same kind. Timed calls are in shuffled order after the warm-up calls. The search tree changes which plans the planner tries, so the task success section checks those versions.</p><div class="filters"><div class="filter-group" role="group" aria-label="Precision"><span class="filter-label">Precision</span><button type="button" class="chip active" aria-pressed="true" data-table="runs-table" data-field="precision" data-value="all">All</button><button type="button" class="chip" aria-pressed="false" data-table="runs-table" data-field="precision" data-value="FP32">FP32</button><button type="button" class="chip" aria-pressed="false" data-table="runs-table" data-field="precision" data-value="BF16">BF16</button></div><div class="filter-group" role="group" aria-label="Tag"><span class="filter-label">Tag</span><button type="button" class="chip active" aria-pressed="true" data-table="runs-table" data-field="tag" data-value="all">All</button><button type="button" class="chip" aria-pressed="false" data-table="runs-table" data-field="tag" data-value="baseline">Baseline</button><button type="button" class="chip" aria-pressed="false" data-table="runs-table" data-field="tag" data-value="optimized">Optimized</button></div><div class="filter-group" role="group" aria-label="Workload"><span class="filter-label">Workload</span><button type="button" class="chip active" aria-pressed="true" data-table="runs-table" data-field="workload" data-value="all">All</button><button type="button" class="chip" aria-pressed="false" data-table="runs-table" data-field="workload" data-value="One call">One call</button><button type="button" class="chip" aria-pressed="false" data-table="runs-table" data-field="workload" data-value="Batch of 8">Batch of 8</button></div><input type="search" class="search" data-table="runs-table" placeholder="Search runs" aria-label="Search runs"><span class="count" data-count-for="runs-table" aria-live="polite"></span></div><div class="scroll"><table class="data sortable nowrap" id="runs-table"><thead><tr><th aria-sort="none"><button type="button" class="sort">Run</button></th><th aria-sort="none"><button type="button" class="sort">Tag</button></th><th aria-sort="none"><button type="button" class="sort">Precision</button></th><th aria-sort="none"><button type="button" class="sort">Workload</button></th><th aria-sort="none"><button type="button" class="sort">Scenes</button></th><th aria-sort="none"><button type="button" class="sort">Warm-up calls</button></th><th aria-sort="none"><button type="button" class="sort">Timed calls</button></th><th aria-sort="none"><button type="button" class="sort">Result (median)</button></th><th aria-sort="none"><button type="button" class="sort">Speedup</button></th><th aria-sort="none"><button type="button" class="sort">95% interval of speedup</button></th><th aria-sort="none"><button type="button" class="sort">Same plans as baseline</button></th><th aria-sort="none"><button type="button" class="sort">Name in code</button></th><th aria-sort="none"><button type="button" class="sort">Data</button></th></tr></thead><tbody><tr data-precision="FP32" data-tag="baseline" data-workload="One call"><td>Compiled baseline</td><td><span class="tag baseline">baseline</span></td><td>FP32</td><td>One call</td><td>12, 20</td><td>2</td><td>20</td><td>901.1 ms</td><td>1.0×</td><td></td><td>yes</td><td><code>baseline_compiled</code></td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr data-precision="FP32" data-tag="optimized" data-workload="One call"><td>Cached + CUDA Graph</td><td><span class="tag optimized">optimized</span></td><td>FP32</td><td>One call</td><td>12, 20</td><td>2</td><td>20</td><td>354.1 ms</td><td>2.5×</td><td>2.52× to 2.56×</td><td>yes</td><td><code>optimized_cuda</code></td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr data-precision="FP32" data-tag="optimized" data-workload="One call"><td>Search tree</td><td><span class="tag optimized">optimized</span></td><td>FP32</td><td>One call</td><td>12, 20</td><td>2</td><td>20</td><td>154.8 ms</td><td>5.8×</td><td>5.78× to 5.85×</td><td>no</td><td><code>optimized_tree_cuda</code></td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr data-precision="FP32" data-tag="optimized" data-workload="One call"><td>Final, one call</td><td><span class="tag optimized">optimized</span></td><td>FP32</td><td>One call</td><td>12, 20</td><td>2</td><td>20</td><td>93.1 ms</td><td>9.7×</td><td>9.34× to 9.78×</td><td>no</td><td><code>fp32_best_latency</code></td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr data-precision="FP32" data-tag="baseline" data-workload="Batch of 8"><td>Compiled baseline, batch</td><td><span class="tag baseline">baseline</span></td><td>FP32</td><td>Batch of 8</td><td>12</td><td>2</td><td>8</td><td>1.12 calls/s</td><td>1.0×</td><td></td><td>yes</td><td><code>baseline_compiled_batched</code></td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr data-precision="FP32" data-tag="optimized" data-workload="Batch of 8"><td>Final, batch</td><td><span class="tag optimized">optimized</span></td><td>FP32</td><td>Batch of 8</td><td>12</td><td>2</td><td>8</td><td>13.55 calls/s</td><td>12.1×</td><td>12.07× to 12.15×</td><td>no</td><td><code>fp32_best_throughput</code></td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr data-precision="BF16" data-tag="baseline" data-workload="One call"><td>BF16 search tree</td><td><span class="tag baseline">baseline</span></td><td>BF16</td><td>One call</td><td>12</td><td>3</td><td>25</td><td>65.9 ms</td><td>1.0×</td><td></td><td>no</td><td><code>optimized_tree_bf16_safe</code></td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/independent_2026_12_11/measurements.zip">raw data</a></td></tr><tr data-precision="BF16" data-tag="optimized" data-workload="One call"><td>BF16 search tree, optimized</td><td><span class="tag optimized">optimized</span></td><td>BF16</td><td>One call</td><td>12</td><td>3</td><td>25</td><td>56.7 ms</td><td>1.16×</td><td>1.16× to 1.17×</td><td>no</td><td><code>optimized_tree_bf16_safe_hoist_merge</code></td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/independent_2026_12_11/measurements.zip">raw data</a></td></tr></tbody></table></div><p class="empty" data-empty-for="runs-table" hidden>No rows match these filters.</p></article>
+<article class="card" id="sec-matched"><h3>All planners in one run (Dec 16)</h3><p>One process timed these planners together on one L4 on December 16 (30 shuffled sets per scene). It uses the short planner in the repository root. Pick a scene to switch the table. The small numbers are 95% intervals. The CSV records the first call, which includes compilation, only for scene 12. The <a href="https://github.com/Samarth2709/treecem/blob/main/results/dashboard/matched_l4.md">notes</a> have the commands and the task results.</p><div class="filters"><div class="filter-group" role="group" aria-label="Scene"><span class="filter-label">Scene</span><button type="button" class="chip active" aria-pressed="true" data-table="planners-table" data-field="scene" data-value="12">Scene 12</button><button type="button" class="chip" aria-pressed="false" data-table="planners-table" data-field="scene" data-value="6">Scene 6</button><button type="button" class="chip" aria-pressed="false" data-table="planners-table" data-field="scene" data-value="20">Scene 20</button></div></div><div class="scroll"><table class="data sortable nowrap" id="planners-table"><thead><tr><th aria-sort="none"><button type="button" class="sort">Scene</button></th><th aria-sort="none"><button type="button" class="sort">Planner</button></th><th aria-sort="none"><button type="button" class="sort">Median</button></th><th aria-sort="none"><button type="button" class="sort">95th percentile</button></th><th aria-sort="none"><button type="button" class="sort">Against compiled baseline</button></th><th aria-sort="none"><button type="button" class="sort">Against search tree</button></th><th aria-sort="none"><button type="button" class="sort">First call</button></th><th aria-sort="none"><button type="button" class="sort">Name in code</button></th></tr></thead><tbody><tr data-scene="12"><td>12</td><td>Eager baseline</td><td>911.8 ms</td><td>929.1 ms</td><td>0.96×<span class="note">0.96× to 0.97×</span></td><td>0.16×</td><td>1 s</td><td><code>baseline</code></td></tr><tr data-scene="12"><td>12</td><td>Compiled baseline</td><td>877.8 ms</td><td>891.3 ms</td><td>1.00×</td><td>0.17×</td><td>88 s</td><td><code>baseline_compiled</code></td></tr><tr data-scene="12"><td>12</td><td>Search tree</td><td>149.7 ms</td><td>152.5 ms</td><td>5.86×<span class="note">5.85× to 5.90×</span></td><td>1.00×</td><td>136 s</td><td><code>optimized_tree_cuda</code></td></tr><tr data-scene="12"><td>12</td><td>Search tree with shared work, FP32</td><td>115.3 ms</td><td>117.1 ms</td><td>7.61×<span class="note">7.58× to 7.85×</span></td><td>1.30×<span class="note">1.29× to 1.34×</span></td><td>206 s</td><td><code>optimized_tree_fp32_replay</code></td></tr><tr data-scene="12"><td>12</td><td>BF16 search tree, optimized</td><td>56.3 ms</td><td>58.4 ms</td><td>15.58×<span class="note">15.30× to 15.73×</span></td><td>2.66×<span class="note">2.61× to 2.68×</span></td><td>213 s</td><td><code>optimized_tree_bf16_safe_hoist_merge</code></td></tr><tr data-scene="6"><td>6</td><td>Eager baseline</td><td>915.1 ms</td><td>924.3 ms</td><td>0.96×<span class="note">0.96× to 0.97×</span></td><td>0.16×</td><td><span class="muted">not recorded</span></td><td><code>baseline</code></td></tr><tr data-scene="6"><td>6</td><td>Compiled baseline</td><td>882.3 ms</td><td>886.5 ms</td><td>1.00×</td><td>0.17×</td><td><span class="muted">not recorded</span></td><td><code>baseline_compiled</code></td></tr><tr data-scene="6"><td>6</td><td>Search tree</td><td>149.6 ms</td><td>151.7 ms</td><td>5.90×<span class="note">5.87× to 5.92×</span></td><td>1.00×</td><td><span class="muted">not recorded</span></td><td><code>optimized_tree_cuda</code></td></tr><tr data-scene="6"><td>6</td><td>Search tree with shared work, FP32</td><td>115.8 ms</td><td>117.2 ms</td><td>7.62×<span class="note">7.58× to 7.66×</span></td><td>1.29×<span class="note">1.29× to 1.30×</span></td><td><span class="muted">not recorded</span></td><td><code>optimized_tree_fp32_replay</code></td></tr><tr data-scene="6"><td>6</td><td>BF16 search tree, optimized</td><td>57.2 ms</td><td>59.3 ms</td><td>15.43×<span class="note">15.29× to 15.65×</span></td><td>2.62×<span class="note">2.59× to 2.66×</span></td><td><span class="muted">not recorded</span></td><td><code>optimized_tree_bf16_safe_hoist_merge</code></td></tr><tr data-scene="20"><td>20</td><td>Eager baseline</td><td>911.7 ms</td><td>915.4 ms</td><td>0.96×<span class="note">0.96× to 0.97×</span></td><td>0.16×</td><td><span class="muted">not recorded</span></td><td><code>baseline</code></td></tr><tr data-scene="20"><td>20</td><td>Compiled baseline</td><td>878.9 ms</td><td>883.8 ms</td><td>1.00×</td><td>0.17×</td><td><span class="muted">not recorded</span></td><td><code>baseline_compiled</code></td></tr><tr data-scene="20"><td>20</td><td>Search tree</td><td>147.7 ms</td><td>150.2 ms</td><td>5.95×<span class="note">5.89× to 6.03×</span></td><td>1.00×</td><td><span class="muted">not recorded</span></td><td><code>optimized_tree_cuda</code></td></tr><tr data-scene="20"><td>20</td><td>Search tree with shared work, FP32</td><td>115.0 ms</td><td>116.4 ms</td><td>7.64×<span class="note">7.60× to 7.68×</span></td><td>1.28×<span class="note">1.27× to 1.30×</span></td><td><span class="muted">not recorded</span></td><td><code>optimized_tree_fp32_replay</code></td></tr><tr data-scene="20"><td>20</td><td>BF16 search tree, optimized</td><td>56.8 ms</td><td>58.5 ms</td><td>15.47×<span class="note">15.34× to 15.67×</span></td><td>2.60×<span class="note">2.56× to 2.64×</span></td><td><span class="muted">not recorded</span></td><td><code>optimized_tree_bf16_safe_hoist_merge</code></td></tr></tbody></table></div></article>
+<article class="card" id="sec-setup"><h3>Run setup</h3><p>Every run uses these settings.</p><div class="scroll"><table class="data"><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Model</td><td>Pretrained LeWorldModel for PushT (quentinll/lewm-pusht), weights unchanged</td></tr><tr><td>Task</td><td>Plan robot pushing actions from two images (current view and goal)</td></tr><tr><td>Search</td><td>Cross-entropy method, 300 plans per round, 30 rounds, 5 steps ahead, keep best 30</td></tr><tr><td>Test set</td><td>96 fixed start states, 3 seeds each, 288 episodes</td></tr><tr><td>GPU</td><td>NVIDIA L4 24 GB, 72 W power limit</td></tr><tr><td>Software</td><td>PyTorch 2.8.0, CUDA 12.8, Python 3.11</td></tr><tr><td>Precision</td><td>FP32 with TF32 off, unless a row says BF16</td></tr><tr><td>Baseline</td><td>Original planner compiled with torch.compile, FP32, 901 ms per call. All speedups use it. The eager (not compiled) planner, about 925 ms, is the reference only in the precision tests.</td></tr><tr><td>Timing</td><td>Whole call: images to GPU, full search, plan back to CPU. Warm-up calls first, then the median.</td></tr></tbody></table></div></article>
+</section>
+<section class="panel" id="panel-latency" data-tab="latency" role="tabpanel" aria-labelledby="tab-latency"><h2 class="panel-title">Latency &amp; Ablation</h2>
+<article class="card" id="sec-latency"><h3>Latency of one planning call</h3><p>Lower is better. The final version is 9.7× faster than the compiled baseline.</p><figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 158" role="img" aria-label="Latency of one planning call" font-family="system-ui, sans-serif" font-size="13">
+
 <text x="220" y="24" text-anchor="end">Compiled baseline</text>
-<rect x="230.0" y="8" width="438.0" height="22" rx="3" class="s1"><title>Compiled baseline, baseline: 901.1 ms</title></rect>
+<rect x="230.0" y="8" width="438.0" height="22" rx="3" class="s1"><title>Compiled baseline: 901.1 ms</title></rect>
 <text x="676.0" y="24" class="muted">901.1 ms</text>
 <text x="220" y="60" text-anchor="end">Cached + CUDA Graph</text>
-<rect x="230.0" y="44" width="170.9" height="22" rx="3" class="s0"><title>Cached + CUDA Graph, optimized: 354.1 ms</title></rect>
+<rect x="230.0" y="44" width="170.9" height="22" rx="3" class="s0"><title>Cached + CUDA Graph: 354.1 ms</title></rect>
 <text x="408.9" y="60" class="muted">354.1 ms</text>
 <text x="220" y="96" text-anchor="end">Search tree</text>
-<rect x="230.0" y="80" width="73.6" height="22" rx="3" class="s0"><title>Search tree, optimized: 154.8 ms</title></rect>
+<rect x="230.0" y="80" width="73.6" height="22" rx="3" class="s0"><title>Search tree: 154.8 ms</title></rect>
 <text x="311.6" y="96" class="muted">154.8 ms</text>
 <text x="220" y="132" text-anchor="end">Final, one call</text>
-<rect x="230.0" y="116" width="43.5" height="22" rx="3" class="s0"><title>Final, one call, optimized: 93.1 ms</title></rect>
+<rect x="230.0" y="116" width="43.5" height="22" rx="3" class="s0"><title>Final, one call: 93.1 ms</title></rect>
 <text x="281.5" y="132" class="muted">93.1 ms</text>
-</svg>
-<h2>5. Latency after each change</h2><p>This project only speeds up inference, so there are no training or validation curves. This chart shows the same idea for our work: latency after each change we kept, measured again on one L4. Each row includes the changes above it.</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-label="Latency after each change" font-family="system-ui, sans-serif" font-size="13">
-<style>text{fill:#191919}.muted{fill:#666}.s0{fill:#257de0}.s1{fill:#f47230}.s2{fill:#257de0}.s3{fill:#f47230}.s4{fill:#00b894}.s5{fill:#f2a600}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.s0{fill:#338ced}.s1{fill:#e76624}.s2{fill:#338ced}.s3{fill:#e76624}.s4{fill:#00a888}.s5{fill:#d28e05}}</style>
+</svg></figure></article>
+<article class="card" id="sec-steps"><h3>Latency after each change</h3><p>This project only speeds up inference, so there are no training or validation curves. This chart shows the same idea for our work: latency after each change we kept, measured again on one L4. Each row includes the changes above it.</p><figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-label="Latency after each change" font-family="system-ui, sans-serif" font-size="13">
+
 <text x="220" y="24" text-anchor="end">Search tree</text>
-<rect x="230.0" y="8" width="438.0" height="22" rx="3" class="s0"><title>Search tree, optimized: 153.2 ms</title></rect>
+<rect x="230.0" y="8" width="438.0" height="22" rx="3" class="s0"><title>Search tree: 153.2 ms</title></rect>
 <text x="676.0" y="24" class="muted">153.2 ms</text>
 <text x="220" y="60" text-anchor="end">+ shared conditioning</text>
-<rect x="230.0" y="44" width="387.6" height="22" rx="3" class="s0"><title>+ shared conditioning, optimized: 135.7 ms</title></rect>
+<rect x="230.0" y="44" width="387.6" height="22" rx="3" class="s0"><title>+ shared conditioning: 135.7 ms</title></rect>
 <text x="625.6" y="60" class="muted">135.7 ms</text>
 <text x="220" y="96" text-anchor="end">+ graphed image encoder</text>
-<rect x="230.0" y="80" width="364.4" height="22" rx="3" class="s0"><title>+ graphed image encoder, optimized: 127.6 ms</title></rect>
+<rect x="230.0" y="80" width="364.4" height="22" rx="3" class="s0"><title>+ graphed image encoder: 127.6 ms</title></rect>
 <text x="602.4" y="96" class="muted">127.6 ms</text>
 <text x="220" y="132" text-anchor="end">+ merged window products</text>
-<rect x="230.0" y="116" width="337.0" height="22" rx="3" class="s0"><title>+ merged window products, optimized: 118.0 ms</title></rect>
+<rect x="230.0" y="116" width="337.0" height="22" rx="3" class="s0"><title>+ merged window products: 118.0 ms</title></rect>
 <text x="575.0" y="132" class="muted">118.0 ms</text>
 <text x="220" y="168" text-anchor="end">+ tuned matrix kernels</text>
-<rect x="230.0" y="152" width="278.9" height="22" rx="3" class="s0"><title>+ tuned matrix kernels, optimized: 97.8 ms</title></rect>
+<rect x="230.0" y="152" width="278.9" height="22" rx="3" class="s0"><title>+ tuned matrix kernels: 97.8 ms</title></rect>
 <text x="516.9" y="168" class="muted">97.8 ms</text>
 <text x="220" y="204" text-anchor="end">+ 27 MB of weights pinned in L2</text>
-<rect x="230.0" y="188" width="265.2" height="22" rx="3" class="s0"><title>+ 27 MB of weights pinned in L2, optimized: 93.0 ms</title></rect>
+<rect x="230.0" y="188" width="265.2" height="22" rx="3" class="s0"><title>+ 27 MB of weights pinned in L2: 93.0 ms</title></rect>
 <text x="503.2" y="204" class="muted">93.0 ms</text>
-</svg>
-<div class="scroll"><table><thead><tr><th>Step</th><th>Median</th><th>95th percentile</th></tr></thead><tbody><tr><td>Search tree</td><td>153.2 ms</td><td>154.6 ms</td></tr><tr><td>+ shared conditioning</td><td>135.7 ms</td><td>137.4 ms</td></tr><tr><td>+ graphed image encoder</td><td>127.6 ms</td><td>129.2 ms</td></tr><tr><td>+ merged window products</td><td>118.0 ms</td><td>119.1 ms</td></tr><tr><td>+ tuned matrix kernels</td><td>97.8 ms</td><td>100.2 ms</td></tr><tr><td>+ 27 MB of weights pinned in L2</td><td>93.0 ms</td><td>94.6 ms</td></tr></tbody></table></div>
-<h2>6. Where the GPU time goes</h2><p>From Nsight Systems traces of one planning call. In the baseline, one attention kernel took 60% of the time because every round recomputed the same early steps for all 300 plans. The search tree removed that repeated work. The rest is thousands of small matrix multiplies, which became the target of the later changes.</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 148" role="img" aria-label="GPU time per call by kernel type" font-family="system-ui, sans-serif" font-size="13">
-<style>text{fill:#191919}.muted{fill:#666}.s0{fill:#257de0}.s1{fill:#f47230}.s2{fill:#257de0}.s3{fill:#f47230}.s4{fill:#00b894}.s5{fill:#f2a600}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.s0{fill:#338ced}.s1{fill:#e76624}.s2{fill:#338ced}.s3{fill:#e76624}.s4{fill:#00a888}.s5{fill:#d28e05}}</style>
+</svg></figure><div class="scroll"><table class="data"><thead><tr><th>Step</th><th>Median</th><th>95th percentile</th></tr></thead><tbody><tr><td>Search tree</td><td>153.2 ms</td><td>154.6 ms</td></tr><tr><td>+ shared conditioning</td><td>135.7 ms</td><td>137.4 ms</td></tr><tr><td>+ graphed image encoder</td><td>127.6 ms</td><td>129.2 ms</td></tr><tr><td>+ merged window products</td><td>118.0 ms</td><td>119.1 ms</td></tr><tr><td>+ tuned matrix kernels</td><td>97.8 ms</td><td>100.2 ms</td></tr><tr><td>+ 27 MB of weights pinned in L2</td><td>93.0 ms</td><td>94.6 ms</td></tr></tbody></table></div></article>
+</section>
+<section class="panel" id="panel-profiling" data-tab="profiling" role="tabpanel" aria-labelledby="tab-profiling"><h2 class="panel-title">Profiling &amp; Roofline</h2>
+<article class="card" id="sec-profile"><h3>Where the GPU time goes</h3><p>From Nsight Systems traces of one planning call. In the baseline, one attention kernel took 60% of the time because every round recomputed the same early steps for all 300 plans. The search tree removed that repeated work. The rest is thousands of small matrix multiplies, which became the target of the later changes.</p><figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 148" role="img" aria-label="GPU time per call by kernel type" font-family="system-ui, sans-serif" font-size="13">
+
 <rect x="230" y="6" width="12" height="12" rx="2" class="s2"/><text x="247" y="16">Matrix multiply</text>
 <rect x="372.5" y="6" width="12" height="12" rx="2" class="s3"/><text x="389.5" y="16">Attention</text>
 <rect x="470.0" y="6" width="12" height="12" rx="2" class="s4"/><text x="487.0" y="16">Norm and elementwise</text>
@@ -90,13 +204,10 @@ th{color:var(--muted);font-weight:600}
 <rect x="269.0" y="106" width="1.6" height="22" rx="3" class="s4"><title>Final, one call, Norm and elementwise: 7.0 ms</title></rect>
 <rect x="272.6" y="106" width="1.0" height="22" rx="3" class="s5"><title>Final, one call, Other: 1.3 ms</title></rect>
 <text x="279.3" y="122" class="muted">83.3 ms</text>
-</svg>
-<div class="scroll"><table><thead><tr><th>Version</th><th>GPU time per call</th><th>Kernels per call</th><th>Average kernel</th><th>GPU idle</th><th>Data</th></tr></thead><tbody><tr><td>Compiled baseline</td><td>846.4 ms</td><td>6,047</td><td>67.3 µs</td><td>0.4%</td><td><a href="../../results/profiles/before_baseline_and_tree/bottleneck_table.json">raw data</a></td></tr><tr><td>Search tree</td><td>132.7 ms</td><td>5,480</td><td>7.6 µs</td><td>2.3%</td><td><a href="../../results/profiles/before_baseline_and_tree/bottleneck_table.json">raw data</a></td></tr><tr><td>Final, one call</td><td>83.3 ms</td><td>3,706</td><td>10.9 µs</td><td>1.3%</td><td><a href="../../results/profiles/after_final_latency/bottleneck_table.json">raw data</a></td></tr></tbody></table></div>
-<h2>7. Top five kernels</h2><p>The five kernels with the most GPU time in one planning call, before and after, from the Nsight Systems kernel summary. Before, one attention kernel (fmha) took 60% of the time. After, the time is spread over many small matrix multiplies, including our own narrow kernels.</p>
-<div class="scroll"><table><thead><tr><th>Version</th><th>Kernel</th><th>Runs per planning call</th><th>Average time</th><th>Total per call</th><th>Share of GPU time</th></tr></thead><tbody><tr><td>Compiled baseline</td><td><code>fmha_cutlassF_f32_aligned_64x64_rf_sm80</code></td><td>924</td><td>549.4 µs</td><td>507.6 ms</td><td>60%</td></tr><tr><td>Compiled baseline</td><td><code>ampere_sgemm_128x32_tn</code></td><td>2,072</td><td>59.1 µs</td><td>122.5 ms</td><td>14%</td></tr><tr><td>Compiled baseline</td><td><code>ampere_sgemm_64x64_tn</code></td><td>1,650</td><td>53.8 µs</td><td>88.7 ms</td><td>10%</td></tr><tr><td>Compiled baseline</td><td><code>ampere_sgemm_128x64_tn</code></td><td>750</td><td>93.5 µs</td><td>70.1 ms</td><td>8%</td></tr><tr><td>Compiled baseline</td><td><code>ampere_sgemm_32x128_tn</code></td><td>390</td><td>23.5 µs</td><td>9.2 ms</td><td>1%</td></tr><tr><td>Final, one call</td><td><code>ampere_sgemm_128x64_tn</code></td><td>522</td><td>36.3 µs</td><td>19.0 ms</td><td>23%</td></tr><tr><td>Final, one call</td><td><code>ampere_sgemm_64x64_tn</code></td><td>390</td><td>28.9 µs</td><td>11.3 ms</td><td>14%</td></tr><tr><td>Final, one call</td><td><code>narrow_linear_async_kernel (our kernel)</code></td><td>660</td><td>11.2 µs</td><td>7.4 ms</td><td>9%</td></tr><tr><td>Final, one call</td><td><code>ampere_sgemm_128x128_tn</code></td><td>90</td><td>62.2 µs</td><td>5.6 ms</td><td>7%</td></tr><tr><td>Final, one call</td><td><code>narrow_linear_kernel (our kernel)</code></td><td>540</td><td>9.3 µs</td><td>5.0 ms</td><td>6%</td></tr></tbody></table></div>
-<h2>8. Roofline</h2><p>From Nsight Compute on one round of the search tree (548 kernels). The line shows the most the L4 can do: 300 GB/s from memory and 30.3 TFLOP/s in FP32. Every kernel type reaches only about half of the memory limit and a small part of the compute limit. The kernels are short (about 9 µs) and fill only about a quarter of the GPU, so fixed costs per kernel hold them back. This is why the later changes tuned each small matrix multiply and kept weights in L2. Nsight Compute times each kernel alone, so treat the rates as approximate. We have no such counters for the final version.</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" role="img" aria-label="Roofline of one search-tree round" font-family="system-ui, sans-serif" font-size="13">
-<style>text{fill:#191919}.muted{fill:#666}.grid{stroke:#e3e3e3}.roof{stroke:#666}.dot{fill:#257de0}.ring{fill:none;stroke:#f47230;stroke-width:2.5}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.grid{stroke:#333}.roof{stroke:#9c9c9c}.dot{fill:#338ced}.ring{stroke:#e76624}}</style>
+</svg></figure><div class="scroll"><table class="data"><thead><tr><th>Version</th><th>GPU time per call</th><th>Kernels per call</th><th>Average kernel</th><th>GPU idle</th><th>Data</th></tr></thead><tbody><tr><td>Compiled baseline</td><td>846.4 ms</td><td>6,047</td><td>67.3 µs</td><td>0.4%</td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/profiles/before_baseline_and_tree/bottleneck_table.json">raw data</a></td></tr><tr><td>Search tree</td><td>132.7 ms</td><td>5,480</td><td>7.6 µs</td><td>2.3%</td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/profiles/before_baseline_and_tree/bottleneck_table.json">raw data</a></td></tr><tr><td>Final, one call</td><td>83.3 ms</td><td>3,706</td><td>10.9 µs</td><td>1.3%</td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/profiles/after_final_latency/bottleneck_table.json">raw data</a></td></tr></tbody></table></div></article>
+<article class="card" id="sec-kernels"><h3>Top five kernels</h3><p>The five kernels with the most GPU time in one planning call, before and after, from the Nsight Systems kernel summary. Before, one attention kernel (fmha) took 60% of the time. After, the time is spread over many small matrix multiplies, including our own narrow kernels.</p><div class="filters"><div class="filter-group" role="group" aria-label="Version"><span class="filter-label">Version</span><button type="button" class="chip active" aria-pressed="true" data-table="kernels-table" data-field="version" data-value="all">All</button><button type="button" class="chip" aria-pressed="false" data-table="kernels-table" data-field="version" data-value="Compiled baseline">Compiled baseline</button><button type="button" class="chip" aria-pressed="false" data-table="kernels-table" data-field="version" data-value="Final, one call">Final, one call</button></div><span class="count" data-count-for="kernels-table" aria-live="polite"></span></div><div class="scroll"><table class="data sortable" id="kernels-table"><thead><tr><th aria-sort="none"><button type="button" class="sort">Version</button></th><th aria-sort="none"><button type="button" class="sort">Kernel</button></th><th aria-sort="none"><button type="button" class="sort">Runs per planning call</button></th><th aria-sort="none"><button type="button" class="sort">Average time</button></th><th aria-sort="none"><button type="button" class="sort">Total per call</button></th><th aria-sort="none"><button type="button" class="sort">Share of GPU time</button></th></tr></thead><tbody><tr data-version="Compiled baseline"><td>Compiled baseline</td><td><code>fmha_cutlassF_f32_aligned_64x64_rf_sm80</code></td><td>924</td><td>549.4 µs</td><td>507.6 ms</td><td>60%</td></tr><tr data-version="Compiled baseline"><td>Compiled baseline</td><td><code>ampere_sgemm_128x32_tn</code></td><td>2,072</td><td>59.1 µs</td><td>122.5 ms</td><td>14%</td></tr><tr data-version="Compiled baseline"><td>Compiled baseline</td><td><code>ampere_sgemm_64x64_tn</code></td><td>1,650</td><td>53.8 µs</td><td>88.7 ms</td><td>10%</td></tr><tr data-version="Compiled baseline"><td>Compiled baseline</td><td><code>ampere_sgemm_128x64_tn</code></td><td>750</td><td>93.5 µs</td><td>70.1 ms</td><td>8%</td></tr><tr data-version="Compiled baseline"><td>Compiled baseline</td><td><code>ampere_sgemm_32x128_tn</code></td><td>390</td><td>23.5 µs</td><td>9.2 ms</td><td>1%</td></tr><tr data-version="Final, one call"><td>Final, one call</td><td><code>ampere_sgemm_128x64_tn</code></td><td>522</td><td>36.3 µs</td><td>19.0 ms</td><td>23%</td></tr><tr data-version="Final, one call"><td>Final, one call</td><td><code>ampere_sgemm_64x64_tn</code></td><td>390</td><td>28.9 µs</td><td>11.3 ms</td><td>14%</td></tr><tr data-version="Final, one call"><td>Final, one call</td><td><code>narrow_linear_async_kernel (our kernel)</code></td><td>660</td><td>11.2 µs</td><td>7.4 ms</td><td>9%</td></tr><tr data-version="Final, one call"><td>Final, one call</td><td><code>ampere_sgemm_128x128_tn</code></td><td>90</td><td>62.2 µs</td><td>5.6 ms</td><td>7%</td></tr><tr data-version="Final, one call"><td>Final, one call</td><td><code>narrow_linear_kernel (our kernel)</code></td><td>540</td><td>9.3 µs</td><td>5.0 ms</td><td>6%</td></tr></tbody></table></div></article>
+<article class="card" id="sec-roofline"><h3>Roofline</h3><p>From Nsight Compute on one round of the search tree (548 kernels). The line shows the most the L4 can do: 300 GB/s from memory and 30.3 TFLOP/s in FP32. Every kernel type reaches only about half of the memory limit and a small part of the compute limit. The kernels are short (about 9 µs) and fill only about a quarter of the GPU, so fixed costs per kernel hold them back. This is why the later changes tuned each small matrix multiply and kept weights in L2. Nsight Compute times each kernel alone, so treat the rates as approximate. We have no such counters for the final version.</p><figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" role="img" aria-label="Roofline of one search-tree round" font-family="system-ui, sans-serif" font-size="13">
+
 <line class="grid" x1="70.0" x2="70.0" y1="16" y2="316"/><text class="muted" x="70.0" y="334" text-anchor="middle">0.1</text>
 <line class="grid" x1="225.0" x2="225.0" y1="16" y2="316"/><text class="muted" x="225.0" y="334" text-anchor="middle">1</text>
 <line class="grid" x1="380.0" x2="380.0" y1="16" y2="316"/><text class="muted" x="380.0" y="334" text-anchor="middle">10</text>
@@ -108,38 +219,45 @@ th{color:var(--muted);font-weight:600}
 <line class="grid" x1="70" x2="690" y1="91.0" y2="91.0"/><text class="muted" x="62" y="95.0" text-anchor="end">10</text>
 <line class="grid" x1="70" x2="690" y1="16.0" y2="16.0"/><text class="muted" x="62" y="20.0" text-anchor="end">100</text>
 <text x="380.0" y="358" text-anchor="middle">FLOPs per byte read from DRAM (log scale)</text><text transform="translate(16 166.0) rotate(-90)" text-anchor="middle">TFLOP/s (log scale)</text>
-<polyline class="roof" fill="none" stroke-width="2" points="70.0,280.2 535.7,54.9 690.0,54.9"/><text class="muted" x="686.0" y="48.9" text-anchor="end">FP32 peak 30.3 TFLOP/s</text><text class="muted" x="82.3" y="264.3">DRAM 300 GB/s</text>
-<circle class="dot" cx="239.1" cy="223.4" r="6"><title>Norm: 1.2, 0.17</title></circle><text x="249.1" y="227.4" text-anchor="start">Norm</text>
-<circle class="dot" cx="290.2" cy="195.2" r="6"><title>Elementwise: 2.6, 0.41</title></circle><text x="300.2" y="199.2" text-anchor="start">Elementwise</text>
-<circle class="dot" cx="465.6" cy="115.1" r="6"><title>Matrix multiply: 35.7, 4.78</title></circle><text x="475.6" y="119.1" text-anchor="start">Matrix multiply</text>
-<circle class="dot" cx="444.9" cy="124.3" r="6"><title>Whole round: 26.2, 3.60</title></circle><text x="434.9" y="128.3" text-anchor="end">Whole round</text>
-</svg>
-<div class="scroll"><table><thead><tr><th>Kernel type</th><th>Kernels</th><th>TFLOP/s</th><th>DRAM GB/s</th><th>FLOPs per byte</th><th>SM busy</th><th>Occupancy</th></tr></thead><tbody><tr><td>Norm</td><td>113</td><td>0.17</td><td>139</td><td>1.2</td><td>8%</td><td>24%</td></tr><tr><td>Elementwise</td><td>151</td><td>0.41</td><td>155</td><td>2.6</td><td>9%</td><td>30%</td></tr><tr><td>Matrix multiply</td><td>282</td><td>4.78</td><td>134</td><td>35.7</td><td>32%</td><td>27%</td></tr><tr><td>Whole round</td><td>548</td><td>3.60</td><td>137</td><td>26.2</td><td>25%</td><td>27%</td></tr></tbody></table></div>
-<h2>9. Throughput by batch size</h2><p>Higher is better. We ran batches of 8 and 16 planning calls at once. Batch size is in brackets.</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-label="Throughput by batch size" font-family="system-ui, sans-serif" font-size="13">
-<style>text{fill:#191919}.muted{fill:#666}.s0{fill:#257de0}.s1{fill:#f47230}.s2{fill:#257de0}.s3{fill:#f47230}.s4{fill:#00b894}.s5{fill:#f2a600}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.s0{fill:#338ced}.s1{fill:#e76624}.s2{fill:#338ced}.s3{fill:#e76624}.s4{fill:#00a888}.s5{fill:#d28e05}}</style>
+<polyline class="roof" fill="none" stroke-width="2" points="70.0,280.2 535.7,54.9 690.0,54.9"><title>Roofline: DRAM 300 GB/s, FP32 peak 30.3 TFLOP/s</title></polyline><text class="muted" x="686.0" y="48.9" text-anchor="end">FP32 peak 30.3 TFLOP/s</text><text class="muted" x="82.3" y="264.3">DRAM 300 GB/s</text>
+<g class="pt"><circle class="dot" cx="239.1" cy="223.4" r="6"/><circle class="hit" cx="239.1" cy="223.4" r="12" fill="transparent"><title>Norm
+1.2 FLOPs per byte
+0.17 TFLOP/s</title></circle></g><text x="249.1" y="227.4" text-anchor="start">Norm</text>
+<g class="pt"><circle class="dot" cx="290.2" cy="195.2" r="6"/><circle class="hit" cx="290.2" cy="195.2" r="12" fill="transparent"><title>Elementwise
+2.6 FLOPs per byte
+0.41 TFLOP/s</title></circle></g><text x="300.2" y="199.2" text-anchor="start">Elementwise</text>
+<g class="pt"><circle class="dot" cx="465.6" cy="115.1" r="6"/><circle class="hit" cx="465.6" cy="115.1" r="12" fill="transparent"><title>Matrix multiply
+35.7 FLOPs per byte
+4.78 TFLOP/s</title></circle></g><text x="475.6" y="119.1" text-anchor="start">Matrix multiply</text>
+<g class="pt"><circle class="dot" cx="444.9" cy="124.3" r="6"/><circle class="hit" cx="444.9" cy="124.3" r="12" fill="transparent"><title>Whole round
+26.2 FLOPs per byte
+3.60 TFLOP/s</title></circle></g><text x="434.9" y="128.3" text-anchor="end">Whole round</text>
+</svg></figure><div class="scroll"><table class="data"><thead><tr><th>Kernel type</th><th>Kernels</th><th>TFLOP/s</th><th>DRAM GB/s</th><th>FLOPs per byte</th><th>SM busy</th><th>Occupancy</th></tr></thead><tbody><tr><td>Norm</td><td>113</td><td>0.17</td><td>139</td><td>1.2</td><td>8%</td><td>24%</td></tr><tr><td>Elementwise</td><td>151</td><td>0.41</td><td>155</td><td>2.6</td><td>9%</td><td>30%</td></tr><tr><td>Matrix multiply</td><td>282</td><td>4.78</td><td>134</td><td>35.7</td><td>32%</td><td>27%</td></tr><tr><td>Whole round</td><td>548</td><td>3.60</td><td>137</td><td>26.2</td><td>25%</td><td>27%</td></tr></tbody></table></div></article>
+</section>
+<section class="panel" id="panel-batching" data-tab="batching" role="tabpanel" aria-labelledby="tab-batching"><h2 class="panel-title">Batching &amp; System</h2>
+<article class="card" id="sec-sweep"><h3>Throughput by batch size</h3><p>Higher is better. We ran batches of 8 and 16 planning calls at once. Batch size is in brackets.</p><figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-label="Throughput by batch size" font-family="system-ui, sans-serif" font-size="13">
+
 <text x="220" y="24" text-anchor="end">Compiled baseline, batch (8)</text>
-<rect x="230.0" y="8" width="34.0" height="22" rx="3" class="s1"><title>Compiled baseline, batch (8), baseline: 1.1 calls/s</title></rect>
+<rect x="230.0" y="8" width="34.0" height="22" rx="3" class="s1"><title>Compiled baseline, batch (8): 1.1 calls/s</title></rect>
 <text x="272.0" y="24" class="muted">1.1 calls/s</text>
 <text x="220" y="60" text-anchor="end">Search tree, batch (8)</text>
-<rect x="230.0" y="44" width="363.7" height="22" rx="3" class="s0"><title>Search tree, batch (8), optimized: 11.3 calls/s</title></rect>
+<rect x="230.0" y="44" width="363.7" height="22" rx="3" class="s0"><title>Search tree, batch (8): 11.3 calls/s</title></rect>
 <text x="601.7" y="60" class="muted">11.3 calls/s</text>
 <text x="220" y="96" text-anchor="end">Final, batch (8)</text>
-<rect x="230.0" y="80" width="435.0" height="22" rx="3" class="s0"><title>Final, batch (8), optimized: 13.5 calls/s</title></rect>
+<rect x="230.0" y="80" width="435.0" height="22" rx="3" class="s0"><title>Final, batch (8): 13.5 calls/s</title></rect>
 <text x="673.0" y="96" class="muted">13.5 calls/s</text>
 <text x="220" y="132" text-anchor="end">Compiled baseline, batch (16)</text>
-<rect x="230.0" y="116" width="33.0" height="22" rx="3" class="s1"><title>Compiled baseline, batch (16), baseline: 1.1 calls/s</title></rect>
+<rect x="230.0" y="116" width="33.0" height="22" rx="3" class="s1"><title>Compiled baseline, batch (16): 1.1 calls/s</title></rect>
 <text x="271.0" y="132" class="muted">1.1 calls/s</text>
 <text x="220" y="168" text-anchor="end">Search tree, batch (16)</text>
-<rect x="230.0" y="152" width="347.8" height="22" rx="3" class="s0"><title>Search tree, batch (16), optimized: 10.8 calls/s</title></rect>
+<rect x="230.0" y="152" width="347.8" height="22" rx="3" class="s0"><title>Search tree, batch (16): 10.8 calls/s</title></rect>
 <text x="585.8" y="168" class="muted">10.8 calls/s</text>
 <text x="220" y="204" text-anchor="end">Final, batch (16)</text>
-<rect x="230.0" y="188" width="438.0" height="22" rx="3" class="s0"><title>Final, batch (16), optimized: 13.6 calls/s</title></rect>
+<rect x="230.0" y="188" width="438.0" height="22" rx="3" class="s0"><title>Final, batch (16): 13.6 calls/s</title></rect>
 <text x="676.0" y="204" class="muted">13.6 calls/s</text>
-</svg>
-<h2>10. GPU system metrics</h2><p>Measured with nvidia-smi about ten times a second while each version ran nonstop with batches of 8. The chart shows GPU utilization and board power over time in the December 2 run (<a href="../../results/aws_tuning/2026-12-02_step_T29_final_throughput">raw samples</a>). The GPU is fully busy at about the same power in both cases. The optimized version does about 12 times more work in that time, so energy per call drops. The table has the averages from the December 11 run.</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 426" role="img" aria-label="GPU utilization and power over time" font-family="system-ui, sans-serif" font-size="13">
-<style>text{fill:#191919}.muted{fill:#666}.grid{stroke:#e3e3e3}.ln0{fill:none;stroke-linejoin:round;stroke:#257de0}.lg0{fill:#257de0}.ln1{fill:none;stroke-linejoin:round;stroke:#f47230}.lg1{fill:#f47230}.ln2{fill:none;stroke-linejoin:round;stroke:#257de0}.lg2{fill:#257de0}.ln3{fill:none;stroke-linejoin:round;stroke:#f47230}.lg3{fill:#f47230}.ln4{fill:none;stroke-linejoin:round;stroke:#00b894}.lg4{fill:#00b894}.ln5{fill:none;stroke-linejoin:round;stroke:#f2a600}.lg5{fill:#f2a600}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.grid{stroke:#333}.ln0{stroke:#338ced}.lg0{fill:#338ced}.ln1{stroke:#e76624}.lg1{fill:#e76624}.ln2{stroke:#338ced}.lg2{fill:#338ced}.ln3{stroke:#e76624}.lg3{fill:#e76624}.ln4{stroke:#00a888}.lg4{fill:#00a888}.ln5{stroke:#d28e05}.lg5{fill:#d28e05}}</style>
+</svg></figure></article>
+<article class="card" id="sec-system"><h3>GPU system metrics</h3><p>Measured with nvidia-smi about ten times a second while each version ran nonstop with batches of 8. The chart shows GPU utilization and board power over time in the December 2 run (<a href="https://github.com/Samarth2709/treecem/tree/main/results/aws_tuning/2026-12-02_step_T29_final_throughput">raw samples</a>). The GPU is fully busy at about the same power in both cases. The optimized version does about 12 times more work in that time, so energy per call drops. The table has the averages from the December 11 run.</p><figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 426" role="img" aria-label="GPU utilization and power over time" font-family="system-ui, sans-serif" font-size="13">
+
 <rect x="70" y="8" width="18" height="4" rx="2" class="lg1"/><text x="94" y="15">Compiled baseline, batch</text>
 <rect x="304.0" y="8" width="18" height="4" rx="2" class="lg0"/><text x="328.0" y="15">Final, batch</text>
 <line class="grid" x1="70" x2="690" y1="186.0" y2="186.0"/><text class="muted" x="62" y="190.0" text-anchor="end">0</text>
@@ -150,6 +268,85 @@ th{color:var(--muted);font-weight:600}
 <text x="70" y="44">GPU utilization (%)</text>
 <polyline class="ln1" stroke-width="5" points="70.0,186.0 74.3,186.0 78.5,186.0 82.6,56.0 86.8,56.0 90.9,56.0 95.0,56.0 99.2,56.0 103.3,56.0 107.4,56.0 111.6,56.0 115.7,56.0 119.9,56.0 124.0,56.0 128.2,56.0 132.3,56.0 136.4,56.0 140.6,56.0 144.7,56.0 148.8,56.0 153.0,56.0 157.1,56.0 161.3,56.0 165.4,56.0 169.5,56.0 173.7,56.0 177.8,56.0 181.9,56.0 186.1,56.0 190.2,56.0 194.3,56.0 198.5,56.0 202.6,56.0 206.8,56.0 210.9,56.0 215.0,56.0 219.2,56.0 223.3,56.0 227.4,56.0 231.6,56.0 235.7,56.0 239.9,56.0 244.0,56.0 248.1,56.0 252.3,56.0 256.4,56.0 260.5,56.0 264.7,56.0 268.8,56.0 272.9,56.0 277.1,56.0 281.3,56.0 285.4,56.0 289.5,56.0 293.7,56.0 297.8,56.0 301.9,56.0 306.1,56.0 310.2,56.0 314.4,56.0 318.5,56.0 322.6,56.0 326.8,56.0 330.9,56.0 335.0,56.0 339.2,56.0 343.3,56.0 347.4,56.0 351.6,56.0 355.7,56.0 359.9,56.0 364.0,56.0 368.1,56.0 372.3,57.3 376.4,57.3 380.5,56.0 384.7,56.0 388.8,56.0 393.0,56.0 397.1,56.0 401.2,56.0 405.4,56.0 409.5,56.0 413.6,56.0 417.8,56.0 421.9,56.0 426.0,56.0 430.2,56.0 434.4,56.0 438.5,56.0 442.6,56.0 446.8,56.0 450.9,56.0 455.0,56.0 459.2,56.0 463.3,56.0 467.4,56.0 471.6,56.0 475.7,56.0 479.9,56.0 484.0,56.0 488.1,56.0 492.3,56.0 496.4,56.0 500.5,56.0 504.7,56.0 508.8,56.0 513.0,56.0 517.1,56.0 521.2,56.0 525.4,56.0 529.5,56.0 533.6,56.0 537.8,56.0 541.9,56.0 546.1,56.0 550.2,56.0 554.3,56.0 558.5,56.0 562.6,56.0 566.7,56.0 570.9,56.0 575.0,56.0 579.1,56.0 583.3,56.0 587.5,56.0 591.6,56.0 595.7,56.0 599.9,56.0 604.0,56.0 608.1,56.0 612.3,56.0 616.4,56.0 620.5,56.0 624.7,56.0 628.8,56.0 633.0,56.0 637.1,56.0 641.2,56.0 645.4,56.0 649.5,56.0 653.6,56.0 657.8,56.0 661.9,56.0"><title>Compiled baseline, batch</title></polyline>
 <polyline class="ln0" stroke-width="2" points="70.0,186.0 74.4,186.0 78.5,186.0 82.6,56.0 86.8,56.0 90.9,56.0 95.0,56.0 99.2,56.0 103.3,56.0 107.4,56.0 111.6,56.0 115.8,56.0 119.9,56.0 124.0,56.0 128.2,56.0 132.3,56.0 136.4,56.0 140.6,56.0 144.7,56.0 148.9,56.0 153.0,56.0 157.1,56.0 161.3,56.0 165.4,56.0 169.5,56.0 173.7,56.0 177.8,56.0 181.9,56.0 186.1,56.0 190.2,56.0 194.4,56.0 198.5,56.0 202.6,56.0 206.8,56.0 210.9,56.0 215.0,56.0 219.2,56.0 223.3,56.0 227.5,56.0 231.6,56.0 235.7,56.0 239.9,56.0 244.0,56.0 248.1,56.0 252.3,56.0 256.4,56.0 260.5,56.0 264.7,56.0 268.9,56.0 273.0,56.0 277.1,56.0 281.3,56.0 285.4,56.0 289.5,56.0 293.7,56.0 297.8,56.0 302.0,56.0 306.1,56.0 310.2,56.0 314.4,56.0 318.5,56.0 322.6,56.0 326.8,56.0 330.9,56.0 335.0,56.0 339.2,56.0 343.3,56.0 347.5,56.0 351.6,56.0 355.7,56.0 359.9,56.0 364.0,56.0 368.1,56.0 372.3,56.0 376.4,56.0 380.6,56.0 384.7,56.0 388.8,56.0 393.0,56.0 397.1,56.0 401.2,56.0 405.4,56.0 409.5,56.0 413.7,56.0 417.8,56.0 422.0,56.0 426.1,56.0 430.2,56.0 434.4,56.0 438.5,56.0 442.6,56.0 446.8,56.0 450.9,56.0 455.1,56.0 459.2,56.0 463.3,56.0 467.5,56.0 471.6,56.0 475.7,56.0 479.9,56.0 484.0,56.0 488.2,56.0 492.3,56.0 496.4,56.0 500.6,56.0"><title>Final, batch</title></polyline>
+<rect class="slice" x="70.0" y="56" width="20.7" height="130" fill="transparent"><title>0 to 0.5 s
+Compiled baseline, batch: 0%
+Final, batch: 0%</title></rect>
+<rect class="slice" x="90.7" y="56" width="20.7" height="130" fill="transparent"><title>0.5 to 1 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="111.3" y="56" width="20.7" height="130" fill="transparent"><title>1 to 1.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="132.0" y="56" width="20.7" height="130" fill="transparent"><title>1.5 to 2 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="152.7" y="56" width="20.7" height="130" fill="transparent"><title>2 to 2.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="173.3" y="56" width="20.7" height="130" fill="transparent"><title>2.5 to 3 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="194.0" y="56" width="20.7" height="130" fill="transparent"><title>3 to 3.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="214.7" y="56" width="20.7" height="130" fill="transparent"><title>3.5 to 4 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="235.3" y="56" width="20.7" height="130" fill="transparent"><title>4 to 4.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="256.0" y="56" width="20.7" height="130" fill="transparent"><title>4.5 to 5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="276.7" y="56" width="20.7" height="130" fill="transparent"><title>5 to 5.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="297.3" y="56" width="20.7" height="130" fill="transparent"><title>5.5 to 6 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="318.0" y="56" width="20.7" height="130" fill="transparent"><title>6 to 6.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="338.7" y="56" width="20.7" height="130" fill="transparent"><title>6.5 to 7 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="359.3" y="56" width="20.7" height="130" fill="transparent"><title>7 to 7.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="380.0" y="56" width="20.7" height="130" fill="transparent"><title>7.5 to 8 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="400.7" y="56" width="20.7" height="130" fill="transparent"><title>8 to 8.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="421.3" y="56" width="20.7" height="130" fill="transparent"><title>8.5 to 9 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="442.0" y="56" width="20.7" height="130" fill="transparent"><title>9 to 9.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="462.7" y="56" width="20.7" height="130" fill="transparent"><title>9.5 to 10 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="483.3" y="56" width="20.7" height="130" fill="transparent"><title>10 to 10.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="504.0" y="56" width="20.7" height="130" fill="transparent"><title>10.5 to 11 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="524.7" y="56" width="20.7" height="130" fill="transparent"><title>11 to 11.5 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="545.3" y="56" width="20.7" height="130" fill="transparent"><title>11.5 to 12 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="566.0" y="56" width="20.7" height="130" fill="transparent"><title>12 to 12.5 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="586.7" y="56" width="20.7" height="130" fill="transparent"><title>12.5 to 13 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="607.3" y="56" width="20.7" height="130" fill="transparent"><title>13 to 13.5 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="628.0" y="56" width="20.7" height="130" fill="transparent"><title>13.5 to 14 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="648.7" y="56" width="20.7" height="130" fill="transparent"><title>14 to 14.5 s
+Compiled baseline, batch: 100%</title></rect>
 <line class="grid" x1="70" x2="690" y1="362.0" y2="362.0"/><text class="muted" x="62" y="366.0" text-anchor="end">0</text>
 <line class="grid" x1="70" x2="690" y1="329.5" y2="329.5"/><text class="muted" x="62" y="333.5" text-anchor="end">20</text>
 <line class="grid" x1="70" x2="690" y1="297.0" y2="297.0"/><text class="muted" x="62" y="301.0" text-anchor="end">40</text>
@@ -158,17 +355,95 @@ th{color:var(--muted);font-weight:600}
 <text x="70" y="220">Board power (W)</text>
 <polyline class="ln1" stroke-width="5" points="70.0,282.8 74.3,282.8 78.5,279.5 82.6,280.8 86.8,279.5 90.9,274.0 95.0,268.3 99.2,263.1 103.3,259.0 107.4,253.5 111.6,248.9 115.7,243.2 119.9,245.3 124.0,245.7 128.2,244.4 132.3,246.0 136.4,245.2 140.6,245.4 144.7,244.6 148.8,243.6 153.0,245.1 157.1,243.2 161.3,244.0 165.4,243.5 169.5,243.2 173.7,243.7 177.8,243.1 181.9,245.2 186.1,244.6 190.2,245.0 194.3,244.3 198.5,243.5 202.6,246.5 206.8,245.4 210.9,246.5 215.0,246.0 219.2,246.4 223.3,246.3 227.4,244.6 231.6,246.8 235.7,246.8 239.9,247.6 244.0,246.3 248.1,244.5 252.3,245.9 256.4,245.7 260.5,247.2 264.7,246.4 268.8,246.5 272.9,246.1 277.1,244.3 281.3,245.8 285.4,245.1 289.5,246.6 293.7,245.5 297.8,244.3 301.9,244.8 306.1,243.4 310.2,244.8 314.4,244.6 318.5,244.9 322.6,245.3 326.8,244.7 330.9,246.5 335.0,244.5 339.2,245.5 343.3,244.9 347.4,244.7 351.6,245.1 355.7,244.7 359.9,246.7 364.0,246.0 368.1,245.8 372.3,244.5 376.4,243.4 380.5,246.1 384.7,245.7 388.8,247.2 393.0,246.5 397.1,246.3 401.2,246.7 405.4,244.7 409.5,245.9 413.6,245.8 417.8,246.4 421.9,246.0 426.0,244.7 430.2,246.7 434.4,245.8 438.5,246.6 442.6,246.3 446.8,245.6 450.9,246.9 455.0,246.1 459.2,246.3 463.3,245.6 467.4,246.0 471.6,245.5 475.7,244.1 479.9,246.1 484.0,245.3 488.1,245.7 492.3,244.5 496.4,242.8 500.5,244.1 504.7,243.2 508.8,244.5 513.0,243.3 517.1,243.5 521.2,243.3 525.4,241.8 529.5,244.2 533.6,243.9 537.8,245.7 541.9,245.2 546.1,244.0 550.2,245.4 554.3,244.4 558.5,245.8 562.6,244.8 566.7,245.5 570.9,245.1 575.0,243.6 579.1,245.6 583.3,244.3 587.5,245.6 591.6,245.4 595.7,244.5 599.9,245.3 604.0,244.7 608.1,246.4 612.3,245.3 616.4,245.9 620.5,245.3 624.7,243.8 628.8,246.0 633.0,245.0 637.1,245.9 641.2,245.5 645.4,245.1 649.5,245.9 653.6,244.6 657.8,245.7 661.9,244.6"><title>Compiled baseline, batch</title></polyline>
 <polyline class="ln0" stroke-width="2" points="70.0,251.0 74.4,251.0 78.5,249.9 82.6,249.6 86.8,249.5 90.9,249.5 95.0,249.4 99.2,249.3 103.3,249.0 107.4,248.8 111.6,249.3 115.8,249.2 119.9,244.3 124.0,245.6 128.2,245.6 132.3,245.6 136.4,245.8 140.6,245.8 144.7,245.8 148.9,245.9 153.0,246.5 157.1,246.7 161.3,246.2 165.4,245.6 169.5,245.2 173.7,245.1 177.8,245.2 181.9,245.1 186.1,245.2 190.2,245.3 194.4,245.9 198.5,245.6 202.6,245.3 206.8,245.2 210.9,245.1 215.0,245.1 219.2,245.3 223.3,245.2 227.5,245.2 231.6,245.7 235.7,245.7 239.9,245.2 244.0,245.4 248.1,245.0 252.3,245.0 256.4,245.0 260.5,245.1 264.7,245.1 268.9,245.7 273.0,245.8 277.1,245.7 281.3,245.7 285.4,245.7 289.5,245.5 293.7,246.2 297.8,246.2 302.0,246.3 306.1,246.2 310.2,246.3 314.4,246.0 318.5,245.8 322.6,245.3 326.8,245.4 330.9,245.3 335.0,245.3 339.2,244.7 343.3,244.5 347.5,244.5 351.6,244.7 355.7,244.8 359.9,244.7 364.0,245.0 368.1,244.9 372.3,244.8 376.4,244.8 380.6,244.9 384.7,245.0 388.8,245.2 393.0,245.2 397.1,245.2 401.2,245.1 405.4,245.0 409.5,245.0 413.7,245.1 417.8,245.2 422.0,245.2 426.1,245.1 430.2,245.1 434.4,245.0 438.5,245.8 442.6,245.7 446.8,245.7 450.9,245.8 455.1,245.7 459.2,245.7 463.3,245.5 467.5,245.5 471.6,245.4 475.7,245.5 479.9,245.5 484.0,244.8 488.2,244.6 492.3,244.7 496.4,244.6 500.6,244.6"><title>Final, batch</title></polyline>
+<rect class="slice" x="70.0" y="232" width="20.7" height="130" fill="transparent"><title>0 to 0.5 s
+Compiled baseline, batch: 50.76 W
+Final, batch: 68.96 W</title></rect>
+<rect class="slice" x="90.7" y="232" width="20.7" height="130" fill="transparent"><title>0.5 to 1 s
+Compiled baseline, batch: 60.85 W
+Final, batch: 69.36 W</title></rect>
+<rect class="slice" x="111.3" y="232" width="20.7" height="130" fill="transparent"><title>1 to 1.5 s
+Compiled baseline, batch: 71.84 W
+Final, batch: 72.44 W</title></rect>
+<rect class="slice" x="132.0" y="232" width="20.7" height="130" fill="transparent"><title>1.5 to 2 s
+Compiled baseline, batch: 71.77 W
+Final, batch: 71.5 W</title></rect>
+<rect class="slice" x="152.7" y="232" width="20.7" height="130" fill="transparent"><title>2 to 2.5 s
+Compiled baseline, batch: 72.61 W
+Final, batch: 71.27 W</title></rect>
+<rect class="slice" x="173.3" y="232" width="20.7" height="130" fill="transparent"><title>2.5 to 3 s
+Compiled baseline, batch: 71.87 W
+Final, batch: 71.96 W</title></rect>
+<rect class="slice" x="194.0" y="232" width="20.7" height="130" fill="transparent"><title>3 to 3.5 s
+Compiled baseline, batch: 71.07 W
+Final, batch: 71.8 W</title></rect>
+<rect class="slice" x="214.7" y="232" width="20.7" height="130" fill="transparent"><title>3.5 to 4 s
+Compiled baseline, batch: 71.22 W
+Final, batch: 71.88 W</title></rect>
+<rect class="slice" x="235.3" y="232" width="20.7" height="130" fill="transparent"><title>4 to 4.5 s
+Compiled baseline, batch: 71.17 W
+Final, batch: 71.77 W</title></rect>
+<rect class="slice" x="256.0" y="232" width="20.7" height="130" fill="transparent"><title>4.5 to 5 s
+Compiled baseline, batch: 71.13 W
+Final, batch: 71.92 W</title></rect>
+<rect class="slice" x="276.7" y="232" width="20.7" height="130" fill="transparent"><title>5 to 5.5 s
+Compiled baseline, batch: 71.92 W
+Final, batch: 71.57 W</title></rect>
+<rect class="slice" x="297.3" y="232" width="20.7" height="130" fill="transparent"><title>5.5 to 6 s
+Compiled baseline, batch: 73 W
+Final, batch: 71.24 W</title></rect>
+<rect class="slice" x="318.0" y="232" width="20.7" height="130" fill="transparent"><title>6 to 6.5 s
+Compiled baseline, batch: 72.17 W
+Final, batch: 71.76 W</title></rect>
+<rect class="slice" x="338.7" y="232" width="20.7" height="130" fill="transparent"><title>6.5 to 7 s
+Compiled baseline, batch: 72.19 W
+Final, batch: 72.28 W</title></rect>
+<rect class="slice" x="359.3" y="232" width="20.7" height="130" fill="transparent"><title>7 to 7.5 s
+Compiled baseline, batch: 71.53 W
+Final, batch: 72.04 W</title></rect>
+<rect class="slice" x="380.0" y="232" width="20.7" height="130" fill="transparent"><title>7.5 to 8 s
+Compiled baseline, batch: 70.66 W
+Final, batch: 71.87 W</title></rect>
+<rect class="slice" x="400.7" y="232" width="20.7" height="130" fill="transparent"><title>8 to 8.5 s
+Compiled baseline, batch: 71.46 W
+Final, batch: 71.98 W</title></rect>
+<rect class="slice" x="421.3" y="232" width="20.7" height="130" fill="transparent"><title>8.5 to 9 s
+Compiled baseline, batch: 70.96 W
+Final, batch: 71.96 W</title></rect>
+<rect class="slice" x="442.0" y="232" width="20.7" height="130" fill="transparent"><title>9 to 9.5 s
+Compiled baseline, batch: 70.85 W
+Final, batch: 71.49 W</title></rect>
+<rect class="slice" x="462.7" y="232" width="20.7" height="130" fill="transparent"><title>9.5 to 10 s
+Compiled baseline, batch: 71.69 W
+Final, batch: 71.75 W</title></rect>
+<rect class="slice" x="483.3" y="232" width="20.7" height="130" fill="transparent"><title>10 to 10.5 s
+Compiled baseline, batch: 72.33 W
+Final, batch: 72.19 W</title></rect>
+<rect class="slice" x="504.0" y="232" width="20.7" height="130" fill="transparent"><title>10.5 to 11 s
+Compiled baseline, batch: 73.06 W</title></rect>
+<rect class="slice" x="524.7" y="232" width="20.7" height="130" fill="transparent"><title>11 to 11.5 s
+Compiled baseline, batch: 72.66 W</title></rect>
+<rect class="slice" x="545.3" y="232" width="20.7" height="130" fill="transparent"><title>11.5 to 12 s
+Compiled baseline, batch: 72.36 W</title></rect>
+<rect class="slice" x="566.0" y="232" width="20.7" height="130" fill="transparent"><title>12 to 12.5 s
+Compiled baseline, batch: 72.87 W</title></rect>
+<rect class="slice" x="586.7" y="232" width="20.7" height="130" fill="transparent"><title>12.5 to 13 s
+Compiled baseline, batch: 72.31 W</title></rect>
+<rect class="slice" x="607.3" y="232" width="20.7" height="130" fill="transparent"><title>13 to 13.5 s
+Compiled baseline, batch: 71.45 W</title></rect>
+<rect class="slice" x="628.0" y="232" width="20.7" height="130" fill="transparent"><title>13.5 to 14 s
+Compiled baseline, batch: 71.44 W</title></rect>
+<rect class="slice" x="648.7" y="232" width="20.7" height="130" fill="transparent"><title>14 to 14.5 s
+Compiled baseline, batch: 71.58 W</title></rect>
 <text class="muted" x="70.0" y="380" text-anchor="middle">0</text>
 <text class="muted" x="276.7" y="380" text-anchor="middle">5</text>
 <text class="muted" x="483.3" y="380" text-anchor="middle">10</text>
 <text class="muted" x="690.0" y="380" text-anchor="middle">15</text>
-<text x="380.0" y="402" text-anchor="middle">Seconds since sampling started</text></svg>
-<div class="scroll"><table><thead><tr><th>Metric</th><th>Compiled baseline, batch</th><th>Final, batch</th></tr></thead><tbody><tr><td>Calls per second</td><td>1.11</td><td>13.60</td></tr><tr><td>GPU utilization (mean)</td><td>96%</td><td>99%</td></tr><tr><td>GPU memory, peak allocated</td><td>531 MiB</td><td>505 MiB</td></tr><tr><td>Board power (mean)</td><td>70 W</td><td>71 W</td></tr><tr><td>Energy per call</td><td>62.9 J</td><td>5.2 J</td></tr></tbody></table></div>
-<h2>11. Task success</h2><p>Speed only counts if the robot still solves the task. Each version ran the same 288 PushT episodes. We set the rule before testing: the 95% interval of the difference must stay above -7.5 points. Letters name separate L4 machines, as in the report.</p>
-<div class="scroll"><table><thead><tr><th>Version</th><th>L4</th><th>Baseline successes</th><th>Optimized successes</th><th>Difference (points)</th><th>95% interval</th><th>Within margin</th></tr></thead><tbody><tr><td>Cached + CUDA Graph</td><td>B</td><td>198 (Eager baseline)</td><td>198</td><td>+0.0</td><td>+0.0 to +0.0</td><td>yes</td></tr><tr><td>Final, one call</td><td>B</td><td>198 (Eager baseline)</td><td>196</td><td>-0.7</td><td>-5.9 to +4.2</td><td>yes</td></tr><tr><td>Final, one call</td><td>D</td><td>198 (Eager baseline)</td><td>196</td><td>-0.7</td><td>-5.9 to +4.2</td><td>yes</td></tr><tr><td>Final, batch of 16</td><td>D</td><td>198 (Eager baseline)</td><td>196</td><td>-0.7</td><td>-5.9 to +4.2</td><td>yes</td></tr><tr><td>BF16 search tree, optimized</td><td>N</td><td>198 (BF16 search tree)</td><td>205</td><td>+2.4</td><td>-0.7 to +5.9</td><td>yes</td></tr><tr><td>BF16 search tree, optimized</td><td>I</td><td>199 (BF16 search tree)</td><td>200</td><td>+0.3</td><td>-2.8 to +3.5</td><td>yes</td></tr></tbody></table></div>
-<h2>12. Speed and task success together</h2><p>Lower precision and fewer search rounds make a call faster, but the robot may solve fewer episodes. Each point is one version. Further left is faster. Higher is better. Filled points kept task success within the margin (the 95% interval of the change stays above -7.5 points). Hollow points failed it. Points are from L4 E, except the final FP32 version, which is from L4 B. TF32, FP16 and 20 rounds lost too many episodes. BF16 with 30 rounds kept task success. The table timings come from a separate one-scene run, so they differ a little from the runs table.</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" role="img" aria-label="Latency and task success" font-family="system-ui, sans-serif" font-size="13">
-<style>text{fill:#191919}.muted{fill:#666}.grid{stroke:#e3e3e3}.roof{stroke:#666}.dot{fill:#257de0}.ring{fill:none;stroke:#f47230;stroke-width:2.5}@media (prefers-color-scheme: dark){text{fill:#efefef}.muted{fill:#9c9c9c}.grid{stroke:#333}.roof{stroke:#9c9c9c}.dot{fill:#338ced}.ring{stroke:#e76624}}</style>
+<text x="380.0" y="402" text-anchor="middle">Seconds since sampling started</text></svg></figure><div class="scroll"><table class="data"><thead><tr><th>Metric</th><th>Compiled baseline, batch</th><th>Final, batch</th></tr></thead><tbody><tr><td>Calls per second</td><td>1.11</td><td>13.60</td></tr><tr><td>GPU utilization (mean)</td><td>96%</td><td>99%</td></tr><tr><td>GPU memory, peak allocated</td><td>531 MiB</td><td>505 MiB</td></tr><tr><td>Board power (mean)</td><td>70 W</td><td>71 W</td></tr><tr><td>Energy per call</td><td>62.9 J</td><td>5.2 J</td></tr></tbody></table></div></article>
+</section>
+<section class="panel" id="panel-quality" data-tab="quality" role="tabpanel" aria-labelledby="tab-quality"><h2 class="panel-title">Quality &amp; Precision</h2>
+<article class="card" id="sec-quality"><h3>Task success</h3><p>Speed only counts if the robot still solves the task. Each version ran the same 288 PushT episodes. We set the rule before testing: the 95% interval of the difference must stay above -7.5 points. Letters name separate L4 machines, as in the report.</p><div class="scroll"><table class="data"><thead><tr><th>Version</th><th>L4</th><th>Baseline successes</th><th>Optimized successes</th><th>Difference (points)</th><th>95% interval</th><th>Within margin</th></tr></thead><tbody><tr><td>Cached + CUDA Graph</td><td>B</td><td>198 (Eager baseline)</td><td>198</td><td>+0.0</td><td>+0.0 to +0.0</td><td><span class="badge pass"><span class="badge-icon" aria-hidden="true">✓</span>Pass</span></td></tr><tr><td>Final, one call</td><td>B</td><td>198 (Eager baseline)</td><td>196</td><td>-0.7</td><td>-5.9 to +4.2</td><td><span class="badge pass"><span class="badge-icon" aria-hidden="true">✓</span>Pass</span></td></tr><tr><td>Final, one call</td><td>D</td><td>198 (Eager baseline)</td><td>196</td><td>-0.7</td><td>-5.9 to +4.2</td><td><span class="badge pass"><span class="badge-icon" aria-hidden="true">✓</span>Pass</span></td></tr><tr><td>Final, batch of 16</td><td>D</td><td>198 (Eager baseline)</td><td>196</td><td>-0.7</td><td>-5.9 to +4.2</td><td><span class="badge pass"><span class="badge-icon" aria-hidden="true">✓</span>Pass</span></td></tr><tr><td>BF16 search tree, optimized</td><td>N</td><td>198 (BF16 search tree)</td><td>205</td><td>+2.4</td><td>-0.7 to +5.9</td><td><span class="badge pass"><span class="badge-icon" aria-hidden="true">✓</span>Pass</span></td></tr><tr><td>BF16 search tree, optimized</td><td>I</td><td>199 (BF16 search tree)</td><td>200</td><td>+0.3</td><td>-2.8 to +3.5</td><td><span class="badge pass"><span class="badge-icon" aria-hidden="true">✓</span>Pass</span></td></tr></tbody></table></div></article>
+<article class="card" id="sec-tradeoff"><h3>Speed and task success together</h3><p>Lower precision and fewer search rounds make a call faster, but the robot may solve fewer episodes. Each point is one version. Further left is faster. Higher is better. Filled points kept task success within the margin (the 95% interval of the change stays above -7.5 points). Hollow points failed it. Points are from L4 E, except the final FP32 version, which is from L4 B. TF32, FP16 and 20 rounds lost too many episodes. BF16 with 30 rounds kept task success. The table timings come from a separate one-scene run, so they differ a little from the runs table.</p><figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" role="img" aria-label="Latency and task success" font-family="system-ui, sans-serif" font-size="13">
+
 <line class="grid" x1="70.0" x2="70.0" y1="16" y2="316"/><text class="muted" x="70.0" y="334" text-anchor="middle">10</text>
 <line class="grid" x1="380.0" x2="380.0" y1="16" y2="316"/><text class="muted" x="380.0" y="334" text-anchor="middle">100</text>
 <line class="grid" x1="690.0" x2="690.0" y1="16" y2="316"/><text class="muted" x="690.0" y="334" text-anchor="middle">1000</text>
@@ -179,15 +454,398 @@ th{color:var(--muted);font-weight:600}
 <line class="grid" x1="70" x2="690" y1="76.0" y2="76.0"/><text class="muted" x="62" y="80.0" text-anchor="end">200</text>
 <line class="grid" x1="70" x2="690" y1="16.0" y2="16.0"/><text class="muted" x="62" y="20.0" text-anchor="end">205</text>
 <text x="380.0" y="358" text-anchor="middle">Median latency per call in ms (log scale)</text><text transform="translate(16 166.0) rotate(-90)" text-anchor="middle">Task successes out of 288</text>
-<circle class="dot" cx="679.5" cy="100.0" r="6"><title>Eager baseline: 924.8, 198.00</title></circle><text x="669.5" y="104.0" text-anchor="end">Eager baseline</text>
-<circle class="ring" cx="371.6" cy="196.0" r="6"><title>Search tree, TF32 (fail): 93.9, 190.00</title></circle><text x="381.6" y="200.0" text-anchor="start">Search tree, TF32 (fail)</text>
-<circle class="ring" cx="323.0" cy="172.0" r="6"><title>Search tree, FP16 (fail): 65.5, 192.00</title></circle><text x="333.0" y="176.0" text-anchor="start">Search tree, FP16 (fail)</text>
-<circle class="dot" cx="332.3" cy="76.0" r="6"><title>BF16 search tree (pass): 70.2, 200.00</title></circle><text x="342.3" y="80.0" text-anchor="start">BF16 search tree (pass)</text>
-<circle class="ring" cx="283.6" cy="160.0" r="6"><title>BF16 search tree, 20 rounds (fail): 48.9, 193.00</title></circle><text x="273.6" y="164.0" text-anchor="end">BF16 search tree, 20 rounds (fail)</text>
-<circle class="dot" cx="370.4" cy="124.0" r="6"><title>Final, one call, FP32 (pass): 93.1, 196.00</title></circle><text x="380.4" y="128.0" text-anchor="start">Final, one call, FP32 (pass)</text>
-</svg>
-<div class="scroll"><table><thead><tr><th>Version</th><th>Rounds</th><th>Median latency</th><th>Successes on L4 A</th><th>Successes on L4 E</th></tr></thead><tbody><tr><td>Eager baseline</td><td>30</td><td>924.8 ms</td><td>198/288 reference</td><td>198/288 reference</td></tr><tr><td>Search tree, FP32</td><td>30</td><td>143.9 ms</td><td>not tested</td><td>not tested</td></tr><tr><td>Search tree, TF32</td><td>30</td><td>93.9 ms</td><td>not tested</td><td>190/288 fail</td></tr><tr><td>Search tree, FP16</td><td>30</td><td>65.5 ms</td><td>193/288 fail</td><td>192/288 fail</td></tr><tr><td>BF16 search tree</td><td>30</td><td>70.2 ms</td><td>not tested</td><td>200/288 pass</td></tr><tr><td>BF16 search tree, 20 rounds</td><td>20</td><td>48.9 ms</td><td>198/288 pass</td><td>193/288 fail</td></tr></tbody></table></div>
-<h2>13. Other hardware</h2><p>Smaller checks that the main ideas carry over to other GPUs. These use one scene and are not part of the headline results.</p>
-<div class="scroll"><table><thead><tr><th>GPU</th><th>Precision</th><th>Before</th><th>Time</th><th>After</th><th>Time</th><th>Speedup</th><th>Data</th></tr></thead><tbody><tr><td>NVIDIA RTX 3060</td><td>FP32</td><td>Eager baseline</td><td>1,687 ms</td><td>Search tree with CUDA Graph</td><td>273 ms</td><td>6.2×</td><td><a href="../../results/other_gpus/rtx3060/bench_rtx3060_cuda.json">raw data</a></td></tr><tr><td>Apple M3 Pro</td><td>FP32</td><td>Eager baseline</td><td>1,608 ms</td><td>Search tree</td><td>500 ms</td><td>3.2×</td><td><a href="../../results/other_gpus/m3_pro/bench_m3pro_mps.json">raw data</a></td></tr><tr><td>Intel Arc 140V</td><td>BF16</td><td>BF16 search tree, optimized</td><td>2,422 ms</td><td>Same, whole call replayed as one graph</td><td>474 ms</td><td>5.1×</td><td><a href="../../results/bf16_graph_2026_12_13/arc_summary.json">raw data</a></td></tr></tbody></table></div>
-<h2>Raw data</h2><p>All numbers come from files in <a href="../">results/</a>. <code>python scripts/verify_report.py</code> and <code>python scripts/verify_tuning_results.py</code> recompute the tables from them.</p>
-</main></body></html>
+<g class="pt"><circle class="dot" cx="679.5" cy="100.0" r="6"/><circle class="hit" cx="679.5" cy="100.0" r="12" fill="transparent"><title>Eager baseline
+924.8 ms per call
+198 of 288 episodes solved</title></circle></g><text x="669.5" y="104.0" text-anchor="end">Eager baseline</text>
+<g class="pt"><circle class="ring" cx="371.6" cy="196.0" r="6"/><circle class="hit" cx="371.6" cy="196.0" r="12" fill="transparent"><title>Search tree, TF32 (fail)
+93.9 ms per call
+190 of 288 episodes solved</title></circle></g><text x="381.6" y="200.0" text-anchor="start">Search tree, TF32 (fail)</text>
+<g class="pt"><circle class="ring" cx="323.0" cy="172.0" r="6"/><circle class="hit" cx="323.0" cy="172.0" r="12" fill="transparent"><title>Search tree, FP16 (fail)
+65.5 ms per call
+192 of 288 episodes solved</title></circle></g><text x="333.0" y="176.0" text-anchor="start">Search tree, FP16 (fail)</text>
+<g class="pt"><circle class="dot" cx="332.3" cy="76.0" r="6"/><circle class="hit" cx="332.3" cy="76.0" r="12" fill="transparent"><title>BF16 search tree (pass)
+70.2 ms per call
+200 of 288 episodes solved</title></circle></g><text x="342.3" y="80.0" text-anchor="start">BF16 search tree (pass)</text>
+<g class="pt"><circle class="ring" cx="283.6" cy="160.0" r="6"/><circle class="hit" cx="283.6" cy="160.0" r="12" fill="transparent"><title>BF16 search tree, 20 rounds (fail)
+48.9 ms per call
+193 of 288 episodes solved</title></circle></g><text x="273.6" y="164.0" text-anchor="end">BF16 search tree, 20 rounds (fail)</text>
+<g class="pt"><circle class="dot" cx="370.4" cy="124.0" r="6"/><circle class="hit" cx="370.4" cy="124.0" r="12" fill="transparent"><title>Final, one call, FP32 (pass)
+93.1 ms per call
+196 of 288 episodes solved</title></circle></g><text x="380.4" y="128.0" text-anchor="start">Final, one call, FP32 (pass)</text>
+</svg></figure><div class="scroll"><table class="data"><thead><tr><th>Version</th><th>Rounds</th><th>Median latency</th><th>Successes on L4 A</th><th>Successes on L4 E</th></tr></thead><tbody><tr><td>Eager baseline</td><td>30</td><td>924.8 ms</td><td>198/288 <span class="badge reference"><span class="badge-icon" aria-hidden="true">•</span>Reference</span></td><td>198/288 <span class="badge reference"><span class="badge-icon" aria-hidden="true">•</span>Reference</span></td></tr><tr><td>Search tree, FP32</td><td>30</td><td>143.9 ms</td><td><span class="muted">not tested</span></td><td><span class="muted">not tested</span></td></tr><tr><td>Search tree, TF32</td><td>30</td><td>93.9 ms</td><td><span class="muted">not tested</span></td><td>190/288 <span class="badge fail"><span class="badge-icon" aria-hidden="true">✗</span>Fail</span></td></tr><tr><td>Search tree, FP16</td><td>30</td><td>65.5 ms</td><td>193/288 <span class="badge fail"><span class="badge-icon" aria-hidden="true">✗</span>Fail</span></td><td>192/288 <span class="badge fail"><span class="badge-icon" aria-hidden="true">✗</span>Fail</span></td></tr><tr><td>BF16 search tree</td><td>30</td><td>70.2 ms</td><td><span class="muted">not tested</span></td><td>200/288 <span class="badge pass"><span class="badge-icon" aria-hidden="true">✓</span>Pass</span></td></tr><tr><td>BF16 search tree, 20 rounds</td><td>20</td><td>48.9 ms</td><td>198/288 <span class="badge pass"><span class="badge-icon" aria-hidden="true">✓</span>Pass</span></td><td>193/288 <span class="badge fail"><span class="badge-icon" aria-hidden="true">✗</span>Fail</span></td></tr></tbody></table></div></article>
+</section>
+<section class="panel" id="panel-history" data-tab="history" role="tabpanel" aria-labelledby="tab-history"><h2 class="panel-title">Optimization History</h2>
+<article class="card" id="sec-history"><h3>Optimization history</h3><p>Every change we tried on the NVIDIA L4, in order, read from <a href="https://github.com/Samarth2709/treecem/blob/main/docs/optimization-history.md">docs/optimization-history.md</a> when this page is built. I steps speed up one planning call. T steps speed up batches of calls. Result is the speed ratio against the best config at that time, so above 1.00x is faster. Outcome comes from the first word of the Kept? column.</p><div class="stats"><div class="stat"><b>92</b><span class="stat-label">Total tried</span><span>61 latency steps, 31 throughput steps</span></div><div class="stat"><b>29</b><span class="stat-label">Kept</span><span>In the final configs or folded into a later step</span></div><div class="stat"><b>60</b><span class="stat-label">Not kept</span><span>Slower, no gain, failed a check or not built</span></div><div class="stat"><b>3</b><span class="stat-label">Other</span><span>Tooling or measurement only</span></div></div><div class="filters"><div class="filter-group" role="group" aria-label="Track"><span class="filter-label">Track</span><button type="button" class="chip active" aria-pressed="true" data-table="history-table" data-field="track" data-value="all">All</button><button type="button" class="chip" aria-pressed="false" data-table="history-table" data-field="track" data-value="latency">Latency (I steps)</button><button type="button" class="chip" aria-pressed="false" data-table="history-table" data-field="track" data-value="throughput">Throughput (T steps)</button></div><div class="filter-group" role="group" aria-label="Outcome"><span class="filter-label">Outcome</span><button type="button" class="chip active" aria-pressed="true" data-table="history-table" data-field="outcome" data-value="all">All</button><button type="button" class="chip" aria-pressed="false" data-table="history-table" data-field="outcome" data-value="kept">Kept</button><button type="button" class="chip" aria-pressed="false" data-table="history-table" data-field="outcome" data-value="not-kept">Not kept</button><button type="button" class="chip" aria-pressed="false" data-table="history-table" data-field="outcome" data-value="other">Other</button></div><input type="search" class="search" data-table="history-table" placeholder="Search steps" aria-label="Search steps"><span class="count" data-count-for="history-table" aria-live="polite"></span></div><div class="scroll"><table class="data sortable" id="history-table"><thead><tr><th aria-sort="none"><button type="button" class="sort">Step</button></th><th aria-sort="none"><button type="button" class="sort">Track</button></th><th aria-sort="none"><button type="button" class="sort">What we changed</button></th><th aria-sort="none"><button type="button" class="sort">Why (the bottleneck)</button></th><th aria-sort="none"><button type="button" class="sort">Result</button></th><th aria-sort="none"><button type="button" class="sort">Kept?</button></th></tr></thead><tbody><tr data-track="latency" data-outcome="kept"><td><b>I01</b></td><td>Latency</td><td>Compute action conditioning once per unique action block, as one matrix multiply per round</td><td>Conditioning took about 9% of a round and repeated many rows</td><td>1.12x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I02</b></td><td>Latency</td><td>Batch, compile and CUDA-graph the image encoder</td><td>Eager image encoding took 6.3% of the time</td><td>1.04x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I03</b></td><td>Latency</td><td>Fused Triton MLP kernel in FP32</td><td>MLP matrix multiplies and GELU took 35-40% of a round</td><td>0.68x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, slower than cuBLAS</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I04</b></td><td>Latency</td><td>Merge parent and child rows into one matrix multiply per layer at depth 4</td><td>Depth 4 made many separate matrix multiply calls</td><td>1.09x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I05</b></td><td>Latency</td><td>Fused Triton MLP only for inputs of 128 rows or fewer</td><td>MLP latency at narrow depths</td><td>0.84x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I06</b></td><td>Latency</td><td>Let <code>torch.compile</code> try Triton matrix multiply templates</td><td>Autotuning only tried cuBLAS</td><td>0.96x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I07</b></td><td>Latency</td><td>One persistent CUDA kernel for depths 0 to 2</td><td>Depths 0 to 2 are a chain of small steps (33% of a round)</td><td>0.88x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I07b</b></td><td>Latency</td><td>12 tuned versions of the I07 kernel</td><td>Same as I07</td><td>0.91x for the best version</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, idea dropped</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I08</b></td><td>Latency</td><td>Pick the fastest cuBLASLt algorithm for each matrix shape</td><td>Matrix multiplies were 79% of GPU time</td><td>1.01x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I09</b></td><td>Latency</td><td>Triton kernel for attention over 1 to 3 keys</td><td>Short attention used 3 kernels</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, no gain</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I10</b></td><td>Latency</td><td>Share window slot 0 at depth 3 (30 of 180 rows)</td><td>Depth-3 window took 22% of a round</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, no gain</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I11</b></td><td>Latency</td><td>New tree shape <code>late3</code> (30/30/30/60/300 nodes per depth)</td><td>Narrow depth 2 and the depth-3 window</td><td>1.07x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, failed the 288-episode task check (5.2 points fewer successes)</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I12</b></td><td>Latency</td><td>Pin packed weights in L2</td><td>We guessed small matrix multiplies waited on DRAM</td><td>0.97x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, L2 hit rate was already 93%</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I13</b></td><td>Latency</td><td>Run the 450-row conditioning on a second stream, next to depth 0</td><td>Conditioning blocks depth 0 while SMs sit idle</td><td>0.99x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I14</b></td><td>Latency</td><td>Fuse bias and GELU into the cuBLASLt call</td><td>About 30 separate GELU kernels per round</td><td>Not timed</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, cuBLASLt uses an approximate GELU, so plans change</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I15</b></td><td>Latency</td><td>Other tree shapes (l50b3, l60, l30x75, mix3)</td><td>Narrow depths and the depth-3 window</td><td>0.76-0.94x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, all slower</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I16</b></td><td>Latency</td><td>Triton short attention that reads K and V in parts, with no concatenation</td><td>About 90 attention kernels and copies per round</td><td>1.05x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I17</b></td><td>Latency</td><td>Write the merged attention output in place and feed strided rows to cuBLASLt</td><td>Copies before and after merged attention</td><td>1.01x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I18</b></td><td>Latency</td><td>Search every cuBLASLt algorithm and setting, not only the default list</td><td>The default list gave 7-8 choices per shape</td><td>1.01x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I19</b></td><td>Latency</td><td>Wider search for shapes with 60 rows or fewer</td><td>About 65 small calls per round at about 7 µs each</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, found the same kernels</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I20</b></td><td>Latency</td><td>Skip the Q projection and attention at depth 0 (one key, so the output equals V)</td><td>Wasted attention work at depth 0</td><td>1.01x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, bit-identical</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I21</b></td><td>Latency</td><td>One flat <code>index_select</code> per window step</td><td>Many small <code>stack</code> kernels in the conditioning gather</td><td>1.004x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, bit-identical</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I22</b></td><td>Latency</td><td>Write K and V into fixed slots in place</td><td><code>cat</code> kernels for prefix K and V</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No gain, but the code path stays inside <code>_all3</code></span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I23</b></td><td>Latency</td><td>Batched FP32 matrix multiply over K slices with a fused sum</td><td>65 split-K reduce kernels per round (5.8%)</td><td>0.79x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I24</b></td><td>Latency</td><td>LayerNorm on each side before the depth-4 merge</td><td>11 merged LayerNorm kernels at depth 4</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No alone, kept later in I28</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I25</b></td><td>Latency</td><td>Three-part attention that reads depth-2 K and V in place</td><td>12 K/V copy kernels at depth 2</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No alone, kept later in I28</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I26</b></td><td>Latency</td><td>Tuned cuBLASLt partial sums over K slices, summed inside the next kernel</td><td>Same 65 split-K reduce kernels as I23</td><td>1.03x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I27</b></td><td>Latency</td><td>Custom kernels for each small shape (64 rows or fewer), with fused exact GELU</td><td>83 small matrix multiplies each paid cuBLAS&#x27;s minimum kernel time (about 20% of a round)</td><td>1.02x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I28</b></td><td>Latency</td><td>Per-side partial sums inside the depth-4 merged step, plus I24 and I25</td><td>About 13 extra add kernels per round left by I26</td><td>1.02x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I29</b></td><td>Latency</td><td>Fuse attention into the output projection kernel</td><td>13 short attention kernels per round</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, each block repeated the attention work</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I30</b></td><td>Latency</td><td>Custom kernels up to 192 rows; tuned encoder linear layers</td><td>Depth-3 180-row matrix multiplies and the untuned encoder</td><td>1.01x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, same plans</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I31</b></td><td>Latency</td><td>Custom kernels for every matrix multiply up to 480 rows</td><td>Depth-4 and other wide matrix multiplies</td><td>0.97x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, wins in isolation did not hold in the full call</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I32</b></td><td>Latency</td><td>One merged 420-row residual stream through depth 4</td><td>22 residual and LayerNorm kernels per round at depth 4</td><td>1.01x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, bit-identical</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I33</b></td><td>Latency</td><td>Custom kernel for the 420-row partials; tuned conditioning</td><td>Leftover sites from the profile</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, within noise</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I34</b></td><td>Latency</td><td>Prefetch depth-0 weights into L2 on a side stream</td><td>Depth 0 lost about 146 µs per round to a cold L2</td><td>0.98x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, the extra traffic cost more</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I35</b></td><td>Latency</td><td>Pipelined versions of the custom kernels with <code>cp.async</code> (3-4 stages)</td><td>Custom kernels (about 27% of a round) waited on memory loads</td><td>1.01x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, bit-identical</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I36</b></td><td>Latency</td><td>Tune depth-0 kernels with a cold L2; 5-6 stage pipelines</td><td>Depth-0 kernels were tuned warm but run cold</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I37</b></td><td>Latency</td><td>Prefer pipelined kernels when they are within 10% of the fastest</td><td>The tuner kept the plain kernels</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I38</b></td><td>Latency</td><td>Compute depth-3 window slots 0 and 1 early, inside depths 1 and 2 (&quot;window-ahead&quot;)</td><td>Depth-3 window took 21.8% of a round</td><td>0.99x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No for single calls, kept for batches in T19</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I39</b></td><td>Latency</td><td>Prefetch the next depth-0 weights from inside the running kernel</td><td>Cold L2 at depth 0</td><td>0.99x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, code removed</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I40</b></td><td>Latency</td><td>Fused BatchNorm and GELU in the prediction head; fused action embedding</td><td>Small leftover kernels</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, within noise</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I41</b></td><td>Latency</td><td>Add CUTLASS kernels as candidates</td><td>Matrix multiply kernel choice</td><td>0.99x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I42</b></td><td>Latency</td><td>Tune the slowest matrix multiplies inside a full round</td><td>Kernels were tuned in isolation</td><td>1.003x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, small gain (one choice changed)</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I43</b></td><td>Latency</td><td>Second pass of the I42 tuner on the top 12 sites</td><td>Remaining matrix multiplies</td><td>1.00x, no new choice</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I44</b></td><td>Latency</td><td>Same tuner with 33 cuBLASLt, <code>F.linear</code> and custom options</td><td>The heaviest cuBLASLt sites</td><td>No better choice found</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="kept"><td><b>I45</b></td><td>Latency</td><td>Pin the first-used depth-0 weights (27 MiB) in L2</td><td>Depth 0 lost about 116 µs per round to a cold L2</td><td>1.04x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, bit-identical (final latency config)</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I46</b></td><td>Latency</td><td>Pin 30 or 33 MiB instead</td><td>Same as I45</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, 27 MiB is enough</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I47</b></td><td>Latency</td><td>Re-run the I42 tuner after I45</td><td>L2 contents changed</td><td>0.99x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, the tuner&#x27;s pick was a false positive</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I48</b></td><td>Latency</td><td>Pick the pinned weights by time saved per MiB</td><td>Which weights to pin</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, within noise</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I49</b></td><td>Latency</td><td>Pin 21, 24 or 27 MiB, with a fused action encoder</td><td>Check the best pinned size</td><td>0.99-1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, 27 MiB stays best</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I50</b></td><td>Latency</td><td>Compute conditioning in two groups</td><td>The conditioning table competes for L2</td><td>0.98-0.99x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I51</b></td><td>Latency</td><td>Mark depth 3 and 4 activations evict-first in L2</td><td>Activations push weights out of L2</td><td>0.98-1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, code removed</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I52</b></td><td>Latency</td><td>Pinned host copies, no memset, graphed noise, fused encoder QKV</td><td>About 2.5 ms per call outside the search graph</td><td>0.99x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, code removed</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I53</b></td><td>Latency</td><td>Compute conditioning for steps 1 to 4 on a side stream</td><td>A 120 µs conditioning matrix multiply ran before depth 0</td><td>0.99x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, the GPU is power-limited, so side work slows depth 0</span></td></tr><tr data-track="latency" data-outcome="other"><td><b>I54</b></td><td>Latency</td><td>Lower the GPU power limit from 72 W to 40 W (measurement only)</td><td>Energy per call</td><td>Lowest energy 6.16 J per call at 50-55 W (6.2% less), for 23-36% more latency</td><td><span class="badge other"><span class="badge-icon" aria-hidden="true">•</span>Other</span><span class="note">Recorded only</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I55</b></td><td>Latency</td><td>Re-test depth-3 slot sharing on the current best</td><td>30 repeated depth-3 rows</td><td>0.97x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I56</b></td><td>Latency</td><td>Tune the 300, 420 and 480-row sites with less tile padding</td><td>Padded rows in kernel tiles</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="latency" data-outcome="other"><td><b>I57</b></td><td>Latency</td><td>Lock memory or SM clocks (measurement only)</td><td>Energy and latency</td><td>No setting lowers latency at 72 W; 1,275 MHz uses 6% less energy for 15% more latency</td><td><span class="badge other"><span class="badge-icon" aria-hidden="true">•</span>Other</span><span class="note">Recorded only</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I58</b></td><td>Latency</td><td>Time a grid barrier against a kernel boundary (micro-benchmark)</td><td>Would one fused kernel for the narrow depths pay off?</td><td>A barrier costs about the same as a kernel boundary, so at most 0.5% gain</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">Not built</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I59</b></td><td>Latency</td><td>A 192 x 64 custom tile for the depth-3 QKV matrix multiply</td><td>Uneven work across SMs</td><td>1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, code kept behind an option</span></td></tr><tr data-track="latency" data-outcome="not-kept"><td><b>I60</b></td><td>Latency</td><td>Stack two tiny wins: one more tuner choice and a value-ordered pinned window</td><td>Gains below 0.5%</td><td>1.005x at first, then 0.995x and 0.999x on two fresh machines</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, failed the final re-check</span></td></tr><tr data-track="throughput" data-outcome="other"><td><b>T01</b></td><td>Throughput</td><td>Throughput benchmark and batched profiling</td><td>We needed a measurement first</td><td>At batch 4 and up the GPU hits its 72 W cap; depth 4 cost grows faster than the batch</td><td><span class="badge other"><span class="badge-icon" aria-hidden="true">•</span>Other</span><span class="note">Tooling</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T02</b></td><td>Throughput</td><td>Run the wide depths in groups of calls (&quot;root groups&quot;)</td><td>Depth-4 data spills out of L2 at batch 8 and up (58% of a round)</td><td>1.00x at batch 8, 1.05x at batch 16</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">Not alone, kept inside T05+T02</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T03</b></td><td>Throughput</td><td>CUDA-graph the encoder for the whole batch</td><td>Eager encoder (2% of batch time)</td><td>1.00x at batch 16</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No gain at batch 8 and up, kept later in T14</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T04</b></td><td>Throughput</td><td>Other group sizes</td><td>Group size</td><td>0.96-1.00x against groups of 4</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T05+T02</b></td><td>Throughput</td><td>Use I16 and I17 in batched mode, with T02 groups</td><td>Attention work and the depth-4 L2 spill</td><td>1.13x at batch 8, 1.15x at batch 16</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, passed the 288-episode task check</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T06</b></td><td>Throughput</td><td>Split the batch across two CUDA streams</td><td>Memory-bound kernels ran one at a time</td><td>0.94-1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T07</b></td><td>Throughput</td><td>Pick cuBLASLt algorithms under sustained load</td><td>Algorithms tuned in short bursts act differently at the power cap</td><td>0.96-0.98x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T08</b></td><td>Throughput</td><td>Save the cuBLASLt choices to a file and reuse them</td><td>Each process picked different algorithms, which added several % of noise</td><td>Tooling</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T09</b></td><td>Throughput</td><td>Add CUTLASS kernels as candidates</td><td>Matrix multiplies were 83% of GPU time</td><td>1.02-1.03x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, inside T13</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T10</b></td><td>Throughput</td><td>Exact GELU fused into the CUTLASS kernel</td><td>A separate GELU pass</td><td>No gain over T09</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T11</b></td><td>Throughput</td><td>Share depth-3 slot rows across the batch</td><td>Repeated depth-3 work</td><td>1.02-1.03x</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, inside T13</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T12</b></td><td>Throughput</td><td>Bring the I18 full cuBLASLt search to batched mode</td><td>Algorithm choice for batched shapes</td><td>Not timed: the search took 4-11 min per shape</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, T13 used I20-I22 without it</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T13</b></td><td>Throughput</td><td>Stack T09, T11 and I20-I22</td><td>Combine the small wins</td><td>1.03x at batch 8, 1.06x at batch 16 (13.2-13.3 calls/s)</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, passed the task check</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T14</b></td><td>Throughput</td><td>One config for every batch size, with the graphed encoder</td><td>Eager encoder at small batches</td><td>1.04x at batch 1, 1.00x at batch 4-16</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T15</b></td><td>Throughput</td><td>Group sizes 2, 8 or none</td><td>Group size</td><td>0.94-1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T16</b></td><td>Throughput</td><td>Use I26 and I27 in batched mode</td><td>Small matrix multiplies at batch 1</td><td>1.06x at batch 1, 1.00x at batch 8 and 16</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, passed the task check</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T17</b></td><td>Throughput</td><td>Add I24, I25, I28, I30 and I32</td><td>Bring later latency wins to batches</td><td>1.03x at batch 1, 1.00x at batch 8, 1.01x at batch 16</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, passed the task check</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T18</b></td><td>Throughput</td><td>128-bit loads in the CUTLASS kernels</td><td>Number of load instructions</td><td>Not built: CUTLASS 3.5.1 does not support it for these kernels</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T19</b></td><td>Throughput</td><td>Add I35 pipelined kernels and I38 window-ahead</td><td>Bring later latency wins to batches</td><td>1.04x at batch 1, 1.00x at batch 16</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, passed the task check</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T20</b></td><td>Throughput</td><td>Other group sizes at batch 32</td><td>Large batches</td><td>0.85-0.98x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T21</b></td><td>Throughput</td><td>Compute conditioning per root group</td><td>A 425 MB conditioning output went through DRAM every round</td><td>0.95-0.99x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T22</b></td><td>Throughput</td><td>Lock the SM clock lower to save energy</td><td>Energy per call</td><td>In a 6-minute run: 2.4% less energy for 1.4% less throughput</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, too small</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T23</b></td><td>Throughput</td><td>Add I45 pinned L2 (27, 18 or 9 MiB)</td><td>Bring I45 to batches</td><td>27 MiB: 1.04x at batch 1, 0.96x at batch 16</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No, it slows batches</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T24</b></td><td>Throughput</td><td>Pin the 27 MiB only for batch size 1</td><td>Keep the I45 gain without the batch loss</td><td>1.04x at batch 1, 1.00x at batch 8 and 16</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, bit-identical</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T25</b></td><td>Throughput</td><td>Look for repeated rows, foldable LayerNorm and more pinning (analysis only)</td><td>Energy</td><td>Nothing worth building</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T26</b></td><td>Throughput</td><td>Tell L2 to drop dead data instead of writing it back to DRAM</td><td>56% of DRAM traffic was writes, mostly dead intermediate data</td><td>0.95-0.99x; DRAM writes did not drop</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T27</b></td><td>Throughput</td><td>Stop grouping depth 3; group only depth 4</td><td>Depth 3 had the lowest throughput of any stage</td><td>1.01x at batch 8, 1.03x at batch 16</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, passed the task check</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T28</b></td><td>Throughput</td><td>Group sizes chosen per depth</td><td>Group size per depth</td><td>0.85-1.00x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="kept"><td><b>T29</b></td><td>Throughput</td><td>Run depth 4 in groups of 2 instead of 4</td><td>After T27, smaller depth-4 groups fit in L2</td><td>1.01x at batch 8 and 16</td><td><span class="badge kept"><span class="badge-icon" aria-hidden="true">✓</span>Kept</span><span class="note">Yes, passed the task check (final throughput config)</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T30</b></td><td>Throughput</td><td>Value-ordered pinned window on T27</td><td>Same idea as I60</td><td>1.00x at batch 1</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr><tr data-track="throughput" data-outcome="not-kept"><td><b>T31</b></td><td>Throughput</td><td>Run depth 4 one call at a time</td><td>Group size</td><td>0.93-0.95x</td><td><span class="badge not-kept"><span class="badge-icon" aria-hidden="true">✗</span>Not kept</span><span class="note">No</span></td></tr></tbody></table></div><p class="empty" data-empty-for="history-table" hidden>No rows match these filters.</p></article>
+</section>
+<section class="panel" id="panel-hardware" data-tab="hardware" role="tabpanel" aria-labelledby="tab-hardware"><h2 class="panel-title">Other Hardware &amp; FPGA</h2>
+<article class="card" id="sec-other"><h3>Other hardware</h3><p>Smaller checks that the main ideas carry over to other GPUs. These use one scene and are not part of the headline results.</p><div class="scroll"><table class="data"><thead><tr><th>GPU</th><th>Precision</th><th>Before</th><th>Time</th><th>After</th><th>Time</th><th>Speedup</th><th>Data</th></tr></thead><tbody><tr><td>NVIDIA RTX 3060</td><td>FP32</td><td>Eager baseline</td><td>1,687 ms</td><td>Search tree with CUDA Graph</td><td>273 ms</td><td>6.2×</td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/other_gpus/rtx3060/bench_rtx3060_cuda.json">raw data</a></td></tr><tr><td>Apple M3 Pro</td><td>FP32</td><td>Eager baseline</td><td>1,608 ms</td><td>Search tree</td><td>500 ms</td><td>3.2×</td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/other_gpus/m3_pro/bench_m3pro_mps.json">raw data</a></td></tr><tr><td>Intel Arc 140V</td><td>BF16</td><td>BF16 search tree, optimized</td><td>2,422 ms</td><td>Same, whole call replayed as one graph</td><td>474 ms</td><td>5.1×</td><td><a href="https://github.com/Samarth2709/treecem/blob/main/results/bf16_graph_2026_12_13/arc_summary.json">raw data</a></td></tr></tbody></table></div></article>
+<article class="card" id="sec-fpga"><h3>FPGA predictor RTL study (simulated and synthesized)</h3><p>A side study: the LeWorldModel predictor written as Verilog for the AMD Virtex UltraScale+ HBM VU47P (AWS F2). Version 1 is a flat engine. Version 2 splits the multiply lanes from a small elementwise unit, uses the shared-prefix search tree, keeps 8-bit weights on chip and can pack two candidates into one DSP48E2. Even the fastest projection (0.328 s per search at 300 MHz) is 3.5× slower than one 94 ms FP32 planning call on the L4.</p><div class="callout" role="note"><strong>Honest claim boundary.</strong> Cycle counts and arithmetic were checked bit for bit and cycle for cycle against the reference model in Verilator simulation. LUT, DSP48E2, flip-flop and block RAM counts come from Yosys 0.71 <code>synth_xilinx -family xcup</code> synthesis for Xilinx UltraScale+ (the v1 column is from the earlier Yosys 0.33 run). There was no Vivado place and route, no timing analysis, no bitstream and no run on a physical FPGA board. The 250 and 300 MHz clocks are assumptions. The energy figures count operations with 45 nm per-operation costs (Horowitz, ISSCC 2014). They are not measurements and cannot be compared with the measured L4 energy.</div><div class="scroll"><table class="data"><thead><tr><th>Metric</th><th>v1 flat (L=16, W=10)</th><th>v2 W8A16 (L=16, EW=2)</th><th>v2 W8A9 dual MAC (L=16, EW=2)</th><th>v2 W8A9 dual MAC (L=64, EW=4)</th></tr></thead><tbody><tr><td>Marginal LUTs per candidate</td><td>16,204</td><td>3,990<span class="note">4.06× fewer than v1</span></td><td>4,488.5<span class="note">3.61× fewer than v1</span></td><td>13,518.5<span class="note">at 4× the lanes of v1</span></td></tr><tr><td>Marginal DSP48E2 per candidate</td><td>53</td><td>24<span class="note">2.21× fewer than v1</span></td><td>16<span class="note">3.31× fewer than v1</span></td><td>42<span class="note">at 4× the lanes of v1</span></td></tr><tr><td>Candidates per pass on the VU47P (88% shell)</td><td>70<span class="note">LUTs allow 70, DSPs 149</span></td><td>287<span class="note">LUTs allow 287, DSPs 330, memory 324</span></td><td>254<span class="note">LUTs allow 255, DSPs 496, memory 324</span></td><td>84<span class="note">LUTs allow 84, DSPs 189, memory 324</span></td></tr><tr><td>MACs per 30-round search</td><td>1.513 T<span class="note">flat: 300 plans × 30 rounds × 5 steps</span></td><td>247.8 B<span class="note">shared-prefix tree 30/30/60/60/300, 6.1× fewer</span></td><td>247.8 B<span class="note">shared-prefix tree 30/30/60/60/300, 6.1× fewer</span></td><td>247.8 B<span class="note">shared-prefix tree 30/30/60/60/300, 6.1× fewer</span></td></tr><tr><td>Weight storage</td><td>117.1 Mbit<span class="note">streamed from external memory</span></td><td>93.6 Mbit<span class="note">on-chip UltraRAM</span></td><td>93.6 Mbit<span class="note">on-chip UltraRAM</span></td><td>93.6 Mbit<span class="note">on-chip UltraRAM</span></td></tr><tr><td>Projected search time at 250 MHz (assumed clock)</td><td>2.45 s</td><td>1.178 s<span class="note">2.08× faster than v1</span></td><td>1.161 s<span class="note">2.11× faster than v1</span></td><td>0.394 s<span class="note">6.22× faster than v1</span></td></tr><tr><td>Projected search time at 300 MHz (assumed clock)</td><td>2.04 s<span class="note">21.6× slower than the 94 ms L4 FP32 call</span></td><td>0.982 s<span class="note">10.4× slower than the 94 ms L4 FP32 call</span></td><td>0.968 s<span class="note">10.3× slower than the 94 ms L4 FP32 call</span></td><td>0.328 s<span class="note">3.5× slower than the 94 ms L4 FP32 call</span></td></tr><tr><td>Horowitz energy estimate per search</td><td>120.6 J<span class="note">92.6% from the weight stream in DRAM</span></td><td>0.584 J<span class="note">206× less than v1</span></td><td>0.361 J<span class="note">334× less than v1</span></td><td>0.361 J<span class="note">334× less than v1</span></td></tr><tr><td>Simulation checks</td><td>60 of 60 regression runs<span class="note">43 of 43 mutants caught</span></td><td>15 of 15 regression cases<span class="note">18 of 18 mutants caught, shared v2 suite</span></td><td>15 of 15 regression cases<span class="note">18 of 18 mutants caught, shared v2 suite</span></td><td>15 of 15 regression cases<span class="note">18 of 18 mutants caught, shared v2 suite</span></td></tr></tbody></table></div><p class="sources">The energy JSON records one value for the W8A9 dual-MAC design, so the table shows it for both lane counts, as the experiment README does.</p><p class="sources">Details: <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_11_14/README.md">v1 README</a> and <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_12_v2/README.md">v2 README</a>. Data: <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_11_14/results/step6_f2_synth_only_L16W10.json">step6_f2_synth_only_L16W10.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_11_14/results/step1_kernel.json">step1_kernel.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_11_14/results/step3_f2_budget_W10.json">step3_f2_budget_W10.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_11_14/results/step8_energy_L16W10.json">step8_energy_L16W10.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_11_14/results/step5_regression_W10.json">step5_regression_W10.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_11_14/results/step5_mutation.json">step5_mutation.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_12_v2/results/step6_f2_synth_v2.json">step6_f2_synth_v2.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_12_v2/results/step1_kernel_v2.json">step1_kernel_v2.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_12_v2/results/step3_f2_budget_v2.json">step3_f2_budget_v2.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_12_v2/results/step8_energy_v2.json">step8_energy_v2.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_12_v2/results/step5_regression_v2.json">step5_regression_v2.json</a>, <a href="https://github.com/Samarth2709/treecem/blob/main/experiments/fpga_2026_12_v2/results/step5_mutation_v2.json">step5_mutation_v2.json</a>.</p></article>
+</section>
+</div>
+<footer class="foot"><p>All numbers come from files in <a href="https://github.com/Samarth2709/treecem/tree/main/results">results/</a>, <a href="https://github.com/Samarth2709/treecem/tree/main/docs">docs/</a> and <a href="https://github.com/Samarth2709/treecem/tree/main/experiments">experiments/</a>. <code>python scripts/verify_report.py</code> and <code>python scripts/verify_tuning_results.py</code> recompute the L4 tables from them. Rebuild this page with <code>python3 src/build_dashboard.py</code> (<a href="https://github.com/Samarth2709/treecem/blob/main/src/build_dashboard.py">source</a>).</p></footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var THEME_KEY = 'treecem-theme';
+
+  // ---------- light and dark theme
+  var toggle = document.getElementById('theme-toggle');
+
+  function currentTheme() {
+    if (root.getAttribute('data-theme') === 'dark') {
+      return 'dark';
+    }
+    return 'light';
+  }
+
+  function updateToggle() {
+    var dark = currentTheme() === 'dark';
+    toggle.textContent = dark ? '☀ Light' : '☾ Dark';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  function savedTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  toggle.hidden = false;
+  updateToggle();
+  toggle.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (error) {
+      // Storage is blocked. The theme still changes for this visit.
+    }
+    updateToggle();
+  });
+
+  // Follow the system setting until the reader picks a theme.
+  if (window.matchMedia) {
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    if (media.addEventListener) {
+      media.addEventListener('change', function (event) {
+        if (savedTheme()) {
+          return;
+        }
+        root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
+        updateToggle();
+      });
+    }
+  }
+
+  // ---------- header height, so the tab bar sticks just below the header
+  var header = document.querySelector('.top');
+  function setHeaderHeight() {
+    root.style.setProperty('--header-h', header.offsetHeight + 'px');
+  }
+  setHeaderHeight();
+  window.addEventListener('resize', setHeaderHeight);
+
+  // ---------- tabs
+  var tabBar = document.querySelector('.tabs');
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab-button'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var tabNames = tabButtons.map(function (button) { return button.dataset.tab; });
+  var DEFAULT_TAB = 'overview';
+
+  function showTab(tabName) {
+    if (tabNames.indexOf(tabName) === -1) {
+      tabName = DEFAULT_TAB;
+    }
+    panels.forEach(function (panel) {
+      var visible = tabName === 'all' || panel.dataset.tab === tabName;
+      panel.hidden = !visible;
+    });
+    tabButtons.forEach(function (button) {
+      var active = button.dataset.tab === tabName;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', active ? 'true' : 'false');
+      button.tabIndex = active ? 0 : -1;
+      // On narrow screens the tab bar scrolls sideways. Keep the active tab in view.
+      if (active && tabBar.scrollWidth > tabBar.clientWidth) {
+        tabBar.scrollLeft = button.offsetLeft - 16;
+      }
+    });
+  }
+
+  // Scroll back up when the tab bar is stuck, so a new tab starts at its top.
+  function scrollToPanels() {
+    var start = document.getElementById('panels');
+    var offset = header.offsetHeight + tabBar.offsetHeight + 12;
+    var top = start.getBoundingClientRect().top + window.scrollY - offset;
+    if (window.scrollY > top) {
+      window.scrollTo(0, top);
+    }
+  }
+
+  function openFromHash() {
+    var hash = decodeURIComponent(window.location.hash.replace('#', ''));
+    if (tabNames.indexOf(hash) !== -1) {
+      showTab(hash);
+      return;
+    }
+    // A link to one section, such as #sec-roofline, opens the tab that holds it.
+    var section = hash ? document.getElementById(hash) : null;
+    var panel = section ? section.closest('.panel') : null;
+    if (panel) {
+      showTab(panel.dataset.tab);
+      section.scrollIntoView();
+      return;
+    }
+    showTab(DEFAULT_TAB);
+  }
+
+  tabButtons.forEach(function (button, index) {
+    button.addEventListener('click', function () {
+      showTab(button.dataset.tab);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#' + button.dataset.tab);
+      }
+      scrollToPanels();
+    });
+    button.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight') {
+        next = tabButtons[(index + 1) % tabButtons.length];
+      }
+      if (event.key === 'ArrowLeft') {
+        next = tabButtons[(index - 1 + tabButtons.length) % tabButtons.length];
+      }
+      if (next) {
+        event.preventDefault();
+        next.focus();
+        next.click();
+      }
+    });
+  });
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  // ---------- table filters and search
+  var tableState = {};
+
+  function stateFor(tableId) {
+    if (!tableState[tableId]) {
+      tableState[tableId] = { filters: {}, query: '' };
+    }
+    return tableState[tableId];
+  }
+
+  function rowMatches(row, state) {
+    for (var field in state.filters) {
+      var wanted = state.filters[field];
+      if (wanted === 'all') {
+        continue;
+      }
+      if (row.dataset[field] !== wanted) {
+        return false;
+      }
+    }
+    if (state.query) {
+      var text = row.textContent.toLowerCase();
+      if (text.indexOf(state.query) === -1) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function applyFilters(tableId) {
+    var tableElement = document.getElementById(tableId);
+    var state = stateFor(tableId);
+    var rows = tableElement.tBodies[0].rows;
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var visible = rowMatches(rows[i], state);
+      rows[i].hidden = !visible;
+      if (visible) {
+        shown += 1;
+      }
+    }
+    var count = document.querySelector('[data-count-for="' + tableId + '"]');
+    if (count) {
+      count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' rows';
+    }
+    var empty = document.querySelector('[data-empty-for="' + tableId + '"]');
+    if (empty) {
+      empty.hidden = shown > 0;
+    }
+  }
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-table]'));
+  chips.forEach(function (chip) {
+    if (chip.classList.contains('active')) {
+      stateFor(chip.dataset.table).filters[chip.dataset.field] = chip.dataset.value;
+    }
+    chip.addEventListener('click', function () {
+      var group = chip.closest('.filter-group');
+      Array.prototype.forEach.call(group.querySelectorAll('.chip'), function (other) {
+        other.classList.remove('active');
+        other.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
+      stateFor(chip.dataset.table).filters[chip.dataset.field] = chip.dataset.value;
+      applyFilters(chip.dataset.table);
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.search[data-table]'), function (input) {
+    stateFor(input.dataset.table);
+    input.addEventListener('input', function () {
+      stateFor(input.dataset.table).query = input.value.trim().toLowerCase();
+      applyFilters(input.dataset.table);
+    });
+  });
+
+  Object.keys(tableState).forEach(applyFilters);
+
+  // ---------- table sorting
+  function cellText(row, index) {
+    var cell = row.cells[index];
+    if (!cell) {
+      return '';
+    }
+    return cell.textContent.trim();
+  }
+
+  function compareText(a, b) {
+    var numberA = parseFloat(a.replace(/,/g, ''));
+    var numberB = parseFloat(b.replace(/,/g, ''));
+    var aIsNumber = !isNaN(numberA);
+    var bIsNumber = !isNaN(numberB);
+    if (aIsNumber && bIsNumber) {
+      return numberA - numberB;
+    }
+    if (aIsNumber) {
+      return -1;
+    }
+    if (bIsNumber) {
+      return 1;
+    }
+    return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+  }
+
+  function sortTable(tableElement, index, th) {
+    var ascending = th.getAttribute('aria-sort') !== 'ascending';
+    Array.prototype.forEach.call(tableElement.tHead.rows[0].cells, function (cell) {
+      cell.setAttribute('aria-sort', 'none');
+    });
+    th.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+    var body = tableElement.tBodies[0];
+    var rows = Array.prototype.slice.call(body.rows);
+    rows.sort(function (rowA, rowB) {
+      var result = compareText(cellText(rowA, index), cellText(rowB, index));
+      return ascending ? result : -result;
+    });
+    rows.forEach(function (row) { body.appendChild(row); });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('table.sortable'), function (tableElement) {
+    var headers = tableElement.tHead.rows[0].cells;
+    Array.prototype.forEach.call(headers, function (th, index) {
+      var button = th.querySelector('.sort');
+      button.addEventListener('click', function () {
+        sortTable(tableElement, index, th);
+      });
+    });
+  });
+
+  // ---------- chart tooltips
+  var tip = document.createElement('div');
+  tip.className = 'tooltip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+
+  // Move each <title> into data-tip, so the browser does not show its own tooltip as well.
+  Array.prototype.forEach.call(document.querySelectorAll('.chart svg title'), function (title) {
+    var mark = title.parentNode;
+    if (mark.tagName.toLowerCase() === 'svg') {
+      return;
+    }
+    mark.setAttribute('data-tip', title.textContent);
+    mark.setAttribute('aria-label', title.textContent);
+    mark.removeChild(title);
+  });
+
+  var activeMark = null;
+
+  function fillTip(text) {
+    var lines = text.split('\n');
+    // One line such as "Label: 93.1 ms" shows the value first, then the label.
+    if (lines.length === 1) {
+      var cut = text.lastIndexOf(': ');
+      if (cut > 0) {
+        lines = [text.slice(cut + 2), text.slice(0, cut)];
+      }
+    }
+    tip.textContent = '';
+    lines.forEach(function (line, index) {
+      var row = document.createElement('div');
+      row.className = index === 0 ? 'tip-main' : 'tip-line';
+      row.textContent = line;
+      tip.appendChild(row);
+    });
+  }
+
+  function placeTip(x, y) {
+    var box = tip.getBoundingClientRect();
+    var left = x + 14;
+    var top = y + 14;
+    if (left + box.width > window.innerWidth - 8) {
+      left = x - box.width - 14;
+    }
+    if (top + box.height > window.innerHeight - 8) {
+      top = y - box.height - 14;
+    }
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = Math.max(8, top) + 'px';
+  }
+
+  function hideTip() {
+    tip.hidden = true;
+    if (activeMark) {
+      activeMark.classList.remove('hovered');
+    }
+    activeMark = null;
+  }
+
+  function handlePointer(event) {
+    var mark = null;
+    if (event.target && event.target.closest) {
+      mark = event.target.closest('.chart [data-tip]');
+    }
+    if (!mark) {
+      if (activeMark) {
+        hideTip();
+      }
+      return;
+    }
+    if (mark !== activeMark) {
+      if (activeMark) {
+        activeMark.classList.remove('hovered');
+      }
+      activeMark = mark;
+      mark.classList.add('hovered');
+      fillTip(mark.getAttribute('data-tip'));
+      tip.hidden = false;
+    }
+    placeTip(event.clientX, event.clientY);
+  }
+
+  document.addEventListener('pointermove', handlePointer);
+  document.addEventListener('pointerdown', handlePointer);
+  document.documentElement.addEventListener('mouseleave', hideTip);
+  window.addEventListener('scroll', hideTip, { passive: true });
+})();
+</script>
+</body></html>

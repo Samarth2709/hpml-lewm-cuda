@@ -10,6 +10,85 @@
 <text x="70" y="44">GPU utilization (%)</text>
 <polyline class="ln1" stroke-width="5" points="70.0,186.0 74.3,186.0 78.5,186.0 82.6,56.0 86.8,56.0 90.9,56.0 95.0,56.0 99.2,56.0 103.3,56.0 107.4,56.0 111.6,56.0 115.7,56.0 119.9,56.0 124.0,56.0 128.2,56.0 132.3,56.0 136.4,56.0 140.6,56.0 144.7,56.0 148.8,56.0 153.0,56.0 157.1,56.0 161.3,56.0 165.4,56.0 169.5,56.0 173.7,56.0 177.8,56.0 181.9,56.0 186.1,56.0 190.2,56.0 194.3,56.0 198.5,56.0 202.6,56.0 206.8,56.0 210.9,56.0 215.0,56.0 219.2,56.0 223.3,56.0 227.4,56.0 231.6,56.0 235.7,56.0 239.9,56.0 244.0,56.0 248.1,56.0 252.3,56.0 256.4,56.0 260.5,56.0 264.7,56.0 268.8,56.0 272.9,56.0 277.1,56.0 281.3,56.0 285.4,56.0 289.5,56.0 293.7,56.0 297.8,56.0 301.9,56.0 306.1,56.0 310.2,56.0 314.4,56.0 318.5,56.0 322.6,56.0 326.8,56.0 330.9,56.0 335.0,56.0 339.2,56.0 343.3,56.0 347.4,56.0 351.6,56.0 355.7,56.0 359.9,56.0 364.0,56.0 368.1,56.0 372.3,57.3 376.4,57.3 380.5,56.0 384.7,56.0 388.8,56.0 393.0,56.0 397.1,56.0 401.2,56.0 405.4,56.0 409.5,56.0 413.6,56.0 417.8,56.0 421.9,56.0 426.0,56.0 430.2,56.0 434.4,56.0 438.5,56.0 442.6,56.0 446.8,56.0 450.9,56.0 455.0,56.0 459.2,56.0 463.3,56.0 467.4,56.0 471.6,56.0 475.7,56.0 479.9,56.0 484.0,56.0 488.1,56.0 492.3,56.0 496.4,56.0 500.5,56.0 504.7,56.0 508.8,56.0 513.0,56.0 517.1,56.0 521.2,56.0 525.4,56.0 529.5,56.0 533.6,56.0 537.8,56.0 541.9,56.0 546.1,56.0 550.2,56.0 554.3,56.0 558.5,56.0 562.6,56.0 566.7,56.0 570.9,56.0 575.0,56.0 579.1,56.0 583.3,56.0 587.5,56.0 591.6,56.0 595.7,56.0 599.9,56.0 604.0,56.0 608.1,56.0 612.3,56.0 616.4,56.0 620.5,56.0 624.7,56.0 628.8,56.0 633.0,56.0 637.1,56.0 641.2,56.0 645.4,56.0 649.5,56.0 653.6,56.0 657.8,56.0 661.9,56.0"><title>Compiled baseline, batch</title></polyline>
 <polyline class="ln0" stroke-width="2" points="70.0,186.0 74.4,186.0 78.5,186.0 82.6,56.0 86.8,56.0 90.9,56.0 95.0,56.0 99.2,56.0 103.3,56.0 107.4,56.0 111.6,56.0 115.8,56.0 119.9,56.0 124.0,56.0 128.2,56.0 132.3,56.0 136.4,56.0 140.6,56.0 144.7,56.0 148.9,56.0 153.0,56.0 157.1,56.0 161.3,56.0 165.4,56.0 169.5,56.0 173.7,56.0 177.8,56.0 181.9,56.0 186.1,56.0 190.2,56.0 194.4,56.0 198.5,56.0 202.6,56.0 206.8,56.0 210.9,56.0 215.0,56.0 219.2,56.0 223.3,56.0 227.5,56.0 231.6,56.0 235.7,56.0 239.9,56.0 244.0,56.0 248.1,56.0 252.3,56.0 256.4,56.0 260.5,56.0 264.7,56.0 268.9,56.0 273.0,56.0 277.1,56.0 281.3,56.0 285.4,56.0 289.5,56.0 293.7,56.0 297.8,56.0 302.0,56.0 306.1,56.0 310.2,56.0 314.4,56.0 318.5,56.0 322.6,56.0 326.8,56.0 330.9,56.0 335.0,56.0 339.2,56.0 343.3,56.0 347.5,56.0 351.6,56.0 355.7,56.0 359.9,56.0 364.0,56.0 368.1,56.0 372.3,56.0 376.4,56.0 380.6,56.0 384.7,56.0 388.8,56.0 393.0,56.0 397.1,56.0 401.2,56.0 405.4,56.0 409.5,56.0 413.7,56.0 417.8,56.0 422.0,56.0 426.1,56.0 430.2,56.0 434.4,56.0 438.5,56.0 442.6,56.0 446.8,56.0 450.9,56.0 455.1,56.0 459.2,56.0 463.3,56.0 467.5,56.0 471.6,56.0 475.7,56.0 479.9,56.0 484.0,56.0 488.2,56.0 492.3,56.0 496.4,56.0 500.6,56.0"><title>Final, batch</title></polyline>
+<rect class="slice" x="70.0" y="56" width="20.7" height="130" fill="transparent"><title>0 to 0.5 s
+Compiled baseline, batch: 0%
+Final, batch: 0%</title></rect>
+<rect class="slice" x="90.7" y="56" width="20.7" height="130" fill="transparent"><title>0.5 to 1 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="111.3" y="56" width="20.7" height="130" fill="transparent"><title>1 to 1.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="132.0" y="56" width="20.7" height="130" fill="transparent"><title>1.5 to 2 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="152.7" y="56" width="20.7" height="130" fill="transparent"><title>2 to 2.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="173.3" y="56" width="20.7" height="130" fill="transparent"><title>2.5 to 3 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="194.0" y="56" width="20.7" height="130" fill="transparent"><title>3 to 3.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="214.7" y="56" width="20.7" height="130" fill="transparent"><title>3.5 to 4 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="235.3" y="56" width="20.7" height="130" fill="transparent"><title>4 to 4.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="256.0" y="56" width="20.7" height="130" fill="transparent"><title>4.5 to 5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="276.7" y="56" width="20.7" height="130" fill="transparent"><title>5 to 5.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="297.3" y="56" width="20.7" height="130" fill="transparent"><title>5.5 to 6 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="318.0" y="56" width="20.7" height="130" fill="transparent"><title>6 to 6.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="338.7" y="56" width="20.7" height="130" fill="transparent"><title>6.5 to 7 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="359.3" y="56" width="20.7" height="130" fill="transparent"><title>7 to 7.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="380.0" y="56" width="20.7" height="130" fill="transparent"><title>7.5 to 8 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="400.7" y="56" width="20.7" height="130" fill="transparent"><title>8 to 8.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="421.3" y="56" width="20.7" height="130" fill="transparent"><title>8.5 to 9 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="442.0" y="56" width="20.7" height="130" fill="transparent"><title>9 to 9.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="462.7" y="56" width="20.7" height="130" fill="transparent"><title>9.5 to 10 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="483.3" y="56" width="20.7" height="130" fill="transparent"><title>10 to 10.5 s
+Compiled baseline, batch: 100%
+Final, batch: 100%</title></rect>
+<rect class="slice" x="504.0" y="56" width="20.7" height="130" fill="transparent"><title>10.5 to 11 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="524.7" y="56" width="20.7" height="130" fill="transparent"><title>11 to 11.5 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="545.3" y="56" width="20.7" height="130" fill="transparent"><title>11.5 to 12 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="566.0" y="56" width="20.7" height="130" fill="transparent"><title>12 to 12.5 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="586.7" y="56" width="20.7" height="130" fill="transparent"><title>12.5 to 13 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="607.3" y="56" width="20.7" height="130" fill="transparent"><title>13 to 13.5 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="628.0" y="56" width="20.7" height="130" fill="transparent"><title>13.5 to 14 s
+Compiled baseline, batch: 100%</title></rect>
+<rect class="slice" x="648.7" y="56" width="20.7" height="130" fill="transparent"><title>14 to 14.5 s
+Compiled baseline, batch: 100%</title></rect>
 <line class="grid" x1="70" x2="690" y1="362.0" y2="362.0"/><text class="muted" x="62" y="366.0" text-anchor="end">0</text>
 <line class="grid" x1="70" x2="690" y1="329.5" y2="329.5"/><text class="muted" x="62" y="333.5" text-anchor="end">20</text>
 <line class="grid" x1="70" x2="690" y1="297.0" y2="297.0"/><text class="muted" x="62" y="301.0" text-anchor="end">40</text>
@@ -18,6 +97,85 @@
 <text x="70" y="220">Board power (W)</text>
 <polyline class="ln1" stroke-width="5" points="70.0,282.8 74.3,282.8 78.5,279.5 82.6,280.8 86.8,279.5 90.9,274.0 95.0,268.3 99.2,263.1 103.3,259.0 107.4,253.5 111.6,248.9 115.7,243.2 119.9,245.3 124.0,245.7 128.2,244.4 132.3,246.0 136.4,245.2 140.6,245.4 144.7,244.6 148.8,243.6 153.0,245.1 157.1,243.2 161.3,244.0 165.4,243.5 169.5,243.2 173.7,243.7 177.8,243.1 181.9,245.2 186.1,244.6 190.2,245.0 194.3,244.3 198.5,243.5 202.6,246.5 206.8,245.4 210.9,246.5 215.0,246.0 219.2,246.4 223.3,246.3 227.4,244.6 231.6,246.8 235.7,246.8 239.9,247.6 244.0,246.3 248.1,244.5 252.3,245.9 256.4,245.7 260.5,247.2 264.7,246.4 268.8,246.5 272.9,246.1 277.1,244.3 281.3,245.8 285.4,245.1 289.5,246.6 293.7,245.5 297.8,244.3 301.9,244.8 306.1,243.4 310.2,244.8 314.4,244.6 318.5,244.9 322.6,245.3 326.8,244.7 330.9,246.5 335.0,244.5 339.2,245.5 343.3,244.9 347.4,244.7 351.6,245.1 355.7,244.7 359.9,246.7 364.0,246.0 368.1,245.8 372.3,244.5 376.4,243.4 380.5,246.1 384.7,245.7 388.8,247.2 393.0,246.5 397.1,246.3 401.2,246.7 405.4,244.7 409.5,245.9 413.6,245.8 417.8,246.4 421.9,246.0 426.0,244.7 430.2,246.7 434.4,245.8 438.5,246.6 442.6,246.3 446.8,245.6 450.9,246.9 455.0,246.1 459.2,246.3 463.3,245.6 467.4,246.0 471.6,245.5 475.7,244.1 479.9,246.1 484.0,245.3 488.1,245.7 492.3,244.5 496.4,242.8 500.5,244.1 504.7,243.2 508.8,244.5 513.0,243.3 517.1,243.5 521.2,243.3 525.4,241.8 529.5,244.2 533.6,243.9 537.8,245.7 541.9,245.2 546.1,244.0 550.2,245.4 554.3,244.4 558.5,245.8 562.6,244.8 566.7,245.5 570.9,245.1 575.0,243.6 579.1,245.6 583.3,244.3 587.5,245.6 591.6,245.4 595.7,244.5 599.9,245.3 604.0,244.7 608.1,246.4 612.3,245.3 616.4,245.9 620.5,245.3 624.7,243.8 628.8,246.0 633.0,245.0 637.1,245.9 641.2,245.5 645.4,245.1 649.5,245.9 653.6,244.6 657.8,245.7 661.9,244.6"><title>Compiled baseline, batch</title></polyline>
 <polyline class="ln0" stroke-width="2" points="70.0,251.0 74.4,251.0 78.5,249.9 82.6,249.6 86.8,249.5 90.9,249.5 95.0,249.4 99.2,249.3 103.3,249.0 107.4,248.8 111.6,249.3 115.8,249.2 119.9,244.3 124.0,245.6 128.2,245.6 132.3,245.6 136.4,245.8 140.6,245.8 144.7,245.8 148.9,245.9 153.0,246.5 157.1,246.7 161.3,246.2 165.4,245.6 169.5,245.2 173.7,245.1 177.8,245.2 181.9,245.1 186.1,245.2 190.2,245.3 194.4,245.9 198.5,245.6 202.6,245.3 206.8,245.2 210.9,245.1 215.0,245.1 219.2,245.3 223.3,245.2 227.5,245.2 231.6,245.7 235.7,245.7 239.9,245.2 244.0,245.4 248.1,245.0 252.3,245.0 256.4,245.0 260.5,245.1 264.7,245.1 268.9,245.7 273.0,245.8 277.1,245.7 281.3,245.7 285.4,245.7 289.5,245.5 293.7,246.2 297.8,246.2 302.0,246.3 306.1,246.2 310.2,246.3 314.4,246.0 318.5,245.8 322.6,245.3 326.8,245.4 330.9,245.3 335.0,245.3 339.2,244.7 343.3,244.5 347.5,244.5 351.6,244.7 355.7,244.8 359.9,244.7 364.0,245.0 368.1,244.9 372.3,244.8 376.4,244.8 380.6,244.9 384.7,245.0 388.8,245.2 393.0,245.2 397.1,245.2 401.2,245.1 405.4,245.0 409.5,245.0 413.7,245.1 417.8,245.2 422.0,245.2 426.1,245.1 430.2,245.1 434.4,245.0 438.5,245.8 442.6,245.7 446.8,245.7 450.9,245.8 455.1,245.7 459.2,245.7 463.3,245.5 467.5,245.5 471.6,245.4 475.7,245.5 479.9,245.5 484.0,244.8 488.2,244.6 492.3,244.7 496.4,244.6 500.6,244.6"><title>Final, batch</title></polyline>
+<rect class="slice" x="70.0" y="232" width="20.7" height="130" fill="transparent"><title>0 to 0.5 s
+Compiled baseline, batch: 50.76 W
+Final, batch: 68.96 W</title></rect>
+<rect class="slice" x="90.7" y="232" width="20.7" height="130" fill="transparent"><title>0.5 to 1 s
+Compiled baseline, batch: 60.85 W
+Final, batch: 69.36 W</title></rect>
+<rect class="slice" x="111.3" y="232" width="20.7" height="130" fill="transparent"><title>1 to 1.5 s
+Compiled baseline, batch: 71.84 W
+Final, batch: 72.44 W</title></rect>
+<rect class="slice" x="132.0" y="232" width="20.7" height="130" fill="transparent"><title>1.5 to 2 s
+Compiled baseline, batch: 71.77 W
+Final, batch: 71.5 W</title></rect>
+<rect class="slice" x="152.7" y="232" width="20.7" height="130" fill="transparent"><title>2 to 2.5 s
+Compiled baseline, batch: 72.61 W
+Final, batch: 71.27 W</title></rect>
+<rect class="slice" x="173.3" y="232" width="20.7" height="130" fill="transparent"><title>2.5 to 3 s
+Compiled baseline, batch: 71.87 W
+Final, batch: 71.96 W</title></rect>
+<rect class="slice" x="194.0" y="232" width="20.7" height="130" fill="transparent"><title>3 to 3.5 s
+Compiled baseline, batch: 71.07 W
+Final, batch: 71.8 W</title></rect>
+<rect class="slice" x="214.7" y="232" width="20.7" height="130" fill="transparent"><title>3.5 to 4 s
+Compiled baseline, batch: 71.22 W
+Final, batch: 71.88 W</title></rect>
+<rect class="slice" x="235.3" y="232" width="20.7" height="130" fill="transparent"><title>4 to 4.5 s
+Compiled baseline, batch: 71.17 W
+Final, batch: 71.77 W</title></rect>
+<rect class="slice" x="256.0" y="232" width="20.7" height="130" fill="transparent"><title>4.5 to 5 s
+Compiled baseline, batch: 71.13 W
+Final, batch: 71.92 W</title></rect>
+<rect class="slice" x="276.7" y="232" width="20.7" height="130" fill="transparent"><title>5 to 5.5 s
+Compiled baseline, batch: 71.92 W
+Final, batch: 71.57 W</title></rect>
+<rect class="slice" x="297.3" y="232" width="20.7" height="130" fill="transparent"><title>5.5 to 6 s
+Compiled baseline, batch: 73 W
+Final, batch: 71.24 W</title></rect>
+<rect class="slice" x="318.0" y="232" width="20.7" height="130" fill="transparent"><title>6 to 6.5 s
+Compiled baseline, batch: 72.17 W
+Final, batch: 71.76 W</title></rect>
+<rect class="slice" x="338.7" y="232" width="20.7" height="130" fill="transparent"><title>6.5 to 7 s
+Compiled baseline, batch: 72.19 W
+Final, batch: 72.28 W</title></rect>
+<rect class="slice" x="359.3" y="232" width="20.7" height="130" fill="transparent"><title>7 to 7.5 s
+Compiled baseline, batch: 71.53 W
+Final, batch: 72.04 W</title></rect>
+<rect class="slice" x="380.0" y="232" width="20.7" height="130" fill="transparent"><title>7.5 to 8 s
+Compiled baseline, batch: 70.66 W
+Final, batch: 71.87 W</title></rect>
+<rect class="slice" x="400.7" y="232" width="20.7" height="130" fill="transparent"><title>8 to 8.5 s
+Compiled baseline, batch: 71.46 W
+Final, batch: 71.98 W</title></rect>
+<rect class="slice" x="421.3" y="232" width="20.7" height="130" fill="transparent"><title>8.5 to 9 s
+Compiled baseline, batch: 70.96 W
+Final, batch: 71.96 W</title></rect>
+<rect class="slice" x="442.0" y="232" width="20.7" height="130" fill="transparent"><title>9 to 9.5 s
+Compiled baseline, batch: 70.85 W
+Final, batch: 71.49 W</title></rect>
+<rect class="slice" x="462.7" y="232" width="20.7" height="130" fill="transparent"><title>9.5 to 10 s
+Compiled baseline, batch: 71.69 W
+Final, batch: 71.75 W</title></rect>
+<rect class="slice" x="483.3" y="232" width="20.7" height="130" fill="transparent"><title>10 to 10.5 s
+Compiled baseline, batch: 72.33 W
+Final, batch: 72.19 W</title></rect>
+<rect class="slice" x="504.0" y="232" width="20.7" height="130" fill="transparent"><title>10.5 to 11 s
+Compiled baseline, batch: 73.06 W</title></rect>
+<rect class="slice" x="524.7" y="232" width="20.7" height="130" fill="transparent"><title>11 to 11.5 s
+Compiled baseline, batch: 72.66 W</title></rect>
+<rect class="slice" x="545.3" y="232" width="20.7" height="130" fill="transparent"><title>11.5 to 12 s
+Compiled baseline, batch: 72.36 W</title></rect>
+<rect class="slice" x="566.0" y="232" width="20.7" height="130" fill="transparent"><title>12 to 12.5 s
+Compiled baseline, batch: 72.87 W</title></rect>
+<rect class="slice" x="586.7" y="232" width="20.7" height="130" fill="transparent"><title>12.5 to 13 s
+Compiled baseline, batch: 72.31 W</title></rect>
+<rect class="slice" x="607.3" y="232" width="20.7" height="130" fill="transparent"><title>13 to 13.5 s
+Compiled baseline, batch: 71.45 W</title></rect>
+<rect class="slice" x="628.0" y="232" width="20.7" height="130" fill="transparent"><title>13.5 to 14 s
+Compiled baseline, batch: 71.44 W</title></rect>
+<rect class="slice" x="648.7" y="232" width="20.7" height="130" fill="transparent"><title>14 to 14.5 s
+Compiled baseline, batch: 71.58 W</title></rect>
 <text class="muted" x="70.0" y="380" text-anchor="middle">0</text>
 <text class="muted" x="276.7" y="380" text-anchor="middle">5</text>
 <text class="muted" x="483.3" y="380" text-anchor="middle">10</text>

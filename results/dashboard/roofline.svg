@@ -11,9 +11,17 @@
 <line class="grid" x1="70" x2="690" y1="91.0" y2="91.0"/><text class="muted" x="62" y="95.0" text-anchor="end">10</text>
 <line class="grid" x1="70" x2="690" y1="16.0" y2="16.0"/><text class="muted" x="62" y="20.0" text-anchor="end">100</text>
 <text x="380.0" y="358" text-anchor="middle">FLOPs per byte read from DRAM (log scale)</text><text transform="translate(16 166.0) rotate(-90)" text-anchor="middle">TFLOP/s (log scale)</text>
-<polyline class="roof" fill="none" stroke-width="2" points="70.0,280.2 535.7,54.9 690.0,54.9"/><text class="muted" x="686.0" y="48.9" text-anchor="end">FP32 peak 30.3 TFLOP/s</text><text class="muted" x="82.3" y="264.3">DRAM 300 GB/s</text>
-<circle class="dot" cx="239.1" cy="223.4" r="6"><title>Norm: 1.2, 0.17</title></circle><text x="249.1" y="227.4" text-anchor="start">Norm</text>
-<circle class="dot" cx="290.2" cy="195.2" r="6"><title>Elementwise: 2.6, 0.41</title></circle><text x="300.2" y="199.2" text-anchor="start">Elementwise</text>
-<circle class="dot" cx="465.6" cy="115.1" r="6"><title>Matrix multiply: 35.7, 4.78</title></circle><text x="475.6" y="119.1" text-anchor="start">Matrix multiply</text>
-<circle class="dot" cx="444.9" cy="124.3" r="6"><title>Whole round: 26.2, 3.60</title></circle><text x="434.9" y="128.3" text-anchor="end">Whole round</text>
+<polyline class="roof" fill="none" stroke-width="2" points="70.0,280.2 535.7,54.9 690.0,54.9"><title>Roofline: DRAM 300 GB/s, FP32 peak 30.3 TFLOP/s</title></polyline><text class="muted" x="686.0" y="48.9" text-anchor="end">FP32 peak 30.3 TFLOP/s</text><text class="muted" x="82.3" y="264.3">DRAM 300 GB/s</text>
+<g class="pt"><circle class="dot" cx="239.1" cy="223.4" r="6"/><circle class="hit" cx="239.1" cy="223.4" r="12" fill="transparent"><title>Norm
+1.2 FLOPs per byte
+0.17 TFLOP/s</title></circle></g><text x="249.1" y="227.4" text-anchor="start">Norm</text>
+<g class="pt"><circle class="dot" cx="290.2" cy="195.2" r="6"/><circle class="hit" cx="290.2" cy="195.2" r="12" fill="transparent"><title>Elementwise
+2.6 FLOPs per byte
+0.41 TFLOP/s</title></circle></g><text x="300.2" y="199.2" text-anchor="start">Elementwise</text>
+<g class="pt"><circle class="dot" cx="465.6" cy="115.1" r="6"/><circle class="hit" cx="465.6" cy="115.1" r="12" fill="transparent"><title>Matrix multiply
+35.7 FLOPs per byte
+4.78 TFLOP/s</title></circle></g><text x="475.6" y="119.1" text-anchor="start">Matrix multiply</text>
+<g class="pt"><circle class="dot" cx="444.9" cy="124.3" r="6"/><circle class="hit" cx="444.9" cy="124.3" r="12" fill="transparent"><title>Whole round
+26.2 FLOPs per byte
+3.60 TFLOP/s</title></circle></g><text x="434.9" y="128.3" text-anchor="end">Whole round</text>
 </svg>
