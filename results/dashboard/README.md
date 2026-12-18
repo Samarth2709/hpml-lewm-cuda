@@ -4,7 +4,33 @@
 
 ![Warm request speedups over compiled FP32, scene 12](matched_l4.png)
 
-We timed all four planners together at [6420bf9](https://github.com/jiviny/hpml-lewm-cuda/commit/6420bf9). Each scene used seed 47, three warm-ups and 30 shuffled sets. The compiled flat search is the timing baseline. The public tree is the FP32 planner from [main at 98d2512](https://github.com/Samarth2709/hpml-lewm-cuda/commit/98d2512).
+| Scene 12 | Role | Warm median | p95 | vs. compiled | vs. public tree | Plans/s | First call |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Compiled FP32 | Baseline | 877.76 ms | 891.28 ms | 1.00× | 0.17× | 1.14 | 88.0 s |
+| Public FP32 tree | Reference | 149.69 ms | 152.49 ms | 5.86× | 1.00× | 6.70 | 135.8 s |
+| FP32 replay | Optimized | 115.32 ms | 117.09 ms | 7.61× | 1.30× | 8.76 | 206.3 s |
+| BF16 replay | Optimized | 56.34 ms | 58.37 ms | 15.58× | 2.66× | 17.77 | 213.2 s |
+
+The paired 95% interval for BF16 vs. compiled FP32 was 15.30–15.73×.
+On the other two scenes the median ratios were 15.43× and 15.47×.
+Each first call is a single observation. We excluded it from the warm statistics.
+Plans/s divides 30 serial requests by their summed warm time. This measures one request at a time.
+The December 16 GPU snapshots cover only the start and end of the job. The utilization and memory peaks below belong to December 14.
+
+### Check the numbers
+
+Run `python scripts/verify_report.py` from the root with NumPy installed.
+The [measurement archive](measurements.zip) contains the following evidence.
+
+- `matched.json` includes 450 measurements across five configurations, three scenes and 30 shuffled sets. It includes the eager control and GPU snapshots before and after the run.
+- `quality.json` and `eager.json` contain the outcomes for 96 starts and three seeds per start. The eager control ran separately. For task success we resample all three seeds together. For latency we resample paired timings within a scene.
+- `source_sha256.json` records the tested Python sources. The quality job ran with local changes on 98d2512. Its six Python files match 6420bf9. The five-way timing job ran from a clean checkout.
+- `nvtx.csv` records the earlier Nsight Systems profile. Search used 846.4 of 861.0 ms on average. These instrumented requests locate the bottleneck. The table uses separate warm measurements.
+- `fpga.json` summarizes the separate predictor study. Resource pairs give marginal LUTs and DSPs per candidate. The 64-lane estimate divides 98,409,480 simulated cycles by an assumed 250 MHz. We did not measure board performance.
+
+### Run on a GPU
+
+We timed the four planners above and the eager control together at [6420bf9](https://github.com/Samarth2709/hpml-lewm-cuda/commit/6420bf9). Each scene used seed 47, three warm-ups and 30 shuffled sets. The compiled flat search is the timing baseline. The public tree is the FP32 planner from [main at 98d2512](https://github.com/Samarth2709/hpml-lewm-cuda/commit/98d2512).
 
 On scene 12, FP32 replay ran **1.30×** as fast as the public tree. BF16 replay ran **2.66×** as fast. The first requests took 135.8, 206.3 and 213.2 seconds for the public tree, FP32 replay and BF16 replay, respectively.
 
@@ -17,9 +43,13 @@ python experiments.py benchmark --device cuda --scenes 12 6 20 --seed 47 --warmu
     --configs baseline baseline_compiled optimized_tree_cuda optimized_tree_fp32_replay optimized_tree_bf16_safe_hoist_merge \
     --output runs/comparison/benchmark.json
 python experiments.py evaluate --device cuda --set eval96 \
+    --policies baseline --output runs/comparison/eager.json
+python experiments.py evaluate --device cuda --set eval96 \
     --policies optimized_tree_cuda optimized_tree_fp32_replay optimized_tree_bf16_safe_hoist_merge \
     --output runs/comparison/eval96.json
 ```
+
+These commands mirror the two archived quality jobs. For an automatic comparison against eager FP32 in one job, put `baseline` first in the list of policies.
 
 ## Separate FP32 comparison, December 16
 

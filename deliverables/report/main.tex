@@ -27,7 +27,7 @@ We ask how much of the gain requires lower precision. First we compare the publi
 
 \noindent\textit{Code and experiment dashboard}\\
 \url{https://github.com/Samarth2709/hpml-lewm-cuda}\\
-\href{https://github.com/jiviny/hpml-lewm-cuda/tree/9fc95d3/results/dashboard}{\nolinkurl{https://github.com/jiviny/hpml-lewm-cuda/}\allowbreak\nolinkurl{tree/9fc95d3/results/dashboard}}
+\href{https://github.com/Samarth2709/hpml-lewm-cuda/tree/main/results/dashboard}{\nolinkurl{https://github.com/Samarth2709/hpml-lewm-cuda/}\allowbreak\nolinkurl{tree/main/results/dashboard}}
 
 \section{Workload and Related Work}
 \subsection{A request in the PushT planner}
@@ -151,7 +151,7 @@ The FPGA work addresses the predictor's arithmetic and weight movement. The firs
 
 At 16 lanes, Yosys synthesis for the VU47P target gives 16,204 marginal lookup tables (LUTs) and 53 DSPs per candidate in the original design. The revised eight-bit-weight, 16-bit-activation configuration uses 3,990 LUTs and 24 DSPs. The dual-MAC variant with nine-bit activations uses 4,489 LUTs and 16 DSPs. The 3,990-LUT and 16-DSP figures belong to different configurations. On 12 held-out scenes, eight-bit weights with mantissa scaling and 16-bit activations gave 1.088\% relative $L_2$ error, compared with 1.424\% for power-of-two scaling. With nine-bit activations the measured error rose to 3.992\%.
 
-The independent five-step floating-point predictor matched its PyTorch reference to a maximum absolute difference of $4.04\times10^{-5}$. Verilator passed 15 bit- and cycle-level cases covering multiple candidates, stalls and dual-MAC arithmetic. A separate mutation test caught all 18 deliberately injected arithmetic faults. Those results test the arithmetic and cycle schedule. The achievable board clock, PCIe transfer cost, and board power require measurements on hardware. At an assumed 250\,MHz the 64-lane dual-MAC design projects a search time of 0.394\,s. We report it as a projection and exclude it from the measured GPU speedup figures. A matched physical comparison still requires place-and-route, verified clock, board execution, and transfers at the same predictor boundary.
+The revised five-step predictor with cached keys and values differed from PyTorch by at most $3.50\times10^{-5}$. Verilator passed 15 bit- and cycle-level cases covering multiple candidates, stalls and dual-MAC arithmetic. A separate mutation test caught all 18 deliberately injected arithmetic faults. Those results test the arithmetic and cycle schedule. The achievable board clock, PCIe transfer cost, and board power require measurements on hardware. At an assumed 250\,MHz the 64-lane dual-MAC design projects a search time of 0.394\,s. We report it as a projection and exclude it from the measured GPU speedup figures. A matched physical comparison still requires place-and-route, verified clock, board execution, and transfers at the same predictor boundary.
 
 \section{Discussion}
 The largest latency reduction occurred between compiled flat search and the public tree. The tree evaluates 68\% fewer distinct nodes per round, and the captured graph reduces launch overhead. We can then measure the additional gains without changing the proposals. Strict FP32 replay saved about 35\,ms per warm request in the independent comparison. The BF16 result includes both reuse and a change in arithmetic. Its advantage depends on hardware support for lower-precision matrix products.

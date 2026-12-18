@@ -2,6 +2,18 @@
 
 [IEEE report](deliverables/Team25_HPML_Final_Report.pdf) · [Presentation](deliverables/Team25_HPML_Final_Presentation.pptx) · [L4 comparison](results/dashboard/) · [LaTeX source](deliverables/report/main.tex)
 
+## Team information
+
+Team 25 includes [Sayem Kamal](https://github.com/sayemkamal), [Samarth Kumbla](https://github.com/Samarth2709), [Jivin Yalamanchili](https://github.com/jiviny) and [Samay Lakhani](https://github.com/BlockchainRev). See [individual contributions](#team).
+
+## Quickstart
+
+Run `python scripts/verify_report.py` from the repository root with NumPy installed.
+It checks the [recorded measurements](results/dashboard/measurements.zip) without
+downloading weights or using a GPU. The [L4 protocol](configs/l4.json) fixes
+the scenes, seeds, planners and quality margin. For fresh measurements, follow
+[Setup](#setup) and the [matched CUDA commands](results/dashboard/).
+
 ## Project goal
 
 Speed up LeWorldModel planning on NVIDIA GPUs while preserving task success.
@@ -49,9 +61,9 @@ paths and changes the proposals, so its task success is checked separately.
 
 ## Profiling, benchmarking & evaluation tools
 
-- **PyTorch Profiler:** Inspect CPU/CUDA work in encoding, prediction and search.
-  Used during exploratory development; a matched profile of the strict-FP32
-  planners remains pending. Profiler timings are separate from benchmark timings.
+- **Nsight Systems:** Time the search and image encoding separately. The archived
+  NVTX summary covers the compiled baseline. We timed the matched comparisons
+  below with synchronized requests outside the profiler.
 - **Timing:** Python `time.perf_counter_ns`, with `torch.cuda.synchronize` before
   and after each measurement. Configurations run in shuffled, interleaved order;
   cold compilation and graph capture are recorded separately.
@@ -62,7 +74,7 @@ paths and changes the proposals, so its task success is checked separately.
   10,000 resamples. Task-quality intervals resample whole episodes, keeping each
   episode's solver seeds together.
 
-The [report, Section IV](deliverables/Team25_HPML_Final_Report.pdf) summarizes the November 28 Nsight Systems trace. Search averaged 846.4 of 861.0 ms per compiled FP32 request over two requests (98.3%). The raw trace is separate from this repository.
+The [report, Section IV](deliverables/Team25_HPML_Final_Report.pdf) summarizes the November 28 Nsight Systems trace. Search averaged 846.4 of 861.0 ms per compiled FP32 request over two requests (98.3%). The verifier reads the original range summary from `nvtx.csv` inside the archive.
 
 ## Project links
 
@@ -72,6 +84,8 @@ The [report, Section IV](deliverables/Team25_HPML_Final_Report.pdf) summarizes t
 ## December 16 results
 
 On scene 12, the median warm request took 877.76 ms with compiled FP32, 149.69 ms with the public tree, 115.32 ms with FP32 replay and 56.34 ms with BF16 replay. We used 30 shuffled measurements per planner. Both FP32 trees solved the same 196 of 288 trials. BF16 solved 200.
+
+The flat planner samples 300 independent paths. The tree forces paths to share early actions, cutting predictions per round from 1,500 to 480. This changes which plans compete. We therefore checked all 288 outcomes in addition to comparing numerical outputs. BF16 replay was 15.58× as fast as compiled FP32 and 2.66× as fast as the original tree. Its extra startup time took about 830 warm requests to recover against the tree.
 
 ## November experiments
 
@@ -247,10 +261,16 @@ Raw results: [planning time](results/20261122T182400Z-g6_xlarge-cuda/benchmark.j
 | File | Purpose |
 | --- | --- |
 | [model.py](model.py) | Model loading and the original planner |
+| [tree_replay.py](tree_replay.py) | Single-request FP32 and BF16 replay |
+| [src/measurements.py](src/measurements.py) | Paired timing and task-success intervals |
 | [optimizations.py](optimizations.py) | Compiled baseline and optimized planners |
 | [experiments.py](experiments.py) | Timing, simulator evaluation, and result summaries |
 | [upstream.py](upstream.py) | Downloads of the original model and simulator code |
 | [test_project.py](test_project.py) | Correctness checks |
+
+## License and citation
+
+See the [team license](LICENSE) and [upstream terms](THIRD_PARTY_NOTICES.txt) for the pretrained model, inputs and downloaded sources. Cite the [report](deliverables/Team25_HPML_Final_Report.pdf) and the Git revision used for a run.
 
 ## Team
 
