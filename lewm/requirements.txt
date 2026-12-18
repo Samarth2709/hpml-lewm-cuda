@@ -1,0 +1,21 @@
+# Linux, Python 3.11, NVIDIA GPU with CUDA 12.8. Versions used for the reported L4 runs.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+triton==3.4.0
+numpy==2.3.2
+scipy==1.17.1
+einops==0.8.2
+
+# PushT simulator for the closed-loop evaluation
+gymnasium==1.2.3
+pymunk==7.2.0
+pygame==2.5.2
+loguru==0.7.3
+Farama-Notifications==0.0.4
+shapely==2.0.7
+opencv-python-headless==4.11.0.86
+
+# JIT build of the custom CUDA kernels, and tests
+ninja==1.13.0
+pytest==9.2.0
