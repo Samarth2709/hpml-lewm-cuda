@@ -442,7 +442,7 @@ copy_repo() {
   # untracked file and make the remote checkout look dirty.
   run rsync -az \
     --exclude=.venv --exclude=.local --exclude=.runs --exclude=__pycache__ \
-    --exclude=/studies --exclude=/lewm/assets/weights.pt \
+    --exclude=/lewm/assets/weights.pt \
     '--exclude=/results/**/compile_cache/' \
     --exclude="/$RESULTS_REL/$GIT_STATE_NAME" \
     -e "$RSYNC_SSH" "$REPO_ROOT/" "$SSH_USER@$PUBLIC_IP:$REMOTE_DIR/"

@@ -1,9 +1,17 @@
 THIRD-PARTY NOTICES AND LICENSES
 
-No upstream source file is stored in this repository. upstream.py downloads the
-pinned files listed below into the ignored .cache/ folder and checks the SHA-256 of
-each one before use. The texts below cover those components and the small data
-excerpts in assets/.
+The short planner in the repository root stores no upstream source file. upstream.py
+downloads the pinned files listed below into the ignored .cache/ folder and checks the
+SHA-256 of each one before use.
+
+The full planner in lewm/ keeps pinned copies of the same files in lewm/vendor/ and
+lewm/simulator/source/. The license of each copy is in lewm/vendor/.
+
+NVIDIA CUTLASS v3.5.1 (BSD-3-Clause) is not stored here. tools/aws/get_cutlass.sh
+downloads its headers, and lewm/csrc/cutlass_simt.cu is compiled against them.
+
+The texts below cover these components and the small data excerpts in assets/ and
+lewm/assets/.
 
 ==============================================================================
 1. LeWorldModel (le-wm) - MIT License

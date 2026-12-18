@@ -19,10 +19,10 @@
 
 ### Contribution Statements
 
-- **Sayem Kamal:** built the [search tree](../../commit/b159151) and the shared sliding window, and integrated the model into the [FP32 baseline](../../commit/bea403f).
-- **Samarth Kumbla:** set up the L4 baseline and profiled the GPU. [Captured all 30 rounds in one CUDA Graph](../../commit/e3d1a1f) and [batched requests](../../commit/104913c).
-- **Jivin Yalamanchili:** built the BF16 planner and the Intel Arc kernels. Added the shared conditioning, merged matrix multiplies and graphed encoder to the short planner in [pull request 1](../../pull/1). Ran the repeat runs on new L4s.
-- **Samay Lakhani:** ran the precision benchmarks (TF32, FP16 and BF16) and co-authored the [pointwise fusion experiment](../../commit/42c3628).
+- **Sayem Kamal:** found that most plans share their first steps, and built the [search tree](../../commit/b159151) and the [shared sliding window](../../commit/eb16a40). Profiled the attention stages and tested the kernel and batching ideas that we rejected. Integrated the model into the [FP32 baseline](../../commit/bea403f) and prepared the final repository.
+- **Samarth Kumbla:** set up the L4 baseline and the fixed test settings, and profiled the GPU with Nsight. [Captured all 30 rounds in one CUDA Graph](../../commit/e3d1a1f). Ran the kernel tuning that took one call from 153 ms to 93 ms, and [batched requests](../../commit/104913c) for the 13.55 calls/s result.
+- **Jivin Yalamanchili:** built the optimized BF16 planner and the Intel Arc kernels. Repeated the main results on new L4 machines and checked that the GPU planners return correct plans. Added the shared-work planners to the short planner in [pull request 1](../../pull/1) and wrote the scripts that recompute the tables.
+- **Samay Lakhani:** built the lower-precision planners (TF32, FP16 and BF16) and the search with fewer rounds, and ran their 288-episode task checks. Measured the planners on an RTX 3060 and an Apple M3 Pro. Wrote the first version of the dashboard and co-authored the [pointwise fusion experiment](../../commit/42c3628).
 
 ## Submission Links
 
@@ -148,7 +148,6 @@ The repo has two versions of the planner.
 ├── scripts/                # run_baseline.sh, run_optimized.sh, run_eval.sh, profile.sh, verify_*.py
 ├── src/                    # statistics for the tables and the dashboard builder
 ├── tools/                  # AWS launcher, Nsight helpers, checks for the BF16 results
-├── studies/                # small side studies (cold start, BF16 batching, encoder reuse)
 ├── results/                # raw measurements, profiles and the dashboard
 ├── docs/                   # full list of optimizations we tried
 └── deliverables/           # final report and presentation
@@ -284,7 +283,7 @@ By submitting, the team confirms that the analysis, interpretations, and conclus
 
 ## 10. License and Citation
 
-Released under the MIT License. See [`LICENSE`](LICENSE). Code and data from other projects keep their own licenses ([`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) and [`lewm/THIRD_PARTY_NOTICES.md`](lewm/THIRD_PARTY_NOTICES.md)).
+Released under the MIT License. See [`LICENSE`](LICENSE). Code and data from other projects keep their own licenses ([`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt)).
 
 ```bibtex
 @misc{team25_2026hpml,
