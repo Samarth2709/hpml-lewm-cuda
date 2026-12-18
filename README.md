@@ -1,282 +1,299 @@
-# GPU Optimization for LeWorldModel Planning
+# HPML Final Project: TreeCEM
 
-[IEEE report](deliverables/Team25_HPML_Final_Report.pdf) · [Presentation](deliverables/Team25_HPML_Final_Presentation.pptx) · [L4 comparison](results/dashboard/) · [LaTeX source](deliverables/report/main.tex)
+**Tree-Structured Search for Fast Latent World-Model Planning**
 
-## Team information
+> **Course:** COMS 6998 High Performance Machine Learning, Columbia University
+> **Semester:** Fall 2026
+> **Instructor:** Dr. Kaoutar El Maghraoui
 
-Team 25 includes [Sayem Kamal](https://github.com/sayemkamal), [Samarth Kumbla](https://github.com/Samarth2709), [Jivin Yalamanchili](https://github.com/jiviny) and [Samay Lakhani](https://github.com/BlockchainRev). See [individual contributions](#team).
+---
 
-## Quickstart
+## Team Information
 
-Run `python scripts/verify_report.py` from the repository root with NumPy installed.
-It checks the [recorded measurements](results/dashboard/measurements.zip) without
-downloading weights or using a GPU. The [L4 protocol](configs/l4.json) fixes
-the scenes, seeds, planners and quality margin. For fresh measurements, follow
-[Setup](#setup) and the [matched CUDA commands](results/dashboard/).
+- **Team ID:** 25
+- **Members:**
+  - Sayem Kamal (sk5336, [@sayemkamal](https://github.com/sayemkamal)) worked on the search tree and shared sliding window
+  - Samarth Kumbla (sk5335, [@Samarth2709](https://github.com/Samarth2709)) worked on the L4 baseline, latency and batching optimizations
+  - Jivin Yalamanchili (jy3375, [@jiviny](https://github.com/jiviny)) worked on the BF16 planner, repeat runs on new L4s, Intel Arc kernels
+  - Samay Lakhani (svl2111, [@BlockchainRev](https://github.com/BlockchainRev)) worked on the precision benchmarks
 
-## Project goal
+### Contribution Statements
 
-Speed up LeWorldModel planning on NVIDIA GPUs while preserving task success.
-The original comparisons keep the weights, strict FP32 arithmetic and search
-budget fixed. [Tree replay](#optional-tree-replay) adds a strict FP32 path and an
-optional BF16 comparison at the same budget.
+- **Sayem Kamal:** integrated the model into the [FP32 baseline](../../commit/bea403f) and helped the planner [share predictions for common moves](../../commit/b159151).
+- **Samarth Kumbla:** profiled the GPU, [captured all 30 rounds in one CUDA Graph](../../commit/e3d1a1f) and [batched requests](../../commit/104913c).
+- **Jivin Yalamanchili:** ported action reuse, merged projections and encoder replay to FP32 and BF16 in [pull request 1](../../pull/1). Added tests and compared latency and task success on L4 GPUs.
+- **Samay Lakhani:** tested mixed precision and simulated the FPGA predictor. Co-authored the [pointwise fusion experiment](../../commit/42c3628).
 
-## Background context
+## Submission Links
 
-- **Model:** [LeWorldModel](https://github.com/lucas-maes/le-wm), using its released
-  [PushT checkpoint](https://huggingface.co/quentinll/lewm-pusht). A vision
-  transformer encodes images, and a predictor estimates the outcomes of actions.
-  Relevant paper: Maes et al.,
-  [*LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels*](https://arxiv.org/abs/2603.19312).
-- **Benchmark:** PushT, where a pusher moves a T-shaped block onto a target.
-  We use the provided data, with 24 development scenes and 96 evaluation starts.
-  The evaluation starts are separate from our tuning/development starts but come
-  from the model's training-data source.
-- **Hardware:** One NVIDIA L4 per comparison. The [December dashboard](results/dashboard/) covers the replay measurements. The November runs used AWS EC2 `g6.xlarge`.
-
-## Optimization / technical methodology
-
-The planner uses the cross-entropy method (CEM): test 300 five-step action plans,
-keep the best 30, and generate improved candidates for 30 rounds.
-The implementation is in [optimizations.py](optimizations.py).
-
-| Public commit date (2026) | Implementation milestone |
+| Item | Link |
 | --- | --- |
-| [20 October](https://github.com/Samarth2709/hpml-lewm-cuda/commit/bea403f) | Establish the strict-FP32 baseline, model loading, benchmark and evaluation pipeline. |
-| [23 October](https://github.com/Samarth2709/hpml-lewm-cuda/commit/cf82200) | Compile the original prediction/cost function and replay one CUDA graph per search round. |
-| [24 October](https://github.com/Samarth2709/hpml-lewm-cuda/commit/13126fc) | Reuse earlier attention calculations during the first three predicted steps, while their positions remain valid. |
-| [27 October](https://github.com/Samarth2709/hpml-lewm-cuda/commit/9a8af55) | Skip unused older outputs in the final predictor block. |
-| [30 October](https://github.com/Samarth2709/hpml-lewm-cuda/commit/42c3628) | Compile small pointwise operations together to reduce separate GPU operations. |
-| [2 November](https://github.com/Samarth2709/hpml-lewm-cuda/commit/b49d9a1) | Specialize attention for the one-to-three-state context. |
-| [4 November](https://github.com/Samarth2709/hpml-lewm-cuda/commit/b159151) | Share candidate action prefixes, evaluating a shared beginning once. This changes the search proposals. |
-| [7 November](https://github.com/Samarth2709/hpml-lewm-cuda/commit/eb16a40) | Share recent-history calculations between branches of the planning tree. |
-| [10 November](https://github.com/Samarth2709/hpml-lewm-cuda/commit/4eda9d8) | Compile a complete round: candidate construction, prediction, scoring, elite selection and search updates. |
-| [13 November](https://github.com/Samarth2709/hpml-lewm-cuda/commit/e3d1a1f) | Capture all 30 search rounds in one CUDA graph and replay them to reduce CPU launches. |
-| [16 November](https://github.com/Samarth2709/hpml-lewm-cuda/commit/4785cba) | Try a custom Triton short-attention kernel. |
-| [19 November](https://github.com/Samarth2709/hpml-lewm-cuda/commit/104913c) | Batch independent planning requests and add throughput measurements. |
-| [22 November](https://github.com/Samarth2709/hpml-lewm-cuda/commit/81ed6ea) | Retain the baseline and final CUDA planners, include saved results, and remove superseded experimental paths, including custom Triton attention. |
+| GitHub repository | https://github.com/Samarth2709/treecem |
+| Experiment-tracking dashboard | [results/dashboard](results/dashboard/README.md) |
+| Final report | [`deliverables/Team25_HPML_Final_Report.pdf`](deliverables/Team25_HPML_Final_Report.pdf) |
+| Final presentation | [`deliverables/Team25_HPML_Final_Presentation.pptx`](deliverables/Team25_HPML_Final_Presentation.pptx) |
 
-`optimized_cuda` preserves the original search. `optimized_tree_cuda` shares
-paths and changes the proposals, so its task success is checked separately.
+The report and presentation in `deliverables/` are the same files we uploaded to CourseWorks.
 
-## Profiling, benchmarking & evaluation tools
+---
 
-- **Nsight Systems:** Time the search and image encoding separately. The archived
-  NVTX summary covers the compiled baseline. We timed the matched comparisons
-  below with synchronized requests outside the profiler.
-- **Timing:** Python `time.perf_counter_ns`, with `torch.cuda.synchronize` before
-  and after each measurement. Configurations run in shuffled, interleaved order;
-  cold compilation and graph capture are recorded separately.
-- **Environment:** `nvidia-smi` and JSON records capture GPU/software settings.
-- **Quality:** The PushT harness in [experiments.py](experiments.py) compares
-  success/failure on paired starts and seeds, with expert-action and zero-action
-  controls. NumPy computes median latency and 95% bootstrap intervals with
-  10,000 resamples. Task-quality intervals resample whole episodes, keeping each
-  episode's solver seeds together.
+## 1. Problem Statement
 
-The [report, Section IV](deliverables/Team25_HPML_Final_Report.pdf) summarizes the November 28 Nsight Systems trace. Search averaged 846.4 of 861.0 ms per compiled FP32 request over two requests (98.3%). The verifier reads the original range summary from `nvtx.csv` inside the archive.
+- [LeWorldModel](https://github.com/lucas-maes/le-wm) picks robot actions by trying many action plans inside a learned model before it moves.
+- On the PushT task, one planning call scores 300 plans over 30 search rounds. That takes about 0.9 seconds on an NVIDIA L4, which is too slow for a robot.
+- Our planner, TreeCEM, runs the cross-entropy method (CEM) search as a tree so that plans with the same first steps share that work.
+- We sped up **inference** only, for single planning calls and for batches of calls.
+- The main bottleneck was repeated work. Every search round recomputed the same early steps for all 300 plans. After we removed that, thousands of small matrix multiplies were the limit.
 
-## Project links
+---
 
-- **GitHub:** [Samarth2709/hpml-lewm-cuda](https://github.com/Samarth2709/hpml-lewm-cuda).
-- **Experiment tracking:** [December dashboard and rerun commands](results/dashboard/) · [November experiment record](#experiment-record).
+## 2. Model and Setup
 
-## December 16 results
+- **Model:** pretrained LeWorldModel for PushT ([`quentinll/lewm-pusht`](https://huggingface.co/quentinll/lewm-pusht), 72 MB). We did not change the weights.
+- **Framework:** PyTorch 2.8 with CUDA Graphs, Triton and custom CUDA kernels
+- **Dataset:** PushT simulator from `stable-worldmodel` 0.0.6 (MIT license), with 288 fixed test episodes (96 start positions × 3 seeds)
+- **Changes from the upstream implementation:** we rewrote the planning loop. The model is the same.
+- **Hardware:** 1× NVIDIA L4 24 GB, CUDA 12.8, PyTorch 2.8, Python 3.11 and 3.12. We also ran checks on an RTX 3060, an Apple M3 Pro and an Intel Arc GPU.
 
-On scene 12, the median warm request took 877.76 ms with compiled FP32, 149.69 ms with the public tree, 115.32 ms with FP32 replay and 56.34 ms with BF16 replay. We used 30 shuffled measurements per planner. Both FP32 trees solved the same 196 of 288 trials. BF16 solved 200.
+---
 
-The flat planner samples 300 independent paths. The tree forces paths to share early actions, cutting predictions per round from 1,500 to 480. This changes which plans compete. We therefore checked all 288 outcomes in addition to comparing numerical outputs. BF16 replay was 15.58× as fast as compiled FP32 and 2.66× as fast as the original tree. Its extra startup time took about 830 warm requests to recover against the tree.
+## 3. Baseline, Bottleneck and Optimizations
 
-## November experiments
+- **Baseline:** the original planner compiled with `torch.compile`, full FP32 precision. It takes 901 ms per planning call. All speedups in this README compare against it.
+  - The same planner without `torch.compile` (eager) takes about 925 ms. We use it only as the reference in the precision tests.
+  - The same baseline measured 878 ms to 914 ms in other runs on other L4 machines. Each speedup uses the baseline from its own run.
+- **Bottleneck:** we profiled one call with Nsight Systems and Nsight Compute. The [dashboard](results/dashboard/README.md) has the time breakdown, the top kernels and a roofline.
+  - One attention kernel used 60% of GPU time. Every round recomputed attention over the same early steps for all 300 plans.
+  - After we removed that repeated work, each call ran about 5,000 small kernels of about 8 µs each.
+  - In the final version, 87% of GPU time is small matrix multiplies.
 
-### Baseline & experimental setup
+**How the planner works.** Each planning call tries 300 action plans, 5 steps ahead each. The predictor runs a transformer over every plan, step by step. It conditions each step on that step's actions. After each of the 30 rounds, the planner keeps the 30 best plans and samples new plans around them.
 
-`baseline` runs the released model rollout with eager PyTorch.
-`baseline_compiled` keeps that rollout and search, adds `torch.compile`, and
-replays one CUDA graph per round. Compilation uses
-`mode='max-autotune-no-cudagraphs'`; graph capture is explicit. The compiled
-baseline is the speedup reference below.
+- **Search tree:** most of the 300 plans start with the same actions. The search tree runs each shared start once and branches only where plans differ.
+- **Shared window:** the predictor looks back over a short window of past steps. Plans in the tree share most of that window, so we compute it once.
+- **Narrow kernels:** near the root of the tree there are only a few unique plans. Their matrix multiplies have few rows, so we wrote our own CUDA kernels for those shapes.
 
-| Setting | November FP32 experiments |
-| --- | --- |
-| Hardware | One NVIDIA L4, 24 GB nominal GPU memory, AWS `g6.xlarge` |
-| Recorded GPU/runtime | 23,661,248,512 bytes GPU memory; driver `595.112.07`; Linux `6.8.0-1069-aws`; Python `3.12.16`; PyTorch `2.8.0+cu128`; CUDA `12.8`; cuDNN `9.23.02` |
-| Dtype/backend | FP32 weights and arithmetic, inference mode; TensorFloat-32 (TF32) off for matmul and cuDNN; FP16/BF16 autocast and cuDNN benchmarking off |
-| Batch/context | One independent request for latency and quality; at most three predictor states of width 192; current/goal images each `1 x 1 x 3 x 224 x 224` |
-| Search budget | 300 candidates per request, 30 elites, 30 rounds; five predicted steps of 10 action features, giving 25 physical 2D commands |
-| Checkpoint/data | Released, unchanged LeWorldModel PushT weights; pinned sources and hashes in [upstream.py](upstream.py) and [assets/config.json](assets/config.json); PushT simulator from `stable-worldmodel` `0.0.6` |
-| Main latency run | Development scene 12, solver seed 47; one cold call and three warm-up requests per configuration, then 20 measured requests each; shuffled interleaved order seeded with `2027 + 12` |
-| Task-success run | 96 starts x solver seeds 42/43/44 = 288 paired cases per policy; batch 1 and context at most 3; one trial per episode/seed/policy; no separate warm-up or timed repetitions |
-| Separate batching run | Request batches 1/2/4/8, same FP32/context/search settings per request; request i uses scene `(12+i) mod 24` and seed `47+i`; one cold call, three warm-ups and 15 measured batches per point; its single-request prelude uses 10 repetitions |
+| Hypothesis | Optimization | Predicted effect | Measured effect |
+| --- | --- | --- | --- |
+| Attention over the same early steps is recomputed every round | Cache those steps and run the whole call as one CUDA Graph. Plans stay the same as the baseline. | Up to 2.5×, since that attention was 60% of GPU time | 2.5× (901 → 354 ms) |
+| Most of the 300 plans share their first steps | Compute shared steps once in a search tree | Large, since early steps need far fewer rows | 2.3× more (354 → 155 ms) |
+| The same conditioning rows and image encodings are computed many times | Compute conditioning once per action block, graph the image encoder, merge parent and child matrix multiplies | Up to 1.2× from conditioning (9% of a round) and encoding (6%), plus larger matrix multiplies | 1.30× more (153 → 118 ms) |
+| Matrix multiplies are 79% of GPU time and use generic kernels | Pick the fastest kernel for each matrix shape (cuBLASLt and our own narrow kernels) | Moderate, limited by that 79% share | 1.21× more (118 → 98 ms) |
+| Weights are read from GPU memory again every round | Keep 27 MB of weights pinned in the L2 cache | Small | 1.05× more (98 → 93 ms) |
+| One call leaves the GPU underused | Batch 8 calls and run the last search step two calls at a time | Large gain in calls per second | 12.1× (1.12 → 13.55 calls/s) |
+| The same repeated work exists in the BF16 planner | Move the shared conditioning and merged matrix multiplies into the BF16 planner | Similar to FP32 | 1.16× (66 → 57 ms) |
 
-Timing includes image transfer, encoding, the full search and returning a CPU
-plan. Model loading, image preprocessing and compilation/graph setup are excluded
-from warm timing. Each quality case executes 25 commands, replans once, then
-executes 25 more. The simulator resets with seed 42 to a recorded start and a goal
-from 25 commands later; success means reaching its success region at any command.
+- Rows 1 to 3 and row 7 are in both planners in this repo. Rows 4 to 6 are only in `lewm/`.
+- Rows 3 to 5 come from a separate run that adds one change at a time. In that run the search tree took 153 ms, not 155 ms, so the ratios start from 153 ms.
+- [`docs/optimization-history.md`](docs/optimization-history.md) lists every change we tried, including the ones that failed.
 
-Full GPU/runtime metadata above is recorded in the latency and batching
-artifacts. The quality run used the same L4/FP32 protocol, but its own JSON
-records only the CUDA device and PyTorch version, not a full hardware/revision
-snapshot. The companion batching artifact supplies the environment record for
-that result directory.
+---
 
-### Profiling / baseline analysis
+## 4. Results Summary
 
-The baseline makes 150 predictor calls per request, each evaluating 300 candidates.
-It repeats recent-history calculations and produces outputs the planner discards.
-The compiled baseline still launches one graph per round. These observations
-motivate computation reuse and whole-search capture; they do not measure the
-current FP32 workload's resource limit.
+| Metric | Baseline | Optimized | Change | Source (run or file) |
+| --- | --- | --- | --- | --- |
+| Task success (PushT, 288 episodes) | 198 | 196 | −0.7 points | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
+| Latency (p50), one call, FP32 | 901 ms | 93 ms | 9.7× faster | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
+| Throughput, batch of 8, FP32 | 1.12 calls/s | 13.55 calls/s | 12.1× | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
+| Latency (p50), one call, BF16 | 65.9 ms | 56.7 ms | 1.16× faster | [`bf16_two_launches.json`](results/independent_2026_12_11/bf16_two_launches.json) |
+| Energy per call, batch of 8, FP32 | 62.9 J | 5.2 J | 12× less | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
 
-The matched strict-FP32 comparison in the experiment record measures the original
-baseline, compiled baseline, computation-reuse bundle and final CUDA planners.
-It establishes their full-request latency differences. A phase-by-phase FP32
-profile is still needed to separate prediction, encoding and launch overhead.
+![Latency of one planning call](results/dashboard/latency.svg)
 
-### First optimization / implementation status
+![Latency after each change](results/dashboard/steps.svg)
 
-The same-search bundle (`optimized`) combines the public timeline's 24 October
-through 2 November milestones: reuse, output pruning, pointwise fusion and short
-attention. The final planners add the 10 November full-round compilation and
-13 November whole-search graph milestones. These are implemented; each individual
-change's gain has not been isolated. The 16 November Triton experiment showed no
-clear additional warm-runtime gain in the saved comparison and was removed in
-the 22 November cleanup.
+**Report comparison (December 16).** The report's main table times these planners together in one process on one L4. It uses the short planner in the repository root, which does not have the tuned kernels. That is why its FP32 result is 115 ms and not 93 ms.
 
-## Setup
+| Planner | Latency (p50) | Against compiled baseline | Task success (of 288) |
+| --- | --- | --- | --- |
+| Compiled baseline, FP32 | 877.8 ms | 1.00× | 198 (eager baseline) |
+| Search tree, FP32 | 149.7 ms | 5.86× | 196 |
+| Search tree with shared work, FP32 | 115.3 ms | 7.61× | 196 |
+| Search tree with shared work, BF16 | 56.3 ms | 15.58× | 200 |
 
-Use **Linux, Python 3.12, and an NVIDIA GPU with a CUDA 12.8-compatible driver**.
-We tested on an L4 with 24 GB of memory. [requirements.txt](requirements.txt) lists
-the dependencies.
+Source: [`results/dashboard/measurements.zip`](results/dashboard/measurements.zip), with notes in [`matched_l4.md`](results/dashboard/matched_l4.md).
+
+**Measurement method:**
+
+- Each timed call includes copying the images to the GPU, the full search and copying the plan back.
+- Each setup gets 2 to 3 warm-up calls, then 10 to 25 timed calls per scene in shuffled order.
+- We report the median with a 95% confidence interval.
+
+**Headline result:** on one NVIDIA L4, we cut a PushT planning call from 901 ms to 93 ms in FP32 (9.7× faster). Task success stayed about the same (196 vs 198 of 288 episodes). With BF16 the call takes 56 ms.
+
+---
+
+## 5. Repository Structure
+
+The repo has two versions of the planner.
+
+- **Short planner (repository root):** about 2,300 lines with the main optimizations. Read this one first. The report's December 16 comparison uses it.
+- **Full planner (`lewm/`):** every optimization, with the tuned CUDA kernels and batching. It gives the 93 ms and 13.55 calls/s results. [`lewm/README.md`](lewm/README.md) lists the files to read first.
+
+```
+.
+├── README.md
+├── LICENSE, THIRD_PARTY_NOTICES.txt
+├── requirements.txt        # pinned versions for the short planner (Python 3.12)
+├── model.py                # short planner: model loading and the original planner
+├── optimizations.py        # short planner: compiled baseline, cached planner and search tree
+├── tree_replay.py          # short planner: shared work in FP32 and BF16
+├── experiments.py          # short planner: timing, PushT evaluation and result summaries
+├── upstream.py             # downloads the original model and simulator code
+├── test_project.py         # tests for the short planner
+├── assets/                 # test scenes and the 96 start positions
+├── lewm/                   # full planner, CUDA kernels, benchmark, evaluation and tests
+├── configs/                # settings for the report comparison and the list of tuning runs
+├── scripts/                # run_baseline.sh, run_optimized.sh, run_eval.sh, profile.sh, verify_*.py
+├── src/                    # statistics for the tables and the dashboard builder
+├── tools/                  # AWS launcher, Nsight helpers, checks for the BF16 results
+├── studies/                # small side studies (cold start, BF16 batching, encoder reuse)
+├── results/                # raw measurements, profiles and the dashboard
+├── docs/                   # full list of optimizations we tried
+└── deliverables/           # final report and presentation
+```
+
+---
+
+## 6. How to Reproduce
+
+### 6.1 Environment
+
+For the short planner, use Python 3.12.
 
 ```bash
-git clone https://github.com/Samarth2709/hpml-lewm-cuda.git
-cd hpml-lewm-cuda
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+git clone https://github.com/Samarth2709/treecem.git
+cd treecem
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
 python -m pytest -q test_project.py
 ```
 
-The first test run automatically downloads about 73 MB of weights and upstream
-code into `.cache/`, with hash checks. Evaluation inputs are included in `assets/`.
-CUDA tests skip without a GPU; CPU tests alone do not validate the GPU code.
-
-## Run the code
-
-From the repository root, with the environment activated, inspect saved results:
+For the full planner in `lewm/`, use Python 3.11 in a second environment. Those are the versions we measured with.
 
 ```bash
-python experiments.py summarize
+python3.11 -m venv .venv-lewm && source .venv-lewm/bin/activate
+pip install -r lewm/requirements.txt
+bash tools/aws/get_cutlass.sh
 ```
 
-To compare planning time and then check task success in the PushT simulator:
+**Requirements:** Linux, CUDA 12.8 and an NVIDIA GPU. We used a 24 GB L4. The CUDA tests skip when there is no GPU.
 
-```bash
-python experiments.py benchmark --device cuda --scenes 12 --seed 47 \
-    --warmups 3 --repeats 20 \
-    --configs baseline baseline_compiled optimized_cuda optimized_tree_cuda \
-    --output runs/reproduction/benchmark.json
+### 6.2 Data
 
-python experiments.py evaluate --device cuda --set eval96 \
-    --policies baseline optimized_cuda optimized_tree_cuda \
-    --output runs/reproduction/eval96.json
-```
+Nothing to download by hand. The model (about 73 MB) downloads on the first run with a hash check. The test episodes are already in the repo.
 
-Outputs are saved under `runs/reproduction/`. Initial compilation can take over a
-minute. Evaluation runs 96 episodes × 3 seeds per planner. Use
-`python experiments.py benchmark --help` for batching and other options.
+### 6.3 Baseline and Optimized Runs
 
-## Optional tree replay
-
-[Tree replay](tree_replay.py) computes each shared action's effect once per round,
-combines parent and child projections, and captures both images in one encoder
-graph. The FP32 path keeps TF32 off. All variants use one request, 300 candidates
-and 30 rounds. [L4 results](results/dashboard/) include startup and PushT quality.
+Short planner, the report comparison.
 
 ```bash
 python experiments.py benchmark --device cuda --scenes 12 6 20 --seed 47 --warmups 3 --repeats 30 \
-    --configs baseline_compiled optimized_tree_cuda optimized_tree_fp32_replay \
-    --output runs/fp32/benchmark.json
-python experiments.py evaluate --device cuda --set eval96 \
-    --policies optimized_tree_cuda optimized_tree_fp32_replay --output runs/fp32/eval96.json
+    --configs baseline baseline_compiled optimized_tree_cuda optimized_tree_fp32_replay optimized_tree_bf16_safe_hoist_merge \
+    --output runs/comparison/benchmark.json
 ```
 
-Both BF16 variants replay the encoder and keep action encoding, the prediction
-head, scoring and search updates in FP32. The second also reuses conditioning
-and merges projections. Default benchmarks are unchanged.
+Full planner. The scripts write to `runs/`.
 
 ```bash
-python experiments.py benchmark --device cuda --scenes 12 6 20 --seed 47 --warmups 3 --repeats 20 \
-    --configs baseline baseline_compiled optimized_tree_cuda optimized_tree_bf16_safe optimized_tree_bf16_safe_hoist_merge \
-    --output runs/bf16/benchmark.json
-python experiments.py evaluate --device cuda --set eval96 \
-    --policies baseline optimized_tree_cuda optimized_tree_bf16_safe optimized_tree_bf16_safe_hoist_merge \
-    --output runs/bf16/eval96.json
+bash scripts/run_baseline.sh
+bash scripts/run_optimized.sh
 ```
 
-On Intel Arc with XPU-enabled PyTorch, change the device to `xpu` and omit
-the CUDA-only `baseline_compiled` and `optimized_tree_cuda`.
+### 6.4 Evaluation
 
-## Experiment record
+Each command runs 288 PushT episodes per planner.
 
-**Preliminary latency, recorded 22 November:** All rows use the L4, strict FP32/CUDA, batch/context,
-three-warm-up and 20-repetition setup above. Times are median full-request latency;
-intervals are 95% percentile-bootstrap intervals with 10,000 resamples, and
-speedups are ratios of medians using the compiled baseline.
+```bash
+python experiments.py evaluate --device cuda --set eval96 \
+    --policies baseline optimized_tree_cuda optimized_tree_fp32_replay optimized_tree_bf16_safe_hoist_merge \
+    --output runs/comparison/eval96.json
+```
 
-| Planner | Median request time [95% interval] | Speedup vs compiled baseline |
-| --- | ---: | ---: |
-| Original baseline (`baseline`) | 937.7 ms [932.7, 943.0] | 0.97x |
-| Compiled baseline (`baseline_compiled`) | 914.0 ms [910.0, 920.2] | 1.00x |
-| Same-search bundle before whole-search capture (`optimized`) | 824.3 ms [823.3, 825.8] | 1.11x |
-| Optimized, original search (`optimized_cuda`) | 357.1 ms [351.5, 360.6] | 2.56x |
-| Optimized, tree search (`optimized_tree_cuda`) | 152.2 ms [151.1, 154.6] | 6.01x |
+```bash
+bash scripts/run_eval.sh
+```
 
-`optimized` is the intermediate implementation described above, measured in the
-same 22 November run as the other rows. It is not selectable in the final code.
+### 6.5 Profiling
 
-**Preliminary task success:** Using the L4/FP32/CUDA setup above, batch 1, context
-at most 3, no separate warm-up, and 96 starts x 3 seeds per policy, the baseline and
-`optimized_cuda` both succeeded in **198/288**, matching every outcome. Tree search
-succeeded in **196/288**. Its difference from baseline is -0.69 percentage points,
-with a 95% episode-cluster bootstrap interval of [-5.90, +4.17] points (96 episode
-clusters, 10,000 resamples). This passes the prespecified -7.5-point tolerance on
-this cohort; it does not establish identical quality or performance on new tasks.
-The expert-action control succeeded in 96/96 starts and the zero-action control
-in 0/96; each control runs once per start, without planner warm-up or solver seeds.
+```bash
+bash scripts/profile.sh
+# open runs/profile/*.nsys-rep in Nsight Systems
+```
 
-The separate 22 November batching artifact measures the 19 November batching
-milestone using the settings above and contains
-batch latency, requests/second and amortized milliseconds/request. Amortized cost
-is not individual request latency. No matched batched baseline was measured.
+### 6.6 Quickstart: Headline Result
 
-Raw results: [planning time](results/20261122T182400Z-g6_xlarge-cuda/benchmark.json),
-[task success](results/20261122T193543Z-g6_xlarge-cuda/eval96.json), and
-[batching](results/20261122T193543Z-g6_xlarge-cuda/batch_sweep.json).
+These commands reproduce the 901 ms to 93 ms result. They take about 30 minutes on an L4, mostly because the first optimized call compiles its kernels.
 
-## Code guide
+```bash
+pip install -r lewm/requirements.txt && bash tools/aws/get_cutlass.sh
+python lewm/benchmark.py --device cuda --seed 47 --scenes 12 20 --repeats 10 --warmups 2 \
+    --configs baseline_compiled optimized_cuda fp32_best_latency --output runs/headline.json
+```
 
-| File | Purpose |
-| --- | --- |
-| [model.py](model.py) | Model loading and the original planner |
-| [tree_replay.py](tree_replay.py) | Single-request FP32 and BF16 replay |
-| [src/measurements.py](src/measurements.py) | Paired timing and task-success intervals |
-| [optimizations.py](optimizations.py) | Compiled baseline and optimized planners |
-| [experiments.py](experiments.py) | Timing, simulator evaluation, and result summaries |
-| [upstream.py](upstream.py) | Downloads of the original model and simulator code |
-| [test_project.py](test_project.py) | Correctness checks |
+To check the saved numbers without a GPU, install NumPy and run these two scripts. The first checks the report comparison. The second checks the tuning tables on the dashboard.
 
-## License and citation
+```bash
+python scripts/verify_report.py
+python scripts/verify_tuning_results.py
+```
 
-See the [team license](LICENSE) and [upstream terms](THIRD_PARTY_NOTICES.txt) for the pretrained model, inputs and downloaded sources. Cite the [report](deliverables/Team25_HPML_Final_Report.pdf) and the Git revision used for a run.
+**Checkpoints:** not needed. The code downloads the public checkpoint.
 
-## Team
+---
 
-- **Sayem Kamal** integrated the model into the [FP32 baseline](https://github.com/Samarth2709/hpml-lewm-cuda/commit/bea403f). He helped the planner [share predictions for common moves](https://github.com/Samarth2709/hpml-lewm-cuda/commit/b159151).
-- **Samarth Kumbla** profiled the GPU. He [captured all 30 rounds](https://github.com/Samarth2709/hpml-lewm-cuda/commit/e3d1a1f) and [batched requests](https://github.com/Samarth2709/hpml-lewm-cuda/commit/104913c).
-- **Samay Lakhani** tested mixed precision and simulated the FPGA predictor. He co-authored the [pointwise fusion experiment](https://github.com/Samarth2709/hpml-lewm-cuda/commit/42c3628).
-- **Jivin Yalamanchili** ported action reuse, merged projections and encoder replay to FP32 and BF16 in [PR #1](https://github.com/Samarth2709/hpml-lewm-cuda/pull/1). He added tests and compared latency and task success on L4 GPUs.
+## 7. Experiment Tracking
 
-AI coding assistance was used.
+- **Dashboard:** [results/dashboard](results/dashboard/README.md)
+- **Platform:** static export in `results/dashboard/`, rebuilt with `python src/build_dashboard.py`
+- **Run tags:** baseline runs are tagged `baseline`, optimized runs `optimized`.
+- **Report or saved view:** [dashboard page](results/dashboard/README.md) with charts and tables for every run. It shows latency, the GPU time breakdown, the top kernels and a roofline. It also shows throughput, GPU use, memory, power, energy and task success.
+
+---
+
+## 8. Correctness, Trade-offs and Observations
+
+**Correctness or quality check:** we ran all 288 PushT episodes for the baseline and the optimized planner. The optimized planner solved 196 and the baseline solved 198. That is within the 7.5 point margin we set before the test.
+
+- **Repeated work was the biggest cost:** caching the shared early steps gave 2.5×, and the search tree gave another 2.3×.
+- **Small kernels came next:** after that the GPU stayed busy but ran thousands of small matrix multiplies, so later changes made each one cheaper.
+- **Pinned weights:** only 5% faster for one call.
+- **Trade-offs:** the tree changes which plans get tried, so a few episodes flip (28 gained, 30 lost). The kernel tuning is specific to the L4. The BF16 planner is faster once warm but takes longer on its first call.
+- **What did not work:** Triton matrix kernels and a persistent kernel were slower than cuBLAS. FP16 failed the quality check, and 20 search rounds failed it on one of two L4s.
+
+---
+
+## 9. AI Use Disclosure
+
+> _Team to complete and check before submission._
+
+**Did your team use any AI tool in this project?**
+
+- [ ] No, we did not use any AI tool.
+- [x] Yes, as described below.
+
+| Tool | What we used it for | Files or sections affected | How we checked the result |
+| --- | --- | --- | --- |
+| Claude Code | Repo cleanup, README wording, code comments and the dashboard builder | `README.md`, `src/build_dashboard.py`, `results/dashboard/`, comments in `lewm/` | Reran the verify scripts and the tests after each change |
+| _team to complete_ | | | |
+
+By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
+
+---
+
+## 10. License and Citation
+
+Released under the MIT License. See [`LICENSE`](LICENSE). Code and data from other projects keep their own licenses ([`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) and [`lewm/THIRD_PARTY_NOTICES.md`](lewm/THIRD_PARTY_NOTICES.md)).
+
+```bibtex
+@misc{team25_2026hpml,
+  title  = {TreeCEM: Tree-Structured Search for Fast Latent World-Model Planning},
+  author = {Kamal, Sayem and Kumbla, Samarth and Lakhani, Samay and Yalamanchili, Jivin},
+  year   = {2026},
+  note   = {HPML Fall 2026 Final Project, Columbia University},
+  url    = {https://github.com/Samarth2709/treecem}
+}
+```
+
+**Contact:** open a GitHub Issue.
