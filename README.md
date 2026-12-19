@@ -279,7 +279,7 @@ python scripts/verify_tuning_results.py
 | --- | --- | --- | --- |
 | Claude Code | Asking questions to learn how world models, CEM planning, KV caching, pruning and CUDA Graphs work | None | N/A |
 | Claude Code, Codex | Talking through our optimization ideas, getting suggestions for others, and finding quick ways to test them | `lewm/`, `docs/optimization-history.md` | Timed each change on the L4 |
-| Claude Code, Codex | Writing and debugging code for the planner, the CUDA kernels and the test scripts | `lewm/`, `scripts/`, `tools/` | Ran the tests and the 288-episode task check |
+| Claude Code, Codex | Helping write parts of the code, including boilerplate, and debugging it (planner, CUDA kernels and test scripts) | `lewm/`, `scripts/`, `tools/` | Ran the tests and the 288-episode task check |
 | Claude Code | Making the charts and the dashboard | `src/build_dashboard.py`, `results/dashboard/` | Ran the scripts that recompute the numbers from the raw data |
 | Claude Code | Cleaning up the repo, and drafting and editing the README and code comments | `README.md`, `docs/`, `lewm/` | Ran the tests again after the cleanup |
 | Claude Code | Helping make and refine the slides, speaker notes and demo animation | `deliverables/` | Reviewed them slide by slide |
