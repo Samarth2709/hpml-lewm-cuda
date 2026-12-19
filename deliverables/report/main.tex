@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A robot that plans with a learned world model has to compare possible actions before it moves. We reduced the time that LeWorldModel takes to return a PushT plan on one NVIDIA L4 while keeping 300 candidate sequences and 30 search rounds. On scene 12, median warm latency fell from 877.76\,ms for compiled FP32 search to 149.69\,ms for the public FP32 tree. Reusing action calculations, combining matrix projections and replaying the image encoder reduced it to 115.32\,ms in strict FP32. Mixed BF16 reached 56.34\,ms, or $15.58\by$ the speed of the compiled baseline. The two FP32 trees succeeded on the same 196 of 288 trials. BF16 succeeded on 200. Both replay variants met the prespecified quality margin against the original planner's 198 successes. Extra setup time makes replay most useful for repeated requests.
+A robot that plans with a learned world model has to compare possible actions before it moves. We reduced the time that LeWorldModel takes to return a PushT plan on one NVIDIA L4 while keeping 300 candidate sequences and 30 search rounds. On scene 12, median warm latency fell from 877.76\,ms for compiled FP32 search to 149.69\,ms for the public FP32 tree. Reusing action calculations, combining matrix projections and replaying the image encoder reduced it to 115.32\,ms in strict FP32. Mixed BF16 reached 56.34\,ms, or $15.58\by$ the speed of the compiled baseline. The two FP32 trees succeeded on the same 196 of 288 trials. BF16 succeeded on 200. Both replay variants met the prespecified quality margin against the original planner's 198 successes. In a separate two-scene test, a tuned FP32 tree achieved a $9.7\by$ speedup over compiled search.
 \end{abstract}
 \begin{IEEEkeywords}world models, model predictive control, GPU inference, mixed precision, FPGA\end{IEEEkeywords}
 
@@ -85,7 +85,7 @@ The shared-prefix tree makes a second, algorithmic change. Its five depths have 
 \end{figure*}
 
 \subsection{Earlier experiments in strict FP32}
-During development, we also tested how far a strict-FP32 implementation could go. We pooled ten timing pairs on each of scenes 12 and 20. In this experiment the compiled planner took 901.11\,ms, the optimized flat planner 354.11\,ms and the tree 154.81\,ms. A further tuned tree, labeled I45, took 93.13\,ms (Fig.~\ref{fig:bf}). Its actions differed by at most $3.81\times10^{-6}$ from those of the independent tree on the numerical fixtures. It gained 28 trials and lost 30 relative to eager FP32. This specialized version remained in the development repository. The public comparison uses the portable FP32 tree as its starting point.
+We pooled ten timing pairs on each of scenes 12 and 20. The compiled planner took 901.11\,ms, the optimized flat planner 354.11\,ms and the tree 154.81\,ms. A further tuned tree, labeled I45, took 93.13\,ms (Fig.~\ref{fig:bf}). Its actions differed by at most $3.81\times10^{-6}$ from those of the independent tree on the numerical fixtures. It gained 28 trials and lost 30 relative to eager FP32. The public benchmark calls I45 \texttt{fp32\_best\_latency}. Its $9.7\by$ speedup uses the pooled FP32 baseline. The separate BF16 comparison starts from the portable tree.
 
 Table~\ref{tab:ablation} shows a separate cumulative experiment on scenes 6 and 20, with 12 timing pairs each. Each row adds one change or a group of related changes. Computing shared action information once, capturing the encoder and combining the window products all reduced the median. The last two stages specialized the GPU kernels and reserved part of the L2 cache for model weights. Since each step depends on earlier ones, these measurements do not establish the speed of each change in isolation.
 
@@ -175,4 +175,5 @@ The public FP32 tree and FP32 replay solved the same 196 of 288 trials. Reuse an
 \bibitem{flight} S. Zeng \emph{et al.}, ``FlightLLM: Efficient large language model inference with a complete mapping flow on FPGAs,'' in \emph{Proc. ACM/SIGDA Int. Symp. Field-Programmable Gate Arrays}, 2024. \href{https://doi.org/10.1145/3626202.3637562}{doi:10.1145/3626202.3637562}.
 
 \end{thebibliography}
+\input{ai_disclosure_appendix}
 \end{document}

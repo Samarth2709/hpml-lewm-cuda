@@ -39,7 +39,7 @@
 | Final report | [`deliverables/Team25_HPML_Final_Report.pdf`](deliverables/Team25_HPML_Final_Report.pdf) |
 | Final presentation | [`deliverables/Team25_HPML_Final_Presentation.pptx`](deliverables/Team25_HPML_Final_Presentation.pptx) |
 
-The report and presentation in `deliverables/` are the same files we uploaded to CourseWorks.
+The files in `deliverables/` are the copies for CourseWorks.
 
 ---
 
@@ -65,9 +65,9 @@ The report and presentation in `deliverables/` are the same files we uploaded to
 
 ## 3. Baseline, Bottleneck and Optimizations
 
-- **Baseline:** the original planner compiled with `torch.compile`, full FP32 precision. It takes 901 ms per planning call. All speedups in this README compare against it.
-  - The same planner without `torch.compile` (eager) takes about 925 ms. We use it only as the reference in the precision tests.
-  - The same baseline measured 878 ms to 914 ms in other runs on other L4 machines. Each speedup uses the baseline from its own run.
+- **Baseline:** the original planner compiled with `torch.compile`, full FP32 precision. It takes 901 ms per planning call. The 9.7× result compares the tuned FP32 tree with that baseline.
+  - The same planner without `torch.compile` (eager) takes about 925 ms. We use eager FP32 as the reference for task success.
+  - The same baseline measured 878 ms to 914 ms in other runs on other L4 machines. The table below also reports gains over individual optimization steps.
 - **Bottleneck:** we profiled one call with Nsight Systems and Nsight Compute. The chart below shows where the GPU time goes. The [dashboard](results/dashboard/README.md) also has the top kernels and a roofline.
   - One attention kernel used 60% of GPU time. Every round recomputed attention over the same early steps for all 300 plans.
   - After we removed that repeated work, each call ran about 16,000 small kernels of about 8 µs each.
@@ -77,7 +77,7 @@ The report and presentation in `deliverables/` are the same files we uploaded to
 
 **How the planner works.** Each planning call tries 300 action plans, 5 steps ahead each. The model predicts the result of every plan, step by step. After each of the 30 rounds, the planner keeps the 30 best plans and samples new plans around them.
 
-- **Search tree:** most of the 300 plans start with the same actions. The search tree runs each shared start once and branches only where plans differ.
+- **Search tree:** we sample 300 plans that share early actions by design. The tree evaluates 480 unique steps per round instead of 1,500.
 - **Shared window:** the model looks back over the last few steps. Plans in the tree share most of those steps, so we compute them once.
 - **Narrow kernels:** near the root of the tree there are only a few unique plans. Their matrix multiplies have few rows, so we wrote our own CUDA kernels for those shapes.
 
@@ -104,10 +104,10 @@ The report and presentation in `deliverables/` are the same files we uploaded to
 | Task success (PushT, 288 episodes) | 198 | 196 | −0.7 points | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
 | Latency (p50), one call, FP32 | 901 ms | 93 ms | 9.7× faster | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
 | Throughput, batch of 8, FP32 | 1.12 calls/s | 13.55 calls/s | 12.1× | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
-| Latency (p50), one call, BF16 | 65.9 ms | 56.7 ms | 1.16× faster | [`bf16_two_launches.json`](results/independent_2026_12_11/bf16_two_launches.json) |
+| Latency (p50), BF16 tree before and after hoisting and merging | 65.9 ms | 56.7 ms | 1.16× faster | [`bf16_two_launches.json`](results/independent_2026_12_11/bf16_two_launches.json) |
 | Energy per call, batch of 8, FP32 | 62.9 J | 5.2 J | 12× less | [`measurements.zip`](results/independent_2026_12_11/measurements.zip) |
 
-**All planners in one run (December 16).** We also timed the planners together in one process on one L4. This run uses the short planner in the repository root, which does not have the tuned kernels. That is why its FP32 result is 115 ms and not 93 ms.
+**Matched timing on scene 12 (December 16).** We also timed the planners together in one process on one L4. This run uses the short planner in the repository root, which does not have the tuned kernels. That is why its FP32 result is 115 ms and not 93 ms.
 
 | Planner | Latency (p50) | Against compiled baseline | Task success (of 288) |
 | --- | --- | --- | --- |
@@ -121,8 +121,8 @@ Source: [`results/dashboard/measurements.zip`](results/dashboard/measurements.zi
 **Measurement method:**
 
 - Each timed call includes copying the images to the GPU, the full search and copying the plan back.
-- Each setup gets 2 to 3 warm-up calls, then 10 to 25 timed calls per scene in shuffled order.
-- We report the median with a 95% confidence interval.
+- The FP32 headline pools 10 timed calls per planner on each of scenes 12 and 20 after 2 warm-ups. The batch-of-eight and BF16 comparisons above use 8 timed batches and 25 timed calls respectively. The December 16 comparison uses 3 warm-ups and 30 shuffled calls per planner per scene.
+- We report median latency and 95% confidence intervals for the speedup ratios.
 
 **Headline result:** on one NVIDIA L4, we cut a PushT planning call from 901 ms to 93 ms in FP32 (9.7× faster). Task success stayed about the same (196 vs 198 of 288 episodes). With BF16 the call takes 56 ms.
 
