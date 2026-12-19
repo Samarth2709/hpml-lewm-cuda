@@ -41,6 +41,13 @@ Run `python scripts/verify_report.py` from the repository root with NumPy instal
 - `quality.json` and `eager.json` have the outcome of each episode. The eager baseline ran in a separate job.
 - `nvtx.csv` is an earlier Nsight Systems profile of the compiled baseline. The search used 846.4 ms of 861.0 ms per call.
 
+## Separate L4 runs in the report
+
+[`supplemental_l4.zip`](supplemental_l4.zip) contains timing samples, planner order, settings and GPU snapshots from development builds based on `98d2512`. These runs used their own controls.
+
+- December 14, `bf16-a` and `bf16-b`. The BF16 variant solved 206 and 202 of 288 trials on two L4s. The archive includes the paired outcomes. Run B also timed the same search with and without encoder replay.
+- December 16, `fp32` and `fp32-repeat`. Replay reduced median latency by 22.8% on each of three scenes. A separate process repeated scene 12.
+
 ## Run it on a GPU
 
 ```bash

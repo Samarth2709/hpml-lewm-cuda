@@ -392,11 +392,16 @@ def build():
     roofline_chart(d)
     system_chart()
     intro = 'HPML Fall 2026, Team 25. Faster robot planning with a learned world model on one NVIDIA L4.'
+    bf = next(r for r in read_csv('matched_l4.csv') if r['scene'] == '12' and r['planner'] == BF16_OPT)
+    comparison = (f"December 16 comparison on scene 12: BF16 replay took {float(bf['median_ms']):.2f} ms, "
+                  f"{float(bf['vs_compiled']):.2f}× faster than compiled FP32 in the same run.")
     page = ['<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>TreeCEM results</title><style>{CSS}</style></head><body><main>', '<h1>TreeCEM results</h1>',
             f'<p>{intro} <a href="https://github.com/Samarth2709/treecem">Code on GitHub</a> · <a href="{BLOG_URL}">Technical blog post</a></p>']
     readme = ['# TreeCEM results', '', f'{intro} [Open the live page]({LIVE_SITE}) · [Technical blog post]({BLOG_URL}).']
+    page.append(f'<p>{comparison} <a href="matched_l4.md">Timings and task success</a></p>')
+    readme += ['', f'{comparison} [Timings and task success](matched_l4.md)']
     for title, text, charts, tables in sections(d):
         page.append(f'<h2>{title}</h2>' + (f'<p>{text}</p>' if text else ''))
         readme += ['', f'## {title}'] + (['', text] if text else [])

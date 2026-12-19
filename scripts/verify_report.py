@@ -58,3 +58,17 @@ for ref, policy, expected in [
 share = profile[':search'] / profile[':total']
 np.testing.assert_equal(round(100 * share, 1), 98.3)
 print(f'{len(rows)} timings, 4 paired quality comparisons and {share:.1%} search time verified.')
+
+# The report also cites earlier runs with their own paired controls.
+with ZipFile(DATA / 'supplemental_l4.zip') as z:
+    a, b = [outcomes(json.loads(z.read(f'bf16-{run}.json'))['records'], bf, cfg) for run in ('a', 'b')]
+    np.testing.assert_equal([a.sum(), b.sum(), (a != b).sum()], [206, 202, 16])
+    strict = json.loads(z.read('fp32.json'))['scenes']
+    for scene in cfg['scenes']:
+        samples = strict[str(scene)]['samples_ms']
+        base, replay = np.array([samples[tree], samples[fp]])
+        np.testing.assert_equal([len(base), (replay < base).sum()], [30, 30])
+        np.testing.assert_allclose(100 * (1 - np.median(replay) / np.median(base)), 22.8, atol=.05)
+    repeat = json.loads(z.read('fp32-repeat.json'))['scenes']['12']['samples_ms']
+    np.testing.assert_allclose(np.median(repeat[tree]) / np.median(repeat[fp]), 1.298, atol=.0005)
+print('Supplemental BF16 outcomes, 90 FP32 pairs and the scene 12 repeat verified.')

@@ -2,7 +2,7 @@
 
   python experiments.py benchmark --output results/<run>/benchmark.json
   python experiments.py evaluate --set eval96 --output results/<run>/eval96.json
-  python experiments.py summarize   # recompute every recorded result from the raw JSON
+  python experiments.py summarize   # recompute benchmark and evaluate reports
 
 A request = CPU current/goal images -> encode both -> 30 CEM rounds x 300 candidates x 5 steps
 -> CPU plan. Cold start (first call) is recorded separately from warm repetitions, and the
@@ -768,16 +768,17 @@ def quality_rows(run_id, artifact, report, problems):
 
 
 def summarize_results(results_dir=RESULTS):
-    """CSV rows recomputed from every raw result file, plus a list of values that disagree."""
+    """Recompute this CLI's benchmark and evaluate reports, ignoring other tools' JSON."""
     rows = []
     problems = []
     for path in sorted(results_dir.glob('*/*.json')):
         report = json.loads(path.read_text())
         run_id = path.parent.name
         artifact = str(path.relative_to(results_dir.parent))
-        if 'records' in report:
+        # Standalone device probes also write 'records' and 'scenes', in different formats.
+        if 'reference_policy' in report or 'gates' in report:
             rows += quality_rows(run_id, artifact, report, problems)
-        else:
+        elif 'configs' in report and 'scenes' in report:
             rows += latency_rows(run_id, artifact, report, problems)
             rows += throughput_rows(run_id, artifact, report, problems)
     return rows, problems
