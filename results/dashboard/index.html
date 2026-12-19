@@ -10,6 +10,7 @@ th,td{text-align:left;padding:7px 10px;border:1px solid #d5d5d5;vertical-align:t
 </style></head><body><main>
 <h1>TreeCEM results</h1>
 <p>HPML Fall 2026, Team 25. Faster robot planning with a learned world model on one NVIDIA L4. <a href="https://github.com/Samarth2709/treecem">Code on GitHub</a> · <a href="https://samarthkumbla.com/worldmodel">Technical blog post</a></p>
+<p>December 16 comparison on scene 12: BF16 replay took 56.34 ms, 15.58× faster than compiled FP32 in the same run. <a href="matched_l4.md">Timings and task success</a></p>
 <h2>Results</h2>
 <div class="scroll"><table><thead><tr><th></th><th>Baseline</th><th>TreeCEM</th><th>Change</th></tr></thead><tbody><tr><td>Latency, one call</td><td>901 ms</td><td>93 ms</td><td>9.7× faster</td></tr><tr><td>Throughput, batch of 8</td><td>1.12 calls/s</td><td>13.55 calls/s</td><td>12.1× more</td></tr><tr><td>Energy per call, batch of 8</td><td>62.9 J</td><td>5.2 J</td><td>12× less</td></tr><tr><td>Episodes solved, of 288</td><td>198</td><td>196</td><td>-0.7 points</td></tr></tbody></table></div>
 <h2>Setup</h2>

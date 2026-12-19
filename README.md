@@ -250,7 +250,7 @@ python scripts/verify_tuning_results.py
 ## 7. Experiment Tracking
 
 - **Dashboard:** [results/dashboard](results/dashboard/README.md)
-- **Platform:** static export in `results/dashboard/`, rebuilt with `python src/build_dashboard.py`
+- **Platform:** static export in `results/dashboard/`, rebuilt with `python -m pip install matplotlib==3.9.4` followed by `python src/build_dashboard.py`
 - **Run tags:** baseline runs are tagged `baseline`, optimized runs `optimized`.
 - **Report or saved view:** [dashboard page](results/dashboard/README.md) with charts and tables for every run. It shows latency, the GPU time breakdown, the top kernels, a roofline, throughput, GPU use, power, energy, task success and the optimization history.
 

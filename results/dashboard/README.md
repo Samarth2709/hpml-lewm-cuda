@@ -2,6 +2,8 @@
 
 HPML Fall 2026, Team 25. Faster robot planning with a learned world model on one NVIDIA L4. [Open the live page](https://samarth2709.github.io/treecem/) · [Technical blog post](https://samarthkumbla.com/worldmodel).
 
+December 16 comparison on scene 12: BF16 replay took 56.34 ms, 15.58× faster than compiled FP32 in the same run. [Timings and task success](matched_l4.md)
+
 ## Results
 
 |  | Baseline | TreeCEM | Change |
