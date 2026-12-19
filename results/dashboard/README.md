@@ -1,6 +1,6 @@
 # TreeCEM results
 
-HPML Fall 2026, Team 25. Faster robot planning with a learned world model on one NVIDIA L4. [Open the live page](https://samarth2709.github.io/treecem/).
+HPML Fall 2026, Team 25. Faster robot planning with a learned world model on one NVIDIA L4. [Open the live page](https://samarth2709.github.io/treecem/) · [Technical blog post](https://samarthkumbla.com/worldmodel).
 
 ## Results
 

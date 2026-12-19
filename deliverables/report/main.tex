@@ -25,9 +25,10 @@ We study inference with the released PushT weights. Our initial proposal targete
 
 We ask how much of the gain requires lower precision. First we compare the public tree with an optimized implementation of the same search in strict FP32. We then run the same optimized planner in mixed BF16. We use compiled FP32 for timing and the original eager FP32 policy for task success.
 
-\noindent\textit{Code and experiment dashboard}\\
-\url{https://github.com/Samarth2709/hpml-lewm-cuda}\\
-\href{https://github.com/Samarth2709/hpml-lewm-cuda/tree/main/results/dashboard}{\nolinkurl{https://github.com/Samarth2709/hpml-lewm-cuda/}\allowbreak\nolinkurl{tree/main/results/dashboard}}
+\noindent\textit{Code, experiment dashboard, and technical blog post}\\
+\url{https://github.com/Samarth2709/treecem}\\
+\url{https://samarth2709.github.io/treecem/}\\
+\url{https://samarthkumbla.com/worldmodel}
 
 \section{Workload and Related Work}
 \subsection{A request in the PushT planner}
@@ -42,7 +43,7 @@ PyTorch 2 compiles captured model computations into optimized code \cite{torch}.
 
 \section{Experimental Method}
 \subsection{Baselines and measurement boundaries}
-Our public reference at revision \texttt{98d2512} includes eager FP32, compiled flat search and the shared-prefix FP32 tree. We tested the reference before applying the changes in \href{https://github.com/Samarth2709/hpml-lewm-cuda/pull/1}{pull request 1}. We verified the Python source hashes against \texttt{6420bf9} and ran the combined benchmark from a clean checkout of that revision. Both replay variants are opt-in.
+Our public reference at revision \texttt{98d2512} includes eager FP32, compiled flat search and the shared-prefix FP32 tree. We tested the reference before applying the changes in \href{https://github.com/Samarth2709/treecem/pull/1}{pull request 1}. We verified the Python source hashes against \texttt{6420bf9} and ran the combined benchmark from a clean checkout of that revision. Both replay variants are opt-in.
 
 We measure a complete planning call from preprocessed image tensors on the CPU to a plan returned to the CPU. Image rendering and preprocessing occur before timing starts. Timed requests include input staging, both image embeddings, search, and output transfer. Device synchronization brackets each measurement. Steady-state trials follow initialization and warm-up. First-call timing begins after loading the weights and inputs and includes compiler cache lookup and loading, any required compilation, CUDA Graph construction, and the first plan. The unit of work in a throughput trial is one independent robot request. A batch of eight returns eight plans.
 

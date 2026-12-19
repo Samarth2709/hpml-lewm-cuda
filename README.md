@@ -35,6 +35,7 @@
 | GitHub repository | https://github.com/Samarth2709/treecem |
 | Experiment-tracking dashboard | [results/dashboard](results/dashboard/README.md) |
 | Live dashboard | https://samarth2709.github.io/treecem/ |
+| Technical blog post (bonus) | https://samarthkumbla.com/worldmodel |
 | Final report | [`deliverables/Team25_HPML_Final_Report.pdf`](deliverables/Team25_HPML_Final_Report.pdf) |
 | Final presentation | [`deliverables/Team25_HPML_Final_Presentation.pptx`](deliverables/Team25_HPML_Final_Presentation.pptx) |
 

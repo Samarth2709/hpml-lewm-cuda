@@ -30,6 +30,7 @@ BF16 = 'optimized_tree_bf16_safe'
 BF16_OPT = BF16 + '_hoist_merge'
 SMI_RUN = 'results/aws_tuning/2026-12-02_step_T29_final_throughput'  # raw nvidia-smi samples
 LIVE_SITE = 'https://samarth2709.github.io/treecem/'
+BLOG_URL = 'https://samarthkumbla.com/worldmodel'
 HISTORY = 'docs/optimization-history.md'
 # Examples of changes that did not help. The history file has all of them.
 NOT_KEPT = {'I03', 'I07', 'I11', 'I12', 'I13', 'I15', 'I23', 'I29', 'I31', 'I34', 'I50', 'T06', 'T07', 'T20', 'T26'}
@@ -394,8 +395,8 @@ def build():
     page = ['<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>TreeCEM results</title><style>{CSS}</style></head><body><main>', '<h1>TreeCEM results</h1>',
-            f'<p>{intro} <a href="https://github.com/Samarth2709/treecem">Code on GitHub</a></p>']
-    readme = ['# TreeCEM results', '', f'{intro} [Open the live page]({LIVE_SITE}).']
+            f'<p>{intro} <a href="https://github.com/Samarth2709/treecem">Code on GitHub</a> · <a href="{BLOG_URL}">Technical blog post</a></p>']
+    readme = ['# TreeCEM results', '', f'{intro} [Open the live page]({LIVE_SITE}) · [Technical blog post]({BLOG_URL}).']
     for title, text, charts, tables in sections(d):
         page.append(f'<h2>{title}</h2>' + (f'<p>{text}</p>' if text else ''))
         readme += ['', f'## {title}'] + (['', text] if text else [])
