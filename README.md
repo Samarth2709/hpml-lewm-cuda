@@ -151,6 +151,7 @@ The repo has two versions of the planner.
 ├── configs/                # settings for the December 16 comparison and the list of tuning runs
 ├── scripts/                # run_baseline.sh, run_optimized.sh, run_eval.sh, profile.sh, verify_*.py
 ├── src/                    # statistics for the tables and the dashboard builder
+├── experiments/            # FPGA design study (simulation and synthesis only)
 ├── tools/                  # AWS launcher, Nsight helpers, checks for the BF16 results
 ├── results/                # raw measurements, profiles and the dashboard
 ├── docs/                   # full list of optimizations we tried
@@ -269,8 +270,6 @@ python scripts/verify_tuning_results.py
 
 ## 9. AI Use Disclosure
 
-> _Team to complete and check before submission._
-
 **Did your team use any AI tool in this project?**
 
 - [ ] No, we did not use any AI tool.
@@ -278,8 +277,12 @@ python scripts/verify_tuning_results.py
 
 | Tool | What we used it for | Files or sections affected | How we checked the result |
 | --- | --- | --- | --- |
-| Claude Code | Repo cleanup, README wording, code comments and the dashboard builder | `README.md`, `src/build_dashboard.py`, `results/dashboard/`, comments in `lewm/` | Reran the verify scripts and the tests after each change |
-| _team to complete_ | | | |
+| Claude Code | Asking questions to learn how world models, CEM planning, KV caching, pruning and CUDA Graphs work | None | N/A |
+| Claude Code, Codex | Talking through our optimization ideas, getting suggestions for others, and finding quick ways to test them | `lewm/`, `docs/optimization-history.md` | Timed each change on the L4 |
+| Claude Code, Codex | Writing and debugging code for the planner, the CUDA kernels and the test scripts | `lewm/`, `scripts/`, `tools/` | Ran the tests and the 288-episode task check |
+| Claude Code | Making the charts and the dashboard | `src/build_dashboard.py`, `results/dashboard/` | Ran the scripts that recompute the numbers from the raw data |
+| Claude Code | Cleaning up the repo, and drafting and editing the README and code comments | `README.md`, `docs/`, `lewm/` | Ran the tests again after the cleanup |
+| Claude Code | Helping make and refine the slides, speaker notes and demo animation | `deliverables/` | Reviewed them slide by slide |
 
 By submitting, the team confirms that the analysis, interpretations, and conclusions are our own and that all AI assistance is disclosed above.
 
